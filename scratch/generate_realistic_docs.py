@@ -1,377 +1,534 @@
+"""Sisören'in 21 okunabilir belgesi: web görselleri (doc_XXXX.jpg) ve 3D metinleri (documents.json) tek kaynaktan üretilir.
+
+Kural: katil her oyunda rastgele seçilir. Bu yüzden belgeler itiraf, cinayet planı veya suçluyu ele veren ifade içermez;
+yalnızca o kişinin Halil Efendi ile arasındaki meseleyi gösterir. Metinde "tehdit", "maktul", "kurban", "katil", "cinayet",
+"öldür", "ölüm", "intikam", "şantaj" geçemez (üretim bu kelimeleri bulursa durur).
+
+Çalıştırma: python scratch/generate_realistic_docs.py
+"""
+import json
+import math
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import random
+import re
+import sys
 
-deliller_dir = r"c:\Users\solma\OneDrive\Desktop\Dedektiflik\wwwroot\images\towns\sisoren\deliller"
-old_paper_path = os.path.join(deliller_dir, "sisoren_old_paper_bg.png")
-pres_paper_path = os.path.join(deliller_dir, "sisoren_prescription_bg.png")
-book_bg_path = os.path.join(deliller_dir, "sisoren_book_bg.png")
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
-# Font yükleme fonksiyonu
-def get_fonts():
-    font_paths = [
-        r"C:\Windows\Fonts\times.ttf",
-        r"C:\Windows\Fonts\cour.ttf",
-        r"C:\Windows\Fonts\arial.ttf",
-        r"C:\Windows\Fonts\georgia.ttf",
-    ]
-    fonts = {}
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+OUT = os.path.join(ROOT, 'wwwroot', 'images', 'towns', 'sisoren', 'deliller')
+PAPER = os.path.join(OUT, 'sisoren_old_paper_bg.png')
+WOOD = os.path.join(ROOT, 'Dedektif_3D', 'Assets', 'Resources', 'PBR', 'wood_d.png')
+DOCS_JSON = os.path.join(ROOT, 'Dedektif_3D', 'Assets', 'Resources', 'Web', 'documents.json')
+F = 'C:/Windows/Fonts/'
+FORBIDDEN = re.compile(r'tehdit|maktul|kurban|katil|cinayet|öldür|\bölüm|intikam|şantaj|susturma|kanla', re.I)
+
+T, S, R, TY, TB, HW, HB, RED, L, ST, STRIP, ROW, GAP, BODY, SK = 'title', 'sub', 'rule', 'type', 'typeb', 'hand', 'handb', 'red', 'label', 'stamp', 'strip', 'row', 'gap', 'body', 'sketch'
+
+DOCS = {
+    2011: ('telegraph', [
+        (T, 'POSTA VE TELGRAF NEZARETİ'), (S, 'SİSÖREN TELGRAF MERKEZİ — ŞİFRELİ ŞERİT'), (R,),
+        (TB, 'KOD NO: #TEL-882-SIS  |  TARİH: 24 EKİM 1887'), (TY, 'ALICI: HALİL EFENDİ (Maden İşletmecisi)'), (GAP, 16),
+        (STRIP, '--. . -.-. .   -.-- .- .-. .. ... ..   --. --- .-.. -.. .'),
+        (STRIP, 'DEFTER MADEN YOLUNDAKI ESKI VAGONDA STOP'),
+        (STRIP, 'GECE YARISI GOLDE BULUSMA STOP'),
+        (STRIP, 'TELLER SABAHA KADAR KAPALI KALACAK STOP'), (GAP, 22),
+        (L, '[Kalemle düşülmüş not]:'), (HW, 'Bu şerit çöp kovasından çıktı. Gönderen hanesi boş.'), (HW, "Hat o gece 23.40'ta kesilmiş, kayda geçmedi."),
+        (ST, 'GİZLİ KAYIT'),
+    ]),
+    2015: ('paper', [
+        (T, 'KARALAMA KÂĞIDI'), (R,), (GAP, 12),
+        (HB, 'Halil Efendi,'), (HW, 'Telgraf tellerinden geçen her haber bir yere yazılır.'),
+        (HW, 'Madendeki gece sevkiyatlarının ve madenci'), (HW, 'ailelerinin maaş hesabının kopyaları elimde.'),
+        (HW, 'Vilayete gidecek dosya hazır.'), (GAP, 10), (HW, 'Bu akşam telgrafhaneye uğrarsan konuşuruz.'), (HW, 'Yarın sabah posta çıkıyor.'),
+        (GAP, 24), (L, '[Gönderen adı usturayla kazınmış]'),
+    ]),
+    2023: ('ledger', [
+        (T, 'SİSÖREN KAHVEHANESİ VERESİYE'), (S, '1887 Güz Dönemi Hesapları'), (R,),
+        (ROW, 'Çoban Durmuş', '120 Kuruş (Ödendi)'), (ROW, 'Gazyağcı Şevket', '310 Kuruş'), (ROW, 'Hurdacı Zehra', '480 Kuruş'),
+        (ROW, 'Madenci Halil Efendi', '65.000 Kuruş', True), (ROW, 'Hayalî Nejat', '250 Kuruş'), (ROW, 'Sahaf Hikmet', '85 Kuruş'), (GAP, 24),
+        (L, '[Deftere sıkıştırılmış not]:'), (HW, 'Halil Efendi kahvehaneyi ipotek ettirmek istiyor.'), (HW, 'Senedin vadesi cuma günü doluyor.'), (HW, 'Ocağın altındaki gevşek tahta onarılacak.'),
+        (ST, 'HACİZ BEKLİYOR'),
+    ]),
+    2032: ('paper', [
+        (T, 'SİSÖREN HAYAL FENERİ SALONU'), (S, '"GECENİN GÖLGELERİ" (1887) — AFİŞ ARKA YÜZÜ'), (R,), (GAP, 10),
+        (L, '[Mor mürekkeple yazılmış]:'), (HW, 'Nejat, makine odasındaki sandıklar sayıldı.'), (HW, 'Halil Efendi yarın hesabı görmeye gelecek.'), (HW, 'Deftere her şey işlendi.'), (GAP, 22),
+        (L, '[Başka bir el yazısıyla]:'), (RED, "Son gösteri gece 02:00'de."), (RED, 'Perde kapanınca konuşuruz.'),
+    ]),
+    2033: ('ticket', [
+        (T, 'SİSÖREN HAYAL FENERİ'), (S, 'GİRİŞ BİLETİ'), (R,),
+        (TB, 'GÖSTERİ: Gece Yarısı Özel Gösterisi (01:30)'), (TY, 'SALON: Balkon / Arka Sıra No: 13'), (GAP, 12),
+        (L, '[Yırtık kenarda kurşun kalemle]:'), (HW, "Saat 02:00'de makine dairesine gel."), (HW, 'Kimseye görünme.'),
+    ]),
+    2042: ('ledger', [
+        (T, 'SİSÖREN DAĞ BAKKALI'), (S, 'VERESİYE SAYFASI #412'), (R,), (TB, 'Müşteri: Madenci Halil Efendi'),
+        (ROW, '10 Çuval Un, 5 Kilo Çay', '450 Lira (Ödenmedi)'), (ROW, 'Dükkân İpotek Senedi', '40.000 Lira', True), (GAP, 20),
+        (L, "[Sayfa kenarına, Halil Efendi'nin yazısıyla]:"), (HW, 'Cemile Hanım, bu hafta kapanmazsa dükkânın senedi'), (HW, 'bana geçer. Kayıtlarım tamdır.'), (GAP, 18),
+        (L, "[Kırmızı kalemle, Cemile'nin yazısı]:"), (RED, 'Dükkânımı kolay kolay bırakmam.'), (RED, 'Kiler kapısı onarılacak, fare ilacı bitti.'),
+    ]),
+    2045: ('paper', [
+        (T, 'SİSÖREN KADILIĞI TASDİKLİ SENET'), (S, 'REHİN VE MÜLKİYET DEVRİ'), (R,), (GAP, 8),
+        (TB, 'Borçlu: Bakkal Cemile Hanım'), (TB, 'Alacaklı: Madenci Halil Efendi'), (TB, 'Tutar: 40.000 Lira'), (GAP, 12),
+        (BODY, "Şart: Vadesinde ödenmediğinde Sisören Dağ Bakkalı'nın tüm tapu hakları Halil Efendi'ye devrolunur."),
+        (ST, 'VADESİ DOLMUŞTUR'),
+    ]),
+    2051: ('paper', [
+        (T, 'BÜYÜK OSMANLI TARİHİ — CİLT IV'), (S, 'OYULMUŞ SAYFALAR ARASINDAN ÇIKAN KROKİ'), (R,),
+        (TB, 'SİSÖREN ESKİ MADEN GALERİSİ'), (SK, 190), (TY, 'Kuzey Galerisi (Kilitli)'), (TY, 'Maden Çıkışı (Sisli Patika)'), (GAP, 16),
+        (L, "[Sahaf Hikmet'in el yazısı]:"), (HW, 'Halil Efendi bu krokiyi almak için üç kez geldi.'), (HW, 'Atalarımın emanetidir, satılık değildir.'),
+    ]),
+    2052: ('page', [
+        (T, 'SARARMIŞ KİTAP KENARI'), (R,), (GAP, 6),
+        (RED, "Kardeşim, H. Efendi'nin gözü doymuyor."), (RED, 'Dün gece dükkânı gözetledi.'), (RED, '12. sayfa, 4. satır.'), (RED, "Saat 02:00'de maden girişi kilitli olacak."), (RED, '— H.'),
+    ]),
+    2055: ('paper', [
+        (T, 'VERASET VE İNTİKAL VASİYETNAMESİ'), (S, '(MÜSVEDDE)'), (R,), (GAP, 8),
+        (TB, 'Miras Bırakan: Halil Efendi'), (TB, 'Lehdar: Sahaf Hikmet'), (TY, 'Konu: Nadir el yazmaları ve krokiler'), (GAP, 22),
+        (L, '[Kenar notu]:'), (HW, 'İmza elden geçirilmiş gibi. Mürekkep kurumadan'), (HW, 'üstüne parmak izi bulaşmış.'),
+        (ST, 'TASDİK EDİLMEMİŞTİR'),
+    ]),
+    2061: ('ledger', [
+        (T, 'SİSÖREN KÖYÜ MUHTARLIĞI'), (S, 'NÜFUS VE ARAZİ KÜTÜK DEFTERİ #12'), (R,),
+        (TY, 'Hane: 29  |  Sayfa: 184  |  Cilt: IV'), (TB, 'Kişi Adı: Halil Efendi (Maden Müteahhidi)'), (GAP, 12),
+        (L, '[BU SATIR ASİTLE SİLİNMİŞ]'), (TY, 'Miras Payı: 840 Dönüm Yayla Arazisi'), (TY, '-> Meliha Hanım mülkiyetine tescil edilmiştir.'), (GAP, 22),
+        (L, '[Kurşun kalemle, kim yazdığı belli değil]:'), (HW, 'Bu sayfa müfettişe gösterilecek.'),
+    ]),
+    2063: ('paper', [
+        (T, 'DEFTERHANE NEZARETİ'), (S, 'YAYLA VE ORMAN MÜLKİYET SENEDİ'), (R,), (GAP, 8),
+        (TB, 'Parsel: Sisören Çamtepe Mevkii No: 712'), (TB, 'Hak Sahibi: Meliha Hanım (Muhtar)'), (TY, 'Önceki Malik: Köy Tüzel Kişiliği'), (TY, '/ Halil Efendi Hissesi'),
+        (ST, 'DEVİR TARİHİ OKUNMUYOR'),
+    ]),
+    2065: ('paper', [
+        (T, 'VİLAYET MÜFETTİŞLİĞİ'), (S, 'ÖN İNCELEME BİLDİRİSİ'), (R,), (TB, 'Sisören Köyü Muhtarlığına,'), (GAP, 6),
+        (BODY, "Köy sakinlerinden Halil Efendi'nin başvurusu üzerine, köy meralarının devri ve zimmet iddiaları hakkında idari inceleme başlatılmıştır. Müfettiş heyeti yarın sabah intikal edecektir."), (GAP, 22),
+        (L, '[Kenara yazılmış not]:'), (HW, 'Evraklar sabaha kadar hazır olmalı.'),
+    ]),
+    2072: ('thin', [
+        (T, 'İNCE TÜTÜN SARMA KÂĞIDI'), (S, '(İÇİNE YAZILMIŞ NOT)'), (R,), (GAP, 8),
+        (HW, 'Nermin Hanım, limandan gelen Virginia tütünleri'), (HW, 'dağ deposunda. Halil Efendi depoyu sordu,'), (HW, '20.000 Lira istiyor.'), (HW, 'Sisli gecelerde yük taşımayalım.'), (GAP, 6), (HW, '— Dağ Kuryesi'),
+    ]),
+    2085: ('paper', [
+        (T, 'DİREĞE TUTTURULMUŞ NOT'), (R,), (GAP, 12),
+        (HB, 'Halil Efendi!'), (HW, 'Sürümün su içtiği dereye maden suyu akıyor,'), (HW, 'dedik, dinlemedin.'), (HW, 'Dün gece üç gebe koyunum telef oldu.'), (HW, 'Zararımı köy odasında konuşacağız.'), (GAP, 14), (HB, '— Çoban Durmuş'),
+    ]),
+    2093: ('ledger', [
+        (T, "ŞEVKET'İN GAZYAĞI DÜKKÂNI"), (S, 'TESLİMAT JURNALİ'), (R,), (TB, 'Tarih: 24 Ekim Gece  |  Yük katırı: No. 4'),
+        (ROW, '23:45  Madenci Halil Efendi Konutu', '1 Varil Gazyağı', True), (GAP, 26),
+        (L, '[Not]:'), (HW, 'Teslim pusulasında alıcı imzası yok.'), (HW, 'Aynı satır sonradan başka mürekkeple yazılmış.'),
+    ]),
+    2104: ('receipt', [
+        (T, 'SİSÖREN HURDA & KANTAR'), (S, 'KANTAR TARTIM MAKBUZU'), (R,),
+        (TB, 'MAKBUZ NO: #8921'), (TB, 'SAAT: 02:18 (GECE)'), (TY, 'MALZEME: 420 KG RAY VE ÇELİK HURDA'), (TY, 'TARTAN: Z.'), (GAP, 20),
+        (L, '[Arka yüzünde kurşun kalemle]:'), (HW, 'Pres sabaha kadar çalıştı.'), (HW, "Halil Efendi'nin payı ayrıldı."),
+    ]),
+    2111: ('torn', [
+        (T, 'ESKİ YIRTIK MEKTUP PARÇASI'), (R,), (GAP, 14),
+        (HB, 'Zeynep Hanım,'), (HW, 'Yıllar önce olan o meselenin aslını'), (HW, 'ikimiz de biliyoruz.'), (HW, 'Bu sırrın bir bedeli var.'), (HW, 'Bu gece son bileziği de pencerenin'), (HW, 'pervazına bırakırsın.'), (GAP, 14), (HB, 'Halil'),
+    ]),
+    2121: ('paper', [
+        (T, "HATİCE NİNE'NİN ESKİ DAĞ ALBÜMÜ"), (R,), (TY, '1861 yılına ait sararmış bir fotoğrafın arkasında:'), (GAP, 14),
+        (HW, 'Sisören Dağları bizim yurdumuzdur.'), (HW, 'Bu topraklar ecnebi şirketlere satılmaz.'), (GAP, 24),
+        (L, "[Hatice Nine'nin notu]:"), (RED, 'Topraklarımızı kimseye vermeyiz oğul.'),
+    ]),
+    2125: ('burnt', [
+        (T, 'ARAZİ DEVİR VE FERAGAT SENEDİ'), (S, 'SİSÖREN DAĞ KÖYÜ TOPLU SATIŞ PROTOKOLÜ'), (R,),
+        (TY, 'Satıcı: Madenci Halil Efendi'), (TY, '(Yetkisiz Köy Temsilcisi)'), (TY, 'Alıcı: Doğu Madencilik ve Taşocağı Şirketi'), (TY, 'Devredilen: Sisören Yaylası ve 40 Köy Parseli'), (GAP, 12),
+        (L, '[Şöminede kısmen yanmış bölüm]'), (TY, 'Köylüler evlerinden tahliye edilecek...'), (GAP, 12),
+        (L, "[Hatice Nine'nin el yazısı]:"), (HW, 'Bu kâğıdı ateşe attım ama Halil vazgeçmedi.'), (HW, 'Topraklarımızı kimseye vermeyiz oğul.'),
+    ]),
+    2132: ('paper', [
+        (T, 'GİZLİ BÖLMEDEKİ KÂĞITLAR'), (R,), (TY, 'Sahte nüfus tezkeresi ve el yazısı defter:'), (TY, 'Tezkerede yazan ad: Hasan Çelik'), (TB, 'Gerçek Adı: Halil Efendi (Eski Maden Sabıkalısı)'), (GAP, 16),
+        (L, '[Defterden]:'), (HW, 'Yamaç evleri dürbünle izlendi.'), (HW, 'Emine Hanım yalnız yaşıyor.'), (GAP, 16),
+        (L, "[Emine Hanım'ın günlüğünden]:"), (RED, 'Köprü yolunu artık kullanmıyorum.'), (RED, 'Kapımın önünde ayak izleri var.'),
+    ]),
+}
+
+# Web sürümü sonraki bir dönemde geçer: aynı belgelerin web karşılıkları
+WEB = [
+    ('POSTA VE TELGRAF NEZARETİ', 'T.C. POSTA VE TELGRAF İDARESİ'), ('DEFTERHANE NEZARETİ', 'T.C. TAPU VE KADASTRO'),
+    ('VİLAYET MÜFETTİŞLİĞİ', 'VALİLİK MÜFETTİŞLİĞİ'), ('KADILIĞI', 'NOTERLİĞİ'), ('HAYAL FENERİ SALONU', 'SİNEMASI'), ('HAYAL FENERİ', 'SİNEMASI'),
+    ('Hayalî Nejat', 'Sinemacı Nejat'), ('GÖSTERİ:', 'FİLM:'), ('Özel Gösterisi', 'Özel Seansı'), ('Son gösteri', 'Son seans'), ('Gazyağcı Şevket', 'Tüpçü Şevket'),
+    ('GAZYAĞI DÜKKÂNI', 'TÜP DEPOSU'), ('1 Varil Gazyağı', '1 Tüp'), ('Yük katırı: No. 4', 'Kamyonet: No. 4'), ('nüfus tezkeresi', 'nüfus cüzdanı'), ('Tezkerede', 'Cüzdanda'),
+    ('1887', '1952'), ('1861', '1921'),
+]
+
+
+def web_text(s):
+    for a, b in WEB:
+        s = s.replace(a, b)
+    return s
+
+
+def font(name, size):
+    return ImageFont.truetype(F + name, size)
+
+
+def fbm(shape, scale, seed, octaves=4):
+    rng = np.random.default_rng(seed)
+    h, w = shape
+    out = np.zeros(shape, np.float32)
+    amp, total = 1.0, 0.0
+    for o in range(octaves):
+        s = max(2, int(scale * 2 ** o))
+        grid = rng.random((s + 2, int(s * w / h) + 2)).astype(np.float32)
+        im = Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        out += np.asarray(im, np.float32) / 255 * amp
+        total += amp
+        amp *= 0.5
+    return out / total
+
+
+def wood_bg(w, h, seed):
     try:
-        fonts["title"] = ImageFont.truetype(r"C:\Windows\Fonts\timesbd.ttf", 32)
-        fonts["subtitle"] = ImageFont.truetype(r"C:\Windows\Fonts\timesi.ttf", 24)
-        fonts["body"] = ImageFont.truetype(r"C:\Windows\Fonts\times.ttf", 22)
-        fonts["body_bold"] = ImageFont.truetype(r"C:\Windows\Fonts\timesbd.ttf", 22)
-        fonts["typewriter"] = ImageFont.truetype(r"C:\Windows\Fonts\cour.ttf", 20)
-        fonts["typewriter_bold"] = ImageFont.truetype(r"C:\Windows\Fonts\courbd.ttf", 22)
-        fonts["hand"] = ImageFont.truetype(r"C:\Windows\Fonts\segoepr.ttf", 22) # Segoe Print
-        fonts["hand_bold"] = ImageFont.truetype(r"C:\Windows\Fonts\segoeprb.ttf", 24)
-        fonts["hand_big"] = ImageFont.truetype(r"C:\Windows\Fonts\segoeprb.ttf", 34)
-    except:
-        default = ImageFont.load_default()
-        for k in ["title", "subtitle", "body", "body_bold", "typewriter", "typewriter_bold", "hand", "hand_bold", "hand_big"]:
-            fonts[k] = default
-    return fonts
+        wood = Image.open(WOOD).convert('RGB').resize((max(w, h),) * 2)
+        wood = wood.crop((0, 0, w, h))
+    except OSError:
+        wood = Image.new('RGB', (w, h), (60, 42, 28))
+    a = np.asarray(wood, np.float32) * 0.26
+    yy, xx = np.mgrid[0:h, 0:w]
+    v = 1 - 0.55 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    return Image.fromarray(np.clip(a * v[..., None], 0, 255).astype(np.uint8))
 
-fonts = get_fonts()
 
-def create_base(bg_path, size=(750, 950)):
-    bg = Image.open(bg_path).convert("RGBA")
-    return bg.resize(size, Image.Resampling.LANCZOS)
+def base_paper(kind, seed):
+    random.seed(seed)
+    W, H = 896, 1200
+    paper = Image.open(PAPER).convert('RGB').resize((W, H))
+    if seed % 2:
+        paper = paper.transpose(Image.FLIP_LEFT_RIGHT)
+    yy, xx = np.mgrid[0:H, 0:W]
+    lift = 1.32 + 0.16 * np.exp(-(((xx - W / 2) / (W * 0.4)) ** 2 + ((yy - H * 0.42) / (H * 0.42)) ** 2))
+    paper = Image.fromarray(np.clip(np.asarray(paper, np.float32) * lift[..., None] + 6, 0, 255).astype(np.uint8))
+    if kind in ('paper', 'telegraph', 'ledger', 'page'):
+        return paper, (100, 92, 796, 1110)
+    if kind == 'burnt':
+        a = np.asarray(paper, np.float32)
+        n = fbm((H, W), 3, seed, 5)
+        yy, xx = np.mgrid[0:H, 0:W]
+        edge = (xx / W) * 0.55 + (yy / H) * 0.65 + (n - 0.5) * 0.55
+        burn = np.clip((edge - 0.93) / 0.03, 0, 1)
+        char = np.clip((edge - 0.86) / 0.07, 0, 1)
+        a = a * (1 - char[..., None] * 0.92)
+        glow = np.clip(1 - np.abs(edge - 0.885) / 0.012, 0, 1)
+        a[..., 0] += glow * 90
+        a[..., 1] += glow * 34
+        desk = np.asarray(wood_bg(W, H, seed), np.float32)
+        a = a * (1 - burn[..., None]) + desk * burn[..., None]
+        return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), (100, 92, 760, 900)
+    # Küçük kâğıtlar: koyu masa üstünde
+    sizes = {'ticket': (790, 640), 'thin': (800, 760), 'receipt': (740, 1010), 'torn': (780, 960)}
+    pw, ph = sizes[kind]
+    desk = wood_bg(W, H, seed)
+    crop = paper.crop((90, 90, 90 + pw, 90 + ph))
+    if kind == 'thin':
+        crop = Image.fromarray(np.clip(np.asarray(crop, np.float32) * np.array([1.05, 0.96, 0.8]) + 18, 0, 255).astype(np.uint8))
+    mask = Image.new('L', (pw, ph), 255)
+    if kind in ('torn', 'ticket', 'receipt'):
+        n = fbm((ph, pw), 8, seed, 3)
+        m = np.full((ph, pw), 255, np.uint8)
+        if kind == 'torn':
+            cut = (ph * 0.86 + (n[int(ph * 0.5)] - 0.5) * 120).astype(int)
+            for x in range(pw):
+                m[cut[x]:, x] = 0
+        if kind == 'ticket':
+            for y in range(0, ph, 26):
+                ImageDraw.Draw(Image.fromarray(m))
+            yy, xx = np.mgrid[0:ph, 0:pw]
+            m[((xx - pw) ** 2 + (((yy % 34) - 17) ** 2)) < 100] = 0
+            cut = (pw * 0.97 + (n[:, int(pw * 0.5)] - 0.5) * 34).astype(int)
+            for y in range(ph):
+                m[y, cut[y]:] = 0
+        if kind == 'receipt':
+            cut = (ph * 0.97 + (n[int(ph * 0.5)] - 0.5) * 40).astype(int)
+            for x in range(pw):
+                m[cut[x]:, x] = 0
+        mask = Image.fromarray(m)
+    ang = {'ticket': -3, 'thin': 2, 'receipt': 1.5, 'torn': -2}[kind]
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ox, oy = (W - pw) // 2, (H - ph) // 2
+    layer.paste(crop, (ox, oy), mask)
+    shadow = Image.new('L', (W, H), 0)
+    shadow.paste(mask, (ox + 14, oy + 18))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    canvas = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), desk, shadow.point(lambda v: int(v * 0.75)))
+    canvas.paste(layer, (0, 0), layer)
+    box = (ox + 44, oy + 40, ox + pw - 48, oy + ph - 30)
+    canvas._doc_angle = ang
+    return canvas, box
 
-# 1. 2011 - Şifreli Telgraf Şeridi (Şeritli telgraf kağıdı + mors kodları)
-def gen_2011():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    # Başlık
-    draw.text((375, 80), "T.C. POSTA VE TELGRAF İDARESİ", fill=(40, 25, 15, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "SİSÖREN TELGRAF MERKEZİ — GİZLİ ŞİFRE ŞERİDİ", fill=(120, 30, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(80, 145), (670, 145)], fill=(120, 30, 20, 200), width=2)
-    
-    draw.text((100, 180), "KOD NO: #TEL-882-SIS | TARİH: 24 EKİM 1952", fill=(60, 40, 20, 255), font=fonts["typewriter_bold"])
-    draw.text((100, 215), "ALICI: HALİL EFENDİ (Maden İşletmecisi)", fill=(60, 40, 20, 255), font=fonts["typewriter"])
 
-    # Yapıştırılmış Telgraf Kağıt Şeritleri Efekti
-    strips = [
-        "--. . -.-. .   -.-- .- .-. .. ... ..   --. --- .-.. -.. .",
-        "HALIL EFENDI SANTAJ DEFTERINI MADEN",
-        "YOLUNDAKI ESKI VAGONA SAKLAMIS STOP",
-        "GECE YARISI GOLDE BULUSUP TELLERI",
-        "KESECEGIZ JANDARMAYA HABER UCUSAZ STOP"
-    ]
-    y = 300
-    for s in strips:
-        # Sarı kağıt şerit arka planı
-        draw.rectangle([90, y-5, 660, y+35], fill=(245, 235, 190, 230), outline=(180, 150, 100, 200), width=1)
-        draw.text((110, y), s, fill=(20, 20, 20, 255), font=fonts["typewriter_bold"])
-        y += 55
+def ink_layer(size, draw_fn, blur=0.45):
+    m = Image.new('L', size, 0)
+    draw_fn(ImageDraw.Draw(m), m)
+    if blur:
+        m = m.filter(ImageFilter.GaussianBlur(blur))
+    return m
 
-    # El yazısı ve mürekkep damlası
-    draw.text((100, 620), "[Mors Çözüm Notu]:", fill=(140, 30, 20, 255), font=fonts["body_bold"])
-    draw.text((100, 660), "Bu şeridi kurbanın çöpünden aldım. Rüstem", fill=(30, 20, 15, 255), font=fonts["hand"])
-    draw.text((100, 695), "tellere kasten sabotaj yapıp iletişimi kesti.", fill=(30, 20, 15, 255), font=fonts["hand"])
-    draw.text((500, 780), "- Rüstem", fill=(120, 30, 20, 255), font=fonts["hand_big"])
-    
-    # Kırmızı Kaşe
-    draw.rectangle([480, 160, 660, 230], outline=(180, 40, 40, 200), width=3)
-    draw.text((570, 195), "GİZLİ KAYIT\nSİSÖREN", fill=(180, 40, 40, 220), font=fonts["body_bold"], anchor="mm")
 
-    img.save(os.path.join(deliller_dir, "doc_2011.png"))
-    print("doc_2011.png created")
+def apply_ink(img, mask, color, strength=0.92, seed=1):
+    """Mürekkep kâğıda işler: üstüne boya gibi değil, kâğıdı koyulaştırarak."""
+    a = np.asarray(img, np.float32)
+    m = np.asarray(mask, np.float32) / 255
+    speck = fbm(m.shape, 90, seed, 2)
+    m = m * (0.8 + 0.28 * speck) * strength
+    c = np.array(color, np.float32)
+    out = a * (1 - m[..., None]) + (c * 0.72 + (a * c / 255) * 0.28) * m[..., None]
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
-# 2. 2015 - Tehdit Mesajı Taslağı (Karalanmış öfkeli daktilo/el yazısı mektup)
-def gen_2015():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 90), "KARALAMA KAĞIDI & TEHDİTNAME", fill=(140, 20, 20, 255), font=fonts["title"], anchor="mm")
-    draw.line([(100, 120), (650, 120)], fill=(140, 20, 20, 200), width=2)
-    
-    draw.text((100, 170), "Halil Efendi,", fill=(30, 20, 15, 255), font=fonts["hand_bold"])
-    
-    lines = [
-        "Telgraf tellerinden geçen her sır benim kulağımda biter.",
-        "Madendeki o kanlı kaçak sevkiyatları ve madenci",
-        "ailelerinden çaldığın yetim haklarını bildiğimi inkâr etme.",
-        "Elimde vilayete gidecek resmi telgraf kopyaları var.",
-        "",
-        "Ya bu akşam telgrafhaneye 50.000 Lirayı getirip bırakırsın,",
-        "ya da yarın şafakla birlikte savcılık kapına dayanır.",
-        "Ecelin o incecik telgraf tellerinin ucunda sallanıyor!",
-        "Bu senin son şansındır..."
-    ]
-    y = 230
-    for line in lines:
-        draw.text((100, y), line, fill=(35, 25, 20, 255), font=fonts["hand"])
-        y += 40
-        
-    # Karalanmış imza
-    draw.line([(100, 680), (320, 680)], fill=(20, 20, 20, 255), width=4)
-    draw.line([(95, 685), (325, 675)], fill=(20, 20, 20, 255), width=3)
-    draw.text((100, 710), "[Gönderen adı jiletle kazınmış]", fill=(150, 30, 30, 255), font=fonts["subtitle"])
-    
-    img.save(os.path.join(deliller_dir, "doc_2015.png"))
-    print("doc_2015.png created")
 
-# 3. 2023 - Yırtık Borç Listesi (Kahvehane açık defteri, kırmızı çizilmiş maktul borcu)
-def gen_2023():
-    img = create_base(book_bg_path, size=(900, 650))
-    draw = ImageDraw.Draw(img)
-    
-    # Sol Sayfa
-    draw.text((250, 70), "SİSÖREN KAHVEHANESİ VERESİYE", fill=(40, 25, 15, 255), font=fonts["body_bold"], anchor="mm")
-    draw.text((250, 105), "1952 Güz Dönemi Hesap Defteri", fill=(100, 60, 30, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(80, 125), (420, 125)], fill=(80, 50, 20, 180), width=1)
-    
-    rows = [
-        ("Çoban Durmuş:", "120 TL (Ödendi)"),
-        ("Tüpçü Şevket:", "310 TL"),
-        ("Hurdacı Zehra:", "480 TL"),
-        ("Halil Efendi (Maden):", "65.000 TL"),
-        ("Sinemacı Nejat:", "250 TL"),
-        ("Sahaf Hikmet:", "85 TL")
-    ]
-    y = 160
-    for name, val in rows:
-        if "Halil" in name:
-            # Kırmızıyla üzeri çizilmiş
-            draw.text((80, y), name, fill=(180, 20, 20, 255), font=fonts["body_bold"])
-            draw.text((280, y), val, fill=(180, 20, 20, 255), font=fonts["body_bold"])
-            draw.line([(75, y+12), (410, y+12)], fill=(200, 30, 30, 255), width=3)
+def wrap(draw, text, fnt, width):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if draw.textlength(t, font=fnt) > width and cur:
+            lines.append(cur)
+            cur = w
         else:
-            draw.text((80, y), name, fill=(30, 20, 15, 255), font=fonts["body"])
-            draw.text((280, y), val, fill=(80, 50, 30, 255), font=fonts["body"])
-        y += 45
-        
-    draw.rectangle([80, 460, 420, 550], outline=(180, 40, 40, 220), width=2)
-    draw.text((250, 505), "KAHVEHANE HACİZLİDİR\nİCRA MEMURLUĞU", fill=(180, 40, 40, 240), font=fonts["body_bold"], anchor="mm")
+            cur = t
+    if cur:
+        lines.append(cur)
+    return lines
 
-    # Sağ Sayfa
-    draw.text((670, 70), "İRFAN'IN KİŞİSEL NOTLARI", fill=(120, 20, 20, 255), font=fonts["body_bold"], anchor="mm")
-    draw.line([(510, 100), (830, 100)], fill=(80, 50, 20, 180), width=1)
-    
-    notes = [
-        "• Halil kahvehanemi ipotek ettirip",
-        "  ocağımı söndürmek istiyor.",
-        "• Her gün gelip yüzüme bıyık altından",
-        "  sırıtıyor, bana hakaret ediyor.",
-        "• Sabrım tamamen tükendi.",
-        "• Altıpatları yağladım, fişekleri dizdim.",
-        "• Bu hesap dağ yolunda kanla kapanacak!"
-    ]
-    y = 140
-    for n in notes:
-        draw.text((510, y), n, fill=(25, 20, 15, 255), font=fonts["hand"])
-        y += 38
-        
-    img.save(os.path.join(deliller_dir, "doc_2023.png"))
-    print("doc_2023.png created")
 
-# 4. 2032 - Şantajlı Sinema Afişi (Film afişi arkasında mor mürekkepli şantaj)
-def gen_2032():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 80), "SİSÖREN BELEDİYE SİNEMASI", fill=(40, 30, 20, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "\"GECENİN GÖLGELERİ\" (1949) — AFİŞ ARKA YÜZÜ", fill=(20, 80, 80, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(90, 145), (660, 145)], fill=(30, 90, 90, 200), width=2)
-    
-    draw.rectangle([100, 180, 650, 430], fill=(240, 235, 220, 200), outline=(80, 50, 100, 220), width=2)
-    draw.text((120, 205), "MOR MÜREKKEPLE DÜŞÜLEN TEHDİT:", fill=(110, 30, 120, 255), font=fonts["body_bold"])
-    
-    threat_lines = [
-        "\"Nejat, projeksiyon odasındaki kaçak film",
-        "kutularında altın külçeleri sakladığını Halil",
-        "Efendi gözleriyle gördü. O karanlık işlerin",
-        "hepsi 35 mm makaralara kaydedildi.",
-        "Ya 100.000 Lira getirirsin ya da yarın filmin",
-        "başrolünde savcı ve jandarma oynar!\""
-    ]
-    y = 245
-    for tl in threat_lines:
-        draw.text((130, y), tl, fill=(80, 20, 90, 255), font=fonts["hand_bold"])
-        y += 30
+def typewriter(draw, xy, text, fnt, seed):
+    rng = random.Random(seed)
+    x, y = xy
+    for c in text:
+        v = rng.randint(225, 255)
+        draw.text((x + rng.uniform(-0.3, 0.3), y + rng.uniform(-0.5, 0.5)), c, font=fnt, fill=v)
+        x += draw.textlength(c, font=fnt)
 
-    # Nejat'ın el yazısı cevabı
-    draw.text((100, 480), "[Nejat'ın aceleyle yazdığı el notu]:", fill=(140, 30, 20, 255), font=fonts["body_bold"])
-    draw.text((100, 520), "Bu gece son seans... Gece 02:00'de perde", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 560), "kapanınca Halil'in de hayat perdesi inecek!", fill=(160, 20, 20, 255), font=fonts["hand_bold"])
-    draw.text((100, 600), "Dönen projeksiyon çarkları her şeyi ezecek.", fill=(30, 25, 20, 255), font=fonts["hand"])
 
-    img.save(os.path.join(deliller_dir, "doc_2032.png"))
-    print("doc_2032.png created")
+def hand_line(size, text, x, y, fnt, ang, seed):
+    """El yazısı satırı: hafif eğik, kelime aralıkları düzensiz."""
+    m = Image.new('L', size, 0)
+    d = ImageDraw.Draw(m)
+    rng = random.Random(seed)
+    cx = x
+    for w in text.split(' '):
+        d.text((cx, y + rng.uniform(-1.6, 1.6)), w, font=fnt, fill=rng.randint(215, 255))
+        cx += d.textlength(w + ' ', font=fnt) + rng.uniform(-1, 3)
+    return m.rotate(ang, center=(x, y + 20), resample=Image.BICUBIC)
 
-# 5. 2042 - Bakkal Cemile'nin Yırtık Veresiye Sayfası (Yırtık reçete kağıdı texture'ı üzerinde)
-def gen_2042():
-    img = create_base(pres_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 90), "SİSÖREN DAĞ BAKKALI", fill=(50, 30, 15, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 125), "YIRTIK VERESİYE SAYFASI #412", fill=(140, 40, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(100, 150), (650, 150)], fill=(120, 40, 20, 200), width=1)
-    
-    draw.text((110, 180), "Müşteri: Madenci Halil Efendi", fill=(40, 30, 20, 255), font=fonts["typewriter_bold"])
-    draw.text((110, 215), "• 10 Çuval Un, 5 Kilo Çay: 450 Lira (Ödenmedi)", fill=(40, 30, 20, 255), font=fonts["typewriter"])
-    draw.text((110, 250), "• Dükkân İpotek Borcu: 40.000 Lira", fill=(160, 30, 20, 255), font=fonts["typewriter_bold"])
 
-    # Yırtık kenar uyarısı
-    draw.rectangle([100, 310, 650, 450], fill=(250, 240, 230, 180), outline=(160, 40, 40, 200), width=2)
-    draw.text((120, 325), "[YIRTILMIŞ ALACAK TEHDİDİ]:", fill=(180, 20, 20, 255), font=fonts["body_bold"])
-    draw.text((120, 360), "\"Cemile, borcu bu hafta kapatmazsan dükkâna", fill=(40, 20, 20, 255), font=fonts["hand"])
-    draw.text((120, 395), "el koyup seni kapı dışarı edeceğim!\" - Halil", fill=(40, 20, 20, 255), font=fonts["hand_bold"])
-    
-    # Cemile'nin el yazısı
-    draw.text((110, 500), "[Cemile'nin kırmızı tükenmez notu]:", fill=(180, 20, 20, 255), font=fonts["body_bold"])
-    draw.text((110, 540), "Dükkânımı elimden alamazsın harami...", fill=(180, 20, 20, 255), font=fonts["hand"])
-    draw.text((110, 580), "Kilerdeki fare zehri bu akşam peynirine", fill=(180, 20, 20, 255), font=fonts["hand_bold"])
-    draw.text((110, 620), "karışacak. Kalbin durduğunda helallik iste!", fill=(180, 20, 20, 255), font=fonts["hand_bold"])
+def render(doc_id, kind, blocks, fix=lambda s: s):
+    seed = doc_id
+    rng = random.Random(seed)
+    img, (x0, y0, x1, y1) = base_paper(kind, seed)
+    angle = getattr(img, '_doc_angle', 0)
+    W, H = img.size
+    width = x1 - x0
+    y = y0
+    is_page = kind == 'page'
+    hand_font, hand_bold = ('segoepr.ttf', 'segoeprb.ttf') if seed % 3 else ('Inkfree.ttf', 'Inkfree.ttf')
 
-    img.save(os.path.join(deliller_dir, "doc_2042.png"))
-    print("doc_2042.png created")
+    if kind == 'ledger':
+        def lines(d, m):
+            for ly in range(y0 + 150, y1, 56):
+                d.line([(x0 - 24, ly), (x1 + 24, ly)], fill=70, width=1)
+            d.line([(x0 - 8, y0 + 130), (x0 - 8, y1)], fill=110, width=2)
+        img = apply_ink(img, ink_layer(img.size, lines, 0.6), (120, 70, 60), 0.65, seed)
+    if is_page:
+        # Sayfanın basılı metni: içinde hiçbir ipucu olmayan sıradan bir tarih anlatısı
+        body = ('Dağ kazalarında maden işletmeleri, vergi ve nakliye düzeni bakımından uzun süre kayda geçmemiştir. '
+                'Kışın kapanan yollar yüzünden köyler erzakını güz bitmeden depolar, telgraf hattı ise ancak yaz aylarında onarılabilirdi. ') * 5
 
-# 6. 2051 - İçi Oyulmuş Ansiklopedi (Şifreli Harita & Hazine Bilgisi)
-def gen_2051():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 80), "BÜYÜK OSMANLI TARİHİ — CİLT IV", fill=(40, 30, 20, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "OYULMUŞ SAYFA ARASINDA GİZLİ HARİTA", fill=(120, 40, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(90, 145), (660, 145)], fill=(120, 40, 20, 200), width=2)
-    
-    # Harita Çizimi Kutusu
-    draw.rectangle([110, 180, 640, 480], fill=(245, 238, 220, 230), outline=(60, 40, 20, 240), width=3)
-    draw.text((375, 210), "SİSÖREN ESKİ MADEN GALERİSİ KROKİSİ", fill=(120, 30, 20, 255), font=fonts["body_bold"], anchor="mm")
-    
-    # Basit kroki çizgileri
-    draw.line([(150, 300), (600, 300)], fill=(80, 50, 30, 255), width=3)
-    draw.line([(375, 300), (375, 420)], fill=(80, 50, 30, 255), width=3)
-    draw.rectangle([350, 390, 400, 440], fill=(200, 160, 80, 255), outline=(100, 50, 10, 255), width=2)
-    draw.text((375, 415), "[ALTIN]", fill=(80, 20, 10, 255), font=fonts["typewriter_bold"], anchor="mm")
-    draw.text((220, 275), "Kuzey Galerisi (Kilitli)", fill=(80, 50, 30, 255), font=fonts["typewriter"])
-    draw.text((450, 275), "Maden Çıkışı (Sisli Patika)", fill=(80, 50, 30, 255), font=fonts["typewriter"])
+        def printed(d, m):
+            fnt = font('times.ttf', 26)
+            py = y0 + 470
+            for ln in wrap(d, body, fnt, width - 40):
+                if py > y1 - 30:
+                    break
+                d.text((x0 + 10, py), ln, font=fnt, fill=205)
+                py += 36
+        img = apply_ink(img, ink_layer(img.size, printed, 0.4), (35, 26, 20), 0.82, seed)
 
-    # Hikmet'in Notu
-    draw.text((100, 520), "[Sahaf Hikmet'in El Yazısı Notu]:", fill=(140, 30, 20, 255), font=fonts["body_bold"])
-    draw.text((100, 560), "Halil bu haritayı çalmak için sahafı basacağını söyledi.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 600), "Atalarımın mirasını o açgözlü hırsıza yedirmem.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 640), "Gerekirse bu kalın ciltli ansiklopedi kafasını ezer!", fill=(160, 20, 20, 255), font=fonts["hand_bold"])
+    stamp_text = None
+    for b in blocks:
+        tag = b[0]
+        if tag == R:
+            yy = y + 4
+            img = apply_ink(img, ink_layer(img.size, lambda d, m: d.line([(x0 - 8, yy), (x1 + 8, yy + rng.randint(-2, 2))], fill=255, width=2), 0.6), (110, 40, 28), 0.8, seed)
+            y += 22
+        elif tag == GAP:
+            y += b[1]
+        elif tag == T:
+            size = 50
+            fnt = font('timesbd.ttf', size)
+            t = fix(b[1])
+            while img and ImageDraw.Draw(img).textlength(t, font=fnt) > width and size > 24:
+                size -= 2
+                fnt = font('timesbd.ttf', size)
+            tw = ImageDraw.Draw(img).textlength(t, font=fnt)
+            img = apply_ink(img, ink_layer(img.size, lambda d, m: d.text((x0 + (width - tw) / 2, y), t, font=fnt, fill=255)), (42, 26, 16), 0.95, seed)
+            y += size + 14
+        elif tag == S:
+            size = 32
+            fnt = font('times.ttf', size)
+            t = fix(b[1])
+            while ImageDraw.Draw(img).textlength(t, font=fnt) > width and size > 18:
+                size -= 1
+                fnt = font('times.ttf', size)
+            tw = ImageDraw.Draw(img).textlength(t, font=fnt)
+            img = apply_ink(img, ink_layer(img.size, lambda d, m: d.text((x0 + (width - tw) / 2, y), t, font=fnt, fill=255)), (110, 40, 28), 0.9, seed)
+            y += size + 10
+        elif tag in (TY, TB):
+            fnt = font('courbd.ttf' if tag == TB else 'cour.ttf', 31)
+            d0 = ImageDraw.Draw(img)
+            for ln in wrap(d0, fix(b[1]), fnt, width):
+                yy = y
+                img = apply_ink(img, ink_layer(img.size, lambda d, m: typewriter(d, (x0, yy), ln, fnt, seed + yy)), (40, 28, 20), 0.95, seed)
+                y += 46
+        elif tag == BODY:
+            fnt = font('times.ttf', 36)
+            d0 = ImageDraw.Draw(img)
+            for ln in wrap(d0, fix(b[1]), fnt, width):
+                yy = y
+                img = apply_ink(img, ink_layer(img.size, lambda d, m: d.text((x0, yy), ln, font=fnt, fill=245)), (40, 28, 20), 0.95, seed)
+                y += 50
+        elif tag == L:
+            fnt = font('timesbd.ttf', 30)
+            t, yy = fix(b[1]), y
+            img = apply_ink(img, ink_layer(img.size, lambda d, m: d.text((x0, yy), t, font=fnt, fill=250)), (120, 34, 24), 0.92, seed)
+            y += 48
+        elif tag in (HW, HB, RED):
+            fnt = font(hand_bold if tag == HB else hand_font, 37)
+            d0 = ImageDraw.Draw(img)
+            color = (150, 26, 22) if tag == RED else (30, 26, 40)
+            for ln in wrap(d0, fix(b[1]), fnt, width):
+                ang = rng.uniform(-0.9, 0.7)
+                img = apply_ink(img, hand_line(img.size, ln, x0 + rng.randint(0, 10), y, fnt, ang, seed + y), color, 0.96, seed)
+                y += 58
+        elif tag == ROW:
+            fnt = font('segoepr.ttf', 31)
+            left, right = fix(b[1]), fix(b[2])
+            hot = len(b) > 3
+            col = (150, 26, 22) if hot else (30, 26, 40)
+            yy = y
+            tw = ImageDraw.Draw(img).textlength(right, font=fnt)
 
-    img.save(os.path.join(deliller_dir, "doc_2051.png"))
-    print("doc_2051.png created")
+            def draw_row(d, m):
+                d.text((x0, yy), left, font=fnt, fill=250)
+                d.text((x1 - tw, yy), right, font=fnt, fill=250)
+            img = apply_ink(img, ink_layer(img.size, draw_row), col, 0.96, seed)
+            y += 56
+        elif tag == STRIP:
+            # Yapıştırılmış telgraf şeridi
+            fnt = font('courbd.ttf', 25)
+            t, yy = fix(b[1]), y
+            tw = ImageDraw.Draw(img).textlength(t, font=fnt)
+            sw = min(int(tw) + 40, width + 40)
+            strip = Image.new('RGB', (sw, 44), (226, 208, 150))
+            strip = Image.fromarray(np.clip(np.asarray(strip, np.float32) * (0.9 + 0.2 * fbm((44, sw), 12, seed + yy, 3))[..., None], 0, 255).astype(np.uint8))
+            ImageDraw.Draw(strip).text((20, 9), t, font=fnt, fill=(24, 20, 16))
+            strip = strip.rotate(rng.uniform(-0.8, 0.8), expand=True, fillcolor=(0, 0, 0))
+            mask = strip.convert('L').point(lambda v: 255 if v > 8 else 0)
+            sh = Image.new('L', img.size, 0)
+            sh.paste(mask, (x0 - 12 + 4, yy + 5))
+            img = Image.composite(Image.new('RGB', img.size, (20, 14, 8)), img, sh.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.5)))
+            img.paste(strip, (x0 - 12, yy), mask)
+            y += 60
+        elif tag == SK:
+            # Elle çizilmiş maden krokisi (sadece galeriler)
+            h = b[1]
+            yy = y
 
-# 7. 2061 - Asitle Silinmiş Köy Nüfus Kütüğü (Muhtarlık)
-def gen_2061():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 80), "T.C. SİSÖREN KÖYÜ MUHTARLIĞI", fill=(20, 40, 30, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "RESMİ NÜFUS VE ARAZİ KÜTÜK DEFTERİ #12", fill=(120, 30, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(80, 145), (670, 145)], fill=(120, 30, 20, 200), width=2)
-    
-    draw.text((100, 180), "Hane: 29 | Sayfa: 184 | Cilt: IV", fill=(40, 30, 20, 255), font=fonts["typewriter_bold"])
-    draw.text((100, 220), "Kişi Adı: Halil Efendi (Maden Müteahhidi)", fill=(40, 30, 20, 255), font=fonts["typewriter"])
+            def sketch(d, m):
+                pts = [(x0 + 30, yy + h - 30), (x0 + 150, yy + h - 70), (x0 + 270, yy + 70), (x0 + 430, yy + 40), (x0 + 600, yy + 90)]
+                d.line(pts, fill=250, width=4, joint='curve')
+                d.line([(x0 + 270, yy + 70), (x0 + 330, yy + h - 40), (x0 + 520, yy + h - 26)], fill=240, width=3, joint='curve')
+                d.rectangle([x0 + 590, yy + 74, x0 + 626, yy + 110], outline=250, width=3)
+                d.line([(x0 + 590, yy + 74), (x0 + 626, yy + 110)], fill=250, width=3)
+                d.line([(x0 + 626, yy + 74), (x0 + 590, yy + 110)], fill=250, width=3)
+                d.ellipse([x0 + 16, yy + h - 44, x0 + 44, yy + h - 16], outline=250, width=3)
+            img = apply_ink(img, ink_layer(img.size, sketch, 0.8), (70, 40, 26), 0.9, seed)
+            y += h + 8
+        elif tag == ST:
+            stamp_text = fix(b[1])
 
-    # Asitle Silinmiş / Yanmış Kutu Alanı
-    draw.rectangle([100, 270, 650, 450], fill=(40, 35, 30, 250), outline=(20, 20, 20, 255), width=3)
-    draw.text((375, 320), "[KİMYASAL ASİTLE ERİTİLMİŞ VE KAZINMIŞ ALAN]", fill=(200, 70, 70, 255), font=fonts["body_bold"], anchor="mm")
-    draw.text((375, 360), "Miras Payı: 840 Dönüm Yayla Arazisi...", fill=(180, 180, 180, 255), font=fonts["typewriter"], anchor="mm")
-    draw.text((375, 395), "-> Meliha Hanım mülkiyetine tescil edilmiştir.", fill=(220, 180, 80, 255), font=fonts["typewriter_bold"], anchor="mm")
+    if stamp_text:
+        fnt = font('timesbd.ttf', 40)
+        d0 = ImageDraw.Draw(img)
+        tw = int(d0.textlength(stamp_text, font=fnt))
+        st = Image.new('L', (tw + 60, 90), 0)
+        ds = ImageDraw.Draw(st)
+        ds.rectangle([3, 3, tw + 56, 86], outline=255, width=5)
+        ds.text((30, 18), stamp_text, font=fnt, fill=255)
+        st = st.rotate(rng.uniform(-12, -6), expand=True, resample=Image.BICUBIC)
+        full = Image.new('L', img.size, 0)
+        sx = min(max(x0, x1 - st.width), W - st.width - 20)
+        full.paste(st, (sx, min(y + 18, H - st.height - 40)))
+        holes = (fbm((H, W), 120, seed + 5, 2) > 0.42).astype(np.float32)
+        full = Image.fromarray((np.asarray(full, np.float32) * holes).astype(np.uint8))
+        img = apply_ink(img, full, (170, 30, 26), 0.8, seed)
 
-    draw.text((100, 500), "[Dedektif İnceleme Notu]:", fill=(140, 30, 20, 255), font=fonts["body_bold"])
-    draw.text((100, 540), "Maktul Halil Efendi bu sahteciliği ortaya çıkarmıştı.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 580), "Muhtar Meliha Hanım'ı hapse attırmakla tehdit ediyordu.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 620), "Meliha Hanım'ın el yazısı: 'Halil konuşamayacak!'", fill=(180, 20, 20, 255), font=fonts["hand_bold"])
+    if kind == 'receipt':
+        # Pas rengi leke
+        def stain(d, m):
+            for _ in range(7):
+                cx, cy = rng.randint(x0 + 340, x1 - 20), rng.randint(y0 + 50, y0 + 230)
+                r = rng.randint(4, 15)
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=rng.randint(170, 240))
+        img = apply_ink(img, ink_layer(img.size, stain, 1.4), (92, 18, 14), 0.85, seed)
+    if angle:
+        desk = Image.new('RGB', img.size, (10, 8, 6))
+        img = img.rotate(angle, resample=Image.BICUBIC, fillcolor=(10, 8, 6))
+    # Eski kâğıt hissi: kenarlar koyulaşır, hafif ışık düşüşü
+    a = np.asarray(img, np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]
+    v = 1 - 0.22 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    return Image.fromarray(np.clip(a * v[..., None], 0, 255).astype(np.uint8))
 
-    img.save(os.path.join(deliller_dir, "doc_2061.png"))
-    print("doc_2061.png created")
 
-# 8. 2085 - Ahırdaki Saplı Bıçak Notu (Dirseğe saplanmış kanlı mektup)
-def gen_2085():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 90), "KANLI MEYDAN OKUMA NOTU", fill=(180, 20, 20, 255), font=fonts["title"], anchor="mm")
-    draw.line([(100, 120), (650, 120)], fill=(180, 20, 20, 200), width=2)
-    
-    # Bıçak deliği efekti
-    draw.ellipse([365, 140, 385, 190], fill=(20, 15, 10, 255), outline=(140, 20, 20, 255), width=3)
-    
-    draw.text((100, 220), "HALİL HARAMİSİ!", fill=(160, 20, 20, 255), font=fonts["hand_big"])
-    
-    text_durmus = [
-        "Sürümün su içtiği dağ deresine kimyasal maden",
-        "zehrini dökmeyi bırakacaksın dedik, dinlemedin.",
-        "Dün gece üç gebe koyunum kan kusarak can verdi.",
-        "Hayvanlarımın canı senin kirli canından kıymetlidir.",
-        "",
-        "Dağ yolunda sisin içinde karşıma çıkarsan,",
-        "o paslı nalbant çivisini kalbine çakarım!",
-        "Bu dağda kanun da savcı da benim!"
-    ]
-    y = 290
-    for td in text_durmus:
-        draw.text((100, y), td, fill=(35, 25, 20, 255), font=fonts["hand_bold"])
-        y += 42
-        
-    draw.text((450, 680), "— Çoban Durmuş", fill=(140, 20, 20, 255), font=fonts["hand_big"])
-    
-    img.save(os.path.join(deliller_dir, "doc_2085.png"))
-    print("doc_2085.png created")
+def plain_text(blocks):
+    lines = []
+    for b in blocks:
+        if b[0] in (R, GAP, SK):
+            continue
+        if b[0] == ROW:
+            lines.append(f'{b[1]}: {b[2]}')
+        elif b[0] == ST:
+            lines.append(f'[{b[1]}]')
+        else:
+            lines.append(b[1])
+    # Satıra bölünmüş el yazısını 3D okuyucu için olduğu gibi bırak
+    return '\n'.join(lines)
 
-# 9. 2104 - Hurdacı Zehra'nın Kanlı Tartım Fişi
-def gen_2104():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 80), "SİSÖREN HURDA & KANTAR İŞLETMESİ", fill=(40, 30, 20, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "RESMİ KANTAR TARTIM MAKBUZU", fill=(120, 30, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(80, 145), (670, 145)], fill=(120, 30, 20, 200), width=2)
-    
-    draw.text((100, 180), "MAKBUZ NO: #8921 | SAAT: 02:18 (GECE)", fill=(40, 30, 20, 255), font=fonts["typewriter_bold"])
-    draw.text((100, 215), "MALZEME: 420 KG AĞIR SANAYİ RAYI & ÇELİK HURDA", fill=(40, 30, 20, 255), font=fonts["typewriter"])
 
-    # Kan Lekesi
-    draw.ellipse([450, 250, 580, 380], fill=(130, 20, 20, 220))
-    draw.ellipse([470, 270, 560, 360], fill=(160, 30, 30, 240))
-    draw.text((515, 315), "KAN İZİ", fill=(240, 200, 200, 255), font=fonts["body_bold"], anchor="mm")
+def main():
+    for doc_id, (kind, blocks) in DOCS.items():
+        all_text = ' '.join(str(x) for b in blocks for x in b[1:] if isinstance(x, str))
+        hit = FORBIDDEN.search(all_text + ' ' + web_text(all_text))
+        if hit:
+            sys.exit(f'{doc_id}: yasak ifade "{hit.group(0)}"')
 
-    draw.rectangle([100, 420, 650, 580], fill=(245, 238, 225, 200), outline=(80, 50, 20, 200), width=2)
-    draw.text((120, 440), "[ARKA YÜZÜNE KURŞUN KALEMLE DÜŞÜLEN NOT]:", fill=(140, 20, 20, 255), font=fonts["body_bold"])
-    draw.text((120, 480), "\"Halil pres makinesinin yanına kadar geldi, pay istedi.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((120, 520), "Presin çelik kapağı kapandı... Artık hurdalardan farksız!\"", fill=(160, 20, 20, 255), font=fonts["hand_bold"])
+    for old in os.listdir(OUT):
+        if re.fullmatch(r'doc_\d+\.(png|jpg)', old):
+            os.remove(os.path.join(OUT, old))
+    only = {int(x) for x in sys.argv[1:]} if len(sys.argv) > 1 else None
+    for doc_id, (kind, blocks) in DOCS.items():
+        if only and doc_id not in only:
+            continue
+        img = render(doc_id, kind, blocks, web_text)
+        path = os.path.join(OUT, f'doc_{doc_id}.jpg')
+        img.save(path, quality=88, optimize=True, progressive=True)
+        print(os.path.basename(path), img.size, os.path.getsize(path) // 1024, 'KB')
 
-    draw.text((450, 620), "— Hurdacı Zehra", fill=(120, 30, 20, 255), font=fonts["hand_big"])
+    # 3D metinleri
+    raw = open(DOCS_JSON, encoding='utf-8').read()
+    data = json.loads(raw.lstrip('\ufeff'))
+    known = {d['id']: d for d in data['docs']}
+    for doc_id, (kind, blocks) in DOCS.items():
+        text = plain_text(blocks)
+        if doc_id in known:
+            known[doc_id]['text'] = text
+        else:
+            data['docs'].append({'id': doc_id, 'text': text})
+    json.dump(data, open(DOCS_JSON, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+    open(DOCS_JSON, 'a', encoding='utf-8').close()
+    print('documents.json guncellendi:', sum(1 for d in data['docs'] if d['id'] >= 2000), 'Sisoren belgesi')
 
-    img.save(os.path.join(deliller_dir, "doc_2104.png"))
-    print("doc_2104.png created")
 
-# 10. 2125 - Şöminede Kısmen Yanmış Sahte Köy Satış Tapusu
-def gen_2125():
-    img = create_base(old_paper_path)
-    draw = ImageDraw.Draw(img)
-    draw.text((375, 80), "ARAZİ DEVİR VE MÜLKİYET FERAGAT SENEDİ", fill=(120, 20, 20, 255), font=fonts["title"], anchor="mm")
-    draw.text((375, 120), "SİSÖREN DAĞ KÖYÜ TOPLU SATIŞ PROTOKOLÜ", fill=(40, 30, 20, 255), font=fonts["subtitle"], anchor="mm")
-    draw.line([(80, 145), (670, 145)], fill=(120, 20, 20, 200), width=2)
-    
-    draw.text((100, 180), "Satıcı: Madenci Halil Efendi (Yetkisiz Köy Temsilcisi)", fill=(40, 30, 20, 255), font=fonts["typewriter_bold"])
-    draw.text((100, 215), "Alıcı: Doğu Madencilik ve Taşocağı Anonim Şirketi", fill=(40, 30, 20, 255), font=fonts["typewriter"])
-    draw.text((100, 250), "Devredilen: Sisören Yaylası ve 40 Adet Köy Parseli", fill=(40, 30, 20, 255), font=fonts["typewriter"])
-
-    # Yanık Kenar Efekti (Şömine ateşi)
-    draw.rectangle([100, 300, 650, 440], fill=(50, 35, 25, 240), outline=(20, 15, 10, 255), width=2)
-    draw.text((375, 350), "[ŞÖMİNEDE KISMEN YANMIŞ VE KÜL OLMUŞ BÖLÜM]", fill=(220, 120, 60, 255), font=fonts["body_bold"], anchor="mm")
-    draw.text((375, 390), "Köylüler evlerinden tahliye edilecek ve maden genişletilecek...", fill=(180, 180, 180, 255), font=fonts["typewriter"], anchor="mm")
-
-    # Hatice Nine'nin Notu
-    draw.text((100, 500), "[Hatice Nine'nin El Yazısı]:", fill=(140, 30, 20, 255), font=fonts["body_bold"])
-    draw.text((100, 540), "Bu tapuyu ateşe attım ama Halil vazgeçmedi.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 580), "Topraklarımızı kimseye vermeyiz oğul.", fill=(30, 25, 20, 255), font=fonts["hand"])
-    draw.text((100, 620), "Gerekirse dağın kara zehirli mantarı kaynar!", fill=(180, 20, 20, 255), font=fonts["hand_bold"])
-
-    img.save(os.path.join(deliller_dir, "doc_2125.png"))
-    print("doc_2125.png created")
-
-# Hepsini çalıştır
-gen_2011()
-gen_2015()
-gen_2023()
-gen_2032()
-gen_2042()
-gen_2051()
-gen_2061()
-gen_2085()
-gen_2104()
-gen_2125()
-print("All realistic document textures generated successfully!")
-
+if __name__ == '__main__':
+    main()

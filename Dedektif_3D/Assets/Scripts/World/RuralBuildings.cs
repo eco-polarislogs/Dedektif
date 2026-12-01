@@ -33,16 +33,24 @@ namespace Dedektif3D.World
 
         static string Base(string key) => key != null && key.StartsWith("kasabali_evi") ? "kasabali_evi" : key;
 
-        public static BuildingGenerator.BuildingInstance Build(BuildingDef def, Transform parent, Vector3 pos, float yaw)
+        public static BuildingGenerator.BuildingInstance Build(BuildingDef def, Transform parent, Vector3 pos, float yaw, int variant = 0)
         {
+            if (variant != 0) def.NpcId = 0;
             var t = Group("Bina_" + def.DisplayName, parent, pos, yaw).transform;
             var s = def.Size = SizeFor(def.Key);
+            if (variant != 0)
+            {
+                s.x *= 1f + ((variant * 37) % 5 - 2) * 0.08f;
+                s.z *= 1f + ((variant * 53) % 5 - 2) * 0.07f;
+                s.y *= 1f + ((variant * 71) % 5 - 2) * 0.09f;
+                def.Size = s;
+            }
             float fz = -s.z / 2f;
             string key = Base(def.Key);
             Wall wall;
             switch (key)
             {
-                case "oduncu": case "kasabali_evi": case "ahir": wall = key == "kasabali_evi" && def.NpcId % 2 == 0 ? Wall.Plank : Wall.Log; break;
+                case "oduncu": case "kasabali_evi": case "ahir": wall = key == "kasabali_evi" && (def.NpcId + variant) % 2 == 0 ? Wall.Plank : Wall.Log; break;
                 case "demirci": case "muhtar": case "muhtarlik": case "sinema": wall = Wall.Stone; break;
                 case "hekim": wall = Wall.Plaster; break;
                 case "tupcu": wall = Wall.Plank; break;   // gazyağcı: ahşap depo
@@ -52,7 +60,7 @@ namespace Dedektif3D.World
             if (key == "ahir") BuildBarn(t, s);
             else
             {
-                Box("TaşTemel", t, new Vector3(0, 0.2f, 0), new Vector3(s.x + 0.3f, 0.4f, s.z + 0.3f), M.Get("plinth", new Color(0.32f, 0.31f, 0.3f), 0.35f, 0f, M.NoiseTexture));
+                Box("TaşTemel", t, new Vector3(0, -1.3f, 0), new Vector3(s.x + 0.3f, 3.4f, s.z + 0.3f), M.Get("plinth", new Color(0.32f, 0.31f, 0.3f), 0.35f, 0f, M.NoiseTexture), texTiling: 0.4f);
                 Walls(t, s, wall);
                 bool twoStorey = s.y > 6f;
                 if (twoStorey)
@@ -62,6 +70,8 @@ namespace Dedektif3D.World
                 }
                 // Dik beşik çatı (ahşap padavra)
                 var roofCol = wall == Wall.Stone ? new Color(0.24f, 0.24f, 0.26f) : new Color(0.22f, 0.19f, 0.16f);
+                if (variant % 3 == 1) roofCol *= 0.8f;
+                else if (variant % 3 == 2) roofCol = new Color(0.27f, 0.2f, 0.15f);
                 Box("Saçak", t, new Vector3(0, s.y + 0.35f, 0), new Vector3(s.x + 1.0f, 0.12f, s.z + 1.0f), M.Wood(new Color(0.16f, 0.11f, 0.07f)), collider: false);
                 Prism("Çatı", t, new Vector3(0, s.y + 0.4f, 0), new Vector3(s.z + 1.0f, s.y * 0.55f, s.x + 1.0f), M.RoofTiles(roofCol), 90f, 0.9f);
                 if (key == "muhtar" || key == "muhtarlik")
@@ -87,7 +97,7 @@ namespace Dedektif3D.World
             }
 
             if (key == "sinema") Marquee(t, s, def);
-            else if (!string.IsNullOrEmpty(def.DisplayName)) Sign(t, new Vector3(0, key == "ahir" ? 5.6f : 3.55f, fz - (key == "ahir" ? 0.1f : 0.2f)), def.DisplayName, s.x);
+            else if (!string.IsNullOrEmpty(def.DisplayName)) Sign(t, new Vector3(0, key == "ahir" ? 5.6f : 3.75f, fz - (key == "ahir" ? 0.1f : 0.2f)), def.DisplayName, s.x);
 
             Extras(t, key, s, def);
 
@@ -154,10 +164,10 @@ namespace Dedektif3D.World
         static void Sign(Transform t, Vector3 pos, string text, float width)
         {
             var g = Group("Tabela", t, pos).transform;
-            float w = Mathf.Min(width - 1f, 1.0f + text.Length * 0.32f);
-            Box("Pano", g, Vector3.zero, new Vector3(w, 0.7f, 0.1f), M.Wood(new Color(0.42f, 0.3f, 0.17f)), collider: false);
-            Box("Çerçeve", g, new Vector3(0, 0, 0.02f), new Vector3(w + 0.14f, 0.84f, 0.06f), M.Wood(new Color(0.16f, 0.1f, 0.06f)), collider: false);
-            Text3D("Yazı", g, new Vector3(0, 0, -0.07f), text, new Color(0.96f, 0.9f, 0.74f), 0.055f);
+            float w = Mathf.Min(width - 0.5f, 1.6f + text.Length * 0.5f);
+            Box("Pano", g, Vector3.zero, new Vector3(w, 1f, 0.1f), M.Wood(new Color(0.42f, 0.3f, 0.17f)), collider: false);
+            Box("Çerçeve", g, new Vector3(0, 0, 0.02f), new Vector3(w + 0.16f, 1.16f, 0.06f), M.Wood(new Color(0.16f, 0.1f, 0.06f)), collider: false);
+            Text3D("Yazı", g, new Vector3(0, 0, -0.07f), text, new Color(0.96f, 0.9f, 0.74f), 0.085f);
             foreach (var x in new[] { -w / 2 - 0.35f, w / 2 + 0.35f })
             {
                 Box("FenerKolu", g, new Vector3(x, 0.3f, -0.15f), new Vector3(0.04f, 0.04f, 0.3f), Iron, collider: false);
@@ -193,6 +203,7 @@ namespace Dedektif3D.World
         {
             var plank = M.Wood(new Color(0.3f, 0.2f, 0.13f));
             Box("Gövde", t, new Vector3(0, s.y / 2, 0), s, plank, texTiling: 0.4f);
+            Box("TaşTemel", t, new Vector3(0, -1.4f, 0), new Vector3(s.x + 0.2f, 3f, s.z + 0.2f), M.Get("plinth", new Color(0.32f, 0.31f, 0.3f), 0.35f, 0f, M.NoiseTexture), collider: false);
             Box("Saçak", t, new Vector3(0, s.y - 0.05f, 0), new Vector3(s.x + 0.8f, 0.12f, s.z + 0.8f), M.Wood(new Color(0.18f, 0.12f, 0.08f)), collider: false);
             Prism("Çatı", t, new Vector3(0, s.y, 0), new Vector3(s.z + 0.8f, 3f, s.x + 0.8f), M.RoofTiles(new Color(0.22f, 0.2f, 0.18f)), 90f, 0.6f);
             Box("AhırKapısı", t, new Vector3(-1.5f, 1.7f, -s.z / 2 - 0.04f), new Vector3(2.8f, 3.4f, 0.08f), M.Get("barn_dark", new Color(0.08f, 0.06f, 0.05f)), collider: false);

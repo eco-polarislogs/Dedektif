@@ -89,6 +89,8 @@ namespace Dedektif3D.Core
         // Atmosfer
         public Color SkyTint, Fog, AmbientSky, AmbientEquator, SunColor;
         public float FogDensity, SunIntensity, SunPitch = 32f, SunYaw = -38f, RainIntensity = 1f;
+        public Color MoonColor = new Color(0.56f, 0.66f, 0.92f);
+        public float MoonScale = 1f;
 
         // ---- Kasaba teması (kullanıcı tarifi): Gizemli Kasaba MAVİ, Gölgeşehir SARI, Sisören YEŞİL ----
         /// <summary>Arayüz vurguları, harita ışıkları ve başlık kartlarının tema rengi.</summary>
@@ -266,12 +268,13 @@ namespace Dedektif3D.Core
             };
             // LEVEL 1 — öğrenme kasabası: MAVİ tema, yalnızca hafif yağmur sesi ve kasvetli hava (gök gürültüsü yok)
             t.ThemeColor = new Color(0.42f, 0.62f, 0.95f);
-            t.SkyTint = new Color(0.2f, 0.27f, 0.4f); t.Fog = new Color(0.12f, 0.15f, 0.22f); t.FogDensity = 0.014f;
-            t.AmbientSky = new Color(0.25f, 0.3f, 0.42f); t.AmbientEquator = new Color(0.14f, 0.16f, 0.22f); t.SunColor = new Color(0.62f, 0.72f, 0.96f);
+            t.SkyTint = new Color(0.17f, 0.22f, 0.25f); t.Fog = new Color(0.1f, 0.135f, 0.15f); t.FogDensity = 0.014f;
+            t.MoonColor = new Color(0.55f, 0.66f, 0.72f); t.MoonScale = 0.62f;
+            t.AmbientSky = new Color(0.19f, 0.235f, 0.255f); t.AmbientEquator = new Color(0.1f, 0.125f, 0.135f); t.SunColor = new Color(0.64f, 0.72f, 0.82f);
             t.DayFog = new Color(0.56f, 0.62f, 0.72f); t.DayLight = 0.85f;
             t.RainMin = 0.2f; t.RainMax = 0.5f; t.Thunder = false; t.Wind = 0f;
-            t.GradeShadows = new Vector4(0.86f, 0.94f, 1.14f, -0.02f); t.GradeHighlights = new Vector4(0.97f, 1.0f, 1.07f, 0f);
-            t.GradeFilter = new Color(0.9f, 0.95f, 1.05f); t.GradeSaturation = -12f; t.GradeExposure = 0.95f; t.GradeContrast = 10f;
+            t.GradeShadows = new Vector4(0.86f, 1f, 1.04f, -0.03f); t.GradeHighlights = new Vector4(1.02f, 1.0f, 0.97f, 0f);
+            t.GradeFilter = new Color(0.95f, 1f, 1f); t.GradeSaturation = -14f; t.GradeExposure = 1.0f; t.GradeContrast = 14f;
             t.Mood = "yağmurlu bir sonbahar gecesi, kasvetli mavi sokaklar";
             t.Buildings.AddRange(new[]
             {
@@ -341,10 +344,11 @@ namespace Dedektif3D.Core
                 SkyTint = golge ? new Color(0.13f, 0.14f, 0.16f) : new Color(0.42f, 0.5f, 0.46f),
                 Fog = golge ? new Color(0.08f, 0.09f, 0.1f) : new Color(0.2f, 0.26f, 0.23f),
                 FogDensity = golge ? 0.021f : 0.034f,
-                AmbientSky = golge ? new Color(0.21f, 0.23f, 0.27f) : new Color(0.36f, 0.43f, 0.39f),
-                AmbientEquator = golge ? new Color(0.09f, 0.09f, 0.1f) : new Color(0.24f, 0.28f, 0.25f),
+                AmbientSky = golge ? new Color(0.31f, 0.33f, 0.37f) : new Color(0.36f, 0.43f, 0.39f),
+                AmbientEquator = golge ? new Color(0.14f, 0.14f, 0.15f) : new Color(0.24f, 0.28f, 0.25f),
                 SunColor = golge ? new Color(0.68f, 0.74f, 0.82f) : new Color(0.84f, 0.92f, 0.88f),
-                SunIntensity = golge ? 0.3f : 0.55f, SunPitch = golge ? 28f : 36f, SunYaw = golge ? -60f : 20f, RainIntensity = golge ? 1.1f : 1.3f,
+                MoonColor = golge ? new Color(0.6f, 0.68f, 0.68f) : new Color(0.6f, 0.76f, 0.68f), MoonScale = golge ? 0.8f : 0.9f,
+                SunIntensity = golge ? 0.42f : 0.55f, SunPitch = golge ? 28f : 36f, SunYaw = golge ? -60f : 20f, RainIntensity = golge ? 1.1f : 1.3f,
                 LocalHelperName = golge ? "Bekçi Rıfat" : "Tüccar İlyas",
                 // Gölgeşehir: SARI tema — daha karanlık, soğuk, sağanak ve gök gürültülü; gaz lambalarının sarısı gölgelere karşı
                 // Sisören: YEŞİL tema — sisli dağ yamacında aydınlık ama ürkütücü; yağmur yok, rüzgâr ve uzak uluma
@@ -356,7 +360,7 @@ namespace Dedektif3D.Core
                 GradeShadows = golge ? new Vector4(0.88f, 0.97f, 1.12f, -0.07f) : new Vector4(0.93f, 1.05f, 0.96f, 0.01f),
                 GradeHighlights = golge ? new Vector4(1.16f, 1.02f, 0.66f, 0.02f) : new Vector4(0.98f, 1.05f, 0.98f, 0.04f),
                 GradeFilter = golge ? new Color(1f, 0.92f, 0.76f) : new Color(0.93f, 1.02f, 0.94f),
-                GradeSaturation = golge ? -6f : -24f, GradeExposure = golge ? 0.74f : 1.18f, GradeContrast = golge ? 18f : 5f,
+                GradeSaturation = golge ? -6f : -24f, GradeExposure = golge ? 1.06f : 1.18f, GradeContrast = golge ? 18f : 5f,
                 Mood = golge ? "soğuk, sağanak bir gece; gaz lambalarının sarısı karanlığa direniyor" : "dağ yamacında sis; gün ışığı var ama hiçbir şey net değil",
                 LocalHelperPortrait = golge ? "images/towns/golge_sehir/npcler/bekci_hasan_helper.png" : "images/towns/sisoren/npcler/tuccar_ilyas_helper.png",
             };

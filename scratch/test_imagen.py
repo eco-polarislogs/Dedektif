@@ -1,8 +1,9 @@
+import os
 import urllib.request
 import json
 import base64
 
-api_key = "AQ.Ab8RN6IYsYr84Jgi7rsUAkfpVtsTsRcOY0vKIxM83YBLiQE5Vw"
+api_key = os.environ["GEMINI_API_KEY"]
 url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
 
 prompt = "Black and white noir ink sketch style, middle-aged Turkish mountain weaver woman with braided hair, striped woolen shawl, sitting defeated inside a dark stone jail cell behind vertical black iron bars in the foreground, head bowed down in grief, iron prison door lock on right, dramatic ray of light, 1940s film noir"

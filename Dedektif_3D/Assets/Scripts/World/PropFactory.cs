@@ -371,7 +371,7 @@ namespace Dedektif3D.World
             if (withLight)
             {
                 var warm = new Color(1f, 0.6f, 0.26f);
-                var l = PointLight("GazAlevi", t, new Vector3(0, 3.9f, 0), warm, 20f, 21f, (_lampCount++ % 3) == 0);
+                var l = PointLight("GazAlevi", t, new Vector3(0, 3.9f, 0), warm, 8.5f, 13f, (_lampCount++ % 4) == 0);
                 g.AddComponent<LightFlicker>().Init(l, 0.06f);
             }
             return g;

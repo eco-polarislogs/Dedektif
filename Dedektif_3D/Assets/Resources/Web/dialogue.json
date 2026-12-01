@@ -394,12 +394,12 @@
    "qa": [
     {
      "q": "Cinayet gecesi telgrafhaneye mesaj geldi mi?",
-     "a": "İki tane. Biri erzak, öbürü şifreli, Vahap Efendi'ye. Kayıtta görünür, çözemediğim kısmı var.",
+     "a": "İki tane. Biri erzak, öbürü şifreli, Halil Efendi'ye. Kayıtta görünür, çözemediğim kısmı var.",
      "g": "Bir mesaj geldi, ben çözdüm. Şantaj... yani sıradan bir mesaj. Kayıt defterinde o sayfa eksikse makine yutmuştur."
     },
     {
      "q": "Hangi kasabalılar düzenli telgraf çekiyor?",
-     "a": "Vahap Efendi, Muhtar Meliha Hanım ve Tütüncü Nermin Hanım. Nermin'inkiler hep aynı limana gider.",
+     "a": "Halil Efendi, Muhtar Meliha Hanım ve Tütüncü Nermin Hanım. Nermin'inkiler hep aynı limana gider.",
      "g": "Herkes. Çoğu. Listeyi veremem, yasak. Bana sormayın kim kime ne yazdı. Benim de bilmediğim çok şey var!"
     },
     {
@@ -440,21 +440,21 @@
    "qa": [
     {
      "q": "Cinayet gecesi kahvehanede kimler vardı?",
-     "a": "Telgrafçı, Hikmet Efendi ve iki çoban. Gece yarısından önce dağıldılar. Vahap Efendi de uğradı, borç sordu.",
-     "g": "Birkaç kişi. Kimler hatırlamam. Vahap geldi, evet, tartıştık. Çıktı gitti. Ben peşinden gitmedim, kepenk indiriyordum."
+     "a": "Telgrafçı, Hikmet Efendi ve iki çoban. Gece yarısından önce dağıldılar. Halil Efendi de uğradı, borç sordu.",
+     "g": "Birkaç kişi. Kimler hatırlamam. Halil geldi, evet, tartıştık. Çıktı gitti. Ben peşinden gitmedim, kepenk indiriyordum."
     },
     {
      "q": "En son kim geç saatte kaldı?",
      "a": "Sahaf Hikmet. Eline eski bir kitap almış, sayfa çeviriyordu, kaç oldu diye sormadı bile.",
-     "g": "Vahap'tı en son. Yani hayır, başkasıydı. Ben saate bakmam amirim, çayım demlenir, o kadar."
+     "g": "Halil'di en son. Yani hayır, başkasıydı. Ben saate bakmam amirim, çayım demlenir, o kadar."
     },
     {
      "q": "Kasabalılar arasında kavga çıktı mı?",
-     "a": "Çıkmaz mı? Şevket'le Vahap yakasına yapıştı, iftira mesele oldu. Bakkal Cemile de borç için bağırıyordu.",
+     "a": "Çıkmaz mı? Şevket'le Halil yakasına yapıştı, iftira mesele oldu. Bakkal Cemile de borç için bağırıyordu.",
      "g": "Benimle mi? Hayır. Yani biraz. Haciz kâğıdı önüme atılınca bağırdım, kim bağırmaz. Kavga ayrı, cinayet ayrı."
     },
     {
-     "q": "Vahap Efendi hakkında dedikodular neler?",
+     "q": "Halil Efendi hakkında dedikodular neler?",
      "a": "Tefeciydi, kasabanın yarısı ona borçlu. Sırları da toplar, para yerine onları kullanırdı derler.",
      "g": "*Gözleri kısılır* Herkesi satın alır sanırdı. Beni de. Ölmüş, rahat etsin. Dedikodu yapmam ben."
     }
@@ -486,8 +486,8 @@
    "qa": [
     {
      "q": "O gece gösteri salonunda kimler vardı?",
-     "a": "Otuz kişi vardı, koçana bakın. Vahap Efendi ön sıradaydı, ikinci perdede kalktı, arkaya geçti.",
-     "g": "Vahap da vardı. Arkaya geçti mi, hayır, görmedim. Makine dairesine yolcu giremez zaten. Kimse girmedi!"
+     "a": "Otuz kişi vardı, koçana bakın. Halil Efendi ön sıradaydı, ikinci perdede kalktı, arkaya geçti.",
+     "g": "Halil de vardı. Arkaya geçti mi, hayır, görmedim. Makine dairesine yolcu giremez zaten. Kimse girmedi!"
     },
     {
      "q": "Arka kapıdan biri girip çıktı mı?",
@@ -511,7 +511,7 @@
    "autopsy": "Dışarıdan hiçbir yara yok, görünüşte kalp durması. Ancak midede zehirli ağır bir madde; peynir kırıntılarıyla karışmış. Peynirde iğne deliği, ağız içinde acı metal tadı bırakan fare zehri kalıntısı.",
    "alibi": [
     "Dükkânımdaydım, kapıyı kapatınca kileri düzelttim. Cemile'nin işi bitmez amirim.",
-    "Kilerde... yani dükkânda. Akşam Vahap geldi, erzakını aldı, gitti. Sonra başka bir şey yapmadım, ne yapacağım ki?"
+    "Kilerde... yani dükkânda. Akşam Halil geldi, erzakını aldı, gitti. Sonra başka bir şey yapmadım, ne yapacağım ki?"
    ],
    "grudge": [
     "Veresiyesi defterden taşardı, tek kuruş vermedi. Ağzımı açar, söylenirim ama dükkânım benim dünyamdır.",
@@ -533,11 +533,11 @@
     {
      "q": "Son günlerde dükkâna gelen şüpheli biri oldu mu?",
      "a": "Yabancı bir tüccar, gümüş sikke bıraktı, tütün aldı. Sikkesi kasabanın değil, hâlâ duruyor.",
-     "g": "Vahap geldi, başka kim olsun. Paketini ben hazırladım, her zamanki gibi. Şüpheli olan bir şey yoktu, ben de kibardım."
+     "g": "Halil geldi, başka kim olsun. Paketini ben hazırladım, her zamanki gibi. Şüpheli olan bir şey yoktu, ben de kibardım."
     },
     {
      "q": "Veresiye defterinde silinen isim kimin?",
-     "a": "Silinmedi, kopmuş. O sayfa Vahap Efendi'nindi, senetle birlikte durmalıydı. Kim koparmış bilmem.",
+     "a": "Silinmedi, kopmuş. O sayfa Halil Efendi'nindi, senetle birlikte durmalıydı. Kim koparmış bilmem.",
      "g": "*Sayfayı arar gibi yapar* Kopmuş, eski defter. Borç mu? Borç bitti, adam öldü, hesap kapandı. Yani öyle demek istemedim."
     },
     {
@@ -565,26 +565,26 @@
    ],
    "suspect": [
     "Zeynep Hanım'ın eline geçen mektuplar eski ve tehlikeli. Hatice Nine de çok şey bilir, ikisine dikkat edin.",
-    "Telgrafçı Rüstem şifre çözer, Vahap'ı da o tanırdı. Kitap gibi bir şeyle adam mı öldürülür? Bence bu yanlış iz."
+    "Telgrafçı Rüstem şifre çözer, Halil'i de o tanırdı. Kitap gibi bir şeyle adam mı öldürülür? Bence bu yanlış iz."
    ],
    "heard": [
     "Dükkânın üstünde tahta gıcırdadı. Fare diye düşündüm, sonra biri rafları yokladı galiba.",
     "Hiç duymadım. Eski kitaplar da konuşmaz, kan sıçrasa da... Kim sıçradı dedi? Söz gelişi evladım, söz gelişi."
    ],
    "secret": [
-    "Rafta sahte bir vasiyetname var, ben yazmadım; Vahap getirip değerini sordu. Saklamakla iyi mi ettim bilmem.",
+    "Rafta sahte bir vasiyetname var, ben yazmadım; Halil getirip değerini sordu. Saklamakla iyi mi ettim bilmem.",
     "*Ağır ansiklopediyi rafa iter* O cilt çok eskidir, satılık değil. İçine bakmayın. Sayfalarda leke varsa mürekkeptir."
    ],
    "qa": [
     {
      "q": "El yazmalarında şifreli notlar var mı?",
      "a": "Var, kenarlara yazılmış. Kasabanın altında eski bir yer anlatıyor; bence masal ama birileri inanıyor.",
-     "g": "Şifreleri ben yazmadım. Çözmesi de kolay değildir... Vahap çözebildiğine göre o kadar da zor değilmiş. Çözmüş müydü? Bilmem!"
+     "g": "Şifreleri ben yazmadım. Çözmesi de kolay değildir... Halil çözebildiğine göre o kadar da zor değilmiş. Çözmüş müydü? Bilmem!"
     },
     {
      "q": "Son müşterin kim ve ne aldı?",
-     "a": "Vahap Efendi'ydi. Almadı, bir harita istedi, fiyat bile sormadı. Tuhaftı.",
-     "g": "Vahap. Bir kitaba baktı. Satmadım. Almaya çalıştı... gece gelip mi? Hayır, gündüz. Gündüz geldi."
+     "a": "Halil Efendi'ydi. Almadı, bir harita istedi, fiyat bile sormadı. Tuhaftı.",
+     "g": "Halil. Bir kitaba baktı. Satmadım. Almaya çalıştı... gece gelip mi? Hayır, gündüz. Gündüz geldi."
     },
     {
      "q": "Eski haritalar arasında saklanan belge ne?",
@@ -624,8 +624,8 @@
    "qa": [
     {
      "q": "Arazi kavgaları kimler arasında?",
-     "a": "Vahap Efendi ile yarı kasaba arasında. Hatice Nine de kimseye tek karış vermem diyor.",
-     "g": "Herkes kavga eder. Vahap'ın elindeki kâğıtlar yanlıştı. Yanmıştı da zaten. Yani yanlıştı, yanmış değildi."
+     "a": "Halil Efendi ile yarı kasaba arasında. Hatice Nine de kimseye tek karış vermem diyor.",
+     "g": "Herkes kavga eder. Halil'in elindeki kâğıtlar yanlıştı. Yanmıştı da zaten. Yani yanlıştı, yanmış değildi."
     },
     {
      "q": "Resmi mühürü en son kim kullandı?",
@@ -656,7 +656,7 @@
     "*Pipoyu silmeye devam eder* Sus payı istedi benden, kendini kim sanıyordu? Evet, kovaladım. Ama sözle. Sadece sözle."
    ],
    "suspect": [
-    "Hayalî Nejat salonunda kaçak mal saklar. Bana sorarsanız kaçakçılığın Vahap'la bozuşan tarafı odur.",
+    "Hayalî Nejat salonunda kaçak mal saklar. Bana sorarsanız kaçakçılığın Halil'le bozuşan tarafı odur.",
     "Hayalî Nejat! Kaçak işleri ondan sorun. Tütün meselesinde benim adımın geçmesi tesadüf, Allah bilir."
    ],
    "heard": [
@@ -670,8 +670,8 @@
    "qa": [
     {
      "q": "Özel karışım tütününü kimler satın alıyor?",
-     "a": "Vahap Efendi, Hikmet Efendi ve Muhtar Hanım. Kayıt tutmam ama hepsini tanırım.",
-     "g": "Vahap içerdi. İçerdi işte! Geçmiş zamanla konuşuyorum çünkü... hayır, öldüğü için herkes öyle konuşuyor."
+     "a": "Halil Efendi, Hikmet Efendi ve Muhtar Hanım. Kayıt tutmam ama hepsini tanırım.",
+     "g": "Halil içerdi. İçerdi işte! Geçmiş zamanla konuşuyorum çünkü... hayır, öldüğü için herkes öyle konuşuyor."
     },
     {
      "q": "O gece dükkânın arka odasında ne oldu?",
@@ -717,7 +717,7 @@
     {
      "q": "Ahırda saklanan yabancı kim?",
      "a": "Kimse saklanmadı. Geçen hafta bir seyyar satıcı bir gece kaldı, sabah gitti.",
-     "g": "Yabancı yok. Ahıra kimse gelmedi, Vahap hele hiç gelmedi. Vahap'ı sormadınız mı? Sormuş gibi oldunuz."
+     "g": "Yabancı yok. Ahıra kimse gelmedi, Halil hele hiç gelmedi. Halil'i sormadınız mı? Sormuş gibi oldunuz."
     },
     {
      "q": "Çamurlu ayak izleri nereye gidiyor?",
@@ -741,7 +741,7 @@
    "autopsy": "Bedende patlama ve ağır yanık izleri; akciğerlerde gazyağı buharı. Yangın ateşten önce bir sızıntıyla başlamış. Olay yerinde bilerek gevşetilmiş bir kazan vanası, parmak izli bir ingiliz anahtarı lekesi.",
    "alibi": [
     "Depomdaydım, varilleri saydım, kayıtları tuttum. Akşam teslimatım vardı, gece çıkmadım.",
-    "Depodaydım. Teslimat mı? Bir teslimat vardı, Vahap'ın evine. Mahzene indim, kazana baktım, çıktım. Her şey yolundaydı."
+    "Depodaydım. Teslimat mı? Bir teslimat vardı, Halil'in evine. Mahzene indim, kazana baktım, çıktım. Her şey yolundaydı."
    ],
    "grudge": [
     "Bana hırsız dedi, kimse inanmadı ama adım çıktı. Kötü bir adamdı, ama iftirayla yaşanır, ölünmez.",
@@ -762,8 +762,8 @@
    "qa": [
     {
      "q": "Son gazyağı teslimatını kime yaptın?",
-     "a": "Akşamüstü Vahap Efendi'nin evine, bir varil. Mahzene kadar katırla indirdim, imzayı da aldım.",
-     "g": "Vahap'a. İmzası var... Yani atması gerekiyordu, kayıt sahte değil! Mahzene ben inmedim, indim ama hemen çıktım."
+     "a": "Akşamüstü Halil Efendi'nin evine, bir varil. Mahzene kadar katırla indirdim, imzayı da aldım.",
+     "g": "Halil'e. İmzası var... Yani atması gerekiyordu, kayıt sahte değil! Mahzene ben inmedim, indim ama hemen çıktım."
     },
     {
      "q": "Depo kayıtlarında eksik varil var mı?",
@@ -855,12 +855,12 @@
     {
      "q": "O gece pencereden kimi gördün?",
      "a": "Bir fener, sonra bir kadın gibi ince bir gölge. Orman yoluna doğru. Daha ötesini sisten göremedim.",
-     "g": "Hiç kimse... Vahap'ı gördüm kapımda. Hayır, geçen hafta gördüm. O gece kapımı çalan olmadı, kesin."
+     "g": "Hiç kimse... Halil'i gördüm kapımda. Hayır, geçen hafta gördüm. O gece kapımı çalan olmadı, kesin."
     },
     {
      "q": "Komşularla aranda husumet var mı?",
      "a": "Yok evladım. Hatice Nine ile eski bir kırgınlığımız var, o da kırk yıllık.",
-     "g": "Komşularla yok. Vahap komşu değildi ki. Komşu olmayanla husumet olmaz, olmamalı. Sorunuz neydi evladım?"
+     "g": "Komşularla yok. Halil komşu değildi ki. Komşu olmayanla husumet olmaz, olmamalı. Sorunuz neydi evladım?"
     },
     {
      "q": "Evinde sakladığın eski mektuplar neler?",
@@ -870,7 +870,7 @@
     {
      "q": "Kasabanın geçmişinde karanlık bir olay mı var?",
      "a": "Kırk yıl önceki yangın. O gece bir çocuk kayboldu, herkes susuyor hâlâ.",
-     "g": "Geçmiş temizdir. Yani benim bildiğim temiz. Vahap ne dediyse iftiradır, kaldı ki artık kimseye bir şey diyemez."
+     "g": "Geçmiş temizdir. Yani benim bildiğim temiz. Halil ne dediyse iftiradır, kaldı ki artık kimseye bir şey diyemez."
     }
    ]
   },
@@ -886,7 +886,7 @@
     "*Sakin bir sesle* Bu kasabayı atalarım kurdu. Herkesi evlerinden sürecekti. Bazı otlar, bazı insanlar kasabaya zarar verir evladım. Ayıklanır."
    ],
    "suspect": [
-    "Zeynep Teyze'ye sor. Vahap gecelerce kapısındaydı, içinde bir sır çürüyor o kadının.",
+    "Zeynep Teyze'ye sor. Halil gecelerce kapısındaydı, içinde bir sır çürüyor o kadının.",
     "Şüphe mi? İlaç yerine geçecek otları bilen biri olmadığı kesin, kimse bilmez artık onları. Zeynep'e sorun siz yine de."
    ],
    "heard": [
@@ -901,7 +901,7 @@
     {
      "q": "O gece neden uyumadın?",
      "a": "Yaşlı adam uyumaz evladım, bekler. Ben de bu kasabanın sabahını beklerim.",
-     "g": "Bekliyordum. Bir sonucu... sabahı bekliyordum. Vahap'ın gözündeki ışık sönene dek... Sabahı bekliyordum dedim."
+     "g": "Bekliyordum. Bir sonucu... sabahı bekliyordum. Halil'in gözündeki ışık sönene dek... Sabahı bekliyordum dedim."
     },
     {
      "q": "Dışarıdan gelen ayak seslerini tanıdın mı?",
@@ -911,7 +911,7 @@
     {
      "q": "Eski fotoğraf albümünde saklanan sır ne?",
      "a": "Kasabanın kurucuları var, yarısı birbirinin akrabası. Sır değil evladım, utanç.",
-     "g": "*Albümü kapatır* Bir kez baktın mı bakarsın, ikinci kez isteme. Vahap da çok bakmıştı. Fazla baktı."
+     "g": "*Albümü kapatır* Bir kez baktın mı bakarsın, ikinci kez isteme. Halil de çok bakmıştı. Fazla baktı."
     },
     {
      "q": "Kasabadaki herkesin geçmişini biliyorsun, anlat bakalım.",
@@ -962,7 +962,7 @@
     {
      "q": "Kasabada en çok kimden şüpheleniyorsun?",
      "a": "Muhtar Meliha. Arazisi, mührü, hırsı var. Korkarım ondan, söylerken bile titriyorum.",
-     "g": "Vahap'ın kendisinden. İntihar etmiş işte, ağaca asmış kendini. Bunda şüpheli bir şey yok, herkes gördü."
+     "g": "Halil'in kendisinden. İntihar etmiş işte, ağaca asmış kendini. Bunda şüpheli bir şey yok, herkes gördü."
     }
    ]
   }

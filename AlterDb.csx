@@ -3,7 +3,7 @@ using System;
 using Npgsql;
 
 try {
-    using var conn = new NpgsqlConnection("Host=localhost;Port=5432;Database=dedektiflik_rpg_v2;Username=postgres;Password=EcReN12854700456.");
+    using var conn = new NpgsqlConnection("Host=localhost;Port=5432;Database=dedektiflik_rpg_v2;Username=postgres;Password=" + System.Environment.GetEnvironmentVariable("DEDEKTIF_PG_PASSWORD"));
     conn.Open();
     using var cmd = new NpgsqlCommand(@"
         ALTER TABLE SisorenNPCs ADD COLUMN IF NOT EXISTS IsGuilty BOOLEAN NOT NULL DEFAULT FALSE;

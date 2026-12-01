@@ -13,6 +13,17 @@ namespace Dedektif3D.Core
     /// </summary>
     public class DayNightCycle : MonoBehaviour
     {
+        /// <summary>Sokak seviyesine göre ayarlı sis yüksekten kasabayı yutar: kamera yükseldikçe sis yere iner (kasabaya iniş sahnesi).</summary>
+        static float AltitudeFog()
+        {
+            var cam = Camera.main;
+            if (cam == null) return 1f;
+            var p = cam.transform.position;
+            var ground = World.TownTerrain.Current;
+            float above = p.y - (ground != null ? ground.Height(p.x, p.z) : 0f);
+            return Mathf.Lerp(1f, 0.1f, Mathf.InverseLerp(9f, 55f, above));
+        }
+
         public static DayNightCycle Instance { get; private set; }
 
         public const float RealSecondsPerGameHour = 60f;   // 24 dk = 24 saat
@@ -60,7 +71,7 @@ namespace Dedektif3D.Core
         int _lastHourInt = -1;
         float _crowdTimer;
 
-        static readonly string[] GlowMaterialKeys = { "gaslamp_glass", "warm_window", "warm_window_1", "warm_window_2", "lampglow_warm", "lantern_rural" };
+        static readonly string[] GlowMaterialKeys = { "gaslamp_glass", "warm_window", "warm_window_1", "warm_window_2", "lampglow_warm", "lantern_rural", "lantern_green", "marquee_panel" };
 
         public static DayNightCycle Create(GameObject host, Light sun)
         {
@@ -186,8 +197,8 @@ namespace Dedektif3D.Core
                     float m = -e;
                     float nightPhase = Mathf.Repeat(Hour - 18f, 24f) / 12f;         // 18:00 → 0, 06:00 → 1
                     _sun.transform.rotation = Quaternion.Euler(Mathf.Lerp(18f, 38f, m), town.SunYaw + 180f + (nightPhase - 0.5f) * 140f, 0f);
-                    _sun.intensity = Mathf.Lerp(0.08f, Mathf.Max(0.6f, town.SunIntensity * 1.4f), Smooth(0f, 0.3f, m));
-                    _sun.color = new Color(0.56f, 0.66f, 0.92f);                    // soğuk ay ışığı
+                    _sun.intensity = Mathf.Lerp(0.08f, Mathf.Max(0.6f, town.SunIntensity * 1.4f), Smooth(0f, 0.3f, m)) * town.MoonScale;
+                    _sun.color = town.MoonColor;                                     // kasabanın ay ışığı (haritadaki ton)
                     _sun.shadowStrength = 0.55f;
                 }
             }
@@ -210,7 +221,7 @@ namespace Dedektif3D.Core
             RenderSettings.fogColor = fog;
             var gm = GameManager.Instance;
             bool indoor = gm != null && gm.InsideBuilding;
-            if (!indoor) RenderSettings.fogDensity = town.FogDensity * Mathf.Lerp(0.7f, town.DayFogFactor, dayK);
+            if (!indoor) RenderSettings.fogDensity = town.FogDensity * Mathf.Lerp(0.7f, town.DayFogFactor, dayK) * AltitudeFog();
             if (RenderSettings.skybox != null)
             {
                 var tint = Color.Lerp(town.SkyTint, Color.Lerp(new Color(0.5f, 0.55f, 0.62f), town.DayFog, 0.5f), dayK);

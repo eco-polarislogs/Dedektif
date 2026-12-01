@@ -381,7 +381,8 @@ window.GolgeSehirEngine = {
                     this.updateGolgeSehirAutopsyUI();
                 } else if (window.currentActiveTown !== 'golge_sehir') {
                     document.body.classList.remove('golge-sehir-theme');
-                    if (townMapScreen.classList.contains('golge-sehir-active') || townMapStage.classList.contains('golge-sehir-active')) {
+                    const townMapStage = document.getElementById('town-map-stage');
+                    if (townMapScreen.classList.contains('golge-sehir-active') || (townMapStage && townMapStage.classList.contains('golge-sehir-active'))) {
                         this.clearGolgeSehirMap();
                     }
                 }
