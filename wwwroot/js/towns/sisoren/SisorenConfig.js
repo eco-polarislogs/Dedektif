@@ -15,7 +15,7 @@ window.SISOREN_CONFIG = {
     requiredBuildings: 5,
     requiredLabs: 5,
 
-    storyIntroText: "Uçsuz bucaksız dağların zirvesinde, çam ormanlarıyla çevrili, dış dünyadan kopuk tekinsiz bir dağ kasabası: SİSÖREN...\n\nSarp yamaçların arasına sıkışmış bu kasabanın üzerine, göz gözü görmeyen ağır ve yoğun bir sis tabakası çökmüş durumda. Telgraf tellerinin rüzgardaki ürkütücü vızıltısı, bakkalın önünde çürümeye yüz tutmuş ahşap kasalar ve tüpçünün deposundan sızan hafif gaz kokusu... Burada sırlar, sadece fısıltılarla dağdan dağa yayılır.\n\nKasabanın ileri gelenlerinden biri, sisli bir gece yarısı esrarengiz bir şekilde vahşice öldürüldü. 13 farklı mekan, 13 farklı şüpheli. Kimin dost, kimin düşman olduğu belirsiz. Bu dağ kasabasında paranın, yalanların ve gizli ittifakların izini sürmen gerekecek. Şüpheliler listesini bu sefer sen oluşturuyorsun... Sis perdesini aralamaya ve katili bulmaya hazır mısın?",
+    storyIntroText: "Uçsuz bucaksız dağların zirvesinde, çam ormanlarıyla çevrili, dış dünyadan kopuk tekinsiz bir dağ kasabası: SİSÖREN...\n\nSarp yamaçların arasına sıkışmış bu kasabanın üzerine, göz gözü görmeyen ağır ve yoğun bir sis tabakası çökmüş durumda. Telgraf tellerinin rüzgardaki ürkütücü vızıltısı, bakkalın önünde çürümeye yüz tutmuş ahşap kasalar ve tüpçünün deposundan sızan hafif gaz kokusu... Burada sırlar, sadece fısıltılarla dağdan dağa yayılır.\n\nKasabanın ileri gelenlerinden maden müteahhidi Halil Efendi, sisli bir gece yarısı esrarengiz bir şekilde vahşice öldürüldü. 13 farklı mekan, 13 farklı şüpheli. Kimin dost, kimin düşman olduğu belirsiz. Bu dağ kasabasında paranın, yalanların ve gizli ittifakların izini sürmen gerekecek. Şüpheliler listesini bu sefer sen oluşturuyorsun... Sis perdesini aralamaya ve katili bulmaya hazır mısın?",
 
     assistants: {
         primary: {
@@ -64,7 +64,7 @@ window.SISOREN_CONFIG = {
                 { id: 2012, name: 'Kanlı Parmak İzi', desc: 'Mors alfabesi tuş takımının (telgraf manilesi) tam altına bulaşmış ve silinmeyi unutulmuş taze bir iz.', img: 'images/towns/sisoren/deliller/2012.jpg', top: '55%', left: '40%', fingerprintSpot: { xRatio: 0.77, yRatio: 0.30, angle: 26 }, bloodSpot: { xRatio: 0.68, yRatio: 0.65, angle: 27 } },
                 { id: 2013, name: 'Rüşvet Kesesi', desc: 'Telgraf memurunun masasının gizli çekmecesinde duran, kasaba dışından gönderilmiş isimsiz yüklü miktar para.', img: 'images/towns/sisoren/deliller/2013.jpg', top: '65%', left: '60%', fingerprintSpot: { xRatio: 0.3, yRatio: 0.7, angle: 0 }, bloodSpot: null },
                 { id: 2014, name: 'Kesik Hat Kablosu', desc: 'Arka odada kasten kesilmiş ve iletişimi koparmak için saklanmış yedek telgraf telleri.', img: 'images/towns/sisoren/deliller/2014.jpg', top: '35%', left: '80%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.2, angle: 0 }, bloodSpot: { xRatio: 0.8, yRatio: 0.8, angle: 0 } },
-                { id: 2015, name: 'Tehdit Mesajı Taslağı', desc: 'Karalama kâğıtlarının arasında bulunan, gönderici adı karalanmış tehditkâr bir not.', img: 'images/towns/sisoren/deliller/2015.jpg', top: '45%', left: '10%', fingerprintSpot: { xRatio: 0.7, yRatio: 0.3, angle: 0 }, bloodSpot: null }
+                { id: 2015, name: 'Karalama Kâğıdı', desc: 'Karalama kâğıtlarının arasında bulunan, altındaki imzanın üzeri karalanmış kısa bir not.', img: 'images/towns/sisoren/deliller/2015.jpg', top: '45%', left: '10%', fingerprintSpot: { xRatio: 0.7, yRatio: 0.3, angle: 0 }, bloodSpot: null }
             ]
         },
         // 2. KAHVEHANE (NPC 202) — İrfan (Erkek #2)
@@ -88,7 +88,7 @@ window.SISOREN_CONFIG = {
                 bg: 'images/towns/sisoren/interiors/kahvehane_interior.jpg',
                 talkBg: 'images/towns/sisoren/interiors/kahvehane_interior.jpg',
                 greeting: 'Buyurun amirim, taze demlenmiş dağ çayı... Sohbet de bedava.',
-                questions: ['Cinayet gecesi kahvehanede kimler vardı?', 'En son kim geç saatte kaldı?', 'Kasabalılar arasında kavga çıktı mı?', 'Ekrem hakkında dedikodular neler?'],
+                questions: ['Cinayet gecesi kahvehanede kimler vardı?', 'En son kim geç saatte kaldı?', 'Kasabalılar arasında kavga çıktı mı?', 'Halil Efendi hakkında dedikodular neler?'],
                 murderStory: 'Kahveci İrfan, yılların yorgunluğunu demliğiyle atan, ancak öfkesini de içinde demleyen bir adamdı. Kurbanın, kahvehaneyi hacizle elinden almak için yıllardır sinsi bir kumpas kurduğunu o geceki son tartışmalarında kesin olarak öğrendi. Kahvehanedeki son müşteri de kalkıp yoğun sise karıştıktan sonra İrfan kepenkleri sertçe kapattı. Çay ocağının altındaki gizli zuladan, dedesinden kalma altıpatlar tabancasını çıkardı. Gecenin dondurucu karanlığında kurbanı dağ yoluna kadar adım adım takip etti. Rüzgarın ıslığı merminin sesini bastırırken, yılların birikmiş öfkesiyle tetiği tek seferde, tam kalbine nişan alarak çekti. Kurban yere yığılırken yüzünde sadece soğuk bir ifade vardı. Sabaha karşı kahvehaneye sessizce geri döndü, ocağın ateşini harlayıp, kasabalılara ikram edeceği o taze sabah çayını hiçbir vicdan azabı çekmeden demlemeye koyuldu.'
             },
                         hotspots: [
@@ -125,8 +125,8 @@ window.SISOREN_CONFIG = {
             },
                         hotspots: [
                 { id: 2031, name: 'Kesilmiş Film Bobini', desc: 'Makine dairesinde yer alan bir filmin en kritik sahnesinin kasten kesilip saklanmış parçası.', img: 'images/towns/sisoren/deliller/2031.jpg', top: '40%', left: '25%', fingerprintSpot: { xRatio: 0.37, yRatio: 0.56, angle: -19 }, bloodSpot: null },
-                { id: 2032, name: 'Şantajlı Afiş', desc: 'Gişe memurunun çekmecesinde, arka yüzüne "Ne yaptığını biliyorum" yazılmış eski bir film afişi.', img: 'images/towns/sisoren/deliller/2032.jpg', top: '65%', left: '15%', fingerprintSpot: { xRatio: 0.8, yRatio: 0.2, angle: 0 }, bloodSpot: null },
-                { id: 2033, name: 'Düşmüş Bilet Koçanı', desc: 'Arka sıradaki koltuklardan birinin altına düşmüş, cinayet saatine ait yırtık bir bilet parçası.', img: 'images/towns/sisoren/deliller/2033.jpg', top: '85%', left: '45%', fingerprintSpot: { xRatio: 0.70, yRatio: 0.62, angle: 1 }, bloodSpot: null },
+                { id: 2032, name: 'Notlu Afiş', desc: 'Gişe memurunun çekmecesinde, arka yüzüne elle kısa bir not düşülmüş eski bir film afişi.', img: 'images/towns/sisoren/deliller/2032.jpg', top: '65%', left: '15%', fingerprintSpot: { xRatio: 0.8, yRatio: 0.2, angle: 0 }, bloodSpot: null },
+                { id: 2033, name: 'Düşmüş Bilet Koçanı', desc: 'Arka sıradaki koltuklardan birinin altına düşmüş, olay saatine ait yırtık bir bilet parçası.', img: 'images/towns/sisoren/deliller/2033.jpg', top: '85%', left: '45%', fingerprintSpot: { xRatio: 0.70, yRatio: 0.62, angle: 1 }, bloodSpot: null },
                 { id: 2034, name: 'Kanlı Deri Eldiven', desc: 'Perdenin arkasındaki karanlık köşede unutulmuş, pahalı bir kumaştan yapılmış eldiven teki.', img: 'images/towns/sisoren/deliller/2034.jpg', top: '70%', left: '75%', fingerprintSpot: null, bloodSpot: { xRatio: 0.78, yRatio: 0.63, angle: 39 } },
                 { id: 2035, name: 'Rujlu Aynadaki Saat', desc: 'Sahne arkasındaki eski bir makyaj aynasına aceleyle rujla yazılmış bir rıhtım adresi.', img: 'images/towns/sisoren/deliller/2035.jpg', top: '50%', left: '85%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.8, angle: 0 }, bloodSpot: null }
             ]
@@ -177,10 +177,10 @@ window.SISOREN_CONFIG = {
             ],
                         hotspots: [
                 { id: 2041, name: 'Saklanmış Fare Zehri', desc: 'Tezgâhın arkasına gizlenmiş, yarısı kullanılmış ve kutusu ezilmiş ağır bir kimyasal zehir.', img: 'images/towns/sisoren/deliller/2041.jpg', top: '55%', left: '20%', fingerprintSpot: { xRatio: 0.55, yRatio: 0.63, angle: 28 }, bloodSpot: null },
-                { id: 2042, name: 'Kopuk Veresiye Sayfası', desc: 'Veresiye defterinde, cinayet gecesine ait sayfaların kasten koparılmış olması.', img: 'images/towns/sisoren/deliller/2042.jpg', top: '45%', left: '60%', fingerprintSpot: { xRatio: 0.7, yRatio: 0.3, angle: 0 }, bloodSpot: null },
+                { id: 2042, name: 'Kopuk Veresiye Sayfası', desc: 'Veresiye defterinde, o geceye ait sayfaların kasten koparılmış olması.', img: 'images/towns/sisoren/deliller/2042.jpg', top: '45%', left: '60%', fingerprintSpot: { xRatio: 0.7, yRatio: 0.3, angle: 0 }, bloodSpot: null },
                 { id: 2043, name: 'Yabancı Gümüş Sikke', desc: 'Kasanın yanına düşmüş, kasabadan kimseye ait olmayan ve başka bir şehre ait para.', img: 'images/towns/sisoren/deliller/2043.jpg', top: '65%', left: '70%', fingerprintSpot: { xRatio: 0.41, yRatio: 0.36, angle: -12 }, bloodSpot: null },
                 { id: 2044, name: 'Kaçak Tütün', desc: 'Rafların en arkasında, un çuvallarının ardına zulalanmış faturasız ithal tütün paketleri.', img: 'images/towns/sisoren/deliller/2044.jpg', top: '30%', left: '85%', fingerprintSpot: { xRatio: 0.34, yRatio: 0.52, angle: 39 }, bloodSpot: null },
-                { id: 2045, name: 'İsimli Senet', desc: 'Yerdeki boş kasaların arasına düşmüş, üzerinde kurbanın adının yazılı olduğu buruşuk bir borç senedi.', img: 'images/towns/sisoren/deliller/2045.jpg', top: '80%', left: '30%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.8, angle: 0 }, bloodSpot: { xRatio: 0.8, yRatio: 0.2, angle: 0 } }
+                { id: 2045, name: 'İsimli Senet', desc: 'Yerdeki boş kasaların arasına düşmüş, üzerinde Halil Efendi\'nin adı yazılı buruşuk bir borç senedi.', img: 'images/towns/sisoren/deliller/2045.jpg', top: '80%', left: '30%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.8, angle: 0 }, bloodSpot: { xRatio: 0.8, yRatio: 0.2, angle: 0 } }
             ]
         },
         // 5. SAHAF (NPC 205) — Hikmet (Erkek #4) + Kitap Okuyan 2 Çocuk
@@ -249,7 +249,7 @@ window.SISOREN_CONFIG = {
                 { id: 2052, name: 'Şifreli Kenar Notları', desc: 'Kasaba tarihini anlatan eski bir kitabın kenarlarına kırmızı mürekkeple düşülmüş garip rakamlar.', img: 'images/towns/sisoren/deliller/2052.jpg', top: '35%', left: '50%', fingerprintSpot: { xRatio: 0.8, yRatio: 0.2, angle: 0 }, bloodSpot: null },
                 { id: 2053, name: 'Kurumuş Kan Damlası', desc: 'Vitrindeki satılık eski bir cep saatinin kapağına içeriden yapışmış şüpheli leke.', img: 'images/towns/sisoren/deliller/2053.jpg', top: '55%', left: '75%', fingerprintSpot: null, bloodSpot: { xRatio: 0.29, yRatio: 0.40, angle: -10 } },
                 { id: 2054, name: 'Kasa İzi', desc: 'Yerdeki kalın toz tabakasında, kısa süre önce ağır bir eşyanın (veya kasanın) yerinden çekildiğini gösteren sürtünme izi.', img: 'images/towns/sisoren/deliller/2054.jpg', top: '85%', left: '40%', fingerprintSpot: null, bloodSpot: null },
-                { id: 2055, name: 'Sahte Vasiyetname', desc: 'Nadir eserlerin arasına sıkıştırılmış, kurbanın imzasının taklit edildiği yırtık bir vasiyet taslağı.', img: 'images/towns/sisoren/deliller/2055.jpg', top: '65%', left: '10%', fingerprintSpot: { xRatio: 0.3, yRatio: 0.7, angle: 0 }, bloodSpot: null }
+                { id: 2055, name: 'Sahte Vasiyetname', desc: 'Nadir eserlerin arasına sıkıştırılmış, Halil Efendi\'nin imzasının taklit edildiği yırtık bir vasiyet taslağı.', img: 'images/towns/sisoren/deliller/2055.jpg', top: '65%', left: '10%', fingerprintSpot: { xRatio: 0.3, yRatio: 0.7, angle: 0 }, bloodSpot: null }
             ]
         },
         // 6. MUHTARLIK (NPC 206) — Muhtar Meliha (Kadın #2)
@@ -277,10 +277,10 @@ window.SISOREN_CONFIG = {
                 murderStory: 'Muhtar Meliha Hanım, kasabadaki o sarsılmaz otoritesini korumak için elini kana bulamaktan asla çekinmeyecek kadar hırslı bir kadındı. Kurban, onun resmi mühürleri kullanarak kasabanın en değerli arazilerini kendi üstüne geçirdiğini belgeleyen sahte evrakları bulmuş ve tüm kasabaya duyurmakla tehdit etmişti. Meliha Hanım, o gece kurbanı "anlaşmak" bahanesiyle, kimsenin olmadığı resmi muhtarlık binasına çağırdı. Kurban daha konuyu açamadan, Meliha Hanım ona kendi elleriyle doldurduğu, içine ölümcül bir felç edici zehir kattığı o acı dağ kahvesini ikram etti. Kurban saniyeler içinde nefessiz kalıp yere yığılırken, Meliha Hanım büyük bir soğukkanlılıkla kurbanın cebindeki tüm sahte evrakları alıp şöminede yaktı. Cesedi ise gece yarısı ormanın girişine taşıyıp, vahşi bir hayvan saldırısı süsü verdi.'
             },
                         hotspots: [
-                { id: 2061, name: 'Asitle Silinmiş Kütük', desc: 'Nüfus kütük defterinde, maktulün ve ailesinin adının üzerinin asit/mürekkep ile yok edilmeye çalışıldığı sayfa.', img: 'images/towns/sisoren/deliller/2061.jpg', top: '50%', left: '40%', fingerprintSpot: { xRatio: 0.41, yRatio: 0.22, angle: -9 }, bloodSpot: null },
+                { id: 2061, name: 'Asitle Silinmiş Kütük', desc: 'Nüfus kütük defterinde, Halil Efendi\'nin ve ailesinin adının üzeri asit ve mürekkeple yok edilmeye çalışılmış sayfa.', img: 'images/towns/sisoren/deliller/2061.jpg', top: '50%', left: '40%', fingerprintSpot: { xRatio: 0.41, yRatio: 0.22, angle: -9 }, bloodSpot: null },
                 { id: 2062, name: 'Kırık Mühür', desc: 'Sahte belgelere basılırken fazla baskı uygulandığı için kenarı çatlamış resmi kasaba damgası.', img: 'images/towns/sisoren/deliller/2062.jpg', top: '55%', left: '60%', fingerprintSpot: { xRatio: 0.27, yRatio: 0.65, angle: -44 }, bloodSpot: null },
                 { id: 2063, name: 'Gizli Orman Tapusu', desc: 'Kilitli dolabın dibinde bulunan, kasabanın dışındaki kime ait olduğu belirsiz bir arazi haritası.', img: 'images/towns/sisoren/deliller/2063.jpg', top: '75%', left: '20%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.2, angle: 0 }, bloodSpot: null },
-                { id: 2064, name: 'Boş Kovan', desc: 'Muhtarın masasının altına, süpürgeliğin dibine yuvarlanmış cinayet silahına ait mermi kovanı.', img: 'images/towns/sisoren/deliller/2064.jpg', top: '85%', left: '50%', fingerprintSpot: { xRatio: 0.62, yRatio: 0.35, angle: -38 }, bloodSpot: null },
+                { id: 2064, name: 'Boş Kovan', desc: 'Muhtarın masasının altına, süpürgeliğin dibine yuvarlanmış, bir tabancaya ait mermi kovanı.', img: 'images/towns/sisoren/deliller/2064.jpg', top: '85%', left: '50%', fingerprintSpot: { xRatio: 0.62, yRatio: 0.35, angle: -38 }, bloodSpot: null },
                 { id: 2065, name: 'Parçalanmış Uyarı Mektubu', desc: 'Çöp kutusunda bulunan, üst makamlardan gelmiş ancak yırtılıp yok edilmek istenen resmi evrak.', img: 'images/towns/sisoren/deliller/2065.jpg', top: '65%', left: '80%', fingerprintSpot: { xRatio: 0.30, yRatio: 0.36, angle: 2 }, bloodSpot: null }
             ]
         },
@@ -362,11 +362,11 @@ window.SISOREN_CONFIG = {
                 }
             ],
                         hotspots: [
-                { id: 2081, name: 'Kesik Eyer Kayışı', desc: 'Maktulün atına ait, kazaya sebep olmak için kasten yarıya kadar kesilmiş deri eyer parçası.', img: 'images/towns/sisoren/deliller/2081.jpg', top: '50%', left: '25%', fingerprintSpot: null, bloodSpot: null },
+                { id: 2081, name: 'Kesik Eyer Kayışı', desc: 'Halil Efendi\'nin atına ait, kazaya sebep olmak için kasten yarıya kadar kesilmiş deri eyer parçası.', img: 'images/towns/sisoren/deliller/2081.jpg', top: '50%', left: '25%', fingerprintSpot: null, bloodSpot: null },
                 { id: 2082, name: 'Kanlı Nalbant Çivisi', desc: 'Saman balyalarının derinine gömülmüş, üzerinde doku ve kan izleri olan keskin bir at nalı çivisi.', img: 'images/towns/sisoren/deliller/2082.jpg', top: '70%', left: '15%', fingerprintSpot: null, bloodSpot: { xRatio: 0.70, yRatio: 0.75, angle: 26 } },
-                { id: 2083, name: 'Kopuk Altın Zincir', desc: 'Hayvanların su yalağının dibinde parlayan, kurbana ait koptuğu belli olan cep saati zinciri.', img: 'images/towns/sisoren/deliller/2083.jpg', top: '80%', left: '55%', fingerprintSpot: null, bloodSpot: null },
+                { id: 2083, name: 'Kopuk Altın Zincir', desc: 'Hayvanların su yalağının dibinde parlayan, Halil Efendi\'ye ait olduğu anlaşılan kopuk cep saati zinciri.', img: 'images/towns/sisoren/deliller/2083.jpg', top: '80%', left: '55%', fingerprintSpot: null, bloodSpot: null },
                 { id: 2084, name: 'Yabancı Bot İzi', desc: 'Hayvanların huzursuzlandığı köşede toprağa kalıbı çıkmış, kasabalıya ait olmayan sivri burunlu bot izi.', img: 'images/towns/sisoren/deliller/2084.jpg', top: '85%', left: '80%', fingerprintSpot: null, bloodSpot: null },
-                { id: 2085, name: 'Saplı Bıçak', desc: 'Tahta direğe sertçe saplanmış, üzerinde kurbana yönelik kısa bir tehdit notu bulunan paslı çakı.', img: 'images/towns/sisoren/deliller/2085.jpg', top: '40%', left: '65%', fingerprintSpot: { xRatio: 0.23, yRatio: 0.62, angle: 0 }, bloodSpot: null }
+                { id: 2085, name: 'Saplı Bıçak', desc: 'Tahta direğe sertçe saplanmış, üzerinde kısa bir not bulunan paslı çakı.', img: 'images/towns/sisoren/deliller/2085.jpg', top: '40%', left: '65%', fingerprintSpot: { xRatio: 0.23, yRatio: 0.62, angle: 0 }, bloodSpot: null }
             ]
         },
         // 9. TÜPÇÜ (NPC 209) — Şevket (Erkek #6)
@@ -396,7 +396,7 @@ window.SISOREN_CONFIG = {
                         hotspots: [
                 { id: 2091, name: 'Sabote Edilmiş Vana', desc: 'Valfi kasten bozulmuş ve ufak bir kıvılcımla gaz sızdırıp patlamaya hazır hale getirilmiş piknik tüpü.', img: 'images/towns/sisoren/deliller/2091.jpg', top: '65%', left: '20%', fingerprintSpot: { xRatio: 0.38, yRatio: 0.49, angle: -29 }, bloodSpot: null },
                 { id: 2092, name: 'İngiliz Anahtarındaki Leke', desc: 'Demir anahtarın üzerinde, sadece yağ veya pas lekesi olmayan, silinmeye çalışılmış kurumuş kan izleri.', img: 'images/towns/sisoren/deliller/2092.jpg', top: '75%', left: '35%', fingerprintSpot: { xRatio: 0.27, yRatio: 0.39, angle: 20 }, bloodSpot: { xRatio: 0.7, yRatio: 0.3, angle: 0 } },
-                { id: 2093, name: 'Sahte Teslimat Kaydı', desc: 'Müşteri defterinde, olay yeri olan eve cinayet gecesi teslimat yapılmış gibi gösterilen sonradan eklenme kayıt.', img: 'images/towns/sisoren/deliller/2093.jpg', top: '45%', left: '60%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.8, angle: 0 }, bloodSpot: null },
+                { id: 2093, name: 'İmzasız Teslimat Kaydı', desc: 'Müşteri defterinde, Halil Efendi\'nin evine o gece teslimat yapılmış gibi gösterilen, sonradan eklenmiş kayıt.', img: 'images/towns/sisoren/deliller/2093.jpg', top: '45%', left: '60%', fingerprintSpot: { xRatio: 0.2, yRatio: 0.8, angle: 0 }, bloodSpot: null },
                 { id: 2094, name: 'Zulalanmış Mücevher', desc: 'Dükkanın arkasındaki kullanılamaz boş tüplerin birinin içine beze sarılarak saklanmış çalıntı kolye.', img: 'images/towns/sisoren/deliller/2094.jpg', top: '55%', left: '80%', fingerprintSpot: { xRatio: 0.24, yRatio: 0.49, angle: -18 }, bloodSpot: null },
                 { id: 2095, name: 'Kopuk Düğme', desc: 'Kırık bir vana parçasının yanına düşmüş, arbede sırasında failin ceketinden koptuğu belli olan özel düğme.', img: 'images/towns/sisoren/deliller/2095.jpg', top: '85%', left: '50%', fingerprintSpot: { xRatio: 0.64, yRatio: 0.79, angle: -16 }, bloodSpot: null }
             ]
@@ -429,8 +429,8 @@ window.SISOREN_CONFIG = {
                 { id: 2101, name: 'Çalıntı Çelik Kasa', desc: 'Preslenmek üzere olan bir hurda yığınının arasına sıkıştırılarak yok edilmeye çalışılan kilitli kasa.', img: 'images/towns/sisoren/deliller/2101.jpg', top: '50%', left: '20%', fingerprintSpot: { xRatio: 0.52, yRatio: 0.57, angle: -11 }, bloodSpot: null },
                 { id: 2102, name: 'Kazınmış Plaka', desc: 'Parçalanmış eşyaların arasında yeni sayılabilecek, aidiyeti belli olmasın diye üzeri zımparalanmış araç/araba plakası.', img: 'images/towns/sisoren/deliller/2102.jpg', top: '65%', left: '40%', fingerprintSpot: null, bloodSpot: null },
                 { id: 2103, name: 'Seri Numarası Silinmiş Tüfek', desc: 'Yağ varillerinin arkasına gizlenmiş, namlusu kesilmiş ve seri numarası eğelenmiş silah.', img: 'images/towns/sisoren/deliller/2103.jpg', top: '75%', left: '60%', fingerprintSpot: { xRatio: 0.33, yRatio: 0.61, angle: 10 }, bloodSpot: { xRatio: 0.6, yRatio: 0.4, angle: 0 } },
-                { id: 2104, name: 'Kanlı Tartım Fişi', desc: 'Hurdacı kantarının altında, şüpheli bir gece yarısı tartımını gösteren ve üzerinde kan damlası olan makbuz.', img: 'images/towns/sisoren/deliller/2104.jpg', top: '45%', left: '75%', fingerprintSpot: { xRatio: 0.3, yRatio: 0.7, angle: 0 }, bloodSpot: { xRatio: 0.27, yRatio: 0.35, angle: -18 } },
-                { id: 2105, name: 'Kurbana Ait Yüzük', desc: 'Eritilecek bakır tellerin içine karışmış, kurbana ait baş harflerin kazılı olduğu deforme olmuş gümüş yüzük.', img: 'images/towns/sisoren/deliller/2105.jpg', top: '85%', left: '30%', fingerprintSpot: null, bloodSpot: null }
+                { id: 2104, name: 'Lekeli Tartım Fişi', desc: 'Hurdacı kantarının altında bulunan, gece yarısı yapılmış bir tartımı gösteren lekeli makbuz.', img: 'images/towns/sisoren/deliller/2104.jpg', top: '45%', left: '75%', fingerprintSpot: { xRatio: 0.3, yRatio: 0.7, angle: 0 }, bloodSpot: { xRatio: 0.27, yRatio: 0.35, angle: -18 } },
+                { id: 2105, name: 'Baş Harfli Yüzük', desc: 'Eritilecek bakır tellerin içine karışmış, üzerinde H.E baş harfleri kazılı, hafifçe ezilmiş gümüş yüzük.', img: 'images/towns/sisoren/deliller/2105.jpg', top: '85%', left: '30%', fingerprintSpot: null, bloodSpot: null }
             ]
         },
         // 11. KASABALI EVİ 1 (NPC 211) — Zeynep Teyze (Kadın #5)
@@ -458,11 +458,11 @@ window.SISOREN_CONFIG = {
                 murderStory: 'Zeynep Teyze, dışarıdan bakıldığında kasabanın en zarif ve sessiz yaşlı kadınlarından biriydi; ancak kurban, onun onlarca yıl önce işlediği korkunç bir günahın sırrını şans eseri öğrenmişti. Haftalardır her gece evine gelip onun tüm birikimini şantajla sömüren kurban, o gece de son altını almak için kapısına dayandı. Artık onuru ve hayatı elinden giden Zeynep Teyze\'nin sabrı o an tamamen taştı. Kurban, karanlıkta sırıtırken, Zeynep Teyze cübbesinin içine sakladığı, dedesinden kalma o kalın, ucu paslı, eski avcı bıçağını çıkardı ve sisin içinde beliren siluete acımasızca, kör bir öfkeyle defalarca sapladı. Yaşına rağmen inanılmaz bir güçle işlediği bu cinayetin ardından, kanlı ellerini soğuk suyla sakince yıkayıp, şöminenin karşısında kahvesini yudumladı.'
             },
                         hotspots: [
-                { id: 2111, name: 'Yırtık Mektup', desc: 'Masanın altına düşmüş, tehditkâr sözler içeren eksik bir mektup.', img: 'images/towns/sisoren/deliller/2111.jpg', top: '50%', left: '20%', fingerprintSpot: { xRatio: 0.45, yRatio: 0.65, angle: -10 }, bloodSpot: null },
+                { id: 2111, name: 'Yırtık Mektup', desc: 'Masanın altına düşmüş, sonu eksik kalmış bir mektup.', img: 'images/towns/sisoren/deliller/2111.jpg', top: '50%', left: '20%', fingerprintSpot: { xRatio: 0.45, yRatio: 0.65, angle: -10 }, bloodSpot: null },
                 { id: 2112, name: 'Çamurlu Ayak İzi', desc: 'Halının kenarında belirgin bir şekilde duran, kasabaya yabancı bir çizme izi.', img: 'images/towns/sisoren/deliller/2112.jpg', top: '70%', left: '50%', fingerprintSpot: null, bloodSpot: { xRatio: 0.6, yRatio: 0.75, angle: 22 } },
                 { id: 2113, name: 'Kırık Cam Parçası', desc: 'Pencerenin kenarında içeriden dışarıya doğru kırılmış küçük bir cam parçası.', img: 'images/towns/sisoren/deliller/2113.jpg', top: '40%', left: '80%', fingerprintSpot: { xRatio: 0.65, yRatio: 0.70, angle: -15 }, bloodSpot: { xRatio: 0.45, yRatio: 0.68, angle: 5 } },
                 { id: 2114, name: 'Eski Avcı Bıçağı', desc: 'Dedesinden kalma kalın, ucu paslı ve sapında kurumuş kan lekeleri bulunan avcı bıçağı.', img: 'images/towns/sisoren/deliller/2114.jpg', top: '60%', left: '35%', fingerprintSpot: { xRatio: 0.30, yRatio: 0.80, angle: 10 }, bloodSpot: { xRatio: 0.70, yRatio: 0.30, angle: -5 } },
-                { id: 2115, name: 'Altın Kese', desc: 'İçinde kurbanın şantajla sızdırdığı birkaç altın sikke bulunan, yıpranmış siyah kadife kese.', img: 'images/towns/sisoren/deliller/2115.jpg', top: '80%', left: '25%', fingerprintSpot: { xRatio: 0.50, yRatio: 0.50, angle: 0 }, bloodSpot: null }
+                { id: 2115, name: 'Altın Kese', desc: 'İçinde Halil Efendi\'nin biriktirdiği birkaç altın sikke bulunan, yıpranmış siyah kadife kese.', img: 'images/towns/sisoren/deliller/2115.jpg', top: '80%', left: '25%', fingerprintSpot: { xRatio: 0.50, yRatio: 0.50, angle: 0 }, bloodSpot: null }
             ]
         },
         // 12. KASABALI EVİ 2 (NPC 212) — Hatice Nine (Kadın #6)
@@ -490,11 +490,11 @@ window.SISOREN_CONFIG = {
                 murderStory: 'Hatice Nine, bu kasabanın yaşayan tarihi ve en kadim hafızasıydı. Kurban denen o açgözlü adam, kasabayı devasa bir şirkete tamamen satıp buradaki herkesi evlerinden sürmek için gizli imzalar atmaya başladığında, Hatice Nine kasabayı korumak için eski usullere başvurması gerektiğini anladı. Yılların verdiği otacı bilgeliğiyle, ormanın en derin, ışıksız köşelerinden topladığı ve hiçbir tıbbi testte iz bırakmayan o özel, ölümcül kara dağ mantarlarını saatlerce kaynattı. O gece barışmak bahanesiyle kurbanı evine davet etti ve zehri onun o sevdiği bitki çayına zerre zerre karıştırdı. Kurban, çayını yudumlarken felç edici bir kalp kriziyle yere yığıldı. Hatice Nine, onun gözlerindeki son ışığın sönüşünü sallanan sandalyesinden, yüzünde adaleti sağlamış bir kasaba koruyucusunun huzuruyla izledi.'
             },
                         hotspots: [
-                { id: 2121, name: 'Eski Fotoğraf Albümü', desc: 'Sayfalarından biri yeni koparılmış, kurbanla ilgili sırları barındıran albüm.', img: 'images/towns/sisoren/deliller/2121.jpg', top: '60%', left: '30%', fingerprintSpot: { xRatio: 0.65, yRatio: 0.40, angle: 12 }, bloodSpot: null },
+                { id: 2121, name: 'Eski Fotoğraf Albümü', desc: 'Sayfalarından biri yeni koparılmış, Halil Efendi\'nin geçmişinden kareler barındıran albüm.', img: 'images/towns/sisoren/deliller/2121.jpg', top: '60%', left: '30%', fingerprintSpot: { xRatio: 0.65, yRatio: 0.40, angle: 12 }, bloodSpot: null },
                 { id: 2122, name: 'Zehirli Bitki Kökü', desc: 'Mutfak tezgahında bırakılmış, normalde bu yörede yetişmeyen zehirli bir bitki parçası.', img: 'images/towns/sisoren/deliller/2122.jpg', top: '45%', left: '60%', fingerprintSpot: { xRatio: 0.35, yRatio: 0.65, angle: -8 }, bloodSpot: null },
-                { id: 2123, name: 'Gümüş Düğme', desc: 'Yer minderinin arasına sıkışmış, maktulün ceketine ait olduğu anlaşılan gümüş düğme.', img: 'images/towns/sisoren/deliller/2123.jpg', top: '75%', left: '80%', fingerprintSpot: { xRatio: 0.51, yRatio: 0.49, angle: 24 }, bloodSpot: { xRatio: 0.55, yRatio: 0.52, angle: 0 } },
-                { id: 2124, name: 'Kara Dağ Mantarı', desc: 'Sadece en karanlık orman diplerinde yetişen ve kurutulmuş, ölümcül kara dağ mantarları.', img: 'images/towns/sisoren/deliller/2124.jpg', top: '80%', left: '40%', fingerprintSpot: { xRatio: 0.40, yRatio: 0.60, angle: 15 }, bloodSpot: null },
-                { id: 2125, name: 'Sahte Arazi Tapusu', desc: 'Kurbanın kasabayı satmak için hazırladığı, şöminede yarısı yanmış sahte arazi tapusu.', img: 'images/towns/sisoren/deliller/2125.jpg', top: '85%', left: '65%', fingerprintSpot: { xRatio: 0.70, yRatio: 0.30, angle: -10 }, bloodSpot: null }
+                { id: 2123, name: 'Gümüş Düğme', desc: 'Yer minderinin arasına sıkışmış, Halil Efendi\'nin ceketine ait olduğu anlaşılan gümüş düğme.', img: 'images/towns/sisoren/deliller/2123.jpg', top: '75%', left: '80%', fingerprintSpot: { xRatio: 0.51, yRatio: 0.49, angle: 24 }, bloodSpot: { xRatio: 0.55, yRatio: 0.52, angle: 0 } },
+                { id: 2124, name: 'Kara Dağ Mantarı', desc: 'Sadece en karanlık orman diplerinde yetişen, kurutulmuş zehirli kara dağ mantarları.', img: 'images/towns/sisoren/deliller/2124.jpg', top: '80%', left: '40%', fingerprintSpot: { xRatio: 0.40, yRatio: 0.60, angle: 15 }, bloodSpot: null },
+                { id: 2125, name: 'Sahte Arazi Tapusu', desc: 'Halil Efendi\'nin kasabayı satmak için hazırladığı, şöminede yarısı yanmış sahte arazi tapusu.', img: 'images/towns/sisoren/deliller/2125.jpg', top: '85%', left: '65%', fingerprintSpot: { xRatio: 0.70, yRatio: 0.30, angle: -10 }, bloodSpot: null }
             ]
         },
         // 13. KASABALI EVİ 3 (NPC 213) — Emine Hanım (Kadın #7)
@@ -523,10 +523,10 @@ window.SISOREN_CONFIG = {
             },
                         hotspots: [
                 { id: 2131, name: 'Kanlı Yün Yumağı', desc: 'Dokuma tezgahının altında bulunan, üzerine kan damlamış yün ip.', img: 'images/towns/sisoren/deliller/2131.jpg', top: '55%', left: '25%', fingerprintSpot: { xRatio: 0.48, yRatio: 0.60, angle: -14 }, bloodSpot: { xRatio: 0.58, yRatio: 0.65, angle: 33 } },
-                { id: 2132, name: 'Gizli Çekmece', desc: 'Sandığın içinde gizli bir bölme. İçinde kurbanın sahte kimliği bulunuyor.', img: 'images/towns/sisoren/deliller/2132.jpg', top: '65%', left: '70%', fingerprintSpot: { xRatio: 0.45, yRatio: 0.55, angle: 18 }, bloodSpot: null },
+                { id: 2132, name: 'Gizli Çekmece', desc: 'Sandığın içinde gizli bir bölme. İçinde Halil Efendi\'ye ait sahte bir kimlik bulunuyor.', img: 'images/towns/sisoren/deliller/2132.jpg', top: '65%', left: '70%', fingerprintSpot: { xRatio: 0.45, yRatio: 0.55, angle: 18 }, bloodSpot: null },
                 { id: 2133, name: 'Kopuk Kolye', desc: 'Yerdeki talaşların arasında parlayan, arbede sırasında koptuğu anlaşılan kolye.', img: 'images/towns/sisoren/deliller/2133.jpg', top: '80%', left: '45%', fingerprintSpot: { xRatio: 0.40, yRatio: 0.70, angle: 55 }, bloodSpot: { xRatio: 0.60, yRatio: 0.60, angle: 10 } },
                 { id: 2134, name: 'Kalın Yün İp', desc: 'Boğma izleriyle uyuşan, özel dokunmuş çok kalın ve dayanıklı bir yün ip parçası.', img: 'images/towns/sisoren/deliller/2134.jpg', top: '45%', left: '40%', fingerprintSpot: { xRatio: 0.30, yRatio: 0.60, angle: 0 }, bloodSpot: null },
-                { id: 2135, name: 'Çizik Dürbün', desc: 'Maktulün, Emine Hanım\'ı uzaktan gözetlemek için kullandığı, merceği çizik dürbün.', img: 'images/towns/sisoren/deliller/2135.jpg', top: '75%', left: '85%', fingerprintSpot: { xRatio: 0.60, yRatio: 0.40, angle: 25 }, bloodSpot: null }
+                { id: 2135, name: 'Çizik Dürbün', desc: 'Halil Efendi\'nin, Emine Hanım\'ı uzaktan gözetlemek için kullandığı, merceği çizik dürbün.', img: 'images/towns/sisoren/deliller/2135.jpg', top: '75%', left: '85%', fingerprintSpot: { xRatio: 0.60, yRatio: 0.40, angle: 25 }, bloodSpot: null }
             ]
         }
     ],
@@ -754,7 +754,7 @@ window.SISOREN_CONFIG = {
             role: 'Hurda Toplayan Çocuk',
             isExtra: true,
             canBeGuilty: false,
-            portrait: 'images/towns/sisoren/npcler/npc_311.jpg',
+            portrait: 'images/towns/sisoren/npcler/npc_314.jpg',
             greeting: 'Zehra abla bana hurda toplamayı öğretti... Ben her yeri gezerim amirim!',
             questions: [
                 { q: 'Hurda toplarken garip bir şey buldun mu?', a: 'Dün dağ yolunda kanlı bir bıçak buldum! Zehra ablaya verdim ama o "eskidir, at" dedi ve hurda yığınına attı.', difficulty: 3, category: 'yuzlestirme' },
@@ -773,7 +773,7 @@ window.SISOREN_CONFIG = {
             role: 'Tüp Teslimatçısı',
             isExtra: true,
             canBeGuilty: false,
-            portrait: 'images/towns/sisoren/npcler/npc_312.jpg',
+            portrait: 'images/towns/sisoren/npcler/npc_313.jpg',
             greeting: 'Her gün kasabanın her evine tüp taşırım amirim... Kimin neye ihtiyacı var bilirim.',
             questions: [
                 { q: 'Şevket hakkında garip bir şey fark ettin mi?', a: 'Şevket usta son hafta normalden fazla tüp sipariş etti. Depoyu doldurdu ama satış yapmıyor. Neden bu kadar gaz biriktiriyor?', difficulty: 2, category: 'derinlesme' },

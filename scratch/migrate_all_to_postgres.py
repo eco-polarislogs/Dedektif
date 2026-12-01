@@ -9,7 +9,7 @@ def migrate_all_to_postgres():
     pg_host = "localhost"
     pg_port = 5432
     pg_user = "postgres"
-    pg_pass = "EcReN12854700456."
+    pg_pass = os.environ["DEDEKTIF_PG_PASSWORD"]
     target_db = "dedektiflik_rpg"
 
     print("Connecting to PostgreSQL 'dedektiflik_rpg'...")

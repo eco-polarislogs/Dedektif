@@ -9,7 +9,7 @@ def migrate_to_postgres():
     pg_host = "localhost"
     pg_port = 5432
     pg_user = "postgres"
-    pg_pass = "EcReN12854700456."
+    pg_pass = os.environ["DEDEKTIF_PG_PASSWORD"]
     target_db = "dedektiflik_rpg"
 
     print("1. Connecting to PostgreSQL default database 'postgres' to create 'dedektiflik_rpg'...")

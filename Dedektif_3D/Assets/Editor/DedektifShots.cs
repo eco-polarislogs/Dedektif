@@ -41,6 +41,38 @@ public static class DedektifShots
                 RenderCurrent(cam, "map_gizemli");
                 gm.BackToSplash(); yield return new WaitForSeconds(2.5f);
             }
+            if (Mode.Contains("aerial"))
+            {
+                // Web haritalarıyla aynı kuşbakışı açı: uzun lens, kuzeye bakış (harita üstü = +Z)
+                gm.UnlockAllForTesting = true;
+                foreach (var reg in GameData.Regions.Where(r => r.Level > 0))
+                {
+                    gm.StartFromSplash(); yield return new WaitForSeconds(2f);
+                    gm.SelectRegion(reg); yield return new WaitForSeconds(3f);
+                    gm.FinishStory(); yield return new WaitForSeconds(2f);
+                    gm.SkipDescent(); yield return new WaitForSeconds(2.5f);
+                    gm.Player.SetVisible(false);
+                    DayNightCycle.Instance.ResetDay(21.5f); yield return new WaitForSeconds(0.8f);
+                    var look = reg.Id == "sisoren" ? new Vector3(0, 8, 2) : reg.Id == "golge_sehir" ? new Vector3(0, 0, -6) : new Vector3(0, 0, 4);
+                    float span = reg.Id == "sisoren" ? 118f : reg.Id == "golge_sehir" ? 112f : 112f;
+                    float oldFov = cam.fieldOfView;
+                    float oldFar = cam.farClipPlane;
+                    cam.fieldOfView = 30f; cam.farClipPlane = 2000f;
+                    // Sokak seviyesine ayarlı sis yüksekten her şeyi yutar: kare alınırken kısılır (haritalardaki gibi sis yerde kalır)
+                    float oldDensity = RenderSettings.fogDensity;
+                    RenderSettings.fogDensity = oldDensity * 0.1f;
+                    Render(cam, look + new Vector3(0, span * 1.05f, -span * 1.0f), look, reg.Id + "_kusbakisi", 1600, 900);
+                    // Afiş karesi: daha yakın, haritadaki gibi binalar ön planda
+                    var heroLook = reg.Id == "sisoren" ? new Vector3(8, 10, 2) : reg.Id == "golge_sehir" ? new Vector3(0, 0, -6) : new Vector3(0, 0, 2);
+                    float heroSpan = reg.Id == "sisoren" ? 84f : reg.Id == "golge_sehir" ? 78f : 72f;
+                    Render(cam, heroLook + new Vector3(0, heroSpan * 1.02f, -heroSpan), heroLook, reg.Id + "_afis", 1920, 1080);
+                    cam.fieldOfView = 42f;
+                    Render(cam, look + new Vector3(-span * 0.22f, span * 0.3f, -span * 0.42f), look, reg.Id + "_alcak", 1600, 900);
+                    RenderSettings.fogDensity = oldDensity;
+                    cam.fieldOfView = oldFov; cam.farClipPlane = oldFar;
+                    gm.BackToSplash(); yield return new WaitForSeconds(2.5f);
+                }
+            }
             if (Mode.Contains("towns"))
             {
                 gm.UnlockAllForTesting = true;

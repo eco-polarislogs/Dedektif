@@ -113,7 +113,7 @@ namespace Dedektif3D.World
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.startLifetime = 6f; main.startSpeed = 0.7f; main.startSize = new ParticleSystem.MinMaxCurve(0.6f, 1.4f);
-            main.startColor = new Color(0.55f, 0.57f, 0.62f, 0.22f); main.maxParticles = 60;
+            main.startColor = new Color(1f, 1f, 1f, 0.24f); main.maxParticles = 60; main.prewarm = true;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = ps.emission; em.rateOverTime = 4;
             var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 8; sh.radius = 0.15f;
@@ -125,11 +125,11 @@ namespace Dedektif3D.World
             grad.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) },
                          new[] { new GradientAlphaKey(0, 0), new GradientAlphaKey(1, 0.2f), new GradientAlphaKey(0, 1) });
             colo.color = grad;
-            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = TransparentMaterial(new Color(0.55f, 0.57f, 0.62f, 0.22f), true);
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = TransparentMaterial(new Color(0.55f, 0.57f, 0.62f, 1f), true);
         }
 
         /// <summary>Yerde sürünen sis bulutları (town_map'teki sisli meydan).</summary>
-        public static void GroundFog(Transform parent, Vector3 center, Vector3 area, int count = 40)
+        public static void GroundFog(Transform parent, Vector3 center, Vector3 area, int count = 40, float alpha = 0.1f)
         {
             if (ParticleShader == null) return;
             var go = new GameObject("YerSisi");
@@ -137,8 +137,8 @@ namespace Dedektif3D.World
             go.transform.localPosition = center;
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
-            main.startLifetime = 16f; main.startSpeed = 0.15f; main.startSize = new ParticleSystem.MinMaxCurve(6f, 12f);
-            main.startColor = new Color(0.62f, 0.67f, 0.75f, 0.10f); main.maxParticles = count; main.prewarm = true; main.loop = true;
+            main.startLifetime = 16f; main.startSpeed = 0.15f; main.startSize = new ParticleSystem.MinMaxCurve(9f, 20f);
+            main.startColor = new Color(1f, 1f, 1f, alpha); main.maxParticles = count; main.prewarm = true; main.loop = true;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = ps.emission; em.rateOverTime = count / 16f;
             var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = area;
@@ -148,8 +148,23 @@ namespace Dedektif3D.World
                          new[] { new GradientAlphaKey(0, 0), new GradientAlphaKey(1, 0.3f), new GradientAlphaKey(1, 0.7f), new GradientAlphaKey(0, 1) });
             colo.color = grad;
             var r = go.GetComponent<ParticleSystemRenderer>();
-            r.sharedMaterial = TransparentMaterial(new Color(0.62f, 0.67f, 0.75f, 0.10f), true);
+            r.sharedMaterial = TransparentMaterial(new Color(0.62f, 0.67f, 0.75f, 1f), true);
             r.renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+            go.AddComponent<GroundFogTint>().material = r.sharedMaterial;
+        }
+    }
+
+    /// <summary>Yer sisi o anki hava sisinin renginde: gece parlamaz, gündüz koyu duman gibi durmaz.</summary>
+    public class GroundFogTint : MonoBehaviour
+    {
+        public Material material;
+        void Update()
+        {
+            if (material == null) return;
+            // Her kasabada aynı parlaklıkta görünsün: koyu gece sisi açılır, açık gündüz sisi olduğu gibi kalır
+            var c = RenderSettings.fogColor;
+            float k = Mathf.Clamp(0.34f / Mathf.Max(0.01f, c.grayscale), 1.1f, 3f);
+            material.SetColor("_BaseColor", new Color(c.r * k, c.g * k, c.b * k, 1f));
         }
     }
 

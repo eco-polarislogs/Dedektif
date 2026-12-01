@@ -45,7 +45,7 @@ Dükkânlara girer, çekmeceleri karıştırır, delilleri laboratuvarda tarar, 
 
 ## Sürümler
 
-Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm aynı üç cinayeti ve aynı ana kuralları paylaşır, ama oynanış hissi ve bazı özellikler farklıdır. Bu sayfada 🎮 **3D**, 🌐 **Web** anlamına gelir.
+Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm aynı üç cinayeti ve aynı kuralı paylaşır: **Gizemli Kasaba çözülmeden Gölgeşehir, Gölgeşehir çözülmeden Sisören açılmaz.** Oynanış hissi ve bazı özellikler ise farklıdır. Bu sayfada 🎮 **3D**, 🌐 **Web** anlamına gelir.
 
 <table>
   <tr>
@@ -65,7 +65,7 @@ Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm ayn�
 | | 🎮 3D (Unity) | 🌐 Web |
 |---|---|---|
 | **Kurulum** | Unity ile derlenir, sonra tek `.exe` | [.NET 10](#web-sürümünü-kur) ve tarayıcı, en hızlı yol |
-| **İlerleme** | Kasabalar sırayla açılır: doğru suçlama bir sonrakinin kilidini açar | Üç kasaba da baştan açık, istediğinden başla |
+| **Kasabalar** | Web haritalarındaki yerleşimle kurulmuş, yürünebilir arazi | Çizim haritalar ve gerçekçi iç mekânlar |
 | **Dönem** | 1887'ye uyarlandı: hayal feneri, gazyağcı, zaptiye | Noir ama daha modern: sinema, tüpçü, neon tabelalar |
 | **Sokakta ve mekânlarda yan karakterlerle konuşma** | Yok, şüpheliler ve rehberlerle konuşulur | Sisören'de 16 yan karakter |
 | **Şüpheli panosu** | Şüpheliyi masum ilan ederek daraltırsın | Aynısı, Sisören'de konuştuğun kasabalılar da eklenir |
@@ -84,7 +84,7 @@ Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm ayn�
 
 | | Gizemli Kasaba | Gölgeşehir | Sisören |
 |---|---|---|---|
-| **Maktul** | Tüccar Osman Bey | Tüccar Ekrem Bey | Tefeci Vahap Efendi |
+| **Maktul** | Tüccar Osman Bey | Tüccar Ekrem Bey | Madenci Halil Efendi |
 | **Tema** | 🔵 Mavi, hafif yağmur | 🟡 Sarı, fırtına | 🟢 Yeşil, yoğun sis |
 | **Şüpheli ve bina** | 5 | 8 | 13 |
 | **Delil** | 15 | 32 | 65 |
@@ -100,8 +100,12 @@ Yağmurlu bir sonbahar gecesi, tüccar Osman Bey'in cesedi meydanın parke taşl
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/gizemli-kasaba.jpg" alt="3D Gizemli Kasaba meydanı: şeritli olay yeri, atlı arabalar, muhtarlık ve karakol"><br><sub>🎮 Meydan: şeritli olay yeri, atlı arabalar ve kalabalık.</sub></td>
-    <td width="50%"><img src="docs/screenshots/web/gizemli-harita.jpg" alt="Web Gizemli Kasaba haritası: eczane, kasap, terzi, muhtarlık ve karakol"><br><sub>🌐 Sisli harita: her tabelanın arkasında bir şüpheli.</sub></td>
+    <td width="50%"><img src="docs/screenshots/gizemli-sokak-ust.jpg" alt="3D Gizemli Kasaba: sisli parke kavşak, eczane, kasap, terzi, muhtarlık ve karakol"><br><sub>🎮 Sisli kavşak: fenerlerin altında ıslak parke, çevresinde beş şüphelinin dükkânı.</sub></td>
+    <td width="50%"><img src="docs/screenshots/web/gizemli-harita.jpg" alt="Web Gizemli Kasaba haritası: eczane, kasap, terzi, muhtarlık ve karakol"><br><sub>🌐 Aynı kasabanın çizim haritası: her tabelanın arkasında bir şüpheli.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/gizemli-sokak.jpg" alt="3D Gizemli Kasaba sokak seviyesi: şeritli olay yeri, atlı arabalar ve kalabalık"><br><sub>🎮 Sokakta yürürken: şeritli olay yeri, atlı arabalar ve kalabalık.</sub></td>
+    <td><img src="docs/screenshots/gizemli-kasaba.jpg" alt="3D Gizemli Kasaba kuşbakışı"><br><sub>🎮 Kuşbakışı: kıvrılan yollar ve kümelenmiş evler.</sub></td>
   </tr>
 </table>
 
@@ -137,11 +141,15 @@ Fırtınalı bir gece, çam ormanının kıyısında kasabanın en zengin ve en 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/golgesehir.jpg" alt="3D Gölgeşehir gecesi: çam ağaçları, şeritli olay yeri ve fenerli Bekçi Rıfat"><br><sub>🎮 Islak taşlar, çam siluetleri ve fenerli Bekçi Rıfat.</sub></td>
+    <td width="50%"><img src="docs/screenshots/golgesehir-sokak-ust.jpg" alt="3D Gölgeşehir: parke cadde boyunca manav, bakkal, hekim ve muhtarlık, arkada çam ormanı"><br><sub>🎮 Parke cadde boyunca dükkânlar, arkada çam ormanı ve tarlalar.</sub></td>
     <td width="50%"><img src="docs/screenshots/web/golgesehir-harita.jpg" alt="Web Gölgeşehir haritası: oduncu, manav, bakkal, demirci, hekim, muhtarlık, Fehmi Bey'in evi ve kunduracı"><br><sub>🌐 Sekiz mekân, sekiz şüpheli ve yağmurda bir kasaba.</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/golgesehir-sokak.jpg" alt="3D Gölgeşehir sokak seviyesi: ıslak taşlar, şeritli olay yeri ve fenerli Bekçi Rıfat"><br><sub>🎮 Islak taşlar, çam siluetleri ve fenerli Bekçi Rıfat.</sub></td>
     <td><img src="docs/screenshots/web/bekci-rifat.jpg" alt="Web: fenerli Bekçi Rıfat ıslak sokakta dedektifi karşılıyor"><br><sub>🌐 Bekçi Rıfat seni fenerle karşılar.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/golgesehir.jpg" alt="3D Gölgeşehir kuşbakışı: çapraz uzanan parke cadde ve evler"><br><sub>🎮 Kuşbakışı: haritadaki gibi çapraz uzanan cadde.</sub></td>
     <td><img src="docs/screenshots/web/fehmi-bey-kapi.jpg" alt="Web: kapıda öfkeyle bakan adam"><br><sub>🌐 Fehmi Bey'in kapısı: çalarsın, ama açılması iyi haber değil.</sub></td>
   </tr>
 </table>
@@ -174,7 +182,7 @@ Fırtınalı bir gece, çam ormanının kıyısında kasabanın en zengin ve en 
 
 <img src="docs/banners/sisoren.jpg" alt="Sisören, Vaka Dosyası 301" width="100%">
 
-Dağların tepesinde, dış dünyadan kopuk bir kasaba. Sis gündüz de kalkmaz, telgraf telleri rüzgârda vızıldar. Tefeci Vahap Efendi sisli bir gece yarısı öldürülmüş. Herkesin borcunu bilen Tüccar İlyas sana rehberlik etmek istiyor. Çetin ise ona güvenip güvenemeyeceğinden emin değil.
+Dağların tepesinde, dış dünyadan kopuk bir kasaba. Sis gündüz de kalkmaz, telgraf telleri rüzgârda vızıldar. Maden müteahhidi Halil Efendi sisli bir gece yarısı öldürülmüş. Herkesin borcunu bilen Tüccar İlyas sana rehberlik etmek istiyor. Çetin ise ona güvenip güvenemeyeceğinden emin değil.
 
 > *"13 farklı mekân, 13 farklı şüpheli. Kimin dost, kimin düşman olduğu belirsiz. […] **Şüpheliler listesini bu sefer sen oluşturuyorsun...**"*
 >
@@ -182,15 +190,16 @@ Dağların tepesinde, dış dünyadan kopuk bir kasaba. Sis gündüz de kalkmaz,
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/web/sisoren-harita.jpg" alt="Web Sisören haritası: dağ yamacında binalar ve sokakta konuşulabilecek kişileri gösteren konuşma balonları"><br><sub>🌐 Yamaçtaki kasaba. Konuşma balonları sokakta durdurabileceğin insanları gösterir.</sub></td>
-    <td width="50%"><img src="docs/screenshots/web/sisoren-sokak.jpg" alt="Web: sokakta Şerife Teyze ile sorgu ekranı, nabız göstergesi ve sorular"><br><sub>🌐 Sokakta Şerife Teyze: pencereden gördüklerini anlatıyor.</sub></td>
+    <td width="50%"><img src="docs/screenshots/sisoren-yamac.jpg" alt="3D Sisören: yamaca kurulu ahşap evler, kayalar, duman tüten bacalar ve kıvrılan patika"><br><sub>🎮 Gerçek bir dağ yamacı: kayalıklar, duman tüten bacalar ve kıvrılarak tırmanan patika.</sub></td>
+    <td width="50%"><img src="docs/screenshots/web/sisoren-harita.jpg" alt="Web Sisören haritası: dağ yamacında binalar ve sokakta konuşulabilecek kişileri gösteren konuşma balonları"><br><sub>🌐 Konuşma balonları sokakta durdurabileceğin insanları gösterir.</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/web/sisoren-sokak.jpg" alt="Web: sokakta Şerife Teyze ile sorgu ekranı, nabız göstergesi ve sorular"><br><sub>🌐 Sokakta Şerife Teyze: pencereden gördüklerini anlatıyor.</sub></td>
     <td><img src="docs/screenshots/web/sisoren-kahvehane.jpg" alt="Web: Sisören kahvehanesi, masadaki yan karakterlerin üzerinde konuşma balonları ve işaretli okey taşı"><br><sub>🌐 Kahvehanede masadakilerle de konuşabilirsin. Masanın üstünde bir delil duruyor.</sub></td>
-    <td><img src="docs/screenshots/web/sisoren-suclama-panosu.jpg" alt="Web: suçlama panosunda Konuşulan Kasabalılar bölümü ve üç yan şüpheli kartı"><br><sub>🌐 Konuştuğun herkes panoya <i>Yan Şüpheli</i> olarak düşer.</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/sisoren.jpg" alt="3D Sisören'de Gazyağcı dükkânı: raflar, varil ve delil sehpaları" width="100%"><br><sub>🎮 3D Sisören'de Gazyağcı Şevket'in dükkânı. Sinema burada hayal fenerine, tüpçü de gazyağcıya dönüşür.</sub></td>
+    <td><img src="docs/screenshots/web/sisoren-suclama-panosu.jpg" alt="Web: suçlama panosunda Konuşulan Kasabalılar bölümü ve üç yan şüpheli kartı"><br><sub>🌐 Konuştuğun herkes panoya <i>Yan Şüpheli</i> olarak düşer.</sub></td>
+    <td><img src="docs/screenshots/sisoren.jpg" alt="3D Sisören kuşbakışı: basamak basamak yükselen kasaba"><br><sub>🎮 Kuşbakışı: üç basamak halinde yükselen kasaba. Sinema burada hayal feneri, tüpçü de gazyağcıdır.</sub></td>
   </tr>
 </table>
 
@@ -202,9 +211,10 @@ Dağların tepesinde, dış dünyadan kopuk bir kasaba. Sis gündüz de kalkmaz,
 - **Güvenilmez bir rehber.** Tüccar İlyas dağları avucunun içi gibi bilir. Söylediklerine inanıp inanmamak sana kalmış.
 - **En büyük soruşturma.** 13 bina, 65 delil, otopsi için beş bina ve beş bulgu. Bu yüzden çantan da daha büyük: 8 delil.
 - 🎮 **Yağmursuz korku.** Sisören'de yağmur yağmaz: yoğun sis, rüzgâr ve uzaktan gelen ulumalar vardır.
+- 🎮 **Tırmanılan bir kasaba.** Kayalıklar basamakları ayırır, zirvedeki telgrafhaneye ve kahvehaneye kıvrılan patikadan çıkarsın.
 
 > [!NOTE]
-> Yan karakterler şimdilik yalnızca web sürümünde. 3D Sisören'de sokaklarda kasabalılar dolaşır ama konuşmazlar. Orada 13 şüpheli ve rehberlerle konuşur, listeyi masum ilan ederek daraltırsın.
+> Yan karakterler şimdilik yalnızca web sürümünde. 3D Sisören'de sokaklarda kasabalılar dolaşır ama konuşmazlar. Orada 13 şüpheli ve rehberlerle konuşur, listeyi masum ilan ederek daraltırsın. Sisören'in web sürümü de [henüz tamamlanmadı](#geliştirme-durumu).
 
 <details>
 <summary><b>Spoiler: yan şüpheliler nasıl işler?</b></summary>
@@ -236,7 +246,7 @@ Katil her zaman 13 ana şüpheliden biridir. Bir yan karakteri suçlarsan *"BU K
 
 ## Nasıl Oynanır
 
-1. **Dosyayı aç.** Haritadan bir kasaba seç. 3D'de Gizemli Kasaba'dan başlarsın, web'de üçü de açıktır.
+1. **Dosyayı aç.** Haritadan açık kasabayı seç. Herkes Gizemli Kasaba'dan başlar, doğru suçlama bir sonraki dosyayı açar.
 2. **Olay yerini incele.** Çetin yanındadır, takılırsan ondan ipucu alırsın.
 3. **Binaları gez.** Odayı ara, delilleri çantaya al, şüpheliyi sorgula. İnceleme bitince o binaya geri dönemezsin, oyun çıkmadan önce uyarır.
 4. **Laboratuvara gönder.** Binadan çıkınca çantayı aç, delilleri UV ve tozla tara, bulguları Adli Tıp'a yolla. Laboratuvar bina içinde çalışmaz.
@@ -354,7 +364,7 @@ Now listening on: http://localhost:5000
 **Gerekenler:**
 
 - [Unity Hub](https://unity.com/download) ve [Unity 6000.6.7f1](https://unity.com/releases/editor/archive). Windows için ek derleme modülü gerekmez.
-- Editöre ek olarak yaklaşık 3 GB boş alan: proje ve Unity önbelleği için 2,4 GB, derlenmiş oyun için 520 MB.
+- Editöre ek olarak yaklaşık 3 GB boş alan: proje ve Unity önbelleği için 2,4 GB, derlenmiş oyun için 530 MB.
 - Windows 10 veya 11, 64 bit ve DirectX 11 destekli bir ekran kartı.
 
 Oyun şu sistemde geliştirildi ve test edildi: i5-8300H, 16 GB RAM, GTX 1050 Ti. Daha zayıf sistemlerde oyun yavaşlarsa grafik kalitesini kendisi bir kademe düşürür.
@@ -436,12 +446,13 @@ Oynanış sırasında gamepad de desteklenir. Ayarlardan parlaklık, ses kanalla
 
 ## Geliştirme Durumu
 
-Üç kasaba da iki sürümde baştan sona oynanabilir. Sırada olanlar:
+Gizemli Kasaba ve Gölgeşehir iki sürümde, Sisören 3D sürümde baştan sona oynanabilir. Sırada olanlar:
 
+- **Sisören'in web sürümü.** Oynanabilir ama tamamlanmadı: iki delilin (Kanlı Tartım Fişi, Kurbana Ait Yüzük) görseli hazır değil, üç yan karakterin portresi ve kasabaya yerleştirilmesi bekliyor.
 - **Yıkıkköy ve Karaorman.** Haritada görünüyorlar ama yolları henüz kapalı.
 - **Hazır Windows paketi.** Henüz [Releases](https://github.com/eco-polarislogs/Dedektif/releases) sayfasında yok.
 - **3D'ye taşınacaklar.** Yan karakterler, dört açılı delil incelemesi ve Fehmi Bey sahnesi.
-- **Görsel iyileştirmeler.** 3D karakter modelleri hâlâ düşük poligonlu, Sisören'deki taş rampa fazla parlak.
+- **Görsel iyileştirmeler.** 3D karakter modelleri hâlâ düşük poligonlu.
 
 <details>
 <summary><b>Teknik yapı</b></summary>
@@ -485,6 +496,14 @@ $env:DEDEKTIF_SHOTS = "C:\dedektif-test"
 
 **Paket turu.** Derlenmiş oyun `Dedektif.exe -dedektifShots <klasör>` ile başlatılırsa üç kasabayı kendisi gezer, ekran görüntüsü alır, sonuçları `log.txt` dosyasına yazar ve kapanır.
 
+**Web'de kasabaları test etmek.** Kasabalar sırayla açıldığı için geliştirme sırasında tarayıcı konsolunda kilitleri açabilirsin, sonra sayfayı yenile:
+
+```js
+localStorage.setItem('dedektiflik_town_progress_v1', JSON.stringify({ gizemli: true, golge_sehir: true }));
+```
+
+Sıfırlamak için: `localStorage.removeItem('dedektiflik_town_progress_v1')`
+
 </details>
 
 ## Emeği Geçenler
@@ -495,7 +514,7 @@ $env:DEDEKTIF_SHOTS = "C:\dedektif-test"
 - **Oyun motoru:** [Unity](https://unity.com)
 - **Görsel araçları:** Banana Studio ve Nashi, yerelde çalıştırıldı. Ayrı açık kaynak projelerdir, oyunu çalıştırmak için gerekmezler.
 
-Görseller: 🎮 kareler paketlenmiş Windows sürümünden, 🌐 kareler tarayıcıda oynanırken alındı. Üstteki afiş ve kasaba başlıkları oyunun web haritalarından hazırlandı.
+Görseller: 🎮 kareler 3D oyunun kendisinden, 🌐 kareler tarayıcıda oynanırken alındı. Üstteki afiş ve kasaba başlıkları da 3D oyunun karelerinden hazırlandı.
 
 ---
 

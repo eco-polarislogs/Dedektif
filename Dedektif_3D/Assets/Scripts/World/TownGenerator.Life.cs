@@ -23,12 +23,12 @@ namespace Dedektif3D.World
             bool rural = data.Id != "gizemli";
             var pts = new List<Vector3>(WalkPoints);
             if (pts.Count < 2) return;
-            // Sisören: yalnızca yamaç dibindeki düzlükte ev / sahne kur (teras kenarlarından düşmesin)
-            var groundPts = data.Id == "sisoren" ? pts.FindAll(x => x.y < 0.6f) : pts;
+            // Sisören: günlük hayat sahneleri yamaç dibindeki düzlükte kurulur
+            var groundPts = data.Id == "sisoren" ? pts.FindAll(x => x.y < 3f) : pts;
             if (groundPts.Count < 2) groundPts = pts;
 
             // ---- Ek evler: yolların iki yanına (Gölgeşehir / Sisören seyrek; Gizemli zaten sık) ----
-            int houses = data.Id == "golge_sehir" ? 12 : data.Id == "sisoren" ? 6 : 4;
+            int houses = 0; // evler haritadaki kümelerde, elle yerleştirildi
             int placed = 0;
             for (int tries = 0; tries < 120 && placed < houses; tries++)
             {
@@ -70,8 +70,8 @@ namespace Dedektif3D.World
                 dir.Normalize();
                 var side = Vector3.Cross(Vector3.up, dir) * (Random.value > 0.5f ? 1f : -1f);
                 var p = Vector3.Lerp(a, b, Random.value) + side * Random.Range(4.2f, 6f);
-                p.y = a.y;
-                if (!Free(p, 4.5f)) continue;
+                p = OnGround(p);
+                if (!Free(p, 4.5f) || (Terrain != null && Terrain.SlopeDegrees(p.x, p.z) > 11f)) continue;
                 if (Vector3.Distance(new Vector3(p.x, 0, p.z), new Vector3(CrimeScene.x, 0, CrimeScene.z)) < 7f) continue;
                 // Sahne yola baksın
                 float yaw = Mathf.Atan2(-side.x, -side.z) * Mathf.Rad2Deg;

@@ -1,3 +1,4 @@
+import os
 # -*- coding: utf-8 -*-
 import psycopg2
 
@@ -5,7 +6,7 @@ def create_remaining_tables():
     pg_host = "localhost"
     pg_port = 5432
     pg_user = "postgres"
-    pg_pass = "EcReN12854700456."
+    pg_pass = os.environ["DEDEKTIF_PG_PASSWORD"]
     target_db = "dedektiflik_rpg"
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, user=pg_user, password=pg_pass, dbname=target_db)

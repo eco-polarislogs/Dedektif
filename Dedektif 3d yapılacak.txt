@@ -1,0 +1,5 @@
+Binaların duvarları hâlâ tamamen kayıp! Sadece çatılar havada asılı duruyor.
+Karakterlerin kafasındaki fesler kalkacak, dedektif ve insanlar gerçek sinematik noir dedektif kıyafetleriyle (fötr şapka, trençkot, modern dedektif takımı) olacak.
+Yardımcı Dedektif Çetin sabit duruyor; dedektifin yanından ayrılmayan, her odaya ve her sokağa dedektifle birlikte yürüyen/koşan gerçek bir yol arkadaşı (companion AI) olacak.
+Bina içleri ve sokaklar/çevre webdeki zengin görsellerle (town_bg.png, interiors/*.png) birebir doldurulacak.
+Diğer kasabalarda bizimle sonradan beraber gelecek olan bekçi Rıfat ve İlyas da her kasaba için ait olduğu kasabada bizimle beraber gezecek. 

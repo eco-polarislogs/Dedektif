@@ -299,6 +299,67 @@ public static class DedektifVerify
         }
 
         // =================================================================
+        //  ARAZİ: oyuncu zemine oturuyor mu, her kapıya yürüyerek ulaşılıyor mu?
+        //  Gerçek çarpışmalarla taşma taraması: oyuncunun başladığı yerden yürünebilen hücreler genişletilir.
+        // =================================================================
+        void CheckWalkability(GameManager gm, string name)
+        {
+            var terrain = gm.Town.Terrain;
+            Check($"{name}: arazi kuruldu", terrain != null);
+            if (terrain == null) return;
+            Physics.SyncTransforms();
+
+            int mask = ~((1 << 2) | (1 << Dedektif3D.World.TownGenerator.NpcBarrierLayer));
+            const int size = 200;
+            const float cell = 1f;
+            var spawn = gm.Town.PlayerSpawn;
+            Check($"{name}: başlangıç noktası zeminde", Mathf.Abs(spawn.y - terrain.Height(spawn.x, spawn.z)) < 0.7f);
+
+            float WX(int ix) => (ix - size / 2) * cell;
+            bool Open(float x, float y, float z) => !Physics.CheckCapsule(new Vector3(x, y + 0.78f, z), new Vector3(x, y + 1.55f, z), 0.3f, mask, QueryTriggerInteraction.Ignore);
+
+            var seen = new bool[size * size];
+            var queue = new Queue<(int x, int z)>();
+            int sx = Mathf.RoundToInt(spawn.x / cell) + size / 2, sz = Mathf.RoundToInt(spawn.z / cell) + size / 2;
+            seen[sx + sz * size] = true;
+            queue.Enqueue((sx, sz));
+            int reached = 0;
+            var dirs = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
+            while (queue.Count > 0)
+            {
+                var (cx, cz) = queue.Dequeue();
+                reached++;
+                float cy = terrain.Height(WX(cx), WX(cz));
+                foreach (var (dx, dz) in dirs)
+                {
+                    int nx = cx + dx, nz = cz + dz;
+                    if (nx < 0 || nz < 0 || nx >= size || nz >= size || seen[nx + nz * size]) continue;
+                    float x = WX(nx), z = WX(nz), y = terrain.Height(x, z);
+                    if (Mathf.Abs(y - cy) > 1.05f || terrain.SlopeDegrees(x, z) > 49f || !Open(x, y, z)) continue;
+                    seen[nx + nz * size] = true;
+                    queue.Enqueue((nx, nz));
+                }
+            }
+            Log($"{name}: yürünebilir alan {reached} m²");
+
+            var stuck = new List<string>();
+            var floating = new List<string>();
+            foreach (var b in gm.Town.Buildings.Values)
+            {
+                var door = b.DoorOutside.position;
+                if (Mathf.Abs(door.y - terrain.Height(door.x, door.z)) > 0.9f) floating.Add(b.Def.DisplayName);
+                int ix = Mathf.RoundToInt(door.x / cell) + size / 2, iz = Mathf.RoundToInt(door.z / cell) + size / 2;
+                bool ok = false;
+                for (int z = iz - 2; z <= iz + 2 && !ok; z++)
+                    for (int x = ix - 2; x <= ix + 2 && !ok; x++)
+                        if (x >= 0 && z >= 0 && x < size && z < size && seen[x + z * size]) ok = true;
+                if (!ok) stuck.Add(b.Def.DisplayName);
+            }
+            Check($"{name}: kapı önleri zeminde" + (floating.Count > 0 ? " [" + string.Join(", ", floating) + "]" : ""), floating.Count == 0);
+            Check($"{name}: {gm.Town.Buildings.Count} binanın kapısına yürüyerek ulaşılıyor" + (stuck.Count > 0 ? " [ulaşılamayan: " + string.Join(", ", stuck) + "]" : ""), stuck.Count == 0);
+        }
+
+        // =================================================================
         //  BAŞTAN SONA: harita → hikâye → iniş → olay yeri → binalar → lab → otopsi → suçlama → sonuç
         // =================================================================
         IEnumerator PlayTown(GameManager gm, RegionDef region)
@@ -313,6 +374,7 @@ public static class DedektifVerify
             Check($"{region.Name}: iniş sinematiği", gm.Phase == GamePhase.Descent);
             gm.SkipDescent(); yield return Wait(2.5f);
             Check($"{region.Name}: soruşturma başladı", gm.Phase == GamePhase.Playing);
+            CheckWalkability(gm, region.Name);
 
             var town = GameData.Current;
             // Olay yeri: fareyle ceset

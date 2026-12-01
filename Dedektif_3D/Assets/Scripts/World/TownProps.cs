@@ -174,19 +174,17 @@ namespace Dedektif3D.World
         public static void Barn(Transform parent, Vector3 pos, float yRot)
         {
             var g = Group("Ambar", parent, pos, yRot).transform;
-            var plank = M.Wood(new Color(0.36f, 0.16f, 0.12f));
+            var plank = M.Wood(new Color(0.15f, 0.1f, 0.075f));
             Box("Gövde", g, new Vector3(0, 2.5f, 0), new Vector3(9, 5, 7), plank, texTiling: 0.4f);
+            Box("GövdeTemeli", g, new Vector3(0, -0.8f, 0), new Vector3(9.2f, 2f, 7.2f), plank, null, false);
             Box("Saçak", g, new Vector3(0, 4.95f, 0), new Vector3(9.8f, 0.12f, 7.8f), M.Wood(new Color(0.2f, 0.12f, 0.08f)), collider: false);
-            Prism("Çatı", g, new Vector3(0, 5f, 0), new Vector3(7.8f, 3f, 9.8f), M.RoofTiles(new Color(0.22f, 0.2f, 0.2f)), 90f, 0.6f);
-            Box("BüyükKapı", g, new Vector3(0, 1.8f, -3.52f), new Vector3(3f, 3.6f, 0.08f), M.Wood(new Color(0.42f, 0.3f, 0.18f)), collider: false);
-            Box("Çapraz1", g, new Vector3(0, 1.8f, -3.58f), new Vector3(0.14f, 4.4f, 0.04f), M.Wood(new Color(0.6f, 0.55f, 0.45f)), new Vector3(0, 0, 40), false);
-            Box("Çapraz2", g, new Vector3(0, 1.8f, -3.58f), new Vector3(0.14f, 4.4f, 0.04f), M.Wood(new Color(0.6f, 0.55f, 0.45f)), new Vector3(0, 0, -40), false);
+            Prism("Çatı", g, new Vector3(0, 5f, 0), new Vector3(7.8f, 3f, 9.8f), M.RoofTiles(new Color(0.13f, 0.12f, 0.12f)), 90f, 0.6f);
+            MapDressing.ShingleRows(g, new Vector3(0, 5f, 0), 9.8f, 7.8f, 3f, new Color(0.13f, 0.12f, 0.12f), 7);
+            Box("BüyükKapı", g, new Vector3(0, 1.8f, -3.52f), new Vector3(3f, 3.6f, 0.08f), M.Wood(new Color(0.2f, 0.13f, 0.09f)), collider: false);
+            Box("Çapraz1", g, new Vector3(0, 1.8f, -3.58f), new Vector3(0.14f, 4.4f, 0.04f), M.Wood(new Color(0.3f, 0.26f, 0.2f)), new Vector3(0, 0, 40), false);
+            Box("Çapraz2", g, new Vector3(0, 1.8f, -3.58f), new Vector3(0.14f, 4.4f, 0.04f), M.Wood(new Color(0.3f, 0.26f, 0.2f)), new Vector3(0, 0, -40), false);
             Box("Pencere", g, new Vector3(0, 4.6f, -3.52f), new Vector3(1f, 0.8f, 0.05f), M.WarmWindow, collider: false);
             for (int i = 0; i < 3; i++) Cyl("SamanBalyası", g, new Vector3(-5.5f, 0.55f, -2f + i * 1.3f), new Vector3(1.1f, 0.6f, 1.1f), M.Get("hay", new Color(0.62f, 0.5f, 0.25f)), new Vector3(0, 0, 90));
-            var silo = Group("Silo", g, new Vector3(6.5f, 0, 1.5f)).transform;
-            Cyl("SiloGövde", silo, new Vector3(0, 4.5f, 0), new Vector3(3f, 4.5f, 3f), M.Get("silo", new Color(0.4f, 0.42f, 0.44f), 0.45f, 0.5f));
-            Sphere("SiloKubbe", silo, new Vector3(0, 9f, 0), new Vector3(3f, 2f, 3f), M.Get("silo", new Color(0.4f, 0.42f, 0.44f), 0.45f, 0.5f));
-            for (int i = 0; i < 4; i++) Cyl("Çember", silo, new Vector3(0, 1.5f + i * 2f, 0), new Vector3(3.05f, 0.05f, 3.05f), M.Metal, collider: false);
         }
 
         // =================================================================
@@ -279,9 +277,9 @@ namespace Dedektif3D.World
         {
             var h = Group("CumbalıEv", parent, pos, yRot).transform;
             float g = 2.9f, up = Mathf.Max(2.6f, size.y - g), jut = 0.75f, fz = -size.z / 2f;
-            var paint = M.Plaster(HousePaints[Random.Range(0, HousePaints.Length)] * Random.Range(0.92f, 1.04f));
-            var stone = M.Get("stonewall_house", new Color(0.47f, 0.44f, 0.39f), 0.2f, 0f, M.BrickTexture);
-            var beam = M.Wood(new Color(0.2f, 0.13f, 0.08f));
+            var paint = M.Plaster(HousePaints[Random.Range(0, HousePaints.Length)] * Random.Range(0.28f, 0.36f));
+            var stone = M.Get("stonewall_house", new Color(0.17f, 0.16f, 0.145f), 0.2f, 0f, M.BrickTexture);
+            var beam = M.Wood(new Color(0.1f, 0.07f, 0.05f));
             var frame = M.Wood(new Color(0.24f, 0.16f, 0.1f));
             var shutter = M.Wood(Random.value > 0.5f ? new Color(0.22f, 0.31f, 0.26f) : new Color(0.33f, 0.2f, 0.14f));
 
@@ -329,7 +327,7 @@ namespace Dedektif3D.World
             for (int i = 0; i < nr; i++)
                 Box("KirişUcu", h, new Vector3(-size.x / 2f - 0.4f + i * (size.x + 0.8f) / (nr - 1), roofY - 0.06f, fz - jut - 0.42f), new Vector3(0.07f, 0.08f, 0.5f), beam, null, false);
             HipRoof("Çatı", h, new Vector3(0, roofY + 0.07f, -jut / 2f), new Vector3(size.x + 1.3f, Mathf.Clamp(size.y * 0.26f, 1.1f, 1.8f), size.z + jut + 1.3f),
-                M.RoofTiles(new Color(0.48f, 0.25f, 0.16f) * Random.Range(0.8f, 1.08f)), Random.Range(0.25f, 0.5f));
+                M.RoofTiles(new Color(0.13f, 0.125f, 0.13f) * Random.Range(0.8f, 1.15f)), Random.Range(0.25f, 0.5f));
             if (Random.value > 0.3f) Chimney2(h, new Vector3(size.x * 0.28f, roofY + 0.6f, 0.4f), 1.4f);
             // Yağmur borusu
             Cyl("İnişBorusu", h, new Vector3(size.x / 2f + 0.05f, roofY / 2f, fz - jut + 0.1f), new Vector3(0.08f, roofY / 2f, 0.08f), M.Get("zinc", new Color(0.3f, 0.32f, 0.34f), 0.6f, 0.7f), null, false);
@@ -348,9 +346,9 @@ namespace Dedektif3D.World
         public static void TimberHouse(Transform parent, Vector3 pos, float yRot, Vector3 size, bool lit)
         {
             var h = Group("KarkasEv", parent, pos, yRot).transform;
-            var plaster = M.Plaster(Color.Lerp(new Color(0.8f, 0.75f, 0.64f), new Color(0.68f, 0.63f, 0.56f), Random.value));
-            var beam = M.Wood(new Color(0.16f, 0.1f, 0.06f));
-            var frame = M.Wood(new Color(0.22f, 0.15f, 0.09f));
+            var plaster = M.Plaster(Color.Lerp(new Color(0.24f, 0.22f, 0.19f), new Color(0.16f, 0.15f, 0.135f), Random.value));
+            var beam = M.Wood(new Color(0.075f, 0.055f, 0.04f));
+            var frame = M.Wood(new Color(0.12f, 0.085f, 0.06f));
             var shutter = M.Wood(Random.value > 0.5f ? new Color(0.3f, 0.12f, 0.1f) : new Color(0.2f, 0.26f, 0.22f));
             float fz = -size.z / 2f, mid = size.y * 0.5f;
             Box("Kaide", h, new Vector3(0, 0.3f, 0), new Vector3(size.x + 0.14f, 0.6f, size.z + 0.14f), M.Stone, texTiling: 0.6f);
@@ -379,7 +377,9 @@ namespace Dedektif3D.World
             // Saçak + dik beşik çatı + alın tahtaları
             Box("Saçak", h, new Vector3(0, size.y - 0.04f, 0), new Vector3(size.x + 0.9f, 0.1f, size.z + 0.9f), beam, null, false);
             float rh = size.y * 0.8f;
-            Prism("Çatı", h, new Vector3(0, size.y, 0), new Vector3(size.z + 0.9f, rh, size.x + 0.9f), M.RoofTiles(new Color(0.42f, 0.24f, 0.17f) * Random.Range(0.8f, 1.15f)), 90f, 0.6f);
+            var roofCol = new Color(0.135f, 0.125f, 0.13f) * Random.Range(0.8f, 1.2f);
+            Prism("Çatı", h, new Vector3(0, size.y, 0), new Vector3(size.z + 0.9f, rh, size.x + 0.9f), M.RoofTiles(roofCol), 90f, 0.6f);
+            MapDressing.ShingleRows(h, new Vector3(0, size.y, 0), size.x + 0.9f, size.z + 0.9f, rh, roofCol, 6);
             Finial(h, new Vector3(-size.x / 2f - 0.2f, size.y + rh - 0.2f, 0));
             Finial(h, new Vector3(size.x / 2f + 0.2f, size.y + rh - 0.2f, 0));
             // Kapı (sundurmalı) + pencereler
