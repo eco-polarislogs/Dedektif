@@ -1,0 +1,107 @@
+[
+ {
+  "name": "MEZARLIK BEKÇİSİ",
+  "left": 13.5,
+  "top": 16.5
+ },
+ {
+  "name": "CAMİ",
+  "left": 25.0,
+  "top": 20.5
+ },
+ {
+  "name": "AĞA KONAĞI",
+  "left": 44.5,
+  "top": 25.5
+ },
+ {
+  "name": "MEKTEP",
+  "left": 57.5,
+  "top": 33.5
+ },
+ {
+  "name": "GÖL FENERİ",
+  "left": 67.2,
+  "top": 20.5
+ },
+ {
+  "name": "İSKELE AMBARI",
+  "left": 85.5,
+  "top": 34.0
+ },
+ {
+  "name": "KAYIKHANE",
+  "left": 80.5,
+  "top": 52.5
+ },
+ {
+  "name": "BALIKÇI BARAKASI",
+  "left": 93.8,
+  "top": 55.5
+ },
+ {
+  "name": "SU DEĞİRMENİ",
+  "left": 89.0,
+  "top": 76.0
+ },
+ {
+  "name": "HAMAM",
+  "left": 65.5,
+  "top": 63.0
+ },
+ {
+  "name": "HAN",
+  "left": 58.5,
+  "top": 49.0
+ },
+ {
+  "name": "JANDARMA KARAKOLU",
+  "left": 48.0,
+  "top": 44.0
+ },
+ {
+  "name": "KAHVEHANE",
+  "left": 37.2,
+  "top": 41.0
+ },
+ {
+  "name": "POSTANE / TELGRAFHANE",
+  "left": 22.0,
+  "top": 36.5
+ },
+ {
+  "name": "AHIR",
+  "left": 10.5,
+  "top": 40.5
+ },
+ {
+  "name": "AKTAR",
+  "left": 30.2,
+  "top": 56.5
+ },
+ {
+  "name": "DEMİRCİ",
+  "left": 23.5,
+  "top": 61.5
+ },
+ {
+  "name": "FIRIN",
+  "left": 17.0,
+  "top": 66.0
+ },
+ {
+  "name": "DOKUMAHANE",
+  "left": 7.5,
+  "top": 73.0
+ },
+ {
+  "name": "TABAKHANE",
+  "left": 41.5,
+  "top": 66.5
+ },
+ {
+  "name": "MUHTARLIK",
+  "left": 50.5,
+  "top": 83.5
+ }
+]

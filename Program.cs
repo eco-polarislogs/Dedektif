@@ -139,6 +139,7 @@ class Program
         app.MapUnifiedEndpoints();
         app.MapGameEndpoints();
         GameEndpoints.MapSisorenEndpoints(app);
+        app.MapYikikkoyEndpoints();
         app.MapStudioEndpoints();
 
         Console.ForegroundColor = ConsoleColor.Green;
@@ -146,7 +147,8 @@ class Program
         Console.WriteLine("  👉 Tarayıcıda Açın: http://localhost:5000 \n");
         Console.ResetColor();
 
-        await app.RunAsync("http://localhost:5000");
+        // DEDEKTIF_URL verilmezse her zamanki gibi 5000 portunda çalışır
+        await app.RunAsync(Environment.GetEnvironmentVariable("DEDEKTIF_URL") ?? "http://localhost:5000");
     }
 
     private static AppConfig LoadConfiguration()

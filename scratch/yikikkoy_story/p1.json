@@ -1,0 +1,468 @@
+[
+{
+ "id": "mezarlik_bekcisi", "npcId": 401, "title": "Mezarlık Bekçisi Kulübesi", "tag": "MEZARLIK BEKÇİSİ", "icon": "fa-solid fa-skull",
+ "box": [10.7, 13.4, 6, 8.5],
+ "name": "Mezarlık Bekçisi Kadir", "age": 62, "gender": "male", "role": "Mezarlık Bekçisi",
+ "details": "Yamaçtaki eğri mezar taşlarının başında, çatısı çökmek üzere olan taş kulübe.",
+ "greeting": "Ölülerin arasında yaşarım evlat. Onlar en azından yalan söylemez.",
+ "floodLoss": "Taşkında karısı Zehra ile iki torunu öldü. Torunlarının cesedi hiç bulunamadı.",
+ "personality": "Yavaş konuşan, sabırlı, yorgun ve hüzünlü bir ihtiyar. Ölülere saygıyı her şeyin üstünde tutar.",
+ "daily": "Sabah mezar taşlarını silerim, öğlen otları yolarım, akşam fenerimi yakıp mezarların arasında dolaşırım. Bu yaşta başka iş öğrenemem.",
+ "secret": "Taşkında cesedi bulunamayan altı çocuk için gizlice boş mezarlar kazıp taş dikiyor.",
+ "alibi": "Gece boyunca fenerimle mezarlıkta dolaştım, ölülerimin başındaydım.",
+ "motive": "Nazif Bey mezarlığın alt yamacını tarla diye tapuya geçirecekti; karımın mezarı pulluk altında kalacaktı.",
+ "nervous": "Toprak... toprak her şeyi örter evlat, değil mi?",
+ "guiltyLine": "*Kazmanın sapını sıkar, gözleri yaşarır* Pulluk ölülerin üstünden geçecekti evlat... Bir adam buna nasıl seyirci kalır? Ben... ben o gece mezarların başından hiç ayrılmadım.",
+ "weaponName": "mezarcı kazması", "weaponKeywords": ["kazma", "kazmasi", "mezarci"],
+ "wound": "Ensede sivri demir bir uçla açılmış derin delici yara; yaranın içinde mezar toprağı.",
+ "relations": {
+  "402": "Lütfi Hoca ile taşkından sonra yirmi üç cenazeyi beraber kaldırdık. Ondan daha iyi adam tanımam.",
+  "421": "Muhtar İsmet mezarlığın tapusunu Nazif'e verdi. Ölülerimizi sattı, ben onu affetmem.",
+  "501": "Deli Dursun mezarların arasında uyur, ben de ona ekmek bırakırım. Deli ama kötü değil.",
+  "419": "Hacer her kızıl ay gecesi kızlarının boş mezarına kırmızı bir kilim serer. Yüreği yanık bir kadındır."
+ },
+ "rounds": [
+  [
+   ["Kaç yıldır bu mezarlığa bakıyorsun?", "Otuz bir yıl evlat. Babamdan devraldım bu kulübeyi. O zaman köy kalabalıktı, mezarlık küçüktü. Şimdi tam tersi."],
+   ["Cinayet gecesi mezarlıkta mıydın?", "Her gece buradayım. Kızıl ay doğunca köpekler uludu, ben de feneri yakıp mezarların arasında dolaştım. Gece yarısı yamaçtan iskeleye bir fener indiğini gördüm."],
+   ["Nazif Bey'i tanır mıydın?", "Tanırdım. Mezarlığın alt yamacını tarla diye tapuya geçirmek istiyordu. Bana «ölülerin toprağa ihtiyacı yok» dedi. Aynen böyle dedi evlat."],
+   ["Taşkında kimi kaybettin?", "Karım Zehra'yı ve iki torunumu. Zehra'yı şurada, servinin dibine gömdüm. Torunlarımı göl hiç geri vermedi."]
+  ],
+  [
+   ["Gece yarısı yamaçtan kim geçti?", "Bir fener gördüm, iskeleye doğru iniyordu. Sallanarak yürüyordu, aceleyle. İmam Hoca'nın feneri değildi, o yürürken feneri hiç sallamaz."],
+   ["Kazmanın sapındaki çamur nereden?", "Mezar kazarım evlat, sapım hep çamurludur. Ama o gece yeni ölü yoktu. Yani... o vakte kadar yoktu."],
+   ["Mezarlıkta yeni kazılmış bir çukur var, neden?", "Onu ben kazdım. Ama içine kimseyi gömmek için değil. Sorma evlat, bir ihtiyarın derdi işte."],
+   ["Muhtar İsmet hakkında ne düşünüyorsun?", "Mezarlığın tapusunu Nazif'e o verdi. Mühürü bastı, gözünü bile kırpmadı. Ölülerimizi bir kâğıt parçasıyla sattı."]
+  ],
+  [
+   ["Boş mezarlar kimin için?", "*Sesi kısılır* Taşkında altı çocuğun cesedi bulunamadı. İkisi benim torunumdu. Anneleri ağlayacak bir taş bulsun diye boş mezar kazıp taş diktim. Suç mu bu?"],
+   ["El arabanın tahtasındaki lekeler ne?", "Kıyıdan taş taşırım, mezar taşı için. Taş keskindir, elimi keser. Kan da olabilir, pas da. Bu yaşta ellerim hep yaralı."],
+   ["Defterine çizdiğin harita neyin?", "Mezarlığın haritası. Kim nerede yatıyor, hepsini çizdim. Nazif o haritayı istedi, tarla sınırını çizecekti. Vermedim."],
+   ["Feneri neden söndürüp sakladın?", "Söndürmedim, yağı bitti. Sakladım çünkü sabah jandarma her şeyi topluyordu. Fenerimi de alırlarsa gece ölülerime nasıl bakarım?"]
+  ],
+  [
+   ["Nazif Bey'i yamaca sen mi çağırdın?", "Hayır. O kendi geldi, akşamüstü, adamlarıyla. Kazıkları çaktılar, ipleri gerdiler. Karımın mezarının iki adım önünden ip geçti evlat."],
+   ["O gece neden mezarlıktan indin?", "İnmedim! Yamaçtan inen fener benim değildi. Ben servinin dibinde oturdum, sabaha kadar Zehra'yla konuştum. Deli Dursun gördü beni."],
+   ["Tapu kâğıdı neden senin kulübende?", "Nazif'in adamı kazıkların yanına bırakmıştı. Aldım, yakacaktım. Sonra yakamadım; yakmak da işe yaramazdı, devletin defterinde yazıyor."],
+   ["Ölülerin için birini öldürür müydün?", "*Uzun süre susar* Ölülerim için çok şey yaparım evlat. Ama onların yanına bir katil olarak yatmak istemem. Bunu iyi düşün."]
+  ],
+  [
+   ["Kimden şüpheleniyorsun?", "Bu köyde Nazif'i sevmeyen tek kişi bulamazsın. Ama o fenerle yamaçtan inen eli bulursan katili de bulursun."],
+   ["Torunların için ne dilersin?", "Bir gün göl onları kıyıya getirse de yanlarına bir dua okusam. Başka bir şey istemem."],
+   ["Nazif Bey'in ölümüne üzüldün mü?", "Ölüye kötü söylenmez. Ama onu yıkayan olmadı, ağlayan olmadı. İnsan böyle mi ölür? Böyle yaşayınca böyle ölür."],
+   ["Son sözün nedir Kadir?", "Ölülere bekçilik ederim ben, diriye el kaldırmam. Kızıl ay kimi seçtiyse onu arayın, beni değil."]
+  ]
+ ],
+ "murderStory": "Mezarlık Bekçisi Kadir, Nazif Bey'in mezarlığın alt yamacını tarla diye tapuya geçireceğini öğrendiğinde karısının mezarının pulluk altında kalacağını düşündü. Kızıl Ay gecesi Nazif Bey'i «sınır taşlarını göstereceğim» diye yamaca çağırdı. Mezar taşlarının arasında, ölülerinin başında, kazmasının demir ucunu adamın ensesine indirdi. Cesedi önce kazdığı çukura gömmeye kalktı, sonra ölülerinin yanına bir katil yatırmaya gönlü razı olmadı. Gece yarısı bedeni el arabasıyla iskeleye taşıdı ve gölün kenarına bıraktı.",
+ "clues": [
+  ["Çamurlu Kazma", "Kulübenin arkasına yaslanmış, ucunda kurumuş kan ve saç teli olan mezarcı kazması.", true, true],
+  ["Mezarlık Haritası", "Bekçinin defterine çizilmiş, her mezarın yerini ve yeni açılan çukuru gösteren karalama.", true, false],
+  ["El Arabası Tahtası", "El arabasının tabanından kopmuş, üzerinde koyu lekeler olan tahta.", false, true],
+  ["Tarla Tapusu", "Nazif Bey'in mührüyle mezarlığın alt yamacını «tarla» diye gösteren tapu kâğıdı.", true, false],
+  ["Söndürülmüş Fener", "Fitili yeni yanmış, camında kurum ve çamur izi olan bekçi feneri.", true, false],
+  ["Çocuk İsimleri Yazılı Taş", "Kulübede yontulmayı bekleyen, üzerinde taşkında kaybolan altı çocuğun adı kazılı taş.", false, false]
+ ],
+ "weapon": 0, "print": 1,
+ "tip": "Kadir mezarlığı tapuya geçirmek isteyen Nazif Bey'e çok kızgındı amirim. Kazmasına ve yeni kazılmış çukura bakmak lazım.",
+ "banter": [["hizir", "Kadir taşkından sonra her ölüyü kendi elleriyle gömdü. Bu yamaçta onun eli değmemiş mezar yoktur."], ["cetin", "Duygulu bir hikâye Reis. Ama toprak yeni kazılmış amirim, nedenini öğrenelim."]]
+},
+{
+ "id": "cami", "npcId": 402, "title": "Yıkık Cami", "tag": "CAMİ", "icon": "fa-solid fa-mosque",
+ "box": [20, 9.3, 10, 19.5],
+ "name": "İmam Lütfi Hoca", "gender": "male", "age": 70, "role": "Köy İmamı",
+ "details": "Kubbesi delinmiş, minaresinin şerefesi yıkılmış eski köy camisi.",
+ "greeting": "Hoş geldin evladım. Bu delik kubbenin altında hâlâ ezan okunuyor, şükür.",
+ "floodLoss": "Taşkın gecesi minareden bağırıp köyü uyandırdı; ama oğlu Yusuf komşuları kurtarmaya giderken boğuldu.",
+ "personality": "Yaşlı, yumuşak sesli, merhametli ama inatçı. Yetimlerin hakkı söz konusu olunca sertleşir.",
+ "daily": "Beş vakit ezan okurum, çocuklara Kur'an öğretirim, yetimlerin sandığına bakarım. Bir de kubbenin deliğinden giren yağmuru kovayla toplarım.",
+ "secret": "Caminin yetim sandığındaki parayı Nazif el koymasın diye minareye sakladı.",
+ "alibi": "Yatsıdan sonra mihrabın önünde oğlum Yusuf için Kur'an okudum.",
+ "motive": "Nazif Bey yetimlerin sandığına el koyacaktı; taşkında anasız babasız kalan çocukların ekmeği o paraydı.",
+ "nervous": "Allah affetsin... yani, Allah hepimizi affetsin evladım.",
+ "guiltyLine": "*Tespihi elinden düşer* Yetimin hakkını yiyen bir adam... Allah'ım beni sınadı evladım. Ben... ben o gece minarenin dibinden hiç ayrılmadım, orası doğru.",
+ "weaponName": "şerefe taşı", "weaponKeywords": ["taş", "seref", "minare"],
+ "wound": "Şakakta düzensiz kenarlı bir taşla oluşmuş çökme kırığı; yarada kireç tozu.",
+ "relations": {
+  "401": "Kadir kardeşimdir. Taşkından sonra yirmi üç cenazeyi beraber yıkadık, beraber gömdük.",
+  "404": "Nuriye Hanım yetimlerin defterini tutar, okul masrafını sandıktan veririz. Çok çalışkan bir kızdır.",
+  "403": "Saadet Hanım sandığa en çok bağış yapandır. Kocası Rıza Ağa taşkın gecesi bendin başında öldü, Allah rahmet eylesin.",
+  "421": "Muhtar İsmet son zamanlarda Nazif'in gölgesi gibiydi. Üzülüyorum, eskiden iyi adamdı."
+ },
+ "rounds": [
+  [
+   ["Ne zamandır bu köyün imamısınız?", "Kırk iki yıldır evladım. Bu köyün yarısının kulağına ezanı ben okudum, yarısının cenaze namazını ben kıldırdım."],
+   ["Cinayet gecesi camide miydiniz?", "Yatsıdan sonra mihrabın önünde oğlum Yusuf için Kur'an okudum. Kubbenin deliğinden kızıl ay içeri bakıyordu, ürperdim."],
+   ["Nazif Bey camiye gelir miydi?", "Gelirdi ama namaza değil. Yetim sandığının defterini istiyordu. «Bu caminin malı artık devletin» dedi."],
+   ["Taşkın gecesini anlatır mısınız?", "Minareye çıktım, «bent yıkılıyor, kaçın!» diye bağırdım. Köyün yarısı uyandı, kurtuldu. Oğlum Yusuf komşunun çocuklarını almaya gitti, dönmedi."]
+  ],
+  [
+   ["Yetim sandığında ne kadar para vardı?", "Üç yılda toplanan bütün bağışlar. Taşkında anasız babasız kalan on dört çocuğun ekmeği, defteri, kışlık ayakkabısı o paradan çıkar."],
+   ["Sandığın kilidi neden kırık?", "Kırık mı? Ben... evet, kırık. Bunu size ilk kez söylüyorum. Biri zorlamış ama içinde para yoktu."],
+   ["Cübbende neden is lekesi var?", "Kandilleri ben yakarım, is olur. Ama o gece kandil yakmadım, kubbeden yağmur giriyordu. Minarenin merdiveni isli, oradan bulaşmış olmalı."],
+   ["Nazif Bey ile en son ne konuştunuz?", "Akşam namazından sonra kapıda durdu. «Yarın sandığı açarız hoca, ya defteri verirsin ya kapıyı kırarım» dedi. Sakalıma baktı ve güldü."]
+  ],
+  [
+   ["Sandığın parası nerede?", "*Derin bir nefes alır* Minarede. Merdiven boşluğuna sakladım. Nazif o parayı alacaktı evladım, yetimlerin hakkını yiyecekti. Ben de sakladım."],
+   ["Minarenin dibindeki kanlı taş ne?", "Şerefe yıkıldığından beri taşlar dibe saçılmış. Kan mı? Bilmiyorum evladım. Sabah orada bir kedi yaralı yatıyordu."],
+   ["Minareye o gece kim çıktı?", "Ben çıktım, sabah ezanı için. Ama merdivende ıslak ayak izleri vardı, benden önce biri çıkmış. Kim bilmiyorum."],
+   ["Oğlunuzun ölümünden kimi sorumlu tutuyorsunuz?", "Bendi tamir ettirmeyen eli. Köylü yıllarca bent parası verdi, o parayı Nazif topladı. Bent tamir edilmedi. Gerisini siz düşünün."]
+  ],
+  [
+   ["Nazif Bey'e karşı öfkeniz var mıydı?", "Öfke kalpte bir kor gibidir evladım. Üç yıldır o koru söndürmek için dua ediyorum. Söndürebildim mi bilmiyorum."],
+   ["Parayı saklamak hırsızlık değil mi?", "Yetimin malını yetime saklamak hırsızlık mı? Bir gün devlet sorarsa hesabını veririm. Kuruşu kuruşuna defterde yazılı."],
+   ["Gece yarısı minarenin dibinde ne yaptınız?", "Minarenin dibinde değil, mihrabın önündeydim. Ama gece yarısı dışarıdan bir kavga sesi duydum gibi geldi. Rüzgâr da olabilir."],
+   ["Muhtar İsmet ile Nazif arasında ne vardı?", "Bir şeyler pişiriyorlardı. Taşkından sonra boşalan evlerin listesini beraber yazdılar. Ölülerin evini satacaklardı evladım."]
+  ],
+  [
+   ["Kimden şüpheleniyorsunuz?", "Ben kimseyi göstermem evladım, günaha girerim. Ama bu köyde taşkında kimseyi kaybetmemiş kimse yok. Herkesin yüreğinde bir yara var."],
+   ["Katil için dua eder misiniz?", "Ederim. Hem maktul için hem katil için. İkisi de bu köyün evladı. Biri öldü, biri her gece ölecek."],
+   ["Yusuf'u en son ne zaman gördünüz?", "Kapıda. «Baba, Gülsüm'ün çocukları evde» dedi ve koştu. Arkasından bağırdım, duymadı. O sesi her gece duyarım."],
+   ["Son sözünüz nedir Lütfi Hoca?", "Yetimin hakkını korudum, kimsenin canına kıymadım. Allah şahidimdir, katil bu mihrabın önünden geçmedi."]
+  ]
+ ],
+ "murderStory": "İmam Lütfi Hoca, Nazif Bey'in yetim sandığına el koyup taşkında anasız babasız kalan çocukları aç bırakacağını biliyordu. Kızıl Ay gecesi Nazif Bey sandığı almaya camiye geldiğinde Lütfi Hoca onu minarenin dibinde karşıladı. Tartışma büyüdü; Nazif Bey oğlu Yusuf için «zaten boğulacak adamdı» deyince yaşlı imam kendini kaybetti. Yıkık şerefeden düşmüş ağır bir taşı adamın şakağına vurdu. Cesedi sabaha karşı iskeleye taşıyıp göl kıyısına bıraktı, sonra sabah ezanını her zamankinden titrek bir sesle okudu.",
+ "clues": [
+  ["Kanlı Şerefe Taşı", "Minarenin dibinde, bir köşesinde kurumuş kan olan kırık şerefe taşı.", true, true],
+  ["Kırık Sandık Kilidi", "Mihrabın arkasındaki yetim sandığından sökülmüş, zorlanmış pirinç kilit.", true, false],
+  ["İsli Cübbe Parçası", "Minare merdiveninde takılı kalmış, isli ve yırtık cübbe kumaşı.", false, true],
+  ["Yetim Sandığı Defteri", "On dört yetimin adı ve her kuruşun nereye gittiği yazılı defter; son sayfada Nazif'in eliyle «el konulacak».", true, false],
+  ["Minareye Saklanmış Kese", "Minarenin merdiven boşluğuna sıkıştırılmış, içinde altın ve gümüş para olan deri kese.", true, false],
+  ["Yusuf'un Tespihi", "Mihrabın önünde bırakılmış, imamın taşkında ölen oğluna ait çam ağacından tespih.", false, false]
+ ],
+ "weapon": 0, "print": 1,
+ "tip": "Lütfi Hoca yetim sandığı için çok endişeliydi amirim. Sandıkta ne kaldığını sorun.",
+ "banter": [["hizir", "Bu kubbe Büyük Taşkın gecesi çatladı. Hoca o gece minareden bağırmasa köyün yarısı ölürdü."], ["cetin", "Kahraman bir ihtiyar Reis. Ama minarenin dibindeki taşlara bakmamız lazım amirim."]]
+},
+{
+ "id": "aga_konagi", "npcId": 403, "title": "Ağa Konağı", "tag": "AĞA KONAĞI", "icon": "fa-solid fa-landmark",
+ "box": [37.5, 19, 14.3, 15.5],
+ "name": "Saadet Hanım", "age": 58, "gender": "female", "role": "Ağanın Dul Karısı",
+ "details": "Çatısı yer yer çökmüş, yalnızca birkaç penceresinde hâlâ lamba yanan iki katlı ahşap konak.",
+ "greeting": "Kocam ölünce bu konak da benimle birlikte yaşlandı. Buyurun, ama çamurla girmeyin halıya.",
+ "floodLoss": "Kocası Rıza Ağa taşkın gecesi bendin başındaydı; bendi kum torbalarıyla tutmaya çalışırken suya kapıldı.",
+ "personality": "Mağrur, ölçülü konuşan, acısını kibrinin altına saklayan bir hanımefendi.",
+ "daily": "Konağın kalan odalarını ben temizlerim artık, hizmetçi kalmadı. Akşamları kocamın mektuplarını okurum. Bir de köyün dul kadınlarına kışlık yollarım, kimse bilmez.",
+ "secret": "Nazif'in elindeki borç senetlerini şömineye atıp yaktı; kocasının bent parasının nereye gittiğini yazdığı mektubu saklıyor.",
+ "alibi": "Konakta lambaları kendim söndürdüm, yattım. Hizmetçim yok ki şahitlik etsin.",
+ "motive": "Nazif Bey sahte senetlerle konağımı elimden alacaktı, beni kocamın borcuyla sokağa atacaktı.",
+ "nervous": "Halıdaki leke şaraptır, şarap!",
+ "guiltyLine": "*Mendilini parmaklarında büker* Kocamın evinde, kocamın halısının üstünde o adamın ayakkabıları... Neyse. Ben o gece hiç misafir kabul etmedim, söyledim size.",
+ "weaponName": "gümüş şamdan", "weaponKeywords": ["şamdan", "samdan", "gumus"],
+ "wound": "Başın arkasında oval, metal kaideli bir cisimle oluşmuş darbe; yarada gümüş parlatıcısı.",
+ "relations": {
+  "419": "Hacer bana ipek bir şal dokudu. O şalı geçen hafta kaybettim, hâlâ bulamadım.",
+  "414": "Nadide mektuplarımı okur, bilirim. Köyde sır tutan tek kişi o değil ama en meraklısı o.",
+  "402": "Lütfi Hoca kocamın cenaze namazını kıldırdı; cesedi olmadan, boş tabuta. Ona minnettarım.",
+  "421": "İsmet kocamın sofrasında büyüdü. Şimdi Nazif'in yanında duruyor. Ekmek böyle mi ödenir?"
+ },
+ "rounds": [
+  [
+   ["Bu konakta ne zamandır yaşıyorsunuz?", "Gelin geldiğimden beri, otuz sekiz yıl. Kocam Rıza bu konağı babasından aldı. Taşkından önce on iki odası doluydu, şimdi üç odada yaşıyorum."],
+   ["Cinayet gecesi konakta mıydınız?", "Elbette. Lambaları kendim söndürdüm. Saat ikiye doğru bahçe kapısının gıcırdadığını duydum, ama dışarı çıkmadım."],
+   ["Nazif Bey'le ne ilişkiniz vardı?", "Kocamın borç senetleri onun elindeymiş. Konağı satıp borcu ödememi istiyordu. Kibar bir dille konuştu ama tehditti."],
+   ["Kocanızı nasıl kaybettiniz?", "Taşkın gecesi bendin başındaydı. Köyün erkekleriyle kum torbası taşıdılar. Bent yarıldığında en öndeydi. Cesedini göl vermedi."]
+  ],
+  [
+   ["Bahçe kapısından kim geçti?", "Pencereden baktım. İri bir gölge iskeleye doğru gidiyordu, sırtında bir şey taşıyordu galiba. Çuval gibi, ağır bir şey."],
+   ["Gümüş şamdanınız nerede?", "Şamdan mı? Salondaydı... Yerinden oynamıştır herhalde, hizmetçi yok ki toplasın. Neden soruyorsunuz?"],
+   ["Kocanızın gerçekten borcu var mıydı?", "Kocam ömründe kimseye borçlanmadı. O senetlerin altındaki imza onun imzası değil, ben otuz sekiz yıl o imzayı gördüm."],
+   ["Hacer'in dokuduğu şal sizin mi?", "Benim. Geçen hafta kahverengi ipek bir şal. Bahçede kurusun diye asmıştım, sabah yoktu. Kim aldı bilmiyorum."]
+  ],
+  [
+   ["Senetler neden şöminede yanmış?", "O senetler sahteydi! Nazif bir gün masada unuttu, ben de ateşe attım. Yakmak suç mu? Öldürmek suç, yakmak değil."],
+   ["Halıdaki leke ne?", "Şarap. Kocamın eski şaraplarından birini açtım, yalnız içtim, döküldü. Bir dulun yalnız şarap içmesi de mi suç?"],
+   ["Arabacınız neden köyden kaçtı?", "Kaçmadı, ben gönderdim. Maaşını ödeyemiyordum. Bir pusula yazdım, «gece git, sabah kimseye görünme» dedim. Utancımdan."],
+   ["Kocanızın bent hakkında yazdığı bir şey var mı?", "*Sesi titrer* Var. Ölmeden bir ay önce kasabaya yazdığı mektubun kopyası. «Bent parası toplandı ama bent tamir edilmedi, para Nazif'te» diye yazmış. Kimse cevap vermedi."]
+  ],
+  [
+   ["Nazif'i o gece konağa davet ettiniz mi?", "Hayır! Bir hanımefendi gece yarısı bir erkeği evine çağırmaz. Kapım o gece kimseye açılmadı."],
+   ["Kocanızın mektubunu neden kimseye göstermediniz?", "Gösterdim! Muhtar İsmet'e gösterdim. «Hanımım bunu kimse okumasın» dedi ve mektubu elimden almak istedi. Vermedim."],
+   ["Nazif'in ölümünden sonra konak sizde mi kalacak?", "Kalacak. Bunu bana sebep diye mi söylüyorsunuz? Konağı kurtarmak için adam öldürecek olsam üç yıl beklemezdim."],
+   ["Şamdanın kaidesindeki leke ne?", "*Bir an susar* Bilmiyorum. Şamdanla mumları ben yakarım, ben söndürürüm. Lekeyi kimin bıraktığını ben bilemem."]
+  ],
+  [
+   ["Kimden şüpheleniyorsunuz?", "O gölgeyi bulun. Gölün yolunu iyi bilen, iri biriydi. Bu köyde gece iskeleye gözü kapalı inebilecek birkaç kişi var."],
+   ["Kocanız yaşasaydı ne yapardı?", "Nazif'i köye sokmazdı. Rıza öfkeliydi ama adildi. Bu köy onunla ayaktaydı, onunla birlikte yıkıldı."],
+   ["Hiç pişmanlığınız var mı?", "Taşkın gecesi Rıza'ya «gitme» demediğim için pişmanım. Başka hiçbir şey için değil."],
+   ["Son sözünüz nedir Saadet Hanım?", "Ben bir ağa dulu olabilirim ama elimi kana bulamam. Konağımın kapısını çalmadan önce iskeleye giden ayak izlerine bakın."]
+  ]
+ ],
+ "murderStory": "Saadet Hanım, Nazif Bey'in sahte senetlerle konağı elinden alacağını ve kocasının bent parasını cebine atan adamın şimdi onun evine de göz diktiğini anlamıştı. Kızıl Ay gecesi onu «senetleri konuşmak» için konağa davet etti, kocasının sakladığı en eski şarabı ikram etti. Nazif Bey senetleri masaya yayıp Rıza Ağa'nın ölümüyle alay edince Saadet Hanım ağır gümüş şamdanı kaldırıp başına indirdi. Senetleri şöminede yaktı, kanı halıdan silmek için bütün gece uğraştı. Cesedi eski arabacısına para vererek iskeleye taşıttı; arabacının o sabah köyden gitmesi de bu yüzdendi.",
+ "clues": [
+  ["Gümüş Şamdan", "Salondaki konsolun arkasına itilmiş, kaidesinde kan izi olan ağır gümüş şamdan.", true, true],
+  ["Arabacıya Yazılmış Pusula", "«Gece işin bitince köyden git, sabah kimseye görünme» yazan, imzasız bir not.", true, false],
+  ["Ovulmuş Halı Lekesi", "Salon halısında sabunla ovulmuş ama tamamen çıkmamış koyu leke.", false, true],
+  ["Şöminede Yarım Yanmış Senet", "Külün altında kalmış, Nazif Bey'in mührü ve Rıza Ağa'nın taklit imzası okunan senet parçası.", true, false],
+  ["Eski Şarap Şişesi", "Yarısı içilmiş, mantarı yeniden takılmış ve iki kadeh izi olan eski şarap şişesi.", true, false],
+  ["Rıza Ağa'nın Mektubu", "«Bent parası toplandı ama bent tamir edilmedi» diye yazan, cevapsız kalmış mektubun kopyası.", false, false]
+ ],
+ "weapon": 0, "print": 1,
+ "tip": "Saadet Hanım'ın konağı Nazif'in senetleriyle elinden gidecekti amirim. Şöminede neler yandığına bakın.",
+ "banter": [["hizir", "Rıza Ağa taşkın gecesi bendin başında en önde duruyordu. Saadet Hanım o günden beri siyah giyer."], ["cetin", "Yas tutan bir dul Reis. Ama gümüş eşyalara dikkat edin amirim, bir şamdan eksik görünüyor."]]
+},
+{
+ "id": "mektep", "npcId": 404, "title": "Mektep", "tag": "MEKTEP", "icon": "fa-solid fa-book-open",
+ "box": [53.1, 27.8, 8.6, 12],
+ "name": "Öğretmen Nuriye Hanım", "age": 34, "gender": "female", "role": "Köy Öğretmeni",
+ "details": "Taşkından sonra çocukların çoğu gidince boşalan, kırık tahta sıralı köy okulu.",
+ "greeting": "Sessiz olun lütfen, çocuklar harf yazıyor... Gerçi artık sadece yedi öğrencim kaldı.",
+ "floodLoss": "Okulun otuz öğrencisinden dokuzu taşkında öldü. Yoklama defterinde adlarını hâlâ siliyor değil.",
+ "personality": "Genç, düzenli, çocuklara çok düşkün, ürkek ama gerektiğinde cesur bir öğretmen.",
+ "daily": "Sabah sekizde zili çalarım, yedi çocuğa harf, hesap, biraz da coğrafya öğretirim. Akşam defterleri okurum. Bazen yoklamada ölen çocukların adlarını da okurum, alışkanlık.",
+ "secret": "Öğretmenlik diploması yok; okumayı ve yazmayı babasından öğrendi. Nazif bunu bilip okulu kapattıracaktı.",
+ "alibi": "Okulda geç saate kadar lamba ışığında çocukların defterlerini okudum, sonra eve gittim.",
+ "motive": "Nazif Bey diplomam olmadığını kasabaya yazıp okulu kapattıracak, bahçesini de satacaktı.",
+ "nervous": "Mürekkep... her yerde mürekkep var, okuldayız!",
+ "guiltyLine": "*Elleri titrer, defteri kapatır* Yedi çocuk... yedi çocuk sokakta kalacaktı. Lütfen başka bir şey sorun, ben o gece defter okuyordum, sadece defter.",
+ "weaponName": "kalemtıraş", "weaponKeywords": ["kalemtıraş", "kalemtras", "kalem"],
+ "wound": "Mide içeriğinde afyon; boğazda ince, keskin bir ağızla açılmış kesik; yarada mürekkep.",
+ "relations": {
+  "502": "Leyla en zeki öğrencimdir. Ablası Fatma taşkında öldü, Leyla onun sırasına oturur.",
+  "416": "Şükrüye Teyze bana uykusuzluk için ıhlamur ve haşhaş verir. Taşkından beri uyuyamıyorum.",
+  "402": "Lütfi Hoca yetimlerin okul masrafını sandıktan verir. O olmasa okul çoktan kapanırdı.",
+  "418": "Kevser'in kızı Elif benim yardımcımdı, küçüklere harf öğretirdi. Nazif onu şehre götürecekmiş."
+ },
+ "rounds": [
+  [
+   ["Kaç yıldır öğretmenlik yapıyorsunuz?", "On iki yıl. Babam da bu köyün öğretmeniydi. O ölünce okulu ben açık tuttum, kimse yerine gelmedi."],
+   ["Cinayet gecesi neredeydiniz?", "Okulda geç saate kadar lamba ışığında defter okudum. Sonra eve gittim, yağmur başlamıştı. Saat on ikiyi geçiyordu."],
+   ["Nazif Bey okula neden geldi?", "Okulun bahçesini satın alacaktı. «Yedi çocuk için okul mu olur» diye güldü. Çocukların önünde güldü."],
+   ["Taşkında okuldan kimi kaybettiniz?", "Dokuz öğrencimi. En küçüğü yedi yaşındaydı, adı Mehmet'ti. Yoklama defterinde adları hâlâ duruyor. Silemiyorum."]
+  ],
+  [
+   ["Çocuklar o gece bir şey gördü mü?", "Leyla iskelede kızıl bir ışık gördüğünü söyledi. Fener değil, daha alçaktaymış, bir lamba gibi. Çocuk ama yalan söylemez."],
+   ["Mürekkep neden yere dökülmüş?", "Ben dökmedim. Sabah geldiğimde mürekkep yerdeydi, kalemtıraşım da yoktu. Biri gece okula girmiş olmalı."],
+   ["Masadaki ıhlamur fincanı kimin?", "Benim. Şükrüye Teyze'nin otlarıyla ıhlamur yaparım, uyuyabilmek için. Taşkından beri gözüme uyku girmiyor."],
+   ["Çocukların oyun arabası neden çamurlu?", "Çocuklar her teneffüste göl kıyısına koşar, yasak olduğu halde. Ama o araba akşam sınıftaydı, sabah çamurluydu."]
+  ],
+  [
+   ["Nazif Bey'e mektup yazmışsınız, neden?", "Benim bir sırrımı biliyordu. Mektupta yalvardım, o kadar. «Okulu kapatmayın, ne isterseniz veririm» dedim. Yalvarmak suç değil."],
+   ["Sırrınız neydi?", "*Gözlerini indirir* Diplomam yok. Okumayı yazmayı babamdan öğrendim. Hiçbir okul bitirmedim. Nazif bunu kasabaya yazacaktı, okul kapanacaktı."],
+   ["Sıradaki koyu leke ne?", "Mürekkep. Çocuklar her gün döker. Kırmızı mürekkep de var, ben düzeltme yaparım onunla."],
+   ["Fincanın dibindeki tortu ne?", "Haşhaş. Şükrüye Teyze uyku için az bir şey verir. Ben tek başıma içtim, kimseye ikram etmedim."]
+  ],
+  [
+   ["Nazif'i gece okula çağırdınız mı?", "Hayır! Mektubu kapısına bıraktım, cevap gelmedi. Bir daha da yüzünü görmek istemedim."],
+   ["Kalemtıraşınız nerede?", "Bilmiyorum, kayboldu. Tahtanın altına düşmüş olabilir, orada bir çatlak var. Hep oraya bir şeyler düşer."],
+   ["Diploma meselesi için adam öldürür müydünüz?", "Ben çocukları korumak için her şeyi yaparım. Ama çocuklara yanlışı doğruyu öğreten biri katil olamaz. Olmamalı."],
+   ["Okul kapansa ne olurdu?", "Yedi çocuk tarlaya, ahıra, şehirde hizmetçiliğe giderdi. Ölen dokuzu için yaşayan yedisini okutmaya söz verdim kendime."]
+  ],
+  [
+   ["Kimden şüpheleniyorsunuz?", "Bilmiyorum. Ama Leyla'nın gördüğü alçak kızıl ışığı arayın. İskelede lamba taşıyan birini."],
+   ["Çocuklar Nazif'in ölümünü duydu mu?", "Duydular. Biri sordu: «Öğretmenim, şimdi okul açık kalacak mı?» Ne diyeceğimi bilemedim."],
+   ["Ölen öğrencileriniz için ne yapıyorsunuz?", "Her kızıl ay gecesi adlarını kâğıt fenerlere yazıp göle bırakıyoruz. Bu sene Nazif yasaklamıştı ama yine bıraktık."],
+   ["Son sözünüz nedir Nuriye Hanım?", "Ben çocuklara harf öğretirim. Katili bulmak istiyorsanız harfleri değil, ayak izlerini okuyun."]
+  ]
+ ],
+ "murderStory": "Öğretmen Nuriye Hanım, Nazif Bey'in diploması olmadığını kasabaya yazıp okulu kapattıracağını ve yedi çocuğun okumadan kalacağını biliyordu. Kızıl Ay gecesi Nazif Bey'den «son bir kez konuşmak» istedi. Okulun karanlığında adama içine fazla haşhaş kattığı bir fincan ıhlamur verdi. Nazif Bey uyuşup sıraya yığıldığında kalemtıraşın keskin ağzıyla boğazını kesti; mürekkep hokkası devrildi, kanla karıştı. Cesedi gece yarısı çocukların oyun arabasıyla iskeleye kadar sürükledi.",
+ "clues": [
+  ["Kanlı Kalemtıraş", "Kara tahtanın altındaki çatlağa düşmüş, ağzında kurumuş kan olan kalemtıraş.", true, true],
+  ["Haşhaş Tortulu Fincan", "Dibinde acı kokulu kahverengi tortu kalmış ıhlamur fincanı.", true, false],
+  ["Mürekkep ve Kan Lekesi", "Tahta sıranın üzerinde mürekkeple karışmış koyu kırmızı leke.", false, true],
+  ["Yalvaran Mektup", "Nuriye Hanım'ın el yazısıyla «okulu kapatmayın, ne isterseniz veririm» yazan mektup.", true, false],
+  ["Çocuk Oyun Arabası", "Tekerleklerinde göl kıyısı çamuru olan küçük tahta oyun arabası.", true, false],
+  ["Eski Yoklama Defteri", "Taşkında ölen dokuz çocuğun adının hâlâ silinmediği okul yoklama defteri.", false, false]
+ ],
+ "weapon": 0, "print": 3,
+ "tip": "Nuriye Hanım Nazif Bey'e yalvaran bir mektup yazmış amirim. Okulda iz kalmıştır.",
+ "banter": [["hizir", "Bu okulda bir zamanlar otuz çocuk okurdu. Taşkından sonra yedi tane kaldı."], ["cetin", "Boş sıralar çok şey anlatır amirim. Tahtanın altına bakalım."]]
+},
+{
+ "id": "gol_feneri", "npcId": 405, "title": "Göl Feneri", "tag": "GÖL FENERİ", "icon": "fa-solid fa-tower-observation",
+ "box": [64, 9.7, 5.2, 22.7],
+ "name": "Fenerci Bahri", "age": 49, "gender": "male", "role": "Fener Bekçisi",
+ "details": "Gölün kayalık burnunda yükselen, camları kırık eski taş fener kulesi.",
+ "greeting": "Bu fener yirmi yıldır yanar amirim. Kızıl Ay gecesi de yandı... çoğu zaman.",
+ "floodLoss": "Taşkın gecesi kardeşi Rıfat kayıkla insan kurtarmaya çıktı; fener yandığı halde dönüş yolunu bulamadı ve boğuldu.",
+ "personality": "Az konuşan, içine kapanık, suçluluk duygusuyla yaşayan, içkiye düşkün bir adam.",
+ "daily": "Akşam fitili değiştiririm, camları silerim, gece boyunca yağ eklerim. Gündüz uyurum. Bir de kardeşimin kayığını boyarım, kimse kullanmaz ama boyarım.",
+ "secret": "O gece kapısına bırakılan bir kese para karşılığında feneri yarım saat söndürdü.",
+ "alibi": "Fenerin başındaydım, yirmi yıldır olduğu gibi.",
+ "motive": "Nazif Bey feneri masraf diye kapatacak, beni yirmi yıl sonra aç bırakacaktı.",
+ "nervous": "Fener... fener yarım saat söndü, fitil bitti dedim ya!",
+ "guiltyLine": "*Şişeye uzanır, sonra elini geri çeker* Karanlık... karanlık her şeyi örtüyor amirim. Fitil bitti dedim. Bitti işte.",
+ "weaponName": "fener halatı", "weaponKeywords": ["halat", "ip", "fener ipi"],
+ "wound": "Boyunda kalın kenevir halata uyan yatay ip izi; deride kıl lifleri.",
+ "relations": {
+  "407": "Gülizar'ın kocası Selim, kardeşim Rıfat'la aynı gece öldü. İkimiz de aynı göle bakarız, konuşmayız.",
+  "501": "Deli Dursun fenerin altında yüksek sesle sayı sayar. Kimse inanmaz ama her şeyi görür o.",
+  "413": "Sabri'nin kahvehanesinde içerim. Bana veresiye rakı verir, bir tek o."
+ },
+ "rounds": [
+  [
+   ["Kaç yıldır fener bekçisisin?", "Yirmi yıl. Gölde mavna dolaşırken bu fener altın gibiydi. Şimdi gölde bir tek Hızır Reis'in kayığı var."],
+   ["Cinayet gecesi fener yanıyor muydu?", "Yanıyordu. Ama gece yarısından sonra yarım saat söndü. Fitil bitti dedim, öyle dedim."],
+   ["Fenerin tepesinden ne gördün?", "İskeleye doğru bir kayık süzüldü, kürek sesi yoktu. Kayıkhane tarafından geliyordu, sonra karanlıkta kayboldu."],
+   ["Taşkın gecesi neler oldu?", "Kardeşim Rıfat kayıkla insan toplamaya çıktı. Fener yanıyordu, en parlak haliyle yanıyordu. Yine de dönmedi. Ben hâlâ fitili kısık bıraktım mı diye düşünürüm."]
+  ],
+  [
+   ["Nazif Bey feneri neden kapatmak istiyordu?", "Göle artık mavna uğramıyor dedi, fener masraf dedi. Benim yirmi yıllık maaşımı kesecekti. Fenersiz göl, mezarsız ölü gibidir."],
+   ["Halatın ucu neden kesik?", "Fener kulesinin halatı eskidir, kopar... Kesik mi? Bıçakla mı kesilmiş, öyle mi diyorsunuz? Ben kesmedim."],
+   ["Seyir defterine o gece ne yazdın?", "Saat saat yazarım. O gecenin sayfasında... bir satırın üstünü çizdim. Yanlış yazmıştım."],
+   ["Kayalıkta kan var, nereden?", "Kayalara martılar ölü balık bırakır, kan da olur. Ama yağmurda silinmeyen kan... bilmiyorum amirim."]
+  ],
+  [
+   ["Feneri neden söndürdün?", "*Başını eğer* Tamam. Ben söndürdüm. Biri kapıya bir kese bıraktı, içinde para ve bir not: «Gece yarısı yarım saat karanlık.» Yirmi kuruş. Kim olduğunu görmedim."],
+   ["Kesedeki parayı ne yaptın?", "Sabri'ye rakı borcumu ödedim. Kalanı duruyor. Kirli para, harcayamıyorum."],
+   ["Kese kimin olabilir?", "Kaba bez, köyde herkeste var. Ama notun yazısı düzgündü, okumuş birinin yazısıydı."],
+   ["Karanlıkta iskelede ne oldu?", "Göremedim, karanlıktı. Sadece bir şeyin suya sürtünme sesi geldi. Sonra feneri yaktım, iskele boştu. Sabah ceset oradaydı."]
+  ],
+  [
+   ["Nazif'i fenere sen mi çağırdın?", "Hayır. O fenere hiç gelmedi, yüz basamak tırmanacak adam değildi. Benimle konuşmak için adamını yolladı."],
+   ["Yarım saatlik karanlık neyin içindi?", "Bilmiyorum diyorum! Belki biri gölden kaçak mal geçirecekti, öyle düşündüm. Cinayet olacağını bilsem yakardım, yemin ederim."],
+   ["Rakı içip feneri unuttuğun oluyor mu?", "*Öfkelenir* Yirmi yılda bir gece bile sönmedi. Bu gece hariç. Kardeşim öldüğü geceden beri bir gece bile."],
+   ["Halatın lifleri neden ceset boynunda?", "Bu köyde her kayıkçının, her ambarcının halatı aynıdır. Kenevir halat. Benim halatım değil o."]
+  ],
+  [
+   ["Kimden şüpheleniyorsun?", "O keseyi bırakan eli bulun. Karanlığı satın alan, karanlıkta ne yapacağını biliyordu."],
+   ["Kardeşin için ne yaptın?", "Her gece fenerin en üst basamağında oturup göle bakarım. Belki bir gün yanlış yöne döndüğünü anlarım."],
+   ["Fener kapansa ne yapacaktın?", "Bilmiyorum. Belki gölde kayık çekerdim. Belki de göl beni de alırdı. Fark etmezdi."],
+   ["Son sözün nedir Bahri?", "Karanlığı sattım amirim, canı satmadım. O keseyi bırakan elin sahibini bulun."]
+  ]
+ ],
+ "murderStory": "Fenerci Bahri, Nazif Bey'in feneri kapatıp onu aç bırakacağını öğrendiğinde fenerin tepesinde bütün gece düşündü; kardeşinin ölümünden sonra ona kalan tek şey bu ışıktı. Kızıl Ay gecesi Nazif Bey'i iskelede bekledi ve feneri kendi eliyle yarım saat söndürdü. Karanlıkta adamın boynuna fener halatını doladı ve sıktı. Sonra halatı kesip cesedi iskelenin ucuna bıraktı. Fener yeniden yandığında kesik halatın ucu hâlâ elindeydi; kapısına bırakılmış kese hikâyesini de sabah kendisi uydurdu.",
+ "clues": [
+  ["Kesik Fener Halatı", "Fener merdiveninde, ucu bıçakla kesilmiş ve kıl lifleri takılı kalın halat.", true, true],
+  ["Yarım Kalmış Fitil", "Bitmemiş olmasına rağmen söndürülmüş, ucu ıslatılmış fener fitili.", true, false],
+  ["Kayalıktaki Kan Damlası", "Fenerin dibindeki kayalarda yağmura rağmen silinmemiş kan damlaları.", false, true],
+  ["Para Kesesi ve Not", "Fenerin kapısına bırakılmış, içinde yirmi kuruş ve «yarım saat karanlık» yazan not olan bez kese.", true, false],
+  ["Fener Seyir Defteri", "O gecenin sayfasında «00:40 - 01:10 fener söndü» yazan ve üstü çizilmiş kayıt.", true, false],
+  ["Rıfat'ın Boyalı Küreği", "Fenerin dibinde her yıl yeniden boyanan, taşkında ölen kardeşe ait kürek.", false, false]
+ ],
+ "weapon": 0, "print": 4,
+ "tip": "Fener o gece yarım saat söndü amirim. Bahri'nin seyir defterine bakmamız lazım.",
+ "banter": [["hizir", "Bu fener gölde kaybolanların tek umududur. Rıfat'ı kurtaramadı ama beni çok kez eve döndürdü."], ["cetin", "Ama o gece karanlık kaldı Reis. Karanlıktan faydalanan biri vardı."]]
+},
+{
+ "id": "iskele_ambari", "npcId": 406, "title": "İskele Ambarı", "tag": "İSKELE AMBARI", "icon": "fa-solid fa-warehouse",
+ "box": [81.8, 29.2, 8.3, 10.6],
+ "name": "Ambarcı Hüsnü", "age": 45, "gender": "male", "role": "İskele Ambarcısı",
+ "details": "Uzun ahşap iskelenin ucunda, tahtaları çürümüş tahıl ambarı.",
+ "greeting": "Ambar boş amirim, buğday bile çürüdü. Ama ceset tam önümde bulundu, ondan kaçamam.",
+ "floodLoss": "Taşkında annesi aşağı mahalledeki evinde kaldı. Hüsnü kayığa yetişemedi.",
+ "personality": "İri yarı, kaba görünüşlü ama yufka yürekli; telaşlı ve çok konuşan bir adam.",
+ "daily": "Sabah ambarı açarım, çuvalları sayarım, fareleri kovalarım. Eskiden günde on mavna yüklerdik. Şimdi ayda bir araba gelirse şükrederim.",
+ "secret": "Ambardaki otuz çuval vergi buğdayını gizlice satıp parasını taşkından sonra aç kalan ailelere dağıttı.",
+ "alibi": "Ambarı kilitleyip eve gittim, sabah ezanında gelip cesedi ben buldum.",
+ "motive": "Eksik otuz çuval yüzünden Nazif Bey beni hapse attıracaktı.",
+ "nervous": "Çuvallar... otuz çuval, sadece otuz çuval!",
+ "guiltyLine": "*Terini siler, sesi yükselir* Ben bulduğumu söyledim! Sabah ezanında! Bir adam bir cesedi iki kere bulamaz ya, değil mi amirim?",
+ "weaponName": "çuval kancası", "weaponKeywords": ["kanca", "cuval"],
+ "wound": "Göğüste kıvrık, sivri demir bir aletle açılmış delici yara; yarada buğday kabuğu.",
+ "relations": {
+  "421": "Ambarın öteki anahtarı Muhtar İsmet'te. Gece o anahtarla kim girdiyse kilidi kırmadan açtı.",
+  "408": "Şaban'ın torunu aç kalmasın diye ona ayda bir çuval verdim. Kimseye söylemeyin.",
+  "418": "Kevser'in fırınına un ben veririm, yarı fiyatına. O da köyün ekmeğini çıkarır."
+ },
+ "rounds": [
+  [
+   ["Bu ambarda kaç yıldır çalışıyorsun?", "On yedi yıl. Babam da hamaldı bu iskelede. Eskiden mavnalar sıra beklerdi, şimdi iskeleye martıdan başka uğrayan yok."],
+   ["Cesedi ilk kim buldu?", "Ben buldum. Sabah ezanında ambarı açmaya geldim, iskelenin ucunda yüzü göle dönük yatıyordu. Önce sarhoş sandım."],
+   ["Gece ambarın kapısı kilitli miydi?", "Kilitliydi... sanıyordum. Sabah asma kilit açık duruyordu ama kırılmamıştı. Anahtarı olan biri açmış."],
+   ["Taşkında kimi kaybettin?", "Annemi. Aşağı mahallede evi vardı, «ben evimden çıkmam» dedi hep. Kayığa koştum, yetişemedim. Ev gözümün önünde gitti."]
+  ],
+  [
+   ["Anahtar kimlerde var?", "Bende bir tane, Muhtar İsmet'te bir tane. Bir de Nazif Bey'de vardı, buğdayı sayarken muhtardan almıştı."],
+   ["Ceset nasıl yatıyordu?", "Yüzükoyun, kolları açık, göle bakar gibi. Topuklarında çamur vardı, sürüklenmiş gibi. Ceplerini kimse karıştırmasın diye jandarmayı bekledim."],
+   ["İskele tahtasındaki iz ne?", "Ambardan iskelenin ucuna kadar bir sürüklenme izi var. Ben görünce dondum kaldım. Çuval sürüklemem ben, sırtta taşırım."],
+   ["Defterdeki eksik çuvallar ne?", "Otuz çuval buğday eksik çıktı. Nazif bunu bana yıkacaktı, beni hapse attıracaktı."]
+  ],
+  [
+   ["Buğdayları sen mi sattın?", "*Sesini alçaltır* Sattım. Taşkından sonraki kış köy açtı amirim. Karşı kıyıdaki değirmenciye sattım, parayı aç ailelere dağıttım. Bir kuruşu cebime girmedi."],
+   ["Defter neden gölden çıktı?", "Ben attım. Korktum. Ama defter batmadı, sabah kıyıya vurmuş. Göl bile benim yalanımı istemedi."],
+   ["Kancanın yivlerinde kan var, neden?", "Dün akşam çuval kaldırırken elimi yardım. Bakın, avucumda yara var. Kendi kanım o."],
+   ["Satış makbuzu sende neden?", "Değirmenci verdi, saklayayım diye. Bir gün devlet sorarsa kime ne verdiğimi gösteririm. Kırk iki aileye, adı adına yazılı."]
+  ],
+  [
+   ["Gece Nazif ambara geldi mi?", "Gelmedi diye biliyorum. Akşam ambarın önünde durdu, «yarın sabah defteri sayacağız» dedi. Ben de gece uyuyamadım."],
+   ["Neden sabah ezanında ambardaydın?", "Her sabah ezanla açarım ambarı. On yedi yıldır. O sabah da öyle geldim, bunda tuhaf olan ne?"],
+   ["Nazif seni hapse attırsa ne olurdu?", "Üç çocuğum sokakta kalırdı. Ama aç bir köyün ahını almaktansa hapse girerim amirim. Pişman değilim."],
+   ["İlk bulan çoğu zaman ilk bilendir, ne dersin?", "Bulmasam başkası bulurdu! Cesedin başında bağıran adam katil olur mu? Katil kaçar, ben bağırdım."]
+  ],
+  [
+   ["Kimden şüpheleniyorsun?", "Ambarın kilidini kırmadan açan birini arayın. Anahtarı olan ya da anahtarı ödünç alan biri."],
+   ["Aç ailelere yardım ettiğin biliniyor mu?", "Bilinmesin. Bir yardım bilinirse sadaka olur. Ben komşuluk ettim, o kadar."],
+   ["Annene son ne söyledin?", "«Ana, çık şu evden» dedim. «Babanın evini bırakmam» dedi. Haklıydı belki, ama ben yine de keşke zorla çıkarsaydım derim."],
+   ["Son sözün nedir Hüsnü?", "Buğday sattım, can almadım. Cesedin başında ilk ben vardım diye katil ben olmam."]
+  ]
+ ],
+ "murderStory": "Ambarcı Hüsnü, Nazif Bey'in eksik otuz çuval buğdayı fark ettiğini ve onu hapse attıracağını biliyordu; aç ailelere dağıttığı her çuvalın bedelini çocukları ödeyecekti. Kızıl Ay gecesi Nazif Bey defteri kontrol etmek için ambara geldiğinde Hüsnü onu çuvalların arasında karşıladı. Tartışma kavgaya döndü; Hüsnü çuval taşımakta kullandığı demir kancayı adamın göğsüne sapladı. Cesedi iskelenin ucuna sürükledi ve sabah onu kendisi bulmuş gibi bağırdı. Defteri göle attı ama defter batmadı.",
+ "clues": [
+  ["Kanlı Çuval Kancası", "Ambarın duvarına asılı, ucu yeni silinmiş ama yivlerinde kan kalmış demir kanca.", true, true],
+  ["Kırılmadan Açılmış Kilit", "Anahtarla açılmış, anahtar deliğinde yeni çizikler olan ambar kilidi.", true, false],
+  ["Islak Ambar Defteri", "Gölden çıkarılmış, sayfaları kabarmış; otuz çuval eksiği yazan buğday defteri.", true, false],
+  ["İskeledeki Sürüklenme İzi", "Ambardan iskelenin ucuna kadar uzanan sürüklenme ve kan izi.", false, true],
+  ["Karşı Kıyı Satış Makbuzu", "Otuz çuval buğdayın satıldığını ve parasının kırk iki aileye dağıtıldığını gösteren liste.", true, false],
+  ["Annesinin Yazması", "Ambarın kapısına çivilenmiş, taşkında kaybolan annesinden kalan solgun yazma.", false, false]
+ ],
+ "weapon": 0, "print": 1,
+ "tip": "Hüsnü cesedi ilk bulan kişi amirim. İlk bulan bazen ilk bilendir.",
+ "banter": [["hizir", "Bu iskeleden yıllarca buğday yüklenirdi. Şimdi sadece ölüler ve hatıralar çıkıyor."], ["cetin", "Sürüklenme izlerine dikkat edin amirim. Ceset buraya kendi yürümedi."]]
+},
+{
+ "id": "kayikhane", "npcId": 407, "title": "Kayıkhane", "tag": "KAYIKHANE", "icon": "fa-solid fa-sailboat",
+ "box": [75.5, 45.8, 8.9, 13.4],
+ "name": "Kayıkçı Gülizar", "age": 39, "gender": "female", "role": "Kayık Ustası",
+ "details": "Çatısı göle çökmüş, iki kayığın yarı batık durduğu eski kayıkhane.",
+ "greeting": "Kocamdan kalan kayıkları ben onarırım. Bu gölde kadın kayıkçı görmediniz, değil mi?",
+ "floodLoss": "Kocası Selim taşkın gecesi on bir kişiyi kayıkla kurtardı, on ikincisi için döndüğünde boğuldu.",
+ "personality": "Güçlü, dik başlı, az ve sert konuşan; yasını öfkeye çevirmiş bir kadın.",
+ "daily": "Sabah kayıkların kalasını kontrol ederim, zift kaynatırım, delikleri yamarım. Akşamları göle açılıp ağ atarım. Kocamın öğrettiği her şeyi yapıyorum, bir tek ölmeyi öğretmedi.",
+ "secret": "Kocasının ölümünden Nazif'i sorumlu tutuyor; o gece küçük sandalı kendisi kullandı ama nedenini söylemiyor.",
+ "alibi": "Kayıkhanede kayıkları kontrol ettim.",
+ "motive": "Kocamın ölümünden sorumluydu, kayıklarımı da rehin diye elimden alacaktı.",
+ "nervous": "Göl... göl kocamı da böyle almıştı.",
+ "guiltyLine": "*Küreği duvara dayar, sırtını döner* Göl alacağını alır amirim. Benim kocamı aldı. Bu sefer de... neyse. Sorunuzu sorun.",
+ "weaponName": "meşe kürek", "weaponKeywords": ["kürek", "kurek", "mese"],
+ "wound": "Ensede geniş, yassı bir cisimle oluşmuş darbe; akciğerlerde göl suyu.",
+ "relations": {
+  "405": "Bahri'nin kardeşi Rıfat ile kocam aynı gece öldü. Bahri hâlâ kendini suçlar, ben de onu suçlamam.",
+  "408": "Şaban kocamın çocukluk arkadaşıydı. Ağlarını ben yamarım, o bana balık bırakır.",
+  "406": "Hüsnü taşkın gecesi kocamın kurtardığı insanları kıyıda karşıladı. İyi adamdır."
+ },
+ "rounds": [
+  [
+   ["Kayıkçılığı nereden öğrendiniz?", "Kocam Selim'den. On yedi yaşında evlendim, ilk iş kürek tutmayı öğretti. «Bu gölde kürek bilmeyen yaşamaz» derdi."],
+   ["Cinayet gecesi bir kayık eksik miydi?", "Sabah geldiğimde küçük sandal ıslaktı, küreklerin biri ters konmuştu. Ben küreği ters koymam."],
+   ["Nazif Bey'le aranızda ne vardı?", "Taşkından sonra kayıkları onarmak için borç aldım. Kayıkları ona rehin verdim. Rehin süresi o hafta doluyordu."],
+   ["Kocanız taşkında nasıl öldü?", "On bir kişiyi kayıkla kıyıya taşıdı. On ikincisi Gülsüm'ün küçük oğluydu. Döndü, bir daha çıkmadı. Çocuğu kurtardı ama kendisi gitti."]
+  ],
+  [
+   ["O gece gölde kimi gördünüz?", "Kayıkhanenin penceresinden fenerin söndüğünü gördüm. Karanlıkta bir kayık iskeleye yanaştı, sonra geri döndü."],
+   ["Ellerinizdeki kürek nasırları yeni mi?", "Ben kayıkçıyım, hep nasırlıdır. Ama bu sabahki... gece kayıkları kontrol ettim, o kadar."],
+   ["Islak sandal halatı kimin bağladığı?", "Benim düğümüm değil o. Kocam bana denizci düğümü öğretti, bu kara düğümü. Kayıktan anlamayan biri bağlamış."],
+   ["Rehin senedinde ne yazıyor?", "Üç kayık, bir sandal, bütün ağlar. Süre dolarsa hepsi Nazif'in. Kocamın kayıkları başkasının elinde çürüyecekti."]
+  ],
+  [
+   ["Kocanız gerçekten kaza mı geçirdi?", "Kocamı göl aldı, ama bendi yıkan göl değildi. Bent parası toplanmıştı, bent tamir edilmedi. O parayı kim yediyse kocamı o öldürdü."],
+   ["Sandal tabanındaki leke ne?", "Balık kanı. Ağ atarım, balık temizlerim. Kanı göl suyu siler ama kalasın arasına sızan kalır."],
+   ["Kürekteki saç kimin?", "*Küreği alır, bakar, yüzü sertleşir* Benim değil. Bu kürek kocamındı, ben kullanmam. Biri almış."],
+   ["Mendile Nazif'in adını neden yazdınız?", "Kocamın mendili. Cenazesi bulunamadı, mezarına bu mendili gömmek istedim. Adını yazdım ki kimi suçladığımı unutmayayım."]
+  ],
+  [
+   ["Gece sandalı siz mi kullandınız?", "Kullandım. Kızıl ay gecesi kocamın öldüğü yere kandil bırakırım her yıl. O gece de bıraktım. İskeleye yanaşmadım."],
+   ["Nazif'i kayıkhaneye çağırdınız mı?", "Neden çağırayım? Rehin süresi dolsun, kayıkları gelsin alsın istedim. Kendi eliyle alsın, ben vermeyecektim."],
+   ["İntikam istiyor muydunuz?", "İntikam değil, adalet istiyordum. Kasabaya yazdım, cevap gelmedi. Adalet gelmeyince insan ne ister, siz söyleyin."],
+   ["Ters konan kürek ne anlatıyor?", "Gece küreği kullanan kayıktan anlamıyordu, ya da çok acelesi vardı. Ben ikisi de değilim."]
+  ],
+  [
+   ["Kimden şüpheleniyorsunuz?", "Fener söndüğünde gölde kayık süren biri vardı. Kayıktan anlamayan, kara düğümü atan biri."],
+   ["Kayıklar şimdi ne olacak?", "Kayıklar benimdir. Selim'in kayıkları başka ele geçmeyecek. Gerekirse hepsini kendi ellerimle göle batırırım."],
+   ["Kocanızı özlüyor musunuz?", "*Uzun süre susar* Her sabah kürek tuttuğumda elinin sıcaklığını hissederim. Özlemek az kalır."],
+   ["Son sözünüz nedir Gülizar?", "Göl kocamı aldı, kayıklarımı Nazif alacaktı. Ama ben canımı kimseye kaptırmam, can da almam."]
+  ]
+ ],
+ "murderStory": "Kayıkçı Gülizar, kocasının ölümüne yol açan bent parasını Nazif Bey'in cebine attığını yıllardır biliyordu. Kayıkların rehin süresinin dolduğu Kızıl Ay gecesi Nazif Bey'i «kayıkları teslim edeceğim» diye kayıkhaneye çağırdı. Adam yarı batık sandalın üzerine eğildiğinde Gülizar kocasının ağır meşe küreğini ensesine indirdi ve onu kocası gibi gölde boğdu. Cesedi sandala yükleyip fener söndüğü yarım saatte iskeleye bıraktı. Döndüğünde küreği ters koydu; yıllardır ilk kez hata yapmıştı.",
+ "clues": [
+  ["Kanlı Meşe Kürek", "Sapında kurumuş kan ve saç olan, ters konmuş ağır meşe kürek.", true, true],
+  ["Islak Sandal Halatı", "Gece kullanılmış, düğümü yeni atılmış ıslak bağlama halatı.", true, false],
+  ["Rehin Senedi", "Kayıkların Nazif Bey'e rehin verildiğini ve sürenin dolduğunu gösteren senet.", true, false],
+  ["Sandal Tabanındaki Leke", "Sandalın kalasları arasına sızmış, suyla seyrelmiş kan.", false, true],
+  ["Selim'in Mendili", "Kayıkhanenin rafında, köşesine «Nazif» adı karalanmış eski mendil.", true, false],
+  ["Göle Bırakılan Kandil", "Kızıl Ay gecesi Selim'in öldüğü yere bırakılan, kıyıya vurmuş sönmüş kandil.", false, false]
+ ],
+ "weapon": 0, "print": 1,
+ "tip": "Gülizar kocasının ölümünden Nazif Bey'i sorumlu tutuyordu amirim. Kayığa ve küreğe bakın.",
+ "banter": [["hizir", "Selim benim kayıkçı arkadaşımdı. On bir can kurtardı, kendini kurtaramadı."], ["cetin", "Sandal ıslaksa gece biri kürek çekmiş demektir amirim."]]
+}
+]

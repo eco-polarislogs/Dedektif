@@ -1,0 +1,236 @@
+{
+ "victim": "Tahsildar Nazif Bey",
+ "victimShort": "Nazif Bey",
+ "storyIntroText": "Kızıl bir ayın göle kan gibi aktığı bir gece... YIKIKKÖY, 1887.\n\nÜç yıl önce köyün tepesindeki bent bir gece yarısı yarıldı. Göl aşağı mahalleyi uyurken yuttu: yirmi üç cenaze kaldırıldı, altı çocuğun cesedi hiç bulunamadı. Köylüler yıllarca bendin tamiri için para vermişti. Bent hiç tamir edilmedi.\n\nO günden beri köyün yarısı terk edilmiş durumda. Çatısı çökmüş evler, kubbesi delik bir cami, kemerleri yıkılmış bir han... Geride kalanlar her gece göle bakıp ölülerini sayıyor.\n\nBendin parasını yıllarca toplayan Tahsildar Nazif Bey, taşkından sonra sahipsiz kalan evleri, tarlaları, hatta mezarlığı üç kuruşa üzerine geçiriyordu. Kızıl Ay gecesinin sabahında cesedi iskelenin ucunda, yüzü göle dönük halde bulundu.\n\n21 bina, 21 şüpheli. Bu köyde Nazif Bey'e ağlayan tek bir kişi yok. Ama içlerinden biri onu öldürdü. Yıkıntıların ve yasın arasında gerçeği bulmaya hazır mısın?",
+ "envelopeText": "Göl kıyısındaki yarı terk edilmiş Yıkıkköy'de, Kızıl Ay gecesi Tahsildar Nazif Bey iskelenin ucunda ölü bulundu. Üç yıl önceki taşkının yası hâlâ dinmemiş bir köy; 21 bina, 21 şüpheli ve göle gömülmüş sırlar sizi bekliyor.",
+ "extras": [
+  {
+   "id": "sokak_deli_dursun", "numericId": 501, "buildingId": null, "mapPos": { "top": "24%", "left": "7%" },
+   "name": "Deli Dursun", "age": 60, "gender": "male", "role": "Eski Bent Ustası",
+   "greeting": "Kızıl ay geldi, göl aç kaldı! Hehehe... Ben söyledim, bent yıkılacak dedim. Kimse dinlemedi!",
+   "background": "Bendi yapan ustaydı. Taşkından önce «bent yıkılacak» diye bağırdı, kimse dinlemedi. Taşkında karısını ve oğlunu kaybedince aklını yitirdi. Şimdi mezarlıkta uyuyor, her şeyi sayıyor.",
+   "rounds": [
+    [
+     ["Sen kimsin Dursun?", "Usta Dursun! Bendi ben yaptım, taş taş, harç harç. Nazif ucuz demir getirdi, «bu tutmaz» dedim. Tutmadı. Hehe... tutmadı."],
+     ["Cinayet gecesi neredeydin?", "Mezarların arasında. Kadir Amca ekmek bırakır, ben de ölülere masal anlatırım. Ölüler iyi dinler, diriler dinlemez."],
+     ["Göl neden can ister?", "Göl aç değil, göl kızgın! Yirmi üç can aldı, altısını hiç geri vermedi. Nazif'i aldı ama tükürdü. Göl bile istemedi onu!"],
+     ["Taşkında ne oldu?", "*Gülmesi kesilir* Karım Gülbahar, oğlum Selim... Ben bendin başındaydım, onlar evdeydi. Bent yarıldı, ben baktım, onlar gitti. Ben baktım sadece."]
+    ],
+    [
+     ["Gece ne gördün?", "Fener söndü! Ben saydım: yüz seksen nefes karanlık. Sonra yandı. Karanlıkta iskeleye bir şey gitti, ağır bir şey."],
+     ["Mezarlıkta ne oldu o gece?", "Biri yamaçtan fenerle indi. Feneri sallıyordu, sallaya sallaya. Kadir Amca sallamaz. Kadir Amca servinin dibinde oturuyordu, ben gördüm."],
+     ["Bent neden yıkıldı?", "Çünkü para gitti, demir gelmedi! Muhtar mühür bastı: «Tamir edildi.» Edilmedi! Ben gördüm, kâğıt yalan, bent doğru söyledi."],
+     ["Nazif'i son ne zaman gördün?", "Akşam. Bendin yıkığında durdu, aşağı baktı. Güldü. Ölülerin üstünde güldü. Ben taş attım, ıskaladım. Hehe."]
+    ],
+    [
+     ["Kızıl ışık ne idi?", "İskelede yanan kızıl ışık! Alçakta, yerde. Ayaklı lamba. Yürüyordu! Sonra söndü, göle girdi."],
+     ["Kimden korkuyorsun?", "Kâğıttan! Kâğıt öldürür. Bir mühür, bir imza, yirmi üç cenaze. Bıçak bir kişiyi öldürür, kâğıt köyü öldürür."],
+     ["Karını ve oğlunu özlüyor musun?", "*Susar, gözleri yaşarır* Selim on yaşındaydı. Taş taşırdı bana, bendin taşlarını. Kendi taşıdığı taşın altında kaldı."],
+     ["Neden herkes sana deli diyor?", "Çünkü doğruyu söyledim, geç söyledim. Erken söyleyene deli derler, geç söyleyene de. Ben ikisini de yaptım."]
+    ],
+    [
+     ["Muhtar İsmet'i tanır mısın?", "Mühürcü İsmet! Kızı Sevda bendin altında yonca topluyordu. Kendi mührü kendi kızını öldürdü. Şimdi geceleri ağlıyor, ben duyuyorum."],
+     ["Kadir Amca nasıl biri?", "Ölülerin babası! Boş mezar kazar, taş diker, adlarını yazar. Benim Selim'in taşını da o dikti. Altı boş, üstü dolu."],
+     ["O gece el arabası gördün mü?", "Gıcır gıcır! Gece yarısı iskele yolunda bir araba geçti. Tekerleği yağsızdı. Bu köyde kimin arabası yağsız? Herkesin!"],
+     ["Sana kim bakıyor?", "Kadir Amca ekmek bırakır, Hayriye Bacı çorba, Kevser ekmek. Bir de göl bakıyor bana, her gece."]
+    ],
+    [
+     ["Katil kim Dursun?", "Katil göl! Hayır, katil bent! Hayır, katil kâğıt! Hehe... Nazif'i öldüren el bu köyün eli. Hepimizin eli."],
+     ["Sana inanmalı mıyım?", "İnanma! Kimse inanmadı. Ama bent yıkıldı, değil mi? Ben söyledim, yıkıldı."],
+     ["Ne dilersin?", "Bendi yeniden yapsınlar. Bu kez doğru demirle. Selim'in taşlarıyla."],
+     ["Son sözün nedir Dursun?", "Göl her şeyi geri getirir, ama yanlış zamanda. Nazif'i getirdi. Bir gün Selim'i de getirir. Ben beklerim."]
+    ]
+   ]
+  },
+  {
+   "id": "sokak_leyla", "numericId": 502, "buildingId": null, "mapPos": { "top": "41%", "left": "73%" }, "isChild": true,
+   "name": "Küçük Leyla", "age": 9, "gender": "female", "role": "Okul Öğrencisi",
+   "greeting": "Dedektif amca, ben iskelede kurbağa yakalıyordum... Anneme söyleme, gece çıkmam yasak.",
+   "background": "Ablası Fatma taşkında öldü. Nuriye öğretmenin en zeki öğrencisi, ablasının sırasında oturuyor. Geceleri gizlice iskeleye gidip ablasını bekliyor.",
+   "rounds": [
+    [
+     ["Adın ne küçük hanım?", "Leyla. Dokuz yaşındayım. Okula giderim, Nuriye öğretmen bana harf öğretiyor. Ablamın sırasında oturuyorum."],
+     ["Gece iskelede ne yapıyordun?", "Kurbağa yakalıyordum... Yalan. Ablamı bekliyordum. Ablam Fatma taşkında gitti. Göl her şeyi geri getiriyor, belki ablamı da getirir."],
+     ["Ablanı özlüyor musun?", "Çok. Saçımı o örerdi. Şimdi annem örüyor ama annem ağlıyor örerken. Ablam ağlamazdı, şarkı söylerdi."],
+     ["Okulu seviyor musun?", "Çok! Ama okulda dört çocuk kaldık. Öğretmen her sabah yoklama alıyor, ölü çocukların adını da okuyor, sonra susuyor."]
+    ],
+    [
+     ["Gece iskelede ne gördün?", "Kırmızı bir ışık. Yerde, alçaktaydı. Bir kayık geldi, sonra ışık söndü, kayık gitti."],
+     ["Kayıkta kim vardı?", "Göremedim, karanlıktı. Ama kürek sesi yoktu. Sanki kayık uçuyordu. Kürek sesi çıkarmadan kayık sürmeyi Gülizar teyze bilir, Şaban dede de bilir."],
+     ["Fener söndü mü?", "Söndü! Birden karanlık oldu, çok korktum. Ablamın adını söyledim, «Fatma» dedim. Sonra fener yandı."],
+     ["Başka kimi gördün?", "Hacer teyze iskelenin direğine kırmızı ip bağlıyordu. Her kızıl ayda bağlıyor. İkizleri orada gitti."]
+    ],
+    [
+     ["Nazif Bey'i tanır mıydın?", "Kötü adam. Okulun bahçesini alacaktı. «Dört çocuk için okul mu olur» dedi. Öğretmen ağladı, ben gördüm."],
+     ["Öğretmenin o gece neredeydi?", "Okulda lamba yanıyordu, çok geç saatte. Öğretmen hiç o kadar kalmaz. Defter okuyordu belki."],
+     ["Elif ablayı tanır mısın?", "Elif abla bize harf öğretir. O gece fırının arkasında ağlıyordu. «Annemi kurtarın» dedi. Ne demek bilmiyorum."],
+     ["Korkuyor musun?", "Biraz. Ama ablam derdi ki «korkunca şarkı söyle». Ben de şarkı söylüyorum, içimden."]
+    ],
+    [
+     ["İskelede başka ne vardı?", "Bir ses. Biri «hıh» dedi, düşer gibi. Sonra su sesi. Sonra hiçbir şey."],
+     ["Neden kimseye söylemedin?", "Çünkü gece çıkmam yasak. Annem bilirse çok kızar, sonra ağlar. Annemi ağlatmak istemiyorum."],
+     ["Şaban dedeyi tanır mısın?", "Torunu Ahmet benim arkadaşım. Şaban dede bize balık kızartır. Hep sessizdir ama bize güler."],
+     ["Hızır Reis'i sever misin?", "Çok! Kayığına bindirdi beni bir kere. «Ablan göl perisi oldu» dedi. Biliyorum yalan, ama güzel yalan."]
+    ],
+    [
+     ["Katili kim sence?", "Bilmiyorum... Ama kötü adamı herkes sevmiyordu. Öğretmen de sevmiyordu, annem de, ben de."],
+     ["Büyüyünce ne olacaksın?", "Öğretmen! Nuriye öğretmen gibi. Bütün çocukların adını okuyacağım ve hiçbiri ölmeyecek."],
+     ["Ablana ne söylemek isterdin?", "«Gel saçımı ör» derdim. Bir de «okulda birinci oldum» derdim. Oldum çünkü."],
+     ["Bana söyleyeceğin başka bir şey var mı?", "Kırmızı ışığı bulun. O ışığı tutan kişi her şeyi biliyor. Bir de annemi kızdırmayın, ne olur."]
+    ]
+   ]
+  },
+  {
+   "id": "sokak_bohcaci_zarife", "numericId": 503, "buildingId": null, "mapPos": { "top": "86%", "left": "25%" },
+   "name": "Bohçacı Zarife", "age": 44, "gender": "female", "role": "Gezgin Bohçacı",
+   "greeting": "İğne, iplik, ayna, tarak! Köyden köye dolaşırım amirim, her köyün sırrı bohçamda.",
+   "background": "Göl çevresindeki köyleri dolaşan bohçacı kadın. Taşkından önce de köye gelirdi; aşağı mahallenin kadınlarının çoğunu tanırdı. Mektup ve haber taşır.",
+   "rounds": [
+    [
+     ["Kimsiniz, ne iş yaparsınız?", "Bohçacı Zarife. Kumaş, iğne, ayna satarım. Bir de haber. Haber bedavadır, ama en çok o satar."],
+     ["Köye ne zaman geldiniz?", "Kızıl Ay gecesinden bir gün önce. Handa kalacaktım ama Mahmut «yer yok» dedi. Hanın yarısı boş, yer yok! Bir şey saklıyor o adam."],
+     ["Gece nerede uyudunuz?", "Yıkık evlerin birinde. Aşağı mahallede. Ölülerin evinde uyumak... alışılmaz ama bedava."],
+     ["Bu köyü taşkından önce bilir miydiniz?", "Bilirdim. Aşağı mahallede kırk kadına çeyiz sattım. Şimdi o kadınların yarısı mezarda, yarısının mezarı bile yok."]
+    ],
+    [
+     ["Kime ne sattınız?", "Muhtar'a kilit, Şükrüye Nine'ye cam kavanoz, Onbaşı'ya tütün, Hacer'e kırmızı boya. Saadet Hanım'a ayna, ama parasını vermedi daha."],
+     ["Gece ne duydunuz?", "Gece yarısı iskele yolundan bir el arabası geçti, tekerleği gıcırdıyordu. Bir de ağır bir şey sürüklendi gibi."],
+     ["Nazif Bey'i tanır mıydınız?", "Herkes tanır! Benden de geçiş parası aldı. «Köye girmenin vergisi» dedi. Kendi uydurması."],
+     ["Kimin mektubunu taşıdınız?", "Saadet Hanım'ın bir mektubunu şehre götürecektim. Vazgeçti, geri aldı. Ağlıyordu."]
+    ],
+    [
+     ["Köydeki dedikodular neler?", "Herkes Nazif'ten nefret ediyor, bu dedikodu değil. Dedikodu şu: Muhtar ile Nazif son hafta kavga etmiş, bağırışları sokaktan duyulmuş."],
+     ["Kimden şüpheleniyorsunuz?", "Bohçacı kimseyi suçlamaz, yoksa bir daha kapı açılmaz. Ama gece yarısı iskele yolundaki o arabayı bulun."],
+     ["Kırmızı boyayı Hacer ne için aldı?", "Kızıl ay kilimi için. Her yıl alır. İkizlerinin mezarına serer. Yüreğim yanar ona her gidişimde."],
+     ["Şükrüye Nine'ye neden kavanoz sattınız?", "Otlarını koymak için. Yeni kavanoz istedi, eskileri boşalmış. Hangi ot bilmem, ben cam satarım."]
+    ],
+    [
+     ["Taşkın gecesi neredeydiniz?", "Karşı kıyıda. Gölün üstünden gürültüyü duyduk, gök gürledi sandık. Sabah geldim, aşağı mahalle yoktu."],
+     ["Nadide'yle konuşur musunuz?", "Konuşurum, o mektup taşır, ben haber. İkimiz yarışırız. Ama o kâğıt okur, ben yüz okurum."],
+     ["Bu köyde kalacak mısınız?", "Hayır. Bu köyde herkes yasta, kimse ayna almıyor. Yaslı kadın aynaya bakmaz."],
+     ["Mahmut ne saklıyor sizce?", "İnsan saklıyor bence. Hanın arka odasından çocuk sesi geliyordu. Yer yok dediği yer orası."]
+    ],
+    [
+     ["Nazif'in ölümünü nasıl duydunuz?", "Sabah ezanında Hüsnü bağırdı. Herkes çıktı, kimse ağlamadı. Ben otuz yıldır cenaze görürüm, ilk kez kimse ağlamadı."],
+     ["Size göre bu köyün derdi ne?", "Yas. Bitmeyen yas. Bir köy yasını tutamazsa öfkeye döner. Öfke de bir gece birini öldürür."],
+     ["Bir dahaki gelişinizde ne getireceksiniz?", "Mavi iplik. Hacer'in ikizlerinden biri maviyi severmiş. Bu sefer mavi kilim dokusun."],
+     ["Son sözünüz nedir Zarife?", "Bu köyde herkesin bir bohçası var amirim, içi sır dolu. Birini açın, öbürleri kendiliğinden açılır."]
+    ]
+   ]
+  },
+  {
+   "id": "han_cirak_yakup", "numericId": 504, "buildingId": "han",
+   "name": "Hancı Çırağı Yakup", "age": 16, "gender": "male", "role": "Han Çırağı",
+   "greeting": "Usta beni mi çağırdı? Yoksa siz mi çağırdınız? Ben bir şey görmedim, yani...",
+   "background": "Taşkında annesini ve babasını kaybetti, on üç yaşında hanın kapısına geldi. Hancı Mahmut onu oğlu gibi büyütüyor. Seyis Bilal'in tek arkadaşı.",
+   "rounds": [
+    [
+     ["Kimsin, ne iş yaparsın?", "Yakup. Hanın çırağıyım. Avlu süpürürüm, su çekerim, misafirlere çay taşırım. Misafir de yok ya."],
+     ["Hana nasıl geldin?", "Taşkından sonra. Annem, babam gitti. Hiç kimsem kalmadı. Mahmut usta kapıyı açtı, «gel oğlum» dedi. O günden beri buradayım."],
+     ["Cinayet gecesi neredeydin?", "Avluda uyuyakalmıştım. Usta beni içeri aldı. Sonra yine uyandım, bir ses vardı."],
+     ["Ustanı sever misin?", "Babam gibi. Bana hiç vurmadı. Nazif Bey bir kere bana tokat attı, usta onun önünde durdu."]
+    ],
+    [
+     ["O gece hana kim geldi?", "Nazif Bey geldi, gece yarısına doğru. Merdivenden çıktı, sonra indi. Avluda bir gölge gördüm, kimin bilmiyorum."],
+     ["Kahvehanede o akşam ne oldu?", "Ben kahvehanede Sabri amcaya yardım ediyordum. Fincanları taşıdım. Nazif Bey herkesin borcunu okudu, herkes sustu."],
+     ["Nazif Bey'in kahvesini kim götürdü?", "Ben götürdüm. Sabri amca pişirdi, ben taşıdım. Ama içine bir şey koymadım, yemin ederim!"],
+     ["Han defterini kim yırttı?", "Usta yırttı, sabah. «Kimseye söyleme» dedi. Ama siz soruyorsunuz... Arka odadakilerin adı yazıyordu."]
+    ],
+    [
+     ["Arka odada kim kalıyor?", "İki aile. Evleri taşkında yıkıldı. Usta para almıyor. Nazif Bey bilmiyordu, bilseydi çok kötü olurdu."],
+     ["Avludaki gölge kimindi?", "İri bir gölgeydi. Ustanın gölgesi gibiydi ama emin değilim. Karanlıktı, kızıl ay da bulutun arkasındaydı."],
+     ["Bilal'le arkadaş mısın?", "Tek arkadaşım. İkimiz de taşkın yetimiyiz. Geceleri ahırın çatısında yıldız sayarız. Bilal hep Ali'yi anlatır."],
+     ["Han arabasını kim kullandı?", "Bilmiyorum. Sabah çamurluydu. Ben akşam yıkamıştım, eminim."]
+    ],
+    [
+     ["Ustandan korkuyor musun?", "Hayır. Ustam için korkuyorum. Nazif Bey hanı alacaktı. Usta her gece hesap yapıyordu, uyumuyordu."],
+     ["Nazif Bey sana neden tokat attı?", "Çayını geç getirdim diye. Ama asıl, annemin adını söyledim diye. «Ölü adı anılmaz bu handa» dedi."],
+     ["Annene ne olmuştu?", "*Gözlerini kaçırır* Aşağı mahalledeydik. Annem beni pencereden dışarı itti, suyun üstüne. Kendisi çıkamadı."],
+     ["Gece bir ses mi duydun?", "Avlu kapısının sürgüsü çekildi. Demir sesi. Sonra biri öksürdü. Sonra tekerlek sesi."]
+    ],
+    [
+     ["Kimden şüpheleniyorsun?", "Bilmiyorum. Ama ustam değil. Ustam kırk kişiyi doyurdu. Öyle biri adam öldürmez... değil mi?"],
+     ["Büyüyünce ne olacaksın?", "Hancı. Ustanın hanını tamir edeceğim. Kemerleri yeniden yapacağım. Kervanlar yine gelecek."],
+     ["Annene ne söylemek isterdin?", "«Beni ittiğin için sağ ol» derdim. Bir de «keşke itmeseydin, beraber kalsaydık» derdim. İkisini birden."],
+     ["Son sözün nedir Yakup?", "Ustamı koruyun ne olur. O iyi bir adam. Bu köyde iyi adam çok az kaldı."]
+    ]
+   ]
+  },
+  {
+   "id": "kahve_topcu_necip", "numericId": 505, "buildingId": "kahvehane",
+   "name": "Emekli Topçu Necip", "age": 71, "gender": "male", "role": "Emekli Topçu Çavuşu",
+   "greeting": "Plevne'de top atmış adamım ben evlat! Kızıl Ay gecesi de Plevne gecesine benziyordu.",
+   "background": "Plevne'de savaşmış emekli çavuş. Kahvehanenin demirbaşı. Taşkında karısını kaybetti; gece uykusu kaçar, her sesi duyar.",
+   "rounds": [
+    [
+     ["Kimsiniz çavuşum?", "Topçu Çavuşu Necip. Plevne'de Gazi Osman Paşa'nın yanında top attım. Şimdi kahvehanede tavla atıyorum. Zar da top gibi gürler."],
+     ["Cinayet gecesi kahvehanede miydiniz?", "En son ben kalktım. Herkes gitti, ben oturdum. Uykum yok evlat, savaştan beri yok."],
+     ["Taşkında kimi kaybettiniz?", "Hanımım Fatma'yı. Kırk yıllık hanımımı. Ben savaştan sağ döndüm, o evinde öldü. Kader ters işler."],
+     ["Nazif Bey'i tanır mıydınız?", "Tanırdım. Savaşta onun gibileri gördüm: cephede değil, cephanenin parasında. Askerin ekmeğini satanlar."]
+    ],
+    [
+     ["O akşam kahvehanede ne oldu?", "Nazif tahtanın önüne geçti, herkesin borcunu okudu. Sabri'yi, Onbaşı'yı, Mahmut'u rezil etti. Sonra Yusuf'la alay etti, Cafer kalkıp çıktı."],
+     ["Kahvehaneden kim önce çıktı?", "Önce Cafer, öfkeyle. Sonra Nazif. Sonra Onbaşı Ferhat, sonra Mahmut. Sabri en son kapattı, ben ondan önce çıktım."],
+     ["Onbaşı Ferhat hakkında ne düşünüyorsunuz?", "Kumarbaz. Askerde öyle adamı rütbeden atarlar. Ama kötü değil, korkak. Taşkın gecesi karakoldan çıkmadı, ömür boyu bunu taşıyacak."],
+     ["Gece ne duydunuz?", "Süngü takılırken çıkan şıkırtıyı duydum. Askerim, o sesi bilirim. Ama nereden geldi, bilmem. Kulaklarım eskisi gibi değil."]
+    ],
+    [
+     ["Nazif Yusuf hakkında ne dedi?", "«Hocanın oğlu kahraman olayım derken boğuldu, iyi kurtuldu» dedi. Kahvehane dondu. Cafer'in yüzü kireç gibi oldu."],
+     ["Sabri nasıl biri?", "İyi adam. Karısı Hatice taşkından beri aklını yitirdi. Sabri her gece kapısını kilitler, göle yürümesin diye."],
+     ["Sizce bu köyün derdi ne?", "Savaştan dönen askerin derdi gibi: herkes hayatta ama kimse yaşamıyor."],
+     ["Nazif'in borç defterinde siz var mıydınız?", "Vardım. Aylığımın yarısını o alırdı, «faiz» diye. Plevne'nin gazisi tahsildara faiz öder. Ne zaman!"]
+    ],
+    [
+     ["Gece dışarıda bir şey gördünüz mü?", "Eve yürürken fener söndü. Karanlıkta iskele tarafından ayak sesleri geldi. Ağır adımlar, yük taşır gibi."],
+     ["Plevne ile bu gece neden benziyor?", "O gece de gökyüzü kızıldı. Toplar yüzünden. Ertesi sabah ölüleri saydık. Burada da öyle oldu."],
+     ["Hanımınızı nasıl kaybettiniz?", "Ben kahvehanedeydim, o evde. Bent yarılınca koştum. Kapıya kadar su gelmişti. Fatma'm yatağında, uyurken. Uyurken gitti en azından."],
+     ["Hızır Reis'i tanır mısınız?", "Hızır sağlam adam. Taşkın gecesi on dört kişiyi kayığıyla çıkardı. Bir askerden daha cesur."]
+    ],
+    [
+     ["Kimden şüpheleniyorsunuz?", "Kahvehanede o akşam herkes onu öldürmek istedi evlat, gözlerinden okudum. Ama öldürmeyi istemek başka, yapmak başka. Yapan kişi gece uyuyamıyor şimdi."],
+     ["Bir askere göre adalet nedir?", "Herkesin ölüsüne eşit ağlanmasıdır. Bu köyde ölüler eşit, dirileri değil."],
+     ["Ne dilersiniz?", "Hanımımın yanına gitmeyi. Ama önce bu katili bulun. Ölmeden bir adalet görmek istiyorum."],
+     ["Son sözünüz nedir çavuşum?", "Savaşta düşman bellidir evlat. Burada düşman kâğıtta, mühürde, faizde. Nazif öldü, kâğıtlar yaşıyor. Asıl onları bulun."]
+    ]
+   ]
+  },
+  {
+   "id": "hamam_saliha", "numericId": 506, "buildingId": "hamam", "isChild": true,
+   "name": "Hamamcının Kızı Saliha", "age": 11, "gender": "female", "role": "Hamam Yardımcısı",
+   "greeting": "Annem burada değil dedektif amca... Ben kurnaları siliyorum.",
+   "background": "Hamamcı Hayriye'nin küçük kızı. Ablası Zeynep taşkında öldü, cesedi hamamın önündeki kıyıya vurdu. Ablasının tarağını taşır.",
+   "rounds": [
+    [
+     ["Adın ne?", "Saliha. On bir yaşındayım. Annemle hamamda çalışırım. Kurnaları silerim, taşları yıkarım."],
+     ["Ablanı tanır mıydın?", "Zeynep ablam. Düğünü olacaktı. Kına gecesinde ben de kına yaktım. Sonra taşkın oldu. Ablam kapımızın önüne geldi, ölü."],
+     ["Cinayet gecesi neredeydin?", "Hamamda. Annem külhanı yaktı, ben uyuyordum. Annemin yanında uyurum, tek uyuyamam."],
+     ["Hamamı sever misin?", "Severim. Kadınlar gelince gülüyorlar. Dışarıda kimse gülmüyor ama hamamda gülüyorlar."]
+    ],
+    [
+     ["Gece hamamda ne duydun?", "Gece bir adamın öksürdüğünü duydum, sıcaklıkta. Sonra kapı sesi. Sonra annemin körüğü."],
+     ["Annen o gece ne yaptı?", "Göbek taşını sabaha kadar yıkadı. Çok ağladı. Bana «sen bir şey duymadın» dedi. Ama ben duydum."],
+     ["Peştamal neden külhanda?", "Annem yaktı. Ama hepsi yanmadı, ben gördüm. Korktum, söylemedim."],
+     ["Dışarıda kimi gördün?", "Dokumacı Hacer teyze iskeleye gidiyordu, elinde kırmızı ip vardı. Her kızıl ayda gider."]
+    ],
+    [
+     ["Soyunmalıkta kimler kalıyor?", "İki teyze. Geceleri gelirler. Yüzlerinde morluk olur. Annem onlara çorba verir. Kimseye söylememem lazım."],
+     ["Nazif Bey hamama geldi mi?", "Akşam geldi. Her yeri ölçtü. «Kadınlar dereye gitsin» dedi. Annem ona su kovasını fırlatacaktı, tuttu kendini."],
+     ["Ablanın tarağı neden sende?", "Onun saçını tarardı. Şimdi benimkini tarıyorum. Annem «ablan gibi olmuşsun» diyor, sonra ağlıyor."],
+     ["Hacer teyzeyle konuştun mu?", "Hayır. Kırmızı ip taşıyordu, korktum. Ama Hacer teyze iyidir, bana bez bebek dokudu."]
+    ],
+    [
+     ["Annen kızgın mıydı o gece?", "Çok. Nazif Bey gittikten sonra kurnayı yumrukladı. Eli kanadı. Sonra «Zeynep'im» dedi, oturdu."],
+     ["Körük sesini ne zaman duydun?", "Gece yarısından sonra. Çok uzun sürdü. Hamam çok ısındı, terledim."],
+     ["Neden kimseye söylemedin?", "Annemi korumak için. Annem başka kimsesi kalmadı, sadece ben varım. Ben de sadece annem."],
+     ["Leyla'yı tanır mısın?", "Leyla benim arkadaşım. O da ablasını kaybetti. Biz ikimiz abla kulübüyüz. Ablası olmayanlar kulübü."]
+    ],
+    [
+     ["Kimden şüpheleniyorsun?", "Bilmiyorum... Annem değil! Annem iyi biri. Annem ölü yıkar, ağlar, ama kimseyi öldürmez."],
+     ["Büyüyünce ne olacaksın?", "Hamamcı. Annem gibi. Kadınlar gelsin, gülsünler. Kimse kapatamasın."],
+     ["Ablana ne söylemek isterdin?", "«Kınan hâlâ elinde mi» diye sorardım. Elleri kırmızıydı gömerken."],
+     ["Bana başka ne söyleyebilirsin?", "Annemi kızdırmayın ne olur. O çok yorgun. Ben de yorgunum ama ben çocuğum, geçer."]
+    ]
+   ]
+  }
+ ]
+}
