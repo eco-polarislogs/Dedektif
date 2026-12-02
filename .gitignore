@@ -44,3 +44,7 @@ tools/**/bin/
 tools/**/obj/
 tools/**/packages/
 
+
+# Python derleme önbelleği
+__pycache__/
+*.pyc
