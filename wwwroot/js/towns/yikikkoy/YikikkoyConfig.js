@@ -36,8 +36,9 @@
     // 6 delil yuvası (iç mekân görseli üzerinde %)
     const clueSlots = [
         { top: '62%', left: '20%' }, { top: '72%', left: '46%' }, { top: '60%', left: '74%' },
-        { top: '40%', left: '34%' }, { top: '44%', left: '84%' }, { top: '80%', left: '64%' }
+        { top: '40%', left: '34%' }, { top: '44%', left: '84%' }, { top: '30%', left: '58%' }
     ];
+    // Not: alt %22'lik şerit yardımcı diyalog çubuğunun altında kalır, oraya delil koyma.
 
     const buildings = STORY.suspects.map(s => {
         const interior = `${IMG}/interiors/${s.id}_interior.jpg`;
