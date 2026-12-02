@@ -1,5 +1,5 @@
 ﻿-- ============================================================================
--- GÖLGE ÅEHİR (SHADOW CITY) SEQUEL LEVEL DATABASE SCHEMA & SEED DATA
+-- GÖLGE ŞEHİR (SHADOW CITY) SEQUEL LEVEL DATABASE SCHEMA & SEED DATA
 -- Fully isolated from Gizemli Kasaba tables.
 -- 8 NPCs (IDs 101-108), 32 Clues (4 per building), 160 Dialogues (20 per NPC)
 -- Dual Assistant: Çetin + Bekçi Rıfat
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS GolgeSehirGameSessions (
 );
 
 -- ============================================================================
--- SEED DATA: 8 NPCs (IDs 101-108) — HER BİRİ FARKLI KİÅžİLİKTE
+-- SEED DATA: 8 NPCs (IDs 101-108) — HER BİRİ FARKLI KİŞİLİKTE
 -- ============================================================================
 INSERT OR REPLACE INTO GolgeSehirNPCs (NPCId, Name, BuildingName, Role, TrustLevel, FearLevel, IsGuilty, SecretInfo, IsActive, ImageFile, InteriorFile, Personality) VALUES
 (101, 'Oduncu Tahsin', 'Oduncu', 'Gölge Şehir''in sert ve sessiz oduncusu, çam ormanının bekçisi.', 50, 25, 0,
@@ -152,13 +152,13 @@ INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Descr
 -- Bakkal Naciye (104) — 4 Delil
 INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Description, ForensicResultText, ImagePath, PosTop, PosLeft) VALUES
 ('bakkal_defter', 'bakkal', 104, 'Kırmızı Çizgili Veresiye Defteri', 'Defterde Ekrem Bey''in adının üstü kırmızı mürekkeple çizilmiş.', 'Defterin son sayfalarından biri yırtılmış. Yırtık parçada zehir tarifi kalıntısı bulundu.', 'images/towns/golge_sehir/deliller/golge_defter.png', '80%', '50%'),
-('bakkal_sise', 'bakkal', 104, 'Kırık Åurup Åişesi', 'Rafın arkasına gizlenmiş kırık cam şurup şişesi.', 'Åişe içinde fare zehri kalıntısı tespit edildi. Parmak izi silinmeye çalışılmış ama kısmi iz kalmış.', 'images/towns/golge_sehir/deliller/golge_sise.png', '40%', '20%'),
+('bakkal_sise', 'bakkal', 104, 'Kırık Şurup Şişesi', 'Rafın arkasına gizlenmiş kırık cam şurup şişesi.', 'Şişe içinde fare zehri kalıntısı tespit edildi. Parmak izi silinmeye çalışılmış ama kısmi iz kalmış.', 'images/towns/golge_sehir/deliller/golge_sise.png', '40%', '20%'),
 ('bakkal_tutun', 'bakkal', 104, 'Maktulün Tütün Kesesi', 'Tezgâh köşesinde unutulmuş, üzerinde E.B. harfleri işlenmiş tütün kesesi.', 'Tütün kesesi içindeki tütünde eser miktarda fare zehri kalıntısı bulundu.', 'images/towns/golge_sehir/deliller/golge_cizme.png', '75%', '35%'),
 ('bakkal_anahtar', 'bakkal', 104, 'Tezgâhtan Düşen Anahtar', 'Ahşap döşeme aralığına sıkışmış küçük kilit anahtarı.', 'Anahtar maktulün evindeki yazı masası çekmecesine ait. Bakkal Naciye''nin parmak izi mevcut.', 'images/towns/golge_sehir/deliller/golge_saat.png', '85%', '68%');
 
 -- Hekim Sevgi (105) — 4 Delil
 INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Description, ForensicResultText, ImagePath, PosTop, PosLeft) VALUES
-('hekim_sise', 'hekim', 105, 'Koyu Mor İksir Åişesi', 'Etiketsiz, içinde mor renkli tortulu zehirli bir sıvı bulunan cam şişe.', 'Sıvı banotu ve karabiber karışımı ölümcül bir zehir. Dozaj kurbanın ölüm raporuyla birebir uyuşuyor.', 'images/towns/golge_sehir/deliller/golge_sise.png', '60%', '70%'),
+('hekim_sise', 'hekim', 105, 'Koyu Mor İksir Şişesi', 'Etiketsiz, içinde mor renkli tortulu zehirli bir sıvı bulunan cam şişe.', 'Sıvı banotu ve karabiber karışımı ölümcül bir zehir. Dozaj kurbanın ölüm raporuyla birebir uyuşuyor.', 'images/towns/golge_sehir/deliller/golge_sise.png', '60%', '70%'),
 ('hekim_recete', 'hekim', 105, 'Yırtık Reçete Sayfası', 'Masadaki doktor defterinden koparılmış taze reçete koçanı.', 'Yırtık sayfanın kenarında "E. Bey - banotu 3cc" yazısı okunabildi.', 'images/towns/golge_sehir/deliller/golge_defter.png', '78%', '80%'),
 ('hekim_ot', 'hekim', 105, 'Zehirli Banotu Kökü', 'Kurutulmuş, siyah renkli ve kokulu nadir banotu kökü parçaları.', 'Banotu kökü kurbanın kanında bulunan zehirle aynı bitki türünden. Hekim''in serasında yetiştirilmiş.', 'images/towns/golge_sehir/deliller/golge_sise.png', '35%', '25%'),
 ('hekim_alet', 'hekim', 105, 'Lekeli Pirinç Neşter', 'Muayene kutusu içinde lekeli duran küçük cerrahi neşter.', 'Neşterdeki leke kurbanın kanıyla uyuşuyor. Hekim''in parmak izi mevcut.', 'images/towns/golge_sehir/deliller/golge_saat.png', '75%', '60%');
@@ -166,7 +166,7 @@ INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Descr
 -- Muhtar Cevdet (106) — 4 Delil
 INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Description, ForensicResultText, ImagePath, PosTop, PosLeft) VALUES
 ('muhtar_muhur', 'muhtar', 106, 'Resmi Kasaba Mührü ve Gizli Mektup', 'Mühür basılmış ama henüz postalanmamış gizli tehdit mektubu.', 'Mektup Ekrem Bey''e hitaben yazılmış: "Arazini devretmezsen sonuçlarına katlanırsın." El yazısı Muhtar Cevdet''e ait.', 'images/towns/golge_sehir/deliller/golge_defter.png', '72%', '40%'),
-('muhtar_tapu', 'muhtar', 106, 'Sahte Gölge Åehir Tapusu', 'Ekrem Bey''in çam ormanındaki arazisine ait sahte devir tapusu.', 'Tapu belgesi sahte ancak resmi mühürle basılmış. Muhtar''ın kasasından çıktı.', 'images/towns/golge_sehir/deliller/golge_defter.png', '65%', '55%'),
+('muhtar_tapu', 'muhtar', 106, 'Sahte Gölge Şehir Tapusu', 'Ekrem Bey''in çam ormanındaki arazisine ait sahte devir tapusu.', 'Tapu belgesi sahte ancak resmi mühürle basılmış. Muhtar''ın kasasından çıktı.', 'images/towns/golge_sehir/deliller/golge_defter.png', '65%', '55%'),
 ('muhtar_anahtar', 'muhtar', 106, 'Çelik Çekmece Anahtarı', 'Masa altındaki kilitli çekmecenin çelik anahtarı.', 'Çekmecenin içinde kurbanın mülk devir belgeleri ve gizli yazışmalar bulundu.', 'images/towns/golge_sehir/deliller/golge_saat.png', '78%', '48%'),
 ('muhtar_gozluk', 'muhtar', 106, 'Kırık Altın Çerçeveli Gözlük', 'Halı kenarında unutulmuş, camı çatlamış altın çerçeveli gözlük.', 'Gözlük kurbanın gözlüğüyle birebir eşleşiyor. Muhtar''ın halısında ne işi var?', 'images/towns/golge_sehir/deliller/golge_saat.png', '85%', '30%');
 
@@ -189,14 +189,14 @@ INSERT OR REPLACE INTO GolgeSehirClues (ClueCode, BuildingId, NPCId, Name, Descr
 -- Her NPC farklı kişilikte: sert, neşeli, sessiz, geveze, sinirli, kurnaz, sevimli, huysuz
 -- ============================================================================
 
--- ODUNCU TAHSİN (101) — SERT KİÅİLİK — 20 Soru
+-- ODUNCU TAHSİN (101) — SERT KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (101, 'Cinayet gecesi ormanda ne göründü?', 'Gece yarısı çam ağaçlarının arasında cılız bir fener ışığı ve aceleci ayak sesleri vardı.', 'Ormana doğru koşan bendim, ama tüccar Ekrem ile alakası yoktu!', 1, 1, 'tanisma'),
 (101, 'Baltanı en son ne zaman kullandın?', 'Baltamı akşam üzeri kereste yontmak için kullandım, gece kulübede kilitliydi.', 'Baltamın yerini sadece ben bilirim... Belki de o gece baltayı ben aldım.', 2, 2, 'derinlesme'),
 (101, 'Maktul ile herhangi bir husumetin var mıydı?', 'Ekrem Bey kereste fiyatlarını düşürmemi istiyordu ama aramızda kavga çıkmadı.', 'Beni tehdit etti! Bütün emeğimi elimden alacaktı!', 3, 2, 'derinlesme'),
-(101, 'Åüpheli birilerini fark ettin mi?', 'Gece bekçisi Rıfat dedenin feneri söndüğü an birisi bakkala doğru koşuyordu.', 'O gece bekçi Rıfat beni gördü sanmıştım ama feneri sönmüştü.', 4, 1, 'tanisma'),
+(101, 'Şüpheli birilerini fark ettin mi?', 'Gece bekçisi Rıfat dedenin feneri söndüğü an birisi bakkala doğru koşuyordu.', 'O gece bekçi Rıfat beni gördü sanmıştım ama feneri sönmüştü.', 4, 1, 'tanisma'),
 (101, 'Ormandaki kereste kaçakçılığından haberin var mı?', 'Ben kereste işini yasal yollardan yaparım. Kaçakçılık benim işim değil.', '*Terler* Hangi kaçakçılık? Kim söylüyor bunları? Sallamayın!', 5, 3, 'yuzlestirme'),
-(101, 'Ekrem Bey seni şantaj mı ediyordu?', 'Åantaj mı? O kadar da değil, ticari anlaşmazlıktı sadece.', '*Gözlerini kaçırır* Herkes bir şeyler bildiğini sanıyor... Ekrem beni köşeye sıkıştırmıştı.', 6, 4, 'baski'),
+(101, 'Ekrem Bey seni şantaj mı ediyordu?', 'Şantaj mı? O kadar da değil, ticari anlaşmazlıktı sadece.', '*Gözlerini kaçırır* Herkes bir şeyler bildiğini sanıyor... Ekrem beni köşeye sıkıştırmıştı.', 6, 4, 'baski'),
 (101, 'Reçineli eldiveni neden saklıyorsun?', 'O eldiven iş eldivenim, saklamıyorum ki.', 'O eldivende onun kanı var... hayır, yani reçine var!', 7, 4, 'baski'),
 (101, 'O gece neden bu kadar geç saate kadar dışarıdaydın?', 'Kereste taşıma gece daha kolay olur, yollar boş olunca.', 'Gece geç saate kadar... bir işim vardı ama cinayet değildi!', 8, 2, 'derinlesme'),
 (101, 'Kulübendeki gizli bölmeyi açıklayabilir misin?', 'Gizli bölme mi? Sadece değerli aletlerimi sakladığım bir yer.', 'O bölmede sadece aletlerim var... başka hiçbir şey yok! Aramayın!', 9, 3, 'yuzlestirme'),
@@ -212,12 +212,12 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (101, 'Son sözün nedir Tahsin?', 'Ben masum bir oduncuyum. Ekmeğimi ormandan kazanırım.', '*Uzun sessizlik*... her şey göründüğü gibi değil bu kasabada.', 19, 5, 'son'),
 (101, 'Masum olduğunu kanıtlayabilir misin?', 'Kanıtlarım aletlerim ve kerestelerim. Başka kanıta ihtiyacım yok.', '*Titrer* Kanıt mı? Ben... ben sadece geçimimi sağlamaya çalışıyorum!', 20, 5, 'son');
 
--- Manav Ayşe (102) — NEÅELİ KİÅİLİK — 20 Soru
+-- Manav Ayşe (102) — NEŞELİ KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (102, 'O gece pelerinli kişiyi nereye doğru giderken gördün?', 'Manav dükkânının önünden geçip doğrudan demirci ocağına doğru ilerledi.', 'Pelerinli kişi bendim! Ama kurbana yaklaşmadım bile!', 1, 1, 'tanisma'),
 (102, 'Manav kasalarının arkasında saklanan bir şey var mı?', 'Sadece eski meyve kasaları ve yedek fener yağı var.', 'O kasaların altında pirinç kilit anahtarı duruyordu, kimsede olmaması gereken bir anahtar.', 2, 2, 'derinlesme'),
 (102, 'Kurban cinayet gecesi sana uğradı mı?', 'Ekrem Bey akşam elma almaya geldi, neşeli görünüyordu.', 'Bana borcunu ödemeyeceğini söyledi, beni aşağıladı!', 3, 2, 'derinlesme'),
-(102, 'Gölge Åehir''de garip olaylar ne zaman başladı?', 'Gölge Åehir''de sis çöktüğü ilk gece pencerelerden tıkırtılar gelmeye başladı.', 'Tüm kasaba sır saklıyor, ben sadece kendi hakkımı aldım.', 4, 1, 'tanisma'),
+(102, 'Gölge Şehir''de garip olaylar ne zaman başladı?', 'Gölge Şehir''de sis çöktüğü ilk gece pencerelerden tıkırtılar gelmeye başladı.', 'Tüm kasaba sır saklıyor, ben sadece kendi hakkımı aldım.', 4, 1, 'tanisma'),
 (102, 'Borcun ne kadardı Ekrem Bey''e?', 'Ehehe, borç mu? Biraz veresiye kalmıştı sadece, büyütecek bir şey yok.', '*Gülüşü solar* Büyük bir borçtu... Dükkânımı kapatacaktı!', 5, 3, 'yuzlestirme'),
 (102, 'Pelerin sana mı ait?', 'Benim pelerinim mi? Yok canım, ben pelerin giymem, manava yakışmaz!', '*Güler gibi yapar* Pelerin dediğiniz... iş yağmurluğum, herkes giyer!', 6, 3, 'yuzlestirme'),
 (102, 'Tezgâhtaki yırtık kumaşı açıklayabilir misin?', 'Oo, o kasaların çivisine takılmış eski bir çuval parçası.', 'O kumaş... pelerinden yırtılmış olabilir ama ben dükkândaydım!', 7, 4, 'baski'),
@@ -235,7 +235,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (102, 'Son sözün nedir Ayşe?', 'Dedektif, ben neşeli bir manavım! Cinayet benim harcım değil!', '*Sessizce*... ben sadece borcumu kurtarmaya çalıştım.', 19, 5, 'son'),
 (102, 'Gerçek katili biliyorsan söyle.', 'Karnımdan konuşmam ama oduncu Tahsin o gece çok gergin görünüyordu.', 'Katili siz bulun! Ben manavım, dedektif değil!', 20, 5, 'son');
 
--- DEMİRCİ KAZIM (103) — SESSİZ KİÅİLİK — 20 Soru
+-- DEMİRCİ KAZIM (103) — SESSİZ KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (103, 'O gece kim için özel kilit dövdün?', 'İsmim sır saklar, ama kilit ağır bir çelik kasaya aitti.', 'O kilidi Ekrem Bey''in kasasını açmak için özel dövdüm.', 1, 1, 'tanisma'),
 (103, 'Ocağın arkasındaki gizli bölmede ne var?', 'Demir tozu ve yedek çekiçlerimden başka bir şey yok.', 'O bölmede kurbanın kanlı mektubu duruyor.', 2, 2, 'derinlesme'),
@@ -258,13 +258,13 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (103, 'Son sözün nedir?', '...', '*Çekici yere bırakır*... bazı şeyleri bilmemek daha iyidir.', 19, 5, 'son'),
 (103, 'Katil kim sence?', '...Bakkala sor.', 'Katili arıyorsanız... herkesin ellerini inceleyin.', 20, 5, 'son');
 
--- BAKKAL NURİ (104) — GEVEZE KİÅİLİK — 20 Soru
+-- BAKKAL NURİ (104) — GEVEZE KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (104, 'Maktul borcunu neyle ödedi?', 'Ekrem Bey veresiye borcunu altın bir köstekli saatle kapatmak istedi.', 'Borcunu vermedi, beni batırmakla tehdit etti!', 1, 1, 'tanisma'),
 (104, 'Veresiye defterini inceleyebilir miyim?', 'Tabii tabii, defter tezgâhın üzerinde durur, isteyen inceleyebilir.', 'O defterdeki dikey yırtık sayfada sırrımız yazıyordu.', 2, 2, 'derinlesme'),
 (104, 'Bakkaldan en son ne satın alındı?', 'Gece yarısından önce Hekim Sevgi gelip cam şişe aldı.', 'En son satın alınan şey fare zehri karıştırılmış tütündü.', 3, 2, 'derinlesme'),
 (104, 'Cinayet saati dükkânın ışığı açık mıydı?', 'Ben erken yatarım, dükkân karanlıktı.', 'Dükkânın arkasında lambayı ben yakmıştım.', 4, 1, 'tanisma'),
-(104, 'Fare zehri satar mısın dükkânda?', 'Aaa tabii satarım! Kasabada fare sorunları var, herkes alır. Normal bir ticaret ürünü yani.', '*Duraklır* Fare zehri mi? Åey, satarım ama son zamanlarda hiç alan olmadı! Hayır yani, oldu ama...', 5, 3, 'yuzlestirme'),
+(104, 'Fare zehri satar mısın dükkânda?', 'Aaa tabii satarım! Kasabada fare sorunları var, herkes alır. Normal bir ticaret ürünü yani.', '*Duraklır* Fare zehri mi? Şey, satarım ama son zamanlarda hiç alan olmadı! Hayır yani, oldu ama...', 5, 3, 'yuzlestirme'),
 (104, 'Defterden yırtılan sayfa nerede?', 'Valla hangi sayfa bilmiyorum, defter eski, sayfalar düşer bazen.', '*Suratı düşer* O sayfa... yakılması gereken bir sayfaydı.', 6, 4, 'baski'),
 (104, 'Ekrem Bey sana ne kadar borçluydu?', 'Eee, şöyle bir 500 liracık vardı, büyük para değil canım! Veresiye normal iştir.', 'Beş yüz değil! Beş bin lira! Beni batırıyordu adam!', 7, 3, 'yuzlestirme'),
 (104, 'Hekim Sevgi neden gece cam şişe aldı sence?', 'İlaç şişesi lazımmış, hasta gelmiş gece yarısı.', 'Sevgi''nin o şişeyle ne yaptığını bilmiyorum, sormayın bana!', 8, 2, 'derinlesme'),
@@ -281,7 +281,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (104, 'Son sözün nedir Naciye?', 'Dedektif, bu kasabada herkes bir şeyler saklıyor ama ben en masumuyum! Vallahi billahi!', '*Sessizleşir*... bazen borç insanı çıldırtır.', 19, 5, 'son'),
 (104, 'Katil sence kim?', 'Bence oduncu Tahsin! O gece ormanda koşan birini gördüm. Ya da hekim... zehirci adam!', 'Katili arıyorsanız benim dükkânıma değil, muhtarlığa bakın!', 20, 5, 'son');
 
--- HEKİM SEVGİ (105) — SİNİRLİ KİÅİLİK — 20 Soru
+-- HEKİM SEVGİ (105) — SİNİRLİ KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (105, 'Otopsi öncesi ilk bulguların nelerdir?', 'Kurbanın bedeninde garip mor lekeler var, zehirlenme şüphesi yüksek.', 'Zehri ben hazırladım, o adama katlanamıyordum.', 1, 1, 'tanisma'),
 (105, 'Reçeteler arasında şüpheli bir ilaç var mı?', 'Ben sadece şifalı bitki kökleri hazırlarım, zehir satmam!', 'Reçetedeki banotu özü kurbana içirilen sıvıyla aynı.', 2, 2, 'derinlesme'),
@@ -290,25 +290,25 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (105, 'Neden bu kadar sinirlisin Sevgi?', 'Sinirli değilim! Sadece saçma sorulara tahammülüm yok!', 'Sinirli miyim? Suçsuz insanı sorgularsanız sinirli olur tabii!', 5, 1, 'tanisma'),
 (105, 'Banotu kökünü ne için kullanırsın?', 'Banotu düşük dozda ağrı kesici olarak kullanılır, yüksek dozda öldürür!', 'Düşük dozda ilaç, yüksek dozda... zehir. İkisini de yaparım.', 6, 3, 'yuzlestirme'),
 (105, 'Koyu mor şişedeki sıvı ne?', 'O bitkisel bir özüt, muayenehane malzemesi!', '*Kızarır* O şişeye dokunmayın! İçindeki... tıbbi bir preparattır!', 7, 4, 'baski'),
-(105, 'Ekrem Bey seni şantaj mı ediyordu?', 'Åantaj mı? Ne şantajı? O adam benim hastam bile değildi!', '*Öfkeyle* Yıllardır benim geçmişimi kullanıp benden para sızdırıyordu!', 8, 4, 'baski'),
+(105, 'Ekrem Bey seni şantaj mı ediyordu?', 'Şantaj mı? Ne şantajı? O adam benim hastam bile değildi!', '*Öfkeyle* Yıllardır benim geçmişimi kullanıp benden para sızdırıyordu!', 8, 4, 'baski'),
 (105, 'Reçete defterinden neden sayfa yırtıldı?', 'Yırtık mı? Eski defter, sayfaları düşer bazen.', 'O sayfayı ben yırttım... kurbanın reçetesi yazıyordu.', 9, 3, 'yuzlestirme'),
 (105, 'Pirinç neşterdeki leke ne lekesi?', 'Ameliyat sırasında kan bulaşır, normal tıbbi bir durum.', '*Susar* O neşteri... sterilize etmeyi unuttum.', 10, 4, 'baski'),
 (105, 'Tıbbi hata yaptın mı geçmişte?', 'Her hekim hata yapar ama benim hatam hastaları öldürmedi!', '*Bağırır* O konu kapandı! Ekrem onu kullanıp duruyordu!', 11, 4, 'baski'),
-(105, 'Bakkal Naciye''den neden gece cam şişe aldın?', 'İlaç şişem kırılmıştı, gece ihtiyacım oldu.', 'Åişeyi zehri taşımak için aldım... hayır, ilaç için!', 12, 3, 'yuzlestirme'),
+(105, 'Bakkal Naciye''den neden gece cam şişe aldın?', 'İlaç şişem kırılmıştı, gece ihtiyacım oldu.', 'Şişeyi zehri taşımak için aldım... hayır, ilaç için!', 12, 3, 'yuzlestirme'),
 (105, 'Sence zehirlenme mi oldu?', 'Otopsi yapmadan kesin bir şey söyleyemem ama belirtiler bunu gösteriyor.', 'Zehirlenme... evet. Ve zehrin formülünü en iyi bilen benim.', 13, 2, 'derinlesme'),
 (105, 'Kurbanın son reçetesi ne içeriyordu?', 'Standard kalp ilacı, düzenli kullanması gereken bir preparat.', 'Son reçetesine... ekstra bir madde eklemiş olabilirim.', 14, 3, 'yuzlestirme'),
 (105, 'Muayenehane ne saatte kapandı?', 'Gece 10 gibi kapattım, sonra eve gittim.', 'Muayenehane açıktı... gece yarısına kadar. İlaç hazırlıyordum.', 15, 2, 'derinlesme'),
-(105, 'Serasında ne yetiştirirsin?', 'Åifalı bitkiler: lavanta, adaçayı, kekik... Normal şeyler.', 'Seramda... banotu da yetiştiriyorum. Ama tıbbi amaçlı!', 16, 2, 'derinlesme'),
+(105, 'Serasında ne yetiştirirsin?', 'Şifalı bitkiler: lavanta, adaçayı, kekik... Normal şeyler.', 'Seramda... banotu da yetiştiriyorum. Ama tıbbi amaçlı!', 16, 2, 'derinlesme'),
 (105, 'Muhtar Cevdet iltihap ilacı mı aldı gerçekten?', 'Evet, iltihap ilacı. Reçete yazdım, kayıtlarda.', 'Muhtar gece geldi ama iltihap ilacı için değil... başka bir şey istiyordu.', 17, 2, 'derinlesme'),
 (105, 'Sana güvenebilir miyim?', 'Hekimlik yeminim gereği doğruyu söylerim! Ama sabrımı zorlama!', 'Güven mi? Ben kendi kendime bile güvenemiyorum artık!', 18, 1, 'tanisma'),
 (105, 'Son sözün nedir Sevgi?', 'Bilimsel kanıtlar ortada, onları takip edin!', '*Başını eğer* Ben bir hekim olarak insanları iyileştirmek için varım... ama bazen...', 19, 5, 'son'),
 (105, 'Katil kim sence?', 'Zehirlenme varsa zehire erişimi olan herkese bakın! Ama bıçak yaraları da var, demirciye sorun!', 'Katili mi arıyorsunuz? Aynaya bakın da kendinize sorun neden bu kadar geç kaldınız!', 20, 5, 'son');
 
--- MUHTAR CEVDET (106) — KURNAZ KİÅİLİK — 20 Soru
+-- MUHTAR CEVDET (106) — KURNAZ KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
-(106, 'Kasaba tapu kayıtlarında şüpheli bir satış var mı?', 'Gölge Åehir tapuları devlet güvencesindedir, usulsüzlük olmaz.', 'Sahte tapuyu ben düzenledim, Ekrem Bey araziyi ele geçirecekti.', 1, 1, 'tanisma'),
+(106, 'Kasaba tapu kayıtlarında şüpheli bir satış var mı?', 'Gölge Şehir tapuları devlet güvencesindedir, usulsüzlük olmaz.', 'Sahte tapuyu ben düzenledim, Ekrem Bey araziyi ele geçirecekti.', 1, 1, 'tanisma'),
 (106, 'Maktul ile muhtarlık arasında ne tür bir anlaşma vardı?', 'Ekrem Bey ormanlık alanın kereste haklarını kiralamak istiyordu.', 'Aramızdaki gizli anlaşmayı bozmaya kalkıştı!', 2, 2, 'derinlesme'),
-(106, 'Köye yeni taşınan biri var mı?', 'Gölge Åehir''e dışarıdan kimse kolay kolay gelemez.', 'Yeni gelen yok ama kasaba halkı bana başkaldırıyordu.', 3, 1, 'tanisma'),
+(106, 'Köye yeni taşınan biri var mı?', 'Gölge Şehir''e dışarıdan kimse kolay kolay gelemez.', 'Yeni gelen yok ama kasaba halkı bana başkaldırıyordu.', 3, 1, 'tanisma'),
 (106, 'Köy meclisinde alınan son karar neydi?', 'Meclis gece bekçisi Rıfat''ın fener bütçesini artırma kararı aldı.', 'Son karar Ekrem Bey''in kasabadan sürülmesiydi.', 4, 2, 'derinlesme'),
 (106, 'Sahte tapu belgelerini açıklayabilir misin?', 'Sahte tapu mu? Muhtarlıkta sahte belge olmaz, devlet kurumuyuz!', '*Kurnazca güler* O tapular bir proje... henüz onaylanmamış taslaklar.', 5, 3, 'yuzlestirme'),
 (106, 'Gizli mektuptaki tehditler sana mı ait?', 'Hangi mektup? Muhtarlık yazışmaları resmi kanallardan yapılır.', 'O mektup... taslak halinde kalmıştı. Göndermemeliydim.', 6, 4, 'baski'),
@@ -317,7 +317,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (106, 'Çelik çekmece anahtarı kimin?', 'O anahtar muhtarlık arşivi için kullanılır, resmi bir anahtardır.', 'Çekmecede... kurbanla ilgili belgeler var. Ama resmi belgeler!', 9, 3, 'yuzlestirme'),
 (106, 'Halıdaki kırık gözlük kimin?', 'Gözlük mü? Kim düşürmüş acaba, temizlikçi bakar.', '*Panikler* O gözlük... Ekrem''in. Nasıl burada kaldı bilmiyorum!', 10, 4, 'baski'),
 (106, 'Arazi projesi için ne kadar para harcadın?', 'Belediye bütçesinden yasal olarak ayrılan bir kalemdir.', 'Para harcadım, çok harcadım... ve Ekrem yüzünden hepsi boşa gidecekti!', 11, 3, 'yuzlestirme'),
-(106, 'Kasabanın en tehlikeli adamı kim?', 'Tehlikeli adam mı? Gölge Åehir''de herkes barışçıdır, ben garanti ederim.', 'Bu kasabada en tehlikeli adam... belli ki artık ben sayılıyorum.', 12, 1, 'tanisma'),
+(106, 'Kasabanın en tehlikeli adamı kim?', 'Tehlikeli adam mı? Gölge Şehir''de herkes barışçıdır, ben garanti ederim.', 'Bu kasabada en tehlikeli adam... belli ki artık ben sayılıyorum.', 12, 1, 'tanisma'),
 (106, 'Demirciden anahtar kopya istediğin doğru mu?', 'Muhtarlık anahtarlarının kopyası güvenlik gereği yapılır.', 'Kopya yaptırdım... ama Ekrem''in evi için değil! Muhtarlık için!', 13, 3, 'yuzlestirme'),
 (106, 'Ekrem Bey''in arazisi ne kadar değerli?', 'Çam ormanı bölgesindeki arazi stratejik öneme sahiptir.', 'O arazi milyonlarca lira eder. Ve benim olmalıydı.', 14, 2, 'derinlesme'),
 (106, 'Gece bekçisi Rıfat seni gördü mü?', 'Rıfat dede gece feneriyle dolaşır ama beni nerede görsün?', 'Rıfat''ın feneri sönmüştü o gece... beni göremezdi.', 15, 2, 'derinlesme'),
@@ -327,7 +327,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (106, 'Son sözün nedir Cevdet?', 'Hukuka güveniyorum. Masum bir muhtarım ben.', '*Pencereye bakar* Bu kasaba beni seçti... ve ben kasabamı korumak için her şeyi yaptım.', 19, 5, 'son'),
 (106, 'Katil kim sence?', 'Politik bir cevap vermeyeceğim ama Hekim Sevgi''nin zehir bilgisi endişe verici.', 'Katili arıyorsanız... herkesin çekmecelerine bakın.', 20, 5, 'son');
 
--- FEHMİ BEY (107) — SEVİMLİ/YAÅLI KİÅİLİK — 20 Soru
+-- FEHMİ BEY (107) — SEVİMLİ/YAŞLI KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (107, 'Saat kaçta ayak seslerini duydunuz?', 'Penceremin altındaki ayak sesleri saat tam 02:14''te durdu.', 'Saat 02:14''te ben de oradaydım...', 1, 1, 'tanisma'),
 (107, 'Ayak sesleri kaç kişiye aitti?', 'İki kişi şiddetle tartışıyordu, biri sert çizmeliydi.', 'Ben ve kurban tartışıyorduk.', 2, 2, 'derinlesme'),
@@ -350,7 +350,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (107, 'Son sözünüz nedir Fehmi Bey?', 'Yaşlılık günahı affettirmez evladım, ama masumiyet de gizlenemez.', '*Gözleri dolar* Babamın saati... sadece onu geri istedim. Sadece onu.', 19, 5, 'son'),
 (107, 'Katil kim sizce?', 'Yaşlı gözlerim çok şey gördü... ama suçlamak bana düşmez. Deliller konuşsun.', 'Kim olduğunu bilmiyorum... ama o gece herkes sokaklardaydı.', 20, 5, 'son');
 
--- KUNDURACI RASİM (108) — HUYSUZ KİÅİLİK — 20 Soru
+-- KUNDURACI RASİM (108) — HUYSUZ KİŞİLİK — 20 Soru
 INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText, GuiltyResponseText, Stage, Difficulty, Category) VALUES
 (108, 'Gece getirilen çizmeler kime aitti?', 'Çizmenin tabanındaki çamur göl kenarı çamuruydu.', 'O çizmeler bana aitti, gece göl kenarındaydım.', 1, 1, 'tanisma'),
 (108, 'Çizmedeki çamur örneği olay yeriyle uyuşuyor mu?', 'Çamur hafif kükürt kokuyordu, demirci yakını olabilir.', 'Olay yerindeki ayak izi benim 42 numara kalıbımdır.', 2, 2, 'derinlesme'),
@@ -374,7 +374,7 @@ INSERT OR REPLACE INTO GolgeSehirNPCDialogues (NPCId, QuestionText, ResponseText
 (108, 'Katil kim sence?', 'Bana sorarsanız herkes şüpheli! Ama demircinin ellerindeki iz çok şüpheli!', 'Kim olduğunu bilmiyorum ama olay yerindeki izlere bakın, cevap orada!', 20, 5, 'son');
 
 -- ============================================================================
--- NPC İLİÅKİLERİ (NPC RELATIONSHIPS)
+-- NPC İLİŞKİLERİ (NPC RELATIONSHIPS)
 -- ============================================================================
 
 INSERT OR REPLACE INTO GolgeSehirNPCRelationships (NPC1Id, NPC2Id, RelationType, Description) VALUES
@@ -435,9 +435,9 @@ INSERT OR REPLACE INTO GolgeSehirScenarioHints (GuiltyNPCId, HintText, HintType,
 
 INSERT OR REPLACE INTO GolgeSehirHelperMessages (Speaker, Context, BuildingName, Message, Priority, IsOneTime) VALUES
 -- Bekçi Rıfat karşılama
-('rifat', 'golge_welcome', NULL, 'Dur bakalım! Kim var orada? Ha, siz misiniz? Ben Gölge Åehir''in gece bekçisi Rıfat. 40 yıldır bu kasabanın her sokağında fener sallarım. Gelen gittiğinizi bilirim! Åu yanınızdaki çömez polisi de tanıyorum galiba...', 1, 1),
-('cetin', 'golge_welcome_reply', NULL, 'Çömez polis mi?! Ben Yardımcı Dedektif Çetin!s, Gizemli Kasaba''daki başarımızdan sonra Gölge Åehir''de de beraberiz! Bu Rıfat amca biraz huysuz ama kasabanın her köşesini biliyor.', 1, 1),
-('rifat', 'golge_welcome_2', NULL, 'Huysuz değilim, gerçekçiyim! Bu kasaba 40 yıldır huzurluydu, ta ki tüccar Ekrem gelene kadar! O adam paranın gücüyle herkesi ezip geçti! Åimdi de ölüp başımıza bela oldu!', 1, 1),
+('rifat', 'golge_welcome', NULL, 'Dur bakalım! Kim var orada? Ha, siz misiniz? Ben Gölge Şehir''in gece bekçisi Rıfat. 40 yıldır bu kasabanın her sokağında fener sallarım. Gelen gittiğinizi bilirim! Şu yanınızdaki çömez polisi de tanıyorum galiba...', 1, 1),
+('cetin', 'golge_welcome_reply', NULL, 'Çömez polis mi?! Ben Yardımcı Dedektif Çetin!s, Gizemli Kasaba''daki başarımızdan sonra Gölge Şehir''de de beraberiz! Bu Rıfat amca biraz huysuz ama kasabanın her köşesini biliyor.', 1, 1),
+('rifat', 'golge_welcome_2', NULL, 'Huysuz değilim, gerçekçiyim! Bu kasaba 40 yıldır huzurluydu, ta ki tüccar Ekrem gelene kadar! O adam paranın gücüyle herkesi ezip geçti! Şimdi de ölüp başımıza bela oldu!', 1, 1),
 
 -- Bekçi Rıfat cinayet anlatımı
 ('rifat', 'golge_story', NULL, 'Dinleyin! Dün gece saat ikinin çeyreğinde sis çökmüştü kasabaya. Gece devriyesinde göl kenarına doğru yürürken bir bağrışma duydum. Koşa koşa gittim ama fenerim söndü! Karanlıkta ayak sesleri duydum, biri koşarak uzaklaşıyordu. Sis dağılınca... tüccar Ekrem Bey''i yerde buldum. Ölmüştü. Vücudunda garip mor lekeler, boynunda ip izi, başında darbe... Kim yaptıysa profesyonelce yapmış!', 1, 1),

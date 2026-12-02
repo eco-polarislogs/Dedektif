@@ -253,7 +253,7 @@ window.SisorenEngine = {
                             <div class="letter-divider"></div>
                             <p class="letter-body">
                                 Gölge Şehir cinayetini ve karanlık sırlarını aydınlattınız.<br><br>
-                                <strong style="color:#d97706; font-size:1.1rem;">ğŸ“ YENİ GÖREV DOSYASI #301: SİSÖREN CİNAYETİ</strong><br>
+                                <strong style="color:#d97706; font-size:1.1rem;"><i class="fa-solid fa-folder-open"></i> YENİ GÖREV DOSYASI #301: SİSÖREN CİNAYETİ</strong><br>
                                 Sarp yamaçlar arasında göz gözü görmeyen Sisören kasabasında Madenci Halil Efendi katledildi. Yeni şüpheliler ve dağların soğuk sırları sizi bekliyor.
                             </p>
                             <button id="sisoren-envelope-accept-btn" class="letter-accept-btn">
@@ -627,7 +627,7 @@ window.SisorenEngine = {
                             <div class="letter-divider"></div>
                             <p class="letter-body">
                                 Gölge Şehir cinayetini ve karanlık sırlarını üstün bir dedektiflik zekasıyla aydınlattınız. Katili bularak adaleti sağladınız.<br><br>
-                                <strong style="color:#0f766e; font-size:1.1rem;">ğŸ“ YENİ GÖREV DOSYASI #301: SİSÖREN DAĞ KASABASI</strong><br>
+                                <strong style="color:#0f766e; font-size:1.1rem;"><i class="fa-solid fa-folder-open"></i> YENİ GÖREV DOSYASI #301: SİSÖREN DAĞ KASABASI</strong><br>
                                 Uçsuz bucaksız sisli dağların zirvesinde yeni bir ceset bulundu. Sarp yamaçlar ve yoğun sis altında 13 şüpheli ve saklı sırlar sizi bekliyor.
                             </p>
                             <button id="sisoren-envelope-accept-btn" class="letter-accept-btn" style="background-color: #0f766e;">
