@@ -1226,63 +1226,7 @@ body.helper-box-active #hizir-quick-tip-btn {
     50% { box-shadow: 0 0 26px rgba(249, 115, 22, 1); }
 }
 
-/* ---------- Buldum ekranı (21 kart) ---------- */
-.yikikkoy-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)) !important;
-    gap: 14px !important;
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-    padding: 20px !important;
-    max-height: 70vh !important;
-    overflow-y: auto !important;
-}
-
-.found-npc-card.yikikkoy-card {
-    background: linear-gradient(165deg, rgba(30, 9, 7, 0.95), rgba(12, 4, 3, 0.97)) !important;
-    border: 1.5px solid rgba(185, 28, 28, 0.55) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
-}
-
-.found-npc-card.yikikkoy-card:hover {
-    border-color: #f97316 !important;
-    box-shadow: 0 0 24px rgba(234, 88, 12, 0.55) !important;
-    transform: translateY(-3px);
-}
-
-body.yikikkoy-theme .found-npc-card .found-npc-name {
-    color: #fdba74 !important;
-    font-family: 'Cinzel', serif;
-}
-
-.yikikkoy-asked {
-    font-size: 0.8rem;
-    color: #fb923c;
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.yikikkoy-not-asked {
-    font-size: 0.8rem;
-    color: #8b6b62;
-    margin-bottom: 6px;
-}
-
-.yikikkoy-found-separator {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 12px;
-    border-top: 1px solid rgba(234, 88, 12, 0.35);
-    margin-top: 10px;
-}
-
-.yikikkoy-found-separator span {
-    color: #fdba74;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
+/* ---------- Buldum ekranı başlığı (kartlar diğer kasabalarla aynı polaroid yapıda; yukarıdaki SUÇLAMA EKRANI bölümü) ---------- */
 body.yikikkoy-theme .found-header h2 {
     color: #fb923c !important;
     text-shadow: 0 0 20px rgba(234, 88, 12, 0.6) !important;
@@ -1321,53 +1265,20 @@ body.yikikkoy-theme .found-header h2 {
 
 .yikikkoy-clue-hotspot { width: 70px; height: 70px; transform: translate(-50%, -50%); }
 
-/* ---------- Suçlama ekranı kartları (Gizemli polaroid stilini ez) ---------- */
-#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card {
-    background: linear-gradient(165deg, #22090a 0%, #0f0404 100%) !important;
-    border: 1.5px solid rgba(185, 28, 28, 0.6) !important;
-    border-radius: 10px !important;
-    filter: none !important;
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    padding: 12px 10px 14px !important;
-    transform: none !important;
-}
-
-#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card::after {
-    display: none !important;
-}
-
-#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card:hover {
-    border-color: #f97316 !important;
-    box-shadow: 0 0 24px rgba(234, 88, 12, 0.6) !important;
-    transform: translateY(-3px) !important;
-}
-
-#found-npc-cards.yikikkoy-grid .found-npc-name {
-    color: #fdba74 !important;
-    font-size: 0.95rem !important;
-}
-
-#found-npc-cards.yikikkoy-grid .found-npc-role {
-    color: #d6b4a6 !important;
-}
-
-#found-npc-cards.yikikkoy-grid .btn-outline {
-    background: rgba(40, 10, 8, 0.85) !important;
-}
-
+/* ---------- Suçlama panosu: portre çizilene kadar polaroid içindeki yer tutucu fotoğraf ---------- */
 .yikikkoy-photo-fallback {
-    width: 100%;
-    aspect-ratio: 3 / 4;
+    width: 140px;
+    max-width: 100%;
+    aspect-ratio: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    border-radius: 6px;
-    background: radial-gradient(circle at 70% 15%, rgba(185, 28, 28, 0.55), rgba(20, 6, 5, 1) 65%);
-    border: 1px solid rgba(234, 88, 12, 0.35);
+    margin-bottom: 12px;
+    cursor: pointer;
+    background: radial-gradient(circle at 70% 15%, rgba(185, 28, 28, 0.55), #140605 65%);
+    border: 1px solid #dddddd;
     color: #fdba74;
 }
 
@@ -1379,7 +1290,7 @@ body.yikikkoy-theme .found-header h2 {
 .yikikkoy-photo-fallback span {
     font-size: 0.7rem;
     letter-spacing: 1px;
-    color: #c79a88;
+    color: #e7c3b5;
 }
 
 /* ---------- Yardımcı konuşma kutusu butonları ---------- */
