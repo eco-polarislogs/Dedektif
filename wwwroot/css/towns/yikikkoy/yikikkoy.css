@@ -1,0 +1,1400 @@
+/* ==========================================================================
+   YIKIKKÖY — KOR KIZILI / KIZIL AY NOİR TEMASI (v1.0)
+   Bu dosyanın ilk bölümü sisoren.css'ten türetildi (scratch: make_css.py),
+   ikinci bölüm Yıkıkköy'e özel çanta, buton, inceleme ve hikâye kurallarıdır.
+   ========================================================================== */
+
+/* ==========================================================================
+   YIKIKKÖY KASABASI - DERİN KOR KIZILI & AŞIRI YOĞUN SİS NOİR TEMA (v3.0)
+   Gölge Şehir ve Gizemli Kasaba Estetiğinde Otantik Tabelalar & Yoğun Sis
+   Buldum Ekranı, NPC Grid, Found-Btn Kızıl Tema Dahil
+   ========================================================================== */
+
+/* Aktif Yıkıkköy Harita Sahnesi - 16:9 Geniş Ekran Doğal Uyum */
+#town-map-screen.yikikkoy-active {
+    background-color: #080403 !important;
+}
+
+#town-map-screen.yikikkoy-active,
+#town-map-stage.yikikkoy-active {
+    background-image: url('/images/towns/yikikkoy/yikikkoy_map_clean.jpg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    overflow: hidden;
+}
+
+/* Yıkıkköy Özel Kasvetli Kor Kızılı & Dağ Sisi Noir Paleti */
+body.yikikkoy-theme {
+    --accent: #9a1601;
+    --accent-glow: rgba(154, 22, 1, 0.45);
+    --gold: #d74630;
+    --primary: #611004;
+}
+
+/* Dağ Yamacı Üzerinde Süzülen Yoğun Sis & Kasvet Efekti */
+#town-map-stage.yikikkoy-active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    background: radial-gradient(circle at 40% 40%, rgba(80, 14, 4, 0.08) 0%, rgba(45, 7, 1, 0.3) 65%, rgba(0, 0, 0, 0.6) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(154, 22, 1, 0.03) 50%, rgba(0, 0, 0, 0.45) 100%);
+    mix-blend-mode: screen;
+    animation: yikikkoyFogPulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes yikikkoyFogPulse {
+    0% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+}
+
+/* Yıkıkköy Haritasındaki Tıklanabilir Bina Hotspotları — varsayılan görünmez, sadece hover'da kızıl */
+.map-building[class*="building-yikikkoy-"],
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"],
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"],
+#town-map-stage .map-building[class*="building-yikikkoy-"] {
+    position: absolute !important;
+    cursor: pointer !important;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 50 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.map-building[class*="building-yikikkoy-"]:hover,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"]:hover,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"]:hover,
+#town-map-stage .map-building[class*="building-yikikkoy-"]:hover {
+    border: 2px solid #bd230c !important;
+    background: rgba(154, 22, 1, 0.35) !important;
+    box-shadow: 0 0 28px rgba(189, 35, 12, 0.75), inset 0 0 18px rgba(215, 70, 48, 0.45) !important;
+    transform: scale(1.02) !important;
+    z-index: 80 !important;
+}
+
+/* Ziyaret Edilmiş Bina — normalde görünmez, hover'da hafif gri */
+.map-building[class*="building-yikikkoy-"].visited,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"].visited,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"].visited {
+    border-color: transparent !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.map-building[class*="building-yikikkoy-"].visited:hover,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"].visited:hover,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"].visited:hover {
+    border: 2px dashed rgba(120, 120, 120, 0.55) !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.map-building[class*="building-yikikkoy-"].visited .building-hover-tag,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"].visited .building-hover-tag,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"].visited .building-hover-tag {
+    background: linear-gradient(135deg, rgba(20, 11, 10, 0.95) 0%, rgba(10, 6, 5, 0.98) 100%) !important;
+    border-color: rgba(189, 35, 12, 0.3) !important;
+    color: #9ca3af !important;
+    opacity: 0.85 !important;
+}
+
+/* Türkçe Tabelalar — tamamen gizli, yalnızca hover'da görünür */
+.map-building[class*="building-yikikkoy-"] .building-hover-tag,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"] .building-hover-tag,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"] .building-hover-tag {
+    position: absolute !important;
+    top: -38px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: linear-gradient(135deg, rgba(33, 9, 5, 0.96) 0%, rgba(18, 4, 2, 0.98) 100%) !important;
+    border: 1.5px solid #bd230c !important;
+    color: #ea936b !important;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 12px rgba(189, 35, 12, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-shadow: 0 0 8px rgba(189, 35, 12, 0.8) !important;
+    z-index: 90 !important;
+}
+
+.map-building[class*="building-yikikkoy-"] .building-hover-tag i,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"] .building-hover-tag i,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"] .building-hover-tag i {
+    color: #d74630 !important;
+    font-size: 0.92rem !important;
+    filter: drop-shadow(0 0 4px #bd230c) !important;
+}
+
+/* Mouse gelince tabela belirir */
+.map-building[class*="building-yikikkoy-"]:hover .building-hover-tag,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"]:hover .building-hover-tag,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"]:hover .building-hover-tag,
+#town-map-stage .map-building[class*="building-yikikkoy-"]:hover .building-hover-tag {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+    transform: translateX(-50%) translateY(-6px) scale(1.04) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.95), 0 0 30px rgba(215, 70, 48, 0.95) !important;
+    border-color: #d74630 !important;
+    background: linear-gradient(135deg, rgba(80, 14, 4, 0.98) 0%, rgba(46, 9, 3, 0.99) 100%) !important;
+}
+
+.map-building[class*="building-yikikkoy-"].visited:hover .building-hover-tag,
+body.yikikkoy-theme .map-building[class*="building-yikikkoy-"].visited:hover .building-hover-tag,
+#town-map-stage.yikikkoy-active .map-building[class*="building-yikikkoy-"].visited:hover .building-hover-tag {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* AHIR İÇİN ÖZEL RUSTİK TAHTA TABELA */
+.map-building.building-yikikkoy-ahir .building-hover-tag,
+body.yikikkoy-theme .map-building.building-yikikkoy-ahir .building-hover-tag {
+    background: linear-gradient(135deg, #382012 0%, #1c1009 100%) !important;
+    border: 1.5px solid #d97706 !important;
+    color: #fef3c7 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.95), 0 0 16px rgba(217, 119, 6, 0.6) !important;
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.8) !important;
+}
+
+.map-building.building-yikikkoy-ahir .building-hover-tag i,
+body.yikikkoy-theme .map-building.building-yikikkoy-ahir .building-hover-tag i {
+    color: #fbbf24 !important;
+    filter: drop-shadow(0 0 4px #d97706) !important;
+}
+
+/* TABELASIZ KASABALI EVLERİ */
+.map-building.building-yikikkoy-kasabali_evi_1 .building-hover-tag,
+.map-building.building-yikikkoy-kasabali_evi_2 .building-hover-tag,
+.map-building.building-yikikkoy-kasabali_evi_3 .building-hover-tag,
+body.yikikkoy-theme .map-building.building-yikikkoy-kasabali_evi_1 .building-hover-tag,
+body.yikikkoy-theme .map-building.building-yikikkoy-kasabali_evi_2 .building-hover-tag,
+body.yikikkoy-theme .map-building.building-yikikkoy-kasabali_evi_3 .building-hover-tag {
+    background: linear-gradient(135deg, rgba(30, 21, 20, 0.96) 0%, rgba(18, 11, 10, 0.98) 100%) !important;
+    border: 1px dashed rgba(234, 147, 107, 0.6) !important;
+    color: #cbd5e1 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Bölge Haritasındaki Kızıl Yıkıkköy Butonu */
+.region-town.town-yikikkoy-btn.town-active {
+    border: 2px solid transparent !important;
+    box-shadow: none !important;
+}
+
+.region-town.town-yikikkoy-btn.town-active:hover {
+    background: rgba(189, 35, 12, 0.18) !important;
+    border-color: #d74630 !important;
+    box-shadow: 0 0 35px rgba(189, 35, 12, 0.8), inset 0 0 20px rgba(215, 70, 48, 0.3) !important;
+    transform: scale(1.05) !important;
+}
+
+.region-town-tag.tag-yikikkoy.tag-active {
+    border-color: #bd230c !important;
+    box-shadow: 0 0 20px rgba(189, 35, 12, 0.6) !important;
+}
+
+/* ==========================================================================
+   BULDUM (FOUND) EKRANI — KIZIL TEMA (YIKIKKÖY AKTİFKEN)
+   ========================================================================== */
+
+/* Yıkıkköy aktifken found-btn kızıl neon tema (Alt-Orta Konumlandırma) */
+body.yikikkoy-theme #found-btn,
+body.yikikkoy-theme .found-btn,
+#town-map-stage.yikikkoy-active #found-btn,
+#town-map-screen.yikikkoy-active #found-btn {
+    position: fixed !important;
+    bottom: 30px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    top: auto !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #9a1601 0%, #7b1101 50%, #611004 100%) !important;
+    border: 2px solid #bd230c !important;
+    box-shadow: 0 0 25px rgba(189, 35, 12, 0.7), 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+    color: #fdf1ec !important;
+    padding: 14px 36px !important;
+    border-radius: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.5px !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    animation: yikikkoyFoundPulse 2s infinite !important;
+}
+
+/* ==========================================================================
+   AYAKTA DURAN KAYIKÇI HIZIR REİS YARDIMCI WIDGET'I (BEKÇİ RIFAT STİLİ - KOR KIZILI TEMA)
+   ========================================================================== */
+#hizir-quick-tip-btn.yikikkoy-hizir-widget {
+    display: none;
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 25px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 120 !important;
+    width: 170px !important;
+    height: 220px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.yikikkoy-theme #hizir-quick-tip-btn.yikikkoy-hizir-widget {
+    display: flex !important;
+}
+
+body:not(.yikikkoy-theme) #hizir-quick-tip-btn {
+    display: none !important;
+}
+
+#hizir-quick-tip-btn.yikikkoy-hizir-widget:hover {
+    transform: scale(1.12) translateY(-8px) !important;
+}
+
+#hizir-quick-tip-btn.yikikkoy-hizir-widget .helper-detective-img {
+    width: 155px;
+    height: 190px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(189, 35, 12, 0.65));
+}
+
+#hizir-quick-tip-btn.yikikkoy-hizir-widget .helper-detective-badge {
+    background: rgba(31, 7, 3, 0.98);
+    color: #ea936b;
+    border: 2px solid #bd230c;
+    padding: 5px 14px;
+    border-radius: 14px;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-top: -15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9), 0 0 15px rgba(189, 35, 12, 0.5);
+    z-index: 2;
+}
+
+/* İç Mekan "NPC İle Konuş" Butonu — Yıkıkköy'de Kayıkçı Hızır Reis'ın Üstünde Konumlanır */
+body.yikikkoy-theme #talk-npc-btn,
+body.yikikkoy-theme .talk-npc-btn {
+    position: fixed !important;
+    bottom: 210px !important;
+    right: 25px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 130 !important;
+    background: linear-gradient(135deg, #9a1601, #7b1101) !important;
+    border: 2px solid #bd230c !important;
+    color: #ffffff !important;
+    padding: 13px 26px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.05rem !important;
+    box-shadow: 0 0 25px rgba(189, 35, 12, 0.75) !important;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.yikikkoy-theme #talk-npc-btn:hover,
+body.yikikkoy-theme .talk-npc-btn:hover {
+    background: linear-gradient(135deg, #bd230c, #9a1601) !important;
+    box-shadow: 0 0 35px rgba(189, 35, 12, 0.95) !important;
+    transform: scale(1.06) !important;
+}
+
+@keyframes yikikkoyFoundPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(189, 35, 12, 0.6), 0 4px 15px rgba(0, 0, 0, 0.6);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(215, 70, 48, 0.95), 0 6px 22px rgba(0, 0, 0, 0.8);
+        transform: translateX(-50%) scale(1.04);
+    }
+}
+
+body.yikikkoy-theme #found-btn:hover,
+body.yikikkoy-theme .found-btn:hover,
+#town-map-stage.yikikkoy-active #found-btn:hover,
+#town-map-screen.yikikkoy-active #found-btn:hover {
+    background: linear-gradient(135deg, #bd230c 0%, #9a1601 50%, #7b1101 100%) !important;
+    box-shadow: 0 0 45px rgba(189, 35, 12, 0.98), 0 6px 20px rgba(0, 0, 0, 0.7) !important;
+    transform: translateX(-50%) scale(1.08) !important;
+}
+
+/* Yıkıkköy Buldum Ekranı Video Overlay Kızıl Ton */
+body.yikikkoy-theme .found-video-overlay {
+    background: linear-gradient(180deg, rgba(97, 16, 4, 0.15) 0%, rgba(0, 0, 0, 0.85) 100%) !important;
+}
+
+/* Yıkıkköy Buldum Ekranı Başlık Kızıl */
+body.yikikkoy-theme .found-header h2 {
+    color: #d74630 !important;
+    text-shadow: 0 0 20px rgba(189, 35, 12, 0.6) !important;
+}
+
+body.yikikkoy-theme .found-header p {
+    color: #ea936b !important;
+}
+
+/* Yıkıkköy NPC Grid — 13 Kart (Responsive Grid Düzeni) */
+.yikikkoy-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+    max-width: 1000px !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    max-height: 68vh !important;
+    overflow-y: auto !important;
+}
+
+
+
+/* Yıkıkköy Otopsi Badge Kızıl Tema */
+body.yikikkoy-theme .autopsy-timer-container.pending {
+    border-color: rgba(189, 35, 12, 0.4) !important;
+    color: #d74630 !important;
+}
+
+body.yikikkoy-theme .autopsy-timer-container.ready {
+    border-color: #bd230c !important;
+    background: rgba(189, 35, 12, 0.15) !important;
+    color: #ea936b !important;
+    box-shadow: 0 0 20px rgba(189, 35, 12, 0.5) !important;
+}
+
+body.yikikkoy-theme .autopsy-timer-container.active-timer {
+    border-color: #bd230c !important;
+    color: #d74630 !important;
+}
+
+/* Yıkıkköy Forensic Badge Kızıl */
+body.yikikkoy-theme .forensic-status-badge {
+    border-color: rgba(189, 35, 12, 0.4) !important;
+    color: #d74630 !important;
+}
+
+/* Yıkıkköy Close Button Kızıl */
+body.yikikkoy-theme .cinematic-close {
+    border-color: rgba(189, 35, 12, 0.5) !important;
+    color: #d74630 !important;
+}
+
+body.yikikkoy-theme .cinematic-close:hover {
+    background: rgba(189, 35, 12, 0.2) !important;
+    box-shadow: 0 0 15px rgba(189, 35, 12, 0.4) !important;
+}
+
+/* ==========================================================================
+   LAPTOP, MASAÜSTÜ & GENİŞ EKRAN TAM DUYARLILIK (RESPONSIVE) UYARLAMASI
+   Görselin oranını bozmadan tüm ekran boyutlarına tam uyum
+   ========================================================================== */
+
+/* Laptop ve Orta Boyutlu Bilgisayar Ekranları (1366x768, 1440x900, 1600x900 vb.) */
+@media screen and (max-width: 1440px) {
+    .map-building[class*="building-yikikkoy-"] .building-hover-tag {
+        font-size: 0.75rem !important;
+        padding: 4px 10px !important;
+        top: -34px !important;
+    }
+
+    .yikikkoy-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+/* Küçük Laptop Ekranları (1280px ve altı) */
+@media screen and (max-width: 1280px) {
+    .map-building[class*="building-yikikkoy-"] .building-hover-tag {
+        font-size: 0.7rem !important;
+        padding: 3px 8px !important;
+        top: -30px !important;
+        letter-spacing: 0.8px !important;
+    }
+
+    .yikikkoy-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+/* Düşük Dikey Yükseklikli Laptop Ekranları (h <= 800px) */
+@media screen and (max-height: 800px) {
+    .map-building[class*="building-yikikkoy-"] .building-hover-tag {
+        font-size: 0.72rem !important;
+        padding: 3px 8px !important;
+        top: -30px !important;
+    }
+
+    .yikikkoy-grid {
+        max-height: 55vh !important;
+    }
+}
+
+/* Ultra Geniş Ekranlar ve 2K / 4K Monitörler */
+@media screen and (min-width: 1920px) {
+    .map-building[class*="building-yikikkoy-"] .building-hover-tag {
+        font-size: 0.95rem !important;
+        padding: 6px 16px !important;
+        top: -42px !important;
+    }
+}
+
+/* ========================================
+   YIKIKKÖY BİNA İÇ MEKAN — TEK GÖRSEL, TEKRARSIZ SIĞDIRMA
+   ======================================== */
+body.yikikkoy-theme #interior-screen.full-screen-interior,
+body.yikikkoy-theme #interior-screen {
+    background-color: #080403 !important;
+    background-image: none !important;
+    background-repeat: no-repeat !important;
+}
+
+body.yikikkoy-theme #interior-stage-canvas.interior-stage-canvas {
+    background-color: #080403 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain !important;
+}
+
+/* Laptop ve Bilgisayar Ekranları için Tam Uyum */
+@media screen and (min-width: 1366px) and (max-width: 1920px) {
+    body.yikikkoy-theme #interior-stage-canvas.interior-stage-canvas {
+        background-size: contain !important;
+        background-position: center center !important;
+
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+}
+
+body.yikikkoy-theme #npc-talk-modal .npc-talk-buttons-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+body.yikikkoy-theme #npc-talk-modal .npc-talk-btn {
+    min-width: 0;
+    min-height: 48px;
+}
+
+.yikikkoy-primary-npc-marker {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 320;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 2px solid #fbbf24;
+    border-radius: 12px;
+    background: rgba(8, 4, 3, 0.9);
+    color: #fef3c7;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.yikikkoy-primary-npc-marker img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    display: block;
+}
+
+.yikikkoy-primary-npc-marker span {
+    max-width: 150px;
+    padding: 3px 7px 5px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+
+}
+
+@media screen and (max-height: 800px) {
+    body.yikikkoy-theme #interior-stage-canvas.interior-stage-canvas {
+
+        background-size: contain !important;
+        max-height: 100vh !important;
+
+        background-size: cover !important;
+
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    body.yikikkoy-theme #interior-stage-canvas.interior-stage-canvas {
+
+        background-size: contain !important;
+        max-width: 100vw !important;
+    }
+}
+
+/* Ultra Geniş Ekranlar için */
+@media screen and (min-width: 1920px) {
+    body.yikikkoy-theme #interior-stage-canvas.interior-stage-canvas {
+        background-size: contain !important;
+        background-position: center center !important;
+
+        background-size: 100% 100% !important;
+
+    }
+}
+
+/* ========================================
+   BİNA İÇİ NPC KONUŞMA BALONU — KARAKTERİN ÜZERİNDE
+   ======================================== */
+.yikikkoy-interior-npc-marker {
+    min-width: 86px;
+    min-height: 92px;
+    position: absolute;
+    transform: translate(-50%, -110%);
+    z-index: 300;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.yikikkoy-interior-npc-marker:hover {
+    transform: translate(-50%, -110%) scale(1.08);
+    z-index: 350;
+}
+
+.yikikkoy-npc-bubble {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(80, 14, 4, 0.88);
+    border: 2px solid #d74630;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fdf1ec;
+    font-size: 1.1rem;
+    box-shadow: 0 0 14px rgba(189, 35, 12, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+}
+
+.yikikkoy-interior-npc-marker:hover .yikikkoy-npc-bubble {
+    background: rgba(189, 35, 12, 0.95);
+    box-shadow: 0 0 22px rgba(215, 70, 48, 0.85), 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+.yikikkoy-npc-tag {
+    background: rgba(31, 7, 3, 0.94);
+    border: 1px solid rgba(215, 70, 48, 0.65);
+    color: #ea936b;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+
+.yikikkoy-interior-npc-marker:hover .yikikkoy-npc-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   SUÇLAMA EKRANI - GRID & KART STİLLERİ
+   ======================================== */
+
+/* Yıkıkköy Grid: 4 sütunlu, Gölge Şehir ile aynı yapı */
+body.yikikkoy-theme #found-npc-cards,
+.yikikkoy-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 18px !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    width: 100% !important;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Kart şekilleri: Gölge Şehir polaroid tarzı, Yıkıkköy temasıyla */
+body.yikikkoy-theme .found-npc-card,
+.found-npc-card.yikikkoy-card {
+    background: #fdfdfd !important;
+    padding: 10px 10px 20px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    border-radius: 2px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+    filter: grayscale(40%) sepia(20%) !important;
+}
+
+/* Bant efekti (üstteki şeffaf bant) */
+body.yikikkoy-theme .found-npc-card::after,
+.found-npc-card.yikikkoy-card::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -15px !important;
+    left: 50% !important;
+    transform: translateX(-50%) rotate(-3deg) !important;
+    width: 60px !important;
+    height: 25px !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    z-index: 5 !important;
+}
+
+/* Hover efekti */
+body.yikikkoy-theme .found-npc-card:hover,
+.found-npc-card.yikikkoy-card:hover {
+    transform: scale(1.08) rotate(0deg) translateY(-8px) !important;
+    filter: grayscale(0%) sepia(0%) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(189, 35, 12, 0.4) !important;
+    z-index: 20 !important;
+}
+
+/* NPC isim yazısı - koyu renk (polaroid üzerine) */
+body.yikikkoy-theme .found-npc-card .found-npc-name {
+    font-family: var(--font-typewriter) !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    color: #111111 !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase !important;
+}
+
+/* NPC rol yazısı */
+body.yikikkoy-theme .found-npc-card .found-npc-role {
+    font-size: 0.8rem !important;
+    color: #444444 !important;
+    margin-bottom: 10px !important;
+    font-style: italic !important;
+}
+
+/* Fotoğraf stili */
+body.yikikkoy-theme .found-npc-card .found-npc-img {
+    width: 100% !important;
+    aspect-ratio: 1 !important;
+    object-fit: cover !important;
+    border: 1px solid #dddddd !important;
+    margin-bottom: 12px !important;
+    cursor: pointer !important;
+    background: #222222 !important;
+}
+
+/* Buton stilleri */
+body.yikikkoy-theme .found-npc-card .found-npc-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+}
+
+body.yikikkoy-theme .found-npc-card .found-npc-actions button {
+    flex: 1 !important;
+    padding: 8px !important;
+    font-size: 0.8rem !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Masum işaretli kart */
+body.yikikkoy-theme .found-npc-card.innocent-marked {
+    opacity: 0.65 !important;
+    filter: grayscale(80%) sepia(10%) contrast(0.9) !important;
+    border: 2px solid #a72612 !important;
+    background: #fdf4f0 !important;
+}
+
+body.yikikkoy-theme .found-npc-card.innocent-marked .innocent-stamp {
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Found başlık kızıl glow */
+body.yikikkoy-theme .found-header.cinematic-header h2 {
+    text-shadow: 0 4px 20px rgba(189, 35, 12, 0.6) !important;
+}
+
+/* Notlar butonu Yıkıkköy teması */
+body.yikikkoy-theme .found-npc-card .found-npc-actions .btn.btn-outline {
+    background-color: rgba(31, 7, 3, 0.85) !important;
+    border: 2px solid rgba(215, 70, 48, 0.6) !important;
+    color: #f5bea5 !important;
+}
+
+body.yikikkoy-theme .found-npc-card .found-npc-actions .btn.btn-outline:hover {
+    background: rgba(189, 35, 12, 0.25) !important;
+    border-color: #d74630 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(215, 70, 48, 0.4) !important;
+}
+
+/* ========================================
+   EKSTRA NPC KART STİLLERİ (Suçlama Ekranı)
+   ======================================== */
+
+/* ==========================================================================
+   YIKIKKÖY BİNA İÇİ GİZLİ DELİL (HIDDEN CLUE) VE ZÜMRÜT NEON PARLAMA SİSTEMİ
+   ========================================================================== */
+.yikikkoy-clue-hotspot {
+    position: absolute !important;
+    cursor: pointer !important;
+    border-radius: 12px !important;
+    z-index: 50 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 2px solid transparent !important;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* 1. Bina içinde deliller varsayılan olarak gizlidir (Gizemli Kasaba ve Gölge Şehir uyumu) */
+.yikikkoy-clue-hotspot img,
+.yikikkoy-clue-hotspot .yikikkoy-clue-img {
+    max-width: 90% !important;
+    max-height: 90% !important;
+    object-fit: contain !important;
+    opacity: 0 !important;
+    transform: scale(0.9) !important;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.35s ease !important;
+    pointer-events: none !important;
+}
+
+/* 2. Mouse üzerine geldiğinde (Hover) Yıkıkköy'in zümrüt kızıli neon aurası ve parlama patlaması */
+.yikikkoy-clue-hotspot:hover {
+    z-index: 9999 !important;
+    transform: scale(1.18) translateY(-4px) !important;
+    background: radial-gradient(circle, rgba(189, 35, 12, 0.4) 0%, rgba(154, 22, 1, 0.1) 60%, transparent 80%) !important;
+    border: 2px solid #d74630 !important;
+    box-shadow: 0 0 32px #bd230c, 0 0 16px rgba(215, 70, 48, 0.8), inset 0 0 16px rgba(189, 35, 12, 0.6) !important;
+    animation: yikikkoyClueNeonPulse 1.8s infinite ease-in-out !important;
+}
+
+.yikikkoy-clue-hotspot:hover img,
+.yikikkoy-clue-hotspot:hover .yikikkoy-clue-img {
+    opacity: 1 !important;
+    transform: scale(1.05) !important;
+    filter: drop-shadow(0 0 16px #bd230c) drop-shadow(0 0 30px rgba(215, 70, 48, 0.9)) brightness(1.25) contrast(1.15) !important;
+}
+
+@keyframes yikikkoyClueNeonPulse {
+    0% {
+        box-shadow: 0 0 25px #bd230c, 0 0 12px rgba(215, 70, 48, 0.6), inset 0 0 12px rgba(189, 35, 12, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 42px #bd230c, 0 0 24px rgba(215, 70, 48, 0.95), inset 0 0 22px rgba(189, 35, 12, 0.7);
+    }
+    100% {
+        box-shadow: 0 0 25px #bd230c, 0 0 12px rgba(215, 70, 48, 0.6), inset 0 0 12px rgba(189, 35, 12, 0.4);
+    }
+}
+
+/* 3. Delil İsim Etiketi — Normalde gizli, Hover yapıldığında neon zümrüt tabelası belirir */
+.yikikkoy-clue-label {
+    position: absolute !important;
+    bottom: -34px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(8px) !important;
+    background: rgba(14, 4, 3, 0.96) !important;
+    color: #d74630 !important;
+    border: 1px solid #bd230c !important;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    font-family: 'Cinzel', serif !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.6px !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.95), 0 0 14px rgba(189, 35, 12, 0.6) !important;
+    opacity: 0 !important;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    z-index: 10000 !important;
+}
+
+.yikikkoy-clue-hotspot:hover .yikikkoy-clue-label {
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background: #611004 !important;
+    border-color: #d74630 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 20px #bd230c, 0 0 35px rgba(215, 70, 48, 0.85) !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+
+/* ==========================================================================
+   YIKIKKÖY'E ÖZEL — KOR KIZILI ARAYÜZ (çanta, butonlar, inceleme, sorgu, hikâye)
+   Palet: kor #c2410c / kızıl #b91c1c / ay ışığı #fb923c / kül #1a0a07
+   ========================================================================== */
+
+body.yikikkoy-theme {
+    --primary-glow: #f97316;
+    --accent: #ea580c;
+    --accent-rgb: 234, 88, 12;
+    --accent-glow: rgba(234, 88, 12, 0.45);
+    --gold: #fb923c;
+    --primary: #7f1d1d;
+    --border-color: rgba(234, 88, 12, 0.18);
+    --border-glow: rgba(234, 88, 12, 0.45);
+}
+
+/* Kızıl ay ışığı haritaya hafifçe vursun */
+#town-map-stage.yikikkoy-active::before {
+    background: radial-gradient(circle at 82% 10%, rgba(239, 68, 68, 0.16) 0%, rgba(127, 29, 29, 0.08) 30%, rgba(0, 0, 0, 0) 55%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(26, 6, 4, 0.45) 100%) !important;
+    mix-blend-mode: normal !important;
+    animation: yikikkoyMoonPulse 7s ease-in-out infinite alternate !important;
+}
+
+@keyframes yikikkoyMoonPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* ---------- Bölge haritasındaki Yıkıkköy butonu ---------- */
+.region-town.town-yikikkoy-active:hover {
+    background: rgba(234, 88, 12, 0.16) !important;
+    border-color: #f97316 !important;
+    box-shadow: 0 0 35px rgba(234, 88, 12, 0.8), inset 0 0 20px rgba(251, 146, 60, 0.3) !important;
+    transform: scale(1.05) !important;
+}
+
+.status-open.status-open-yikikkoy,
+.region-town[data-town-id="yikikkoy"] .status-open {
+    background: rgba(234, 88, 12, 0.18) !important;
+    color: #fb923c !important;
+    border: 1px solid rgba(234, 88, 12, 0.6) !important;
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.35) !important;
+    text-shadow: 0 0 8px rgba(234, 88, 12, 0.5) !important;
+}
+
+/* ---------- Görev zarfı ---------- */
+.yikikkoy-wax-seal {
+    background: radial-gradient(circle at 35% 30%, #ef4444 0%, #991b1b 55%, #450a0a 100%) !important;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.7), inset 0 -4px 8px rgba(0, 0, 0, 0.5) !important;
+    border-color: #7f1d1d !important;
+}
+
+.yikikkoy-letter-strong {
+    color: #c2410c;
+    font-size: 1.1rem;
+}
+
+.letter-accept-btn.yikikkoy-accept-btn {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border: 2px solid #ea580c !important;
+    color: #fff7ed !important;
+    box-shadow: 0 0 20px rgba(234, 88, 12, 0.5) !important;
+}
+
+.letter-accept-btn.yikikkoy-accept-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #9a3412) !important;
+    box-shadow: 0 0 32px rgba(249, 115, 22, 0.85) !important;
+}
+
+/* ---------- Hikâye (daktilo) ekranı ---------- */
+body.yikikkoy-theme .story-badge {
+    color: #fb923c !important;
+    border-color: rgba(234, 88, 12, 0.6) !important;
+    background: rgba(69, 10, 10, 0.6) !important;
+    text-shadow: 0 0 10px rgba(234, 88, 12, 0.7) !important;
+}
+
+body.yikikkoy-theme .story-text-box {
+    border-color: rgba(185, 28, 28, 0.55) !important;
+    box-shadow: 0 0 45px rgba(127, 29, 29, 0.55), inset 0 0 30px rgba(69, 10, 10, 0.5) !important;
+    background: linear-gradient(160deg, rgba(20, 6, 4, 0.94), rgba(38, 8, 6, 0.9)) !important;
+}
+
+body.yikikkoy-theme .story-text-box .typewriter-text,
+body.yikikkoy-theme #typewriter-text {
+    color: #fde3d3 !important;
+}
+
+body.yikikkoy-theme .story-cursor {
+    color: #f97316 !important;
+}
+
+body.yikikkoy-theme #story-continue-btn {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border: 2px solid #ea580c !important;
+    color: #fff7ed !important;
+    box-shadow: 0 0 25px rgba(234, 88, 12, 0.65) !important;
+}
+
+body.yikikkoy-theme #story-continue-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #9a3412) !important;
+    box-shadow: 0 0 38px rgba(249, 115, 22, 0.9) !important;
+}
+
+/* ---------- Çanta butonları ---------- */
+body.yikikkoy-theme #open-bag-floating-btn,
+body.yikikkoy-theme #open-bag-btn,
+body.yikikkoy-theme #interior-bag-btn,
+body.yikikkoy-theme .global-bag-btn {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border: 2px solid #ea580c !important;
+    box-shadow: 0 0 25px rgba(234, 88, 12, 0.65), inset 0 0 10px rgba(251, 146, 60, 0.35) !important;
+    color: #fff7ed !important;
+}
+
+body.yikikkoy-theme #open-bag-floating-btn:hover,
+body.yikikkoy-theme #open-bag-btn:hover,
+body.yikikkoy-theme #interior-bag-btn:hover,
+body.yikikkoy-theme .global-bag-btn:hover {
+    box-shadow: 0 0 35px rgba(249, 115, 22, 0.9), inset 0 0 15px rgba(251, 146, 60, 0.55) !important;
+    transform: scale(1.08);
+}
+
+/* ---------- Çanta, inceleme, otopsi, sorgu modalleri ---------- */
+body.yikikkoy-theme #bag-modal .modal-content,
+body.yikikkoy-theme #clue-inspect-modal .clue-inspect-container,
+body.yikikkoy-theme #building-clue-modal .building-clue-card,
+body.yikikkoy-theme #detailed-clue-modal .modal-content,
+body.yikikkoy-theme #autopsy-modal .modal-content,
+body.yikikkoy-theme #npc-history-modal .modal-content,
+body.yikikkoy-theme #result-modal .modal-content,
+body.yikikkoy-theme #global-notification-modal .modal-content {
+    border: 2px solid #b91c1c !important;
+    box-shadow: 0 0 45px rgba(185, 28, 28, 0.5), inset 0 0 25px rgba(69, 10, 10, 0.4) !important;
+}
+
+body.yikikkoy-theme #bag-modal .modal-content {
+    background: linear-gradient(160deg, rgba(22, 8, 6, 0.97), rgba(10, 4, 3, 0.98)) !important;
+}
+
+body.yikikkoy-theme #bag-modal .modal-title,
+body.yikikkoy-theme .building-clue-badge,
+body.yikikkoy-theme .clue-inspect-badge,
+body.yikikkoy-theme .clue-inspect-name,
+body.yikikkoy-theme #building-clue-title {
+    color: #fb923c !important;
+    text-shadow: 0 0 12px rgba(234, 88, 12, 0.55) !important;
+}
+
+body.yikikkoy-theme .clue-inspect-divider {
+    background: linear-gradient(90deg, transparent, #b91c1c, transparent) !important;
+}
+
+body.yikikkoy-theme .bag-item {
+    border-color: rgba(185, 28, 28, 0.55) !important;
+    background: rgba(40, 10, 8, 0.75) !important;
+}
+
+body.yikikkoy-theme .bag-item:hover {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 18px rgba(234, 88, 12, 0.6) !important;
+}
+
+/* İnceleme butonları: Çantaya Al / İncele / Laboratuvar / Gönder */
+body.yikikkoy-theme .btn-primary,
+body.yikikkoy-theme .btn-inspect,
+body.yikikkoy-theme .lab-send-btn,
+body.yikikkoy-theme .btn-send-forensics,
+body.yikikkoy-theme .npc-ai-send-btn {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border-color: #ea580c !important;
+    color: #fff7ed !important;
+    box-shadow: 0 0 18px rgba(234, 88, 12, 0.5) !important;
+}
+
+body.yikikkoy-theme .btn-primary:hover,
+body.yikikkoy-theme .btn-inspect:hover,
+body.yikikkoy-theme .lab-send-btn:hover,
+body.yikikkoy-theme .btn-send-forensics:hover,
+body.yikikkoy-theme .npc-ai-send-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #9a3412) !important;
+    box-shadow: 0 0 28px rgba(249, 115, 22, 0.85) !important;
+}
+
+body.yikikkoy-theme .btn-outline {
+    border-color: rgba(234, 88, 12, 0.7) !important;
+    color: #fdba74 !important;
+}
+
+body.yikikkoy-theme .btn-outline:hover {
+    background: rgba(185, 28, 28, 0.25) !important;
+    color: #fff7ed !important;
+}
+
+/* Adli tıp araçları (büyüteç, UV, toz) */
+body.yikikkoy-theme .forensic-tool-btn {
+    border-color: rgba(234, 88, 12, 0.55) !important;
+    color: #fdba74 !important;
+}
+
+body.yikikkoy-theme .forensic-tool-btn.active,
+body.yikikkoy-theme .tool-btn.active {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border-color: #f97316 !important;
+    color: #fff7ed !important;
+    box-shadow: 0 0 20px rgba(234, 88, 12, 0.7) !important;
+}
+
+body.yikikkoy-theme .forensic-finding-box {
+    border-color: rgba(185, 28, 28, 0.6) !important;
+}
+
+/* ---------- Sorgu (NPC konuşma) ekranı ---------- */
+body.yikikkoy-theme #npc-talk-modal .npc-talk-btn {
+    border-color: rgba(185, 28, 28, 0.6) !important;
+    background: linear-gradient(135deg, rgba(40, 10, 8, 0.92), rgba(20, 6, 4, 0.95)) !important;
+    color: #fde3d3 !important;
+}
+
+body.yikikkoy-theme #npc-talk-modal .npc-talk-btn:hover {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 18px rgba(234, 88, 12, 0.6) !important;
+    color: #ffffff !important;
+}
+
+body.yikikkoy-theme #npc-talk-modal .npc-talk-message .speaker {
+    color: #fb923c !important;
+}
+
+body.yikikkoy-theme .npc-stress-fill {
+    background: linear-gradient(90deg, #f97316, #b91c1c) !important;
+}
+
+body.yikikkoy-theme .npc-talk-back-btn {
+    border-color: rgba(234, 88, 12, 0.6) !important;
+    color: #fdba74 !important;
+}
+
+body.yikikkoy-theme .npc-ai-input {
+    border-color: rgba(185, 28, 28, 0.6) !important;
+}
+
+body.yikikkoy-theme .npc-ai-input:focus {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 14px rgba(234, 88, 12, 0.5) !important;
+}
+
+/* ---------- Kayıkçı Hızır Reis konuşma balonu ---------- */
+.cinematic-helper-box.hizir-speaking {
+    border-color: #b91c1c !important;
+    background: linear-gradient(145deg, rgba(20, 8, 6, 0.98), rgba(48, 10, 6, 0.95)) !important;
+    box-shadow: 0 0 40px rgba(185, 28, 28, 0.5), inset 0 0 20px rgba(234, 88, 12, 0.18) !important;
+}
+
+.cinematic-helper-box.hizir-speaking .cinematic-helper-name {
+    color: #fb923c !important;
+    font-family: 'Cinzel', serif !important;
+    text-shadow: 0 0 12px rgba(234, 88, 12, 0.9) !important;
+    letter-spacing: 1px !important;
+}
+
+.cinematic-helper-box.hizir-speaking .cinematic-helper-msg,
+.cinematic-helper-box.hizir-speaking #cinematic-helper-text {
+    color: #fde3d3 !important;
+}
+
+.hizir-speaking .cinematic-helper-filmstrip {
+    border-color: rgba(234, 88, 12, 0.35) !important;
+}
+
+.hizir-speaking .cinematic-helper-avatar img {
+    filter: drop-shadow(0 0 15px rgba(234, 88, 12, 0.5)) !important;
+}
+
+body.yikikkoy-theme .cinematic-helper-box.cetin-speaking {
+    border-color: rgba(185, 28, 28, 0.55) !important;
+}
+
+body.helper-box-active #hizir-quick-tip-btn {
+    display: none !important;
+}
+
+/* ---------- Sokak karakterleri (haritada konuşma balonu) ---------- */
+.yikikkoy-street-npc {
+    position: absolute;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.yikikkoy-street-npc .yikikkoy-npc-bubble {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff7ed;
+    background: radial-gradient(circle at 35% 30%, #ef4444, #7f1d1d);
+    border: 2px solid #fb923c;
+    box-shadow: 0 0 18px rgba(234, 88, 12, 0.85);
+    animation: yikikkoyBubblePulse 2.4s ease-in-out infinite;
+}
+
+.yikikkoy-street-npc .yikikkoy-npc-tag {
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: #fde3d3;
+    background: rgba(20, 6, 4, 0.85);
+    border: 1px solid rgba(234, 88, 12, 0.6);
+}
+
+.yikikkoy-street-npc:hover .yikikkoy-npc-bubble {
+    transform: scale(1.15);
+    box-shadow: 0 0 28px rgba(249, 115, 22, 1);
+}
+
+@keyframes yikikkoyBubblePulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(234, 88, 12, 0.6); }
+    50% { box-shadow: 0 0 26px rgba(249, 115, 22, 1); }
+}
+
+/* ---------- Buldum ekranı (21 kart) ---------- */
+.yikikkoy-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)) !important;
+    gap: 14px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+}
+
+.found-npc-card.yikikkoy-card {
+    background: linear-gradient(165deg, rgba(30, 9, 7, 0.95), rgba(12, 4, 3, 0.97)) !important;
+    border: 1.5px solid rgba(185, 28, 28, 0.55) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
+}
+
+.found-npc-card.yikikkoy-card:hover {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 24px rgba(234, 88, 12, 0.55) !important;
+    transform: translateY(-3px);
+}
+
+body.yikikkoy-theme .found-npc-card .found-npc-name {
+    color: #fdba74 !important;
+    font-family: 'Cinzel', serif;
+}
+
+.yikikkoy-asked {
+    font-size: 0.8rem;
+    color: #fb923c;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.yikikkoy-not-asked {
+    font-size: 0.8rem;
+    color: #8b6b62;
+    margin-bottom: 6px;
+}
+
+.yikikkoy-found-separator {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 12px;
+    border-top: 1px solid rgba(234, 88, 12, 0.35);
+    margin-top: 10px;
+}
+
+.yikikkoy-found-separator span {
+    color: #fdba74;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+body.yikikkoy-theme .found-header h2 {
+    color: #fb923c !important;
+    text-shadow: 0 0 20px rgba(234, 88, 12, 0.6) !important;
+}
+
+/* ---------- Kayıkçı Hızır Reis yer tutucu portre (gerçek çizim gelene kadar) ---------- */
+#hizir-quick-tip-btn.yikikkoy-hizir-widget .helper-detective-img {
+    border-radius: 12px;
+}
+
+/* ---------- Görsel henüz yokken yedek ikonlar ---------- */
+.yikikkoy-helper-fallback {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    color: #fdba74;
+    background: radial-gradient(circle at 35% 30%, #7f1d1d, #1a0605);
+    border: 2px solid #ea580c;
+    box-shadow: 0 0 25px rgba(234, 88, 12, 0.7);
+}
+
+.yikikkoy-clue-icon {
+    font-size: 30px;
+    color: #fdba74;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 12px rgba(234, 88, 12, 0.9);
+}
+
+.yikikkoy-clue-hotspot { width: 70px; height: 70px; transform: translate(-50%, -50%); }
+
+/* ---------- Suçlama ekranı kartları (Gizemli polaroid stilini ez) ---------- */
+#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card {
+    background: linear-gradient(165deg, #22090a 0%, #0f0404 100%) !important;
+    border: 1.5px solid rgba(185, 28, 28, 0.6) !important;
+    border-radius: 10px !important;
+    filter: none !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 12px 10px 14px !important;
+    transform: none !important;
+}
+
+#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card::after {
+    display: none !important;
+}
+
+#found-npc-cards.yikikkoy-grid .found-npc-card.yikikkoy-card:hover {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 24px rgba(234, 88, 12, 0.6) !important;
+    transform: translateY(-3px) !important;
+}
+
+#found-npc-cards.yikikkoy-grid .found-npc-name {
+    color: #fdba74 !important;
+    font-size: 0.95rem !important;
+}
+
+#found-npc-cards.yikikkoy-grid .found-npc-role {
+    color: #d6b4a6 !important;
+}
+
+#found-npc-cards.yikikkoy-grid .btn-outline {
+    background: rgba(40, 10, 8, 0.85) !important;
+}
+
+.yikikkoy-photo-fallback {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 70% 15%, rgba(185, 28, 28, 0.55), rgba(20, 6, 5, 1) 65%);
+    border: 1px solid rgba(234, 88, 12, 0.35);
+    color: #fdba74;
+}
+
+.yikikkoy-photo-fallback i {
+    font-size: 46px;
+    text-shadow: 0 0 14px rgba(234, 88, 12, 0.8);
+}
+
+.yikikkoy-photo-fallback span {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: #c79a88;
+}
+
+/* ---------- Yardımcı konuşma kutusu butonları ---------- */
+body.yikikkoy-theme #cinematic-helper-box .btn.btn-accent {
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+    border-color: #ea580c !important;
+    color: #fff7ed !important;
+    box-shadow: 0 0 14px rgba(234, 88, 12, 0.45) !important;
+}
+
+body.yikikkoy-theme #cinematic-helper-box .btn.btn-accent:hover {
+    background: linear-gradient(135deg, #dc2626, #9a3412) !important;
+    box-shadow: 0 0 22px rgba(249, 115, 22, 0.85) !important;
+}
+
+body.yikikkoy-theme #cinematic-helper-box {
+    border-top-color: #b91c1c !important;
+}

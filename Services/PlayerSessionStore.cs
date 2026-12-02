@@ -16,6 +16,7 @@ public class PlayerSession
     public const string TownGizemli = "gizemli";
     public const string TownGolge = "golge_sehir";
     public const string TownSisoren = "sisoren";
+    public const string TownYikikkoy = "yikikkoy";
 
     private readonly object _lock = new();
     private readonly Dictionary<string, int> _guilty = new();
@@ -27,13 +28,30 @@ public class PlayerSession
     public DateTime LastSeenUtc { get; set; } = DateTime.UtcNow;
     public IForensicService Forensic { get; } = new ForensicService();
 
+    /// <summary>Yıkıkköy adli tıp bulguları (kasabaya özel otopsi raporu için).</summary>
+    public List<string> YikikkoyFindings { get; } = new();
+
+    private readonly Dictionary<int, int> _yikikkoyStress = new();
+
+    /// <summary>Yıkıkköy serbest sorgusunda NPC başına biriken baskı (yerel yapay zekâ itiraf eşiği için).</summary>
+    public int GetYikikkoyStress(int npcId)
+    {
+        lock (_lock) { return _yikikkoyStress.TryGetValue(npcId, out var v) ? v : 0; }
+    }
+
+    public void AddYikikkoyStress(int npcId, int amount)
+    {
+        lock (_lock) { _yikikkoyStress[npcId] = Math.Clamp((_yikikkoyStress.TryGetValue(npcId, out var v) ? v : 0) + amount, 0, 100); }
+    }
+
     public PlayerSession(string id) { Id = id; }
 
-    public static string TownOfNpc(int npcId) => npcId >= 200 ? TownSisoren : (npcId >= 100 ? TownGolge : TownGizemli);
-    public static string TownOfClue(int clueId) => clueId >= 2000 ? TownSisoren : (clueId >= 1000 ? TownGolge : TownGizemli);
+    public static string TownOfNpc(int npcId) => npcId >= 400 ? TownYikikkoy : npcId >= 200 ? TownSisoren : (npcId >= 100 ? TownGolge : TownGizemli);
+    public static string TownOfClue(int clueId) => clueId >= 4000 && clueId < 5000 ? TownYikikkoy : clueId >= 2000 ? TownSisoren : (clueId >= 1000 ? TownGolge : TownGizemli);
 
     private static int RandomGuilty(string town) => town switch
     {
+        TownYikikkoy => Random.Shared.Next(401, 422),
         TownSisoren => Random.Shared.Next(201, 214),
         TownGolge => Random.Shared.Next(101, 109),
         _ => Random.Shared.Next(1, 6)
@@ -93,6 +111,7 @@ public class PlayerSession
             foreach (var id in _npcStats.Keys.Where(k => TownOfNpc(k) == town).ToList()) _npcStats.Remove(id);
             foreach (var id in _clueStatus.Keys.Where(k => TownOfClue(k) == town).ToList()) _clueStatus.Remove(id);
             _dialogs.RemoveAll(d => TownOfNpc(d.NPCId) == town);
+            if (town == TownYikikkoy) _yikikkoyStress.Clear();
         }
     }
 

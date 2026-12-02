@@ -470,12 +470,17 @@ public static class GameEndpoints
         });
 
         // 6. Adli Tıbba Gönder
-        app.MapPost("/api/game/forensic/submit", async (ForensicSubmitRequest request, IGameRepository repo, IForensicService forensicService) =>
+        app.MapPost("/api/game/forensic/submit", async (ForensicSubmitRequest request, IGameRepository repo, IForensicService forensicService, DedektiflikRPG.Services.PlayerSession session) =>
         {
             try
             {
                 if (request == null || request.ClueId <= 0)
                 {
+                    return Results.Ok(new { success = true });
+                }
+                if (YikikkoyEndpoints.IsYikikkoyClue(request.ClueId))
+                {
+                    YikikkoyEndpoints.SubmitFinding(session, request.ClueId, request.ClueName ?? "", request.FindingText ?? "");
                     return Results.Ok(new { success = true });
                 }
 
@@ -509,10 +514,15 @@ public static class GameEndpoints
         });
 
         // 7. Otopsi Raporu Getir
-        app.MapGet("/api/game/autopsy", async (string? town, IGameRepository repo, IForensicService forensicService) =>
+        app.MapGet("/api/game/autopsy", async (string? town, IGameRepository repo, IForensicService forensicService, DedektiflikRPG.Services.PlayerSession session) =>
         {
             try
             {
+                if (town == "yikikkoy")
+                {
+                    int yGuilty = session.GetGuiltyId(DedektiflikRPG.Services.PlayerSession.TownYikikkoy);
+                    return Results.Ok(new { success = true, report = YikikkoyEndpoints.AutopsyReport(session), guiltyId = yGuilty });
+                }
                 bool isGolge = town == "golge_sehir";
                 bool isSisoren = town == "sisoren";
                 List<NPC> npcs;
@@ -609,10 +619,14 @@ public static class GameEndpoints
         });
 
         // 9. Dinamik İpucu Detayı
-        app.MapGet("/api/game/clue-detail/{clueId}", async (int clueId, IGameRepository repo, IForensicService forensicService) =>
+        app.MapGet("/api/game/clue-detail/{clueId}", async (int clueId, IGameRepository repo, IForensicService forensicService, DedektiflikRPG.Services.PlayerSession session) =>
         {
             try
             {
+                if (YikikkoyEndpoints.IsYikikkoyClue(clueId))
+                {
+                    return Results.Ok(new { success = true, text = YikikkoyEndpoints.ClueDetail(session, clueId) });
+                }
                 bool isSisoren = clueId >= 2000;
                 bool isGolge = !isSisoren && clueId >= 1000;
                 List<NPC> npcs;

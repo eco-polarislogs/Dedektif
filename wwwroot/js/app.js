@@ -14,7 +14,7 @@ const townMapScreen = document.getElementById('town-map-screen');
 // =============================================================
 window.switchToWorldMapThemeAndHelper = function () {
     // 1. TEMA: Kasabalardan çıkınca ve ana kasabalar haritasında oyunun kendi mavi temasında kalınmalı
-    document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'theme-golge', 'theme-sisoren', 'theme-gizemli');
+    document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme', 'theme-golge', 'theme-sisoren', 'theme-gizemli');
 
     // 2. EK YARDIMCILAR: Hiçbir ek yardımcı (Bekçi Rıfat, Tüccar İlyas vb.) haritaya gelmemeli!
     const bekciBtn = document.getElementById('bekci-quick-tip-btn');
@@ -27,7 +27,7 @@ window.switchToWorldMapThemeAndHelper = function () {
         tuccarBtn.style.display = 'none';
         tuccarBtn.classList.add('hidden');
     }
-    document.querySelectorAll('.golge-bekci-widget, .sisoren-tuccar-widget').forEach(w => {
+    document.querySelectorAll('.golge-bekci-widget, .sisoren-tuccar-widget, .yikikkoy-hizir-widget').forEach(w => {
         w.style.display = 'none';
         w.classList.add('hidden');
     });
@@ -37,7 +37,7 @@ window.switchToWorldMapThemeAndHelper = function () {
     const avatarImg = document.querySelector('.cinematic-helper-avatar img');
     const nameEl = document.querySelector('.cinematic-helper-name');
     if (box) {
-        box.classList.remove('rifat-speaking', 'ilyas-speaking');
+        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking');
         box.classList.add('cetin-speaking');
     }
     if (avatarImg) {
@@ -135,7 +135,8 @@ function createFreshTownState() {
 window.townStates = {
     'gizemli': createFreshTownState(),
     'golge_sehir': createFreshTownState(),
-    'sisoren': createFreshTownState()
+    'sisoren': createFreshTownState(),
+    'yikikkoy': createFreshTownState()
 };
 let _currentActiveTown = 'gizemli';
 
@@ -161,7 +162,11 @@ Object.defineProperty(window, 'currentActiveTown', {
             oldState.submittedPrintClueIds = new Set(submittedPrintClueIds);
             oldState.guiltyNpcId = guiltyNpcId;
 
-            if (oldTown === 'sisoren') {
+            if (oldTown === 'yikikkoy') {
+                oldState.submittedForensicCount = window.submittedForensicCountYikikkoy || 0;
+                oldState.isAutopsyReady = !!window.isAutopsyReadyYikikkoy;
+                oldState.isAutopsyTimerStarted = !!window.isAutopsyTimerStartedYikikkoy;
+            } else if (oldTown === 'sisoren') {
                 oldState.submittedForensicCount = window.submittedForensicCountSisoren || 0;
                 oldState.isAutopsyReady = !!window.isAutopsyReadySisoren;
                 oldState.isAutopsyTimerStarted = !!window.isAutopsyTimerStartedSisoren;
@@ -192,6 +197,10 @@ Object.defineProperty(window, 'currentActiveTown', {
             window.SisorenEngine.visitedSisorenBuildings.clear();
             (newState.visitedBuildings || []).forEach(id => window.SisorenEngine.visitedSisorenBuildings.add(id));
         }
+        if (val === 'yikikkoy' && window.YikikkoyEngine && window.YikikkoyEngine.visitedYikikkoyBuildings) {
+            window.YikikkoyEngine.visitedYikikkoyBuildings.clear();
+            (newState.visitedBuildings || []).forEach(id => window.YikikkoyEngine.visitedYikikkoyBuildings.add(id));
+        }
         if (val === 'golge_sehir' && window.GolgeSehirEngine && window.GolgeSehirEngine.visitedGolgeBuildings) {
             window.GolgeSehirEngine.visitedGolgeBuildings.clear();
             (newState.visitedBuildings || []).forEach(id => window.GolgeSehirEngine.visitedGolgeBuildings.add(id));
@@ -218,7 +227,11 @@ Object.defineProperty(window, 'currentActiveTown', {
             window.guiltyNpcId = guiltyNpcId;
         }
 
-        if (val === 'sisoren') {
+        if (val === 'yikikkoy') {
+            window.submittedForensicCountYikikkoy = newState.submittedForensicCount || 0;
+            window.isAutopsyReadyYikikkoy = !!newState.isAutopsyReady;
+            window.isAutopsyTimerStartedYikikkoy = !!newState.isAutopsyTimerStarted;
+        } else if (val === 'sisoren') {
             window.submittedForensicCountSisoren = newState.submittedForensicCount || 0;
             window.isAutopsyReadySisoren = !!newState.isAutopsyReady;
             window.isAutopsyTimerStartedSisoren = !!newState.isAutopsyTimerStarted;
@@ -240,7 +253,28 @@ Object.defineProperty(window, 'currentActiveTown', {
             const bekciBtn = document.getElementById('bekci-quick-tip-btn');
             const tuccarBtn = document.getElementById('tuccar-quick-tip-btn');
 
-            if (val === 'sisoren') {
+            const hizirBtn = document.getElementById('hizir-quick-tip-btn');
+            if (val !== 'yikikkoy') {
+                body.classList.remove('yikikkoy-theme');
+                if (mapScreen) mapScreen.classList.remove('yikikkoy-active');
+                if (mapStage) {
+                    mapStage.classList.remove('yikikkoy-active');
+                    mapStage.querySelectorAll('[class*="building-yikikkoy-"]').forEach(el => el.remove());
+                }
+                document.querySelectorAll('.yikikkoy-street-npc').forEach(el => el.remove());
+                if (hizirBtn) hizirBtn.style.display = 'none';
+            }
+            if (val === 'yikikkoy') {
+                body.classList.remove('golge-sehir-theme', 'sisoren-theme');
+                body.classList.add('yikikkoy-theme');
+                if (mapScreen) mapScreen.classList.remove('golge-sehir-active', 'sisoren-active');
+                if (mapStage) mapStage.classList.remove('golge-sehir-active', 'sisoren-active');
+                if (bekciBtn) bekciBtn.style.display = 'none';
+                if (tuccarBtn) tuccarBtn.style.display = 'none';
+                if (window.YikikkoyEngine && mapScreen && !mapScreen.classList.contains('hidden')) {
+                    window.YikikkoyEngine.applyState();
+                }
+            } else if (val === 'sisoren') {
                 body.classList.remove('golge-sehir-theme');
                 body.classList.add('sisoren-theme');
                 if (mapScreen) {
@@ -279,7 +313,7 @@ Object.defineProperty(window, 'currentActiveTown', {
                     mapStage.classList.remove('sisoren-active', 'golge-sehir-active');
                     const allBuildings = mapStage.querySelectorAll('.map-building');
                     allBuildings.forEach(el => {
-                        if (el.className.includes('building-golge-') || el.className.includes('building-sisoren-')) {
+                        if (el.className.includes('building-golge-') || el.className.includes('building-sisoren-') || el.className.includes('building-yikikkoy-')) {
                             el.style.display = 'none';
                         } else {
                             el.style.display = 'block';
@@ -298,7 +332,7 @@ Object.defineProperty(window, 'currentActiveTown', {
 });
 // ----------------------------------------------------
 
-const getMaxBagSize = () => (window.currentActiveTown === 'sisoren' ? 8 : 5);
+const getMaxBagSize = () => (window.currentActiveTown === 'yikikkoy' ? 10 : (window.currentActiveTown === 'sisoren' ? 8 : 5));
 
 // === GAME DATA ===
 const NPC_DATA = {
@@ -796,21 +830,28 @@ window.isAutopsyReadyGolge = false;
 window.isAutopsyTimerStartedGolge = false;
 window.isAutopsyReadySisoren = false;
 window.isAutopsyTimerStartedSisoren = false;
+window.isAutopsyReadyYikikkoy = false;
+window.isAutopsyTimerStartedYikikkoy = false;
 
 // KASABALARA ÖZEL LAB SAYACLARI
 window.submittedForensicCountGizemli = window.submittedForensicCountGizemli || 0;
 window.submittedForensicCountGolge = window.submittedForensicCountGolge || 0;
 window.submittedForensicCountSisoren = window.submittedForensicCountSisoren || 0;
+window.submittedForensicCountYikikkoy = window.submittedForensicCountYikikkoy || 0;
 
 function checkAutopsyConditions() {
     const isGolge = (window.currentActiveTown === 'golge_sehir');
     const isSisoren = (window.currentActiveTown === 'sisoren');
-    const reqBuildings = isSisoren ? 5 : (isGolge ? 4 : 3);
-    const reqLabs = isSisoren ? 5 : (isGolge ? 4 : 3);
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
+    const reqBuildings = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
+    const reqLabs = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
 
     // Aktif kasabanın otopsi hazır/sayaç durumlarını senkronize et
     let currentIsReady, currentIsTimerStarted;
-    if (isSisoren) {
+    if (isYikikkoy) {
+        currentIsReady = window.isAutopsyReadyYikikkoy;
+        currentIsTimerStarted = window.isAutopsyTimerStartedYikikkoy;
+    } else if (isSisoren) {
         currentIsReady = window.isAutopsyReadySisoren;
         currentIsTimerStarted = window.isAutopsyTimerStartedSisoren;
     } else if (isGolge) {
@@ -827,7 +868,9 @@ function checkAutopsyConditions() {
 
     // Aktif kasabaya göre uygun lab sayacını al
     let currentLabCount;
-    if (isSisoren) {
+    if (isYikikkoy) {
+        currentLabCount = window.submittedForensicCountYikikkoy || 0;
+    } else if (isSisoren) {
         currentLabCount = window.submittedForensicCountSisoren || 0;
     } else if (isGolge) {
         currentLabCount = window.submittedForensicCountGolge || 0;
@@ -838,7 +881,9 @@ function checkAutopsyConditions() {
 
     // Aktif kasabaya göre girilmiş bina sayısını al
     let buildingCount = 0;
-    if (isSisoren) {
+    if (isYikikkoy) {
+        buildingCount = window.YikikkoyEngine ? window.YikikkoyEngine.visitedCount() : 0;
+    } else if (isSisoren) {
         let uniqueSisorenVisited = new Set();
         if (window.SisorenEngine && window.SisorenEngine.visitedSisorenBuildings) {
             window.SisorenEngine.visitedSisorenBuildings.forEach(id => uniqueSisorenVisited.add(id));
@@ -875,6 +920,9 @@ function checkAutopsyConditions() {
     if (isSisoren && window.SisorenEngine) {
         window.SisorenEngine.updateSisorenAutopsyUI();
     }
+    if (isYikikkoy && window.YikikkoyEngine) {
+        window.YikikkoyEngine.updateAutopsyUI();
+    }
 
     if (!container) return;
 
@@ -901,8 +949,12 @@ function checkAutopsyConditions() {
 function start60SecAutopsyCountdown() {
     const isGolge = (window.currentActiveTown === 'golge_sehir');
     const isSisoren = (window.currentActiveTown === 'sisoren');
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
     let currentIsReady, currentIsTimerStarted;
-    if (isSisoren) {
+    if (isYikikkoy) {
+        currentIsReady = window.isAutopsyReadyYikikkoy;
+        currentIsTimerStarted = window.isAutopsyTimerStartedYikikkoy;
+    } else if (isSisoren) {
         currentIsReady = window.isAutopsyReadySisoren;
         currentIsTimerStarted = window.isAutopsyTimerStartedSisoren;
     } else if (isGolge) {
@@ -915,7 +967,9 @@ function start60SecAutopsyCountdown() {
 
     if (currentIsTimerStarted || currentIsReady) return;
 
-    if (isSisoren) {
+    if (isYikikkoy) {
+        window.isAutopsyTimerStartedYikikkoy = true;
+    } else if (isSisoren) {
         window.isAutopsyTimerStartedSisoren = true;
     } else if (isGolge) {
         window.isAutopsyTimerStartedGolge = true;
@@ -926,8 +980,8 @@ function start60SecAutopsyCountdown() {
     window.isAutopsyTimerStarted = true;
     autopsyTimeLeft = 60;
 
-    const reqBuildings = isSisoren ? 5 : (isGolge ? 4 : 3);
-    const reqLabs = isSisoren ? 5 : (isGolge ? 4 : 3);
+    const reqBuildings = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
+    const reqLabs = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
 
     const container = document.getElementById('autopsy-timer-container');
     if (container) {
@@ -958,7 +1012,10 @@ function start60SecAutopsyCountdown() {
             isAutopsyReady = true;
             window.isAutopsyReady = true;
 
-            if (window.currentActiveTown === 'sisoren') {
+            if (window.currentActiveTown === 'yikikkoy') {
+                window.isAutopsyReadyYikikkoy = true;
+                window.isAutopsyTimerStartedYikikkoy = false;
+            } else if (window.currentActiveTown === 'sisoren') {
                 window.isAutopsyReadySisoren = true;
                 window.isAutopsyTimerStartedSisoren = false;
             } else if (window.currentActiveTown === 'golge_sehir') {
@@ -1083,11 +1140,14 @@ function updateForensicBadge() {
     const badgeText = document.getElementById('forensic-badge-text');
     if (!badge || !badgeText) return;
 
-    const isSisoren = (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
-    const isGolge = (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
-    const reqLabs = isSisoren ? 5 : (isGolge ? 4 : 3);
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
+    const isSisoren = !isYikikkoy && (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
+    const isGolge = !isYikikkoy && (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
+    const reqLabs = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
 
-    const labCount = isSisoren
+    const labCount = isYikikkoy
+        ? (window.submittedForensicCountYikikkoy || 0)
+        : isSisoren
         ? (window.submittedForensicCountSisoren || 0)
         : (isGolge ? (window.submittedForensicCountGolge || 0) : submittedForensicCount);
 
@@ -1104,10 +1164,13 @@ function updateForensicBadge() {
 }
 
 document.getElementById('forensic-pending-badge')?.addEventListener('click', () => {
-    const isSisoren = (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
-    const isGolge = (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
-    const reqLabs = isSisoren ? 5 : (isGolge ? 4 : 3);
-    const labCount = isSisoren
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
+    const isSisoren = !isYikikkoy && (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
+    const isGolge = !isYikikkoy && (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
+    const reqLabs = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
+    const labCount = isYikikkoy
+        ? (window.submittedForensicCountYikikkoy || 0)
+        : isSisoren
         ? (window.submittedForensicCountSisoren || 0)
         : (isGolge ? (window.submittedForensicCountGolge || 0) : submittedForensicCount);
     showGlobalNotification("BİLGİ", `Adli Tıp Kurumu'na şu ana kadar ${labCount} adet delil bulgusu iletildi. (Otopsi raporunun başlaması için en az ${reqLabs} lab gönderimi gereklidir).`, false);
@@ -1115,13 +1178,16 @@ document.getElementById('forensic-pending-badge')?.addEventListener('click', () 
 
 // Otopsi Tıklama Olayı
 document.getElementById('autopsy-timer-container').addEventListener('click', () => {
-    const isSisoren = (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
-    const isGolge = (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
-    const reqBuildings = isSisoren ? 5 : (isGolge ? 4 : 3);
-    const reqLabs = isSisoren ? 5 : (isGolge ? 4 : 3);
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
+    const isSisoren = !isYikikkoy && (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
+    const isGolge = !isYikikkoy && (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
+    const reqBuildings = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
+    const reqLabs = isYikikkoy ? 6 : (isSisoren ? 5 : (isGolge ? 4 : 3));
 
     let buildingCount = 0;
-    if (isSisoren) {
+    if (isYikikkoy) {
+        buildingCount = window.YikikkoyEngine ? window.YikikkoyEngine.visitedCount() : 0;
+    } else if (isSisoren) {
         let uniqueSisorenVisited = new Set();
         if (window.SisorenEngine && window.SisorenEngine.visitedSisorenBuildings) {
             window.SisorenEngine.visitedSisorenBuildings.forEach(id => uniqueSisorenVisited.add(id));
@@ -1147,7 +1213,9 @@ document.getElementById('autopsy-timer-container').addEventListener('click', () 
         buildingCount = uniqueGizemliVisited.size;
     }
 
-    const labCount = isSisoren
+    const labCount = isYikikkoy
+        ? (window.submittedForensicCountYikikkoy || 0)
+        : isSisoren
         ? (window.submittedForensicCountSisoren || 0)
         : (isGolge ? (window.submittedForensicCountGolge || 0) : submittedForensicCount);
 
@@ -1375,17 +1443,27 @@ const TOWN_PROGRESS_KEY = 'dedektiflik_town_progress_v1';
         window.gizemliSolved = !!saved.gizemli;
         window.golgeSolved = !!saved.golge_sehir;
         window.sisorenSolved = !!saved.sisoren;
+        window.yikikkoySolved = !!saved.yikikkoy;
     } catch (e) {
-        window.gizemliSolved = false; window.golgeSolved = false; window.sisorenSolved = false;
+        window.gizemliSolved = false; window.golgeSolved = false; window.sisorenSolved = false; window.yikikkoySolved = false;
     }
+    // Geliştirici testi: ?test=yikikkoy önceki üç kasabayı YALNIZCA bu sayfa açıkken çözülmüş sayar (kayda yazılmaz)
+    try {
+        if (new URLSearchParams(location.search).get('test') === 'yikikkoy') {
+            window.gizemliSolved = true; window.golgeSolved = true; window.sisorenSolved = true;
+            window.__testUnlockNoSave = true;
+        }
+    } catch (e) { /* yoksay */ }
 })();
 
 function saveTownProgress() {
+    if (window.__testUnlockNoSave) return; // test modunda gerçek ilerleme kaydı değişmez
     try {
         localStorage.setItem(TOWN_PROGRESS_KEY, JSON.stringify({
             gizemli: !!window.gizemliSolved,
             golge_sehir: !!window.golgeSolved,
-            sisoren: !!window.sisorenSolved
+            sisoren: !!window.sisorenSolved,
+            yikikkoy: !!window.yikikkoySolved
         }));
     } catch (e) { /* storage kapalı olabilir */ }
 }
@@ -1393,16 +1471,17 @@ function saveTownProgress() {
 function setTownLockUI(townId, unlocked) {
     const el = document.querySelector(`.region-town[data-town-id="${townId}"]`);
     if (!el) return;
-    const label = townId === 'golge_sehir' ? 'GÖLGEŞEHİR' : 'SİSÖREN';
+    const label = townId === 'golge_sehir' ? 'GÖLGEŞEHİR' : (townId === 'yikikkoy' ? 'YIKIKKÖY' : 'SİSÖREN');
     const tagEl = el.querySelector('.region-town-tag');
     el.classList.toggle('town-locked', !unlocked);
     el.classList.toggle('town-active', unlocked);
     if (townId === 'sisoren') el.classList.toggle('town-sisoren-active', unlocked);
+    if (townId === 'yikikkoy') el.classList.toggle('town-yikikkoy-active', unlocked);
     if (tagEl) {
         tagEl.classList.toggle('tag-locked', !unlocked);
         tagEl.classList.toggle('tag-active', unlocked);
         tagEl.innerHTML = unlocked
-            ? `<i class="fa-solid fa-magnifying-glass"></i> ${label} <span class="status-badge status-open status-open-${townId === 'golge_sehir' ? 'golge' : 'sisoren'}">Soruşturmaya Açık</span>`
+            ? `<i class="fa-solid fa-magnifying-glass"></i> ${label} <span class="status-badge status-open status-open-${townId === 'golge_sehir' ? 'golge' : (townId === 'yikikkoy' ? 'yikikkoy' : 'sisoren')}">Soruşturmaya Açık</span>`
             : `<i class="fa-solid fa-lock"></i> ${label} <span class="status-badge status-locked">Kilitli Bölge</span>`;
     }
 }
@@ -1411,6 +1490,7 @@ function setTownLockUI(townId, unlocked) {
 function isTownUnlocked(townId) {
     if (townId === 'golge_sehir') return !!window.gizemliSolved;
     if (townId === 'sisoren') return !!window.gizemliSolved && !!window.golgeSolved;
+    if (townId === 'yikikkoy') return !!window.gizemliSolved && !!window.golgeSolved && !!window.sisorenSolved;
     return true;
 }
 window.isTownUnlocked = isTownUnlocked;
@@ -1418,6 +1498,7 @@ window.isTownUnlocked = isTownUnlocked;
 function applyTownProgression() {
     setTownLockUI('golge_sehir', isTownUnlocked('golge_sehir'));
     setTownLockUI('sisoren', isTownUnlocked('sisoren'));
+    setTownLockUI('yikikkoy', isTownUnlocked('yikikkoy'));
 }
 window.applyTownProgression = applyTownProgression;
 
@@ -1432,6 +1513,7 @@ function markTownSolved(townId) {
     if (townId === 'gizemli') window.gizemliSolved = true;
     else if (townId === 'golge_sehir') window.golgeSolved = true;
     else if (townId === 'sisoren') window.sisorenSolved = true;
+    else if (townId === 'yikikkoy') window.yikikkoySolved = true;
     saveTownProgress();
     applyTownProgression();
 }
@@ -1440,6 +1522,7 @@ window.markTownSolved = markTownSolved;
 // NPC / delil kimliğinden kasaba çözümle (kesin aralıklar)
 function getTownByNpcId(id) {
     id = Number(id);
+    if (id >= 401 && id <= 599) return 'yikikkoy';
     if (id >= 201 && id <= 399) return 'sisoren';
     if (id >= 101 && id <= 199) return 'golge_sehir';
     if (id >= 1 && id <= 99) return 'gizemli';
@@ -1449,6 +1532,7 @@ function getTownByClue(clue) {
     if (!clue) return null;
     if (clue.town) return clue.town;
     const id = Number(clue.id);
+    if (id >= 4000 && id <= 4999) return 'yikikkoy';
     if (id >= 2000 && id <= 2999) return 'sisoren';
     if (id >= 1000 && id <= 1999) return 'golge_sehir';
     if (id >= 1 && id <= 99) return 'gizemli';
@@ -1502,8 +1586,17 @@ document.querySelectorAll('.region-town').forEach(townEl => {
             if (window.SisorenEngine) {
                 window.SisorenEngine.showSisorenSuccessModalBeforeStory();
             }
+        } else if (townId === 'yikikkoy' || townName === 'Yıkıkköy') {
+            if (!isTownUnlocked('yikikkoy')) {
+                showTownLocked('Yıkıkköy', 'Yıkıkköy dosyası henüz açılmadı. Önce Sisören davasını çözmelisiniz.');
+                return;
+            }
+            window.currentActiveTown = 'yikikkoy';
+            if (window.YikikkoyEngine) {
+                window.YikikkoyEngine.showSuccessModalBeforeStory();
+            }
         } else {
-            // Diğer Kilitli Kasabalar (4, 5: Yıkıkköy, Karaorman)
+            // Diğer Kilitli Kasabalar (5: Karaorman)
             document.getElementById('locked-town-title').textContent = `${(townName || '').toUpperCase()} - KİLİTLİ BÖLGE`;
             document.getElementById('locked-town-desc').textContent = `${townName} kasabasında yol kapalı ve henüz soruşturma izni verilmedi. Gelecek güncellemelerde açılacaktır!`;
             if (townLockedModal) townLockedModal.classList.remove('hidden');
@@ -1590,6 +1683,10 @@ document.getElementById('skip-story-btn')?.addEventListener('click', () => {
                 continueBtn.innerHTML = '<i class="fa-solid fa-folder-open"></i> DOSYAYI AÇ VE SORUŞTUR';
             }
         }
+    } else if (window.currentActiveTown === 'yikikkoy') {
+        if (window.YikikkoyEngine && typeof window.YikikkoyEngine.finishTypewriter === 'function') {
+            window.YikikkoyEngine.finishTypewriter();
+        }
     } else if (window.currentActiveTown === 'sisoren') {
         // Sisören için daktilo atla
         const el = document.getElementById('typewriter-text');
@@ -1628,6 +1725,17 @@ document.getElementById('story-continue-btn').addEventListener('click', () => {
             townMapScreen.classList.remove('hidden');
             if (window.SisorenEngine) {
                 window.SisorenEngine.loadSisorenMap();
+            }
+        });
+        return;
+    }
+
+    if (window.currentActiveTown === 'yikikkoy') {
+        triggerTransition(() => {
+            storyIntroScreen.classList.add('hidden');
+            townMapScreen.classList.remove('hidden');
+            if (window.YikikkoyEngine) {
+                window.YikikkoyEngine.loadMap();
             }
         });
         return;
@@ -1860,6 +1968,15 @@ cancelEntryBtn?.addEventListener('click', (e) => {
 function openBuilding(npcId) {
     activeNpcId = npcId;
 
+    // Yıkıkköy Binaları
+    if (npcId >= 401 && npcId <= 421 && window.YikikkoyEngine && window.YIKIKKOY_CONFIG) {
+        const yBld = window.YIKIKKOY_CONFIG.buildings.find(b => b.npcId === npcId);
+        if (yBld) {
+            window.YikikkoyEngine.onBuildingClick(yBld);
+            logAction('enter_building', npcId, yBld.title);
+            return;
+        }
+    }
     // Gölge Şehir Binaları
     // Sisören Binaları
     if (npcId >= 200 && window.SisorenEngine && window.SISOREN_CONFIG) {
@@ -2045,7 +2162,8 @@ document.getElementById('building-clue-take-btn')?.addEventListener('click', () 
     let wrongTown = false;
     if (activeTown === 'gizemli' && objId >= 1000) wrongTown = true;
     if (activeTown === 'golge_sehir' && (objId < 1000 || objId >= 2000)) wrongTown = true;
-    if (activeTown === 'sisoren' && objId < 2000) wrongTown = true;
+    if (activeTown === 'sisoren' && (objId < 2000 || objId >= 3000)) wrongTown = true;
+    if (activeTown === 'yikikkoy' && (objId < 4000 || objId >= 5000)) wrongTown = true;
 
     if (wrongTown) {
         showGlobalNotification('Uyarı', 'Bu delil başka bir kasabaya aittir.', true);
@@ -2066,7 +2184,7 @@ document.getElementById('building-clue-take-btn')?.addEventListener('click', () 
     }
 
     if (currentBag.length >= getMaxBagSize()) {
-        showCinematicHelper('Amirim! Çantamız doldu. Maksimum 5 delil taşıyabiliriz. Önce Adli Tıbba göndermeliyiz!', false);
+        showCinematicHelper(`Amirim! Çantamız doldu. Maksimum ${getMaxBagSize()} delil taşıyabiliriz. Önce Adli Tıbba göndermeliyiz!`, false);
     } else {
         currentBag.push(currentPendingObject);
         window.currentBag = currentBag;
@@ -2223,7 +2341,8 @@ document.getElementById('clue-take-btn').addEventListener('click', () => {
     let wrongTown = false;
     if (activeTown === 'gizemli' && objId >= 1000) wrongTown = true;
     if (activeTown === 'golge_sehir' && (objId < 1000 || objId >= 2000)) wrongTown = true;
-    if (activeTown === 'sisoren' && objId < 2000) wrongTown = true;
+    if (activeTown === 'sisoren' && (objId < 2000 || objId >= 3000)) wrongTown = true;
+    if (activeTown === 'yikikkoy' && (objId < 4000 || objId >= 5000)) wrongTown = true;
 
     if (wrongTown) {
         showGlobalNotification('Uyarı', 'Bu delil başka bir kasabaya aittir.', true);
@@ -2500,7 +2619,7 @@ document.getElementById('clue-read-btn')?.addEventListener('click', () => {
             break;
         default:
             // Sisören belgeleri: scratch/generate_realistic_docs.py tek kaynaktan üretir
-            if (currentPendingObject.id >= 2000) content.innerHTML = renderSisorenClue(currentPendingObject.id);
+            if (currentPendingObject.id >= 2000 && currentPendingObject.id < 3000) content.innerHTML = renderSisorenClue(currentPendingObject.id);
             break;
     }
     overlay.classList.remove('hidden');
@@ -2562,7 +2681,9 @@ function triggerForensicFinding(findingText, findingType) {
 function incrementTownLabCount(clue) {
     const town = getTownByClue(clue) || window.currentActiveTown;
     if (town !== window.currentActiveTown) return; // Kasaba dışı veri sayılmaz
-    if (town === 'sisoren') {
+    if (town === 'yikikkoy') {
+        window.submittedForensicCountYikikkoy = (window.submittedForensicCountYikikkoy || 0) + 1;
+    } else if (town === 'sisoren') {
         window.submittedForensicCountSisoren = (window.submittedForensicCountSisoren || 0) + 1;
     } else if (town === 'golge_sehir') {
         window.submittedForensicCountGolge++;
@@ -3043,6 +3164,12 @@ document.getElementById('exit-confirm-btn').addEventListener('click', () => {
             if (mapScreen) mapScreen.classList.remove('hidden');
             window.GolgeSehirEngine.applyGolgeSehirState();
             checkAutopsyConditions();
+        } else if (window.currentActiveTown === 'yikikkoy' && window.YikikkoyEngine) {
+            window.YikikkoyEngine.clearInteriorMarkers();
+            const mapScreen = document.getElementById('town-map-screen');
+            if (mapScreen) mapScreen.classList.remove('hidden');
+            window.YikikkoyEngine.applyState();
+            checkAutopsyConditions();
         } else if (window.currentActiveTown === 'sisoren' && window.SisorenEngine) {
             if (typeof window.SisorenEngine.clearInteriorMarkers === 'function') {
                 window.SisorenEngine.clearInteriorMarkers();
@@ -3138,7 +3265,10 @@ function openNpcTalk(npcId) {
     if (!npc) return;
 
     // Ekstra NPC konuşulduğunda suçlama ekranına ekle
-    if (npc.isExtra && npcId >= 300) {
+    if (npc.isExtra && npcId >= 501 && npcId <= 599) {
+        if (!window.yikikkoyTalkedExtraNpcs) window.yikikkoyTalkedExtraNpcs = new Set();
+        window.yikikkoyTalkedExtraNpcs.add(npcId);
+    } else if (npc.isExtra && npcId >= 300) {
         if (!window.sisorenTalkedExtraNpcs) window.sisorenTalkedExtraNpcs = new Set();
         window.sisorenTalkedExtraNpcs.add(npcId);
     }
@@ -3356,7 +3486,9 @@ function loadContextualQuestions(npcId) {
             }
 
             let questionsToShow = [];
-            if (npcId >= 200 && window.SISOREN_CONFIG) {
+            if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
+                questionsToShow = window.YikikkoyEngine.getQuestions(npcId, askedCount);
+            } else if (npcId >= 200 && window.SISOREN_CONFIG) {
                 // Sisören Frontend Fallback (SISOREN_CONFIG içinden hazır soru havuzu) API'den önce tercih et
                 questionsToShow = getSisorenFallbackQuestions(npcId, askedCount);
             } else if (data && data.success && Array.isArray(data.dialogues) && data.dialogues.length > 0) {
@@ -3390,7 +3522,9 @@ function loadContextualQuestions(npcId) {
             console.warn("Diyalog API uyarısı, yerel havuz kullanılıyor:", err);
             container.innerHTML = '';
             let fallbackQuestions = [];
-            if (npcId >= 200) {
+            if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
+                fallbackQuestions = window.YikikkoyEngine.getQuestions(npcId, askedCount);
+            } else if (npcId >= 200) {
                 fallbackQuestions = getSisorenFallbackQuestions(npcId, askedCount);
             } else if (npcId >= 100) {
                 fallbackQuestions = getGolgeFallbackQuestions(npcId, askedCount);
@@ -3832,9 +3966,10 @@ function askFreeAiQuestion() {
     }
 
     // Backend Yerel Yapay Zeka Motoruna İstek Gönder (Gölge Şehir veya Gizemli Kasaba)
-    const isSisoren = window.currentActiveTown === 'sisoren' && activeNpcId >= 200;
-    const isGolge = !isSisoren && (activeNpcId >= 100);
-    const targetEndpoint = isSisoren ? '/api/sisoren/interrogate' : (isGolge ? '/api/golge-sehir/interrogate' : '/api/game/interrogate');
+    const isYikikkoyTalk = window.currentActiveTown === 'yikikkoy' && activeNpcId >= 401;
+    const isSisoren = !isYikikkoyTalk && window.currentActiveTown === 'sisoren' && activeNpcId >= 200;
+    const isGolge = !isYikikkoyTalk && !isSisoren && (activeNpcId >= 100);
+    const targetEndpoint = isYikikkoyTalk ? '/api/yikikkoy/interrogate' : (isSisoren ? '/api/sisoren/interrogate' : (isGolge ? '/api/golge-sehir/interrogate' : '/api/game/interrogate'));
 
     fetch(targetEndpoint, {
         method: 'POST',
@@ -4074,11 +4209,20 @@ document.getElementById('found-close-btn').addEventListener('click', () => {
 });
 
 function renderFoundScreen() {
-    const isGolge = (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
-    const isSisoren = (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
+    const isYikikkoy = (window.currentActiveTown === 'yikikkoy');
+    const isGolge = !isYikikkoy && (window.currentActiveTown === 'golge_sehir' || document.body.classList.contains('golge-sehir-theme'));
+    const isSisoren = !isYikikkoy && (window.currentActiveTown === 'sisoren' || document.body.classList.contains('sisoren-theme'));
     const grid = document.getElementById('found-npc-cards');
     if (!grid) return;
     grid.innerHTML = '';
+
+    if (isYikikkoy && window.YikikkoyEngine) {
+        window.YikikkoyEngine.renderFoundCards(grid, {
+            dialogHistory, askedQuestionCount,
+            isInnocent: (id) => (window.innocentNpcIds && window.innocentNpcIds.has(id)) || innocentNpcIds.has(id)
+        });
+        return;
+    }
 
     // Verileri yükle
     if (isGolge && window.GolgeSehirEngine && typeof window.GolgeSehirEngine.registerGolgeSehirData === 'function') {
@@ -4262,7 +4406,7 @@ window.accuseNpc = function (accusedId) {
     if (!npc) return;
 
     // === EKSTRA NPC SUÇLAMASI: HER ZAMAN MASUM ===
-    if (npc.isExtra || npc.canBeGuilty === false || accusedId >= 300) {
+    if (npc.isExtra || npc.canBeGuilty === false || (accusedId >= 300 && accusedId < 400) || accusedId >= 500) {
         foundModal.classList.add('hidden');
         const resultIcon = document.getElementById('result-icon');
         const resultTitle = document.getElementById('result-title');
@@ -4397,7 +4541,9 @@ window.accuseNpc = function (accusedId) {
 
     // Animasyon sırasında API'ye sor (Sisören, Gölge Şehir veya Gizemli Kasaba)
     let accuseEndpoint;
-    if (accusedId >= 201 || window.currentActiveTown === 'sisoren') {
+    if ((accusedId >= 401 && accusedId <= 421) || window.currentActiveTown === 'yikikkoy') {
+        accuseEndpoint = '/api/yikikkoy/accuse';
+    } else if (accusedId >= 201 || window.currentActiveTown === 'sisoren') {
         accuseEndpoint = '/api/sisoren/accuse';
     } else if (accusedId >= 100 || window.currentActiveTown === 'golge_sehir') {
         accuseEndpoint = '/api/golge-sehir/accuse';
@@ -4466,9 +4612,15 @@ window.accuseNpc = function (accusedId) {
 
                             // Kasaba durumunu temizle
                             window.currentActiveTown = 'gizemli';
-                            document.body.classList.remove('golge-sehir-theme', 'sisoren-theme');
+                            document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme');
                             if (typeof window.resetHelperWidget === 'function') window.resetHelperWidget();
                             visitedBuildings.clear();
+                            if (window.YikikkoyEngine) {
+                                window.YikikkoyEngine.resetState();
+                            }
+                            window.submittedForensicCountYikikkoy = 0;
+                            window.isAutopsyReadyYikikkoy = false;
+                            window.isAutopsyTimerStartedYikikkoy = false;
                             if (window.GolgeSehirEngine) {
                                 window.GolgeSehirEngine.visitedGolgeBuildings.clear();
                                 window.GolgeSehirEngine.clearGolgeSehirMap();
@@ -4498,7 +4650,9 @@ window.accuseNpc = function (accusedId) {
                         // Çetin bölge haritasında durumu kutlar
                         setTimeout(() => {
                             if (!document.getElementById('world-map-screen').classList.contains('hidden')) {
-                                if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
+                                if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved && window.yikikkoySolved) {
+                                    showCinematicHelper("Yıkıkköy'ün kızıl ay gecesini de aydınlattık Amirim! Dört kasaba, dört dosya... Sırada Karaorman'ın karanlık ormanı var.", false, 'world_map_yikikkoy_solved');
+                                } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
                                     showCinematicHelper("İnanılmaz bir başarı Amirims! Sisören'in dondurucu sırlarını da çözdük. Üç kasabayı da karanlıktan kurtardın, efsanevi bir dedektifsin!", false, 'world_map_all_solved');
                                 } else if (window.gizemliSolved && window.golgeSolved) {
                                     showCinematicHelper("Harika bir iş çıkardık Amirims! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in soğuk dağlarına odaklanalım!", false, 'world_map_both_solved');
@@ -4539,9 +4693,15 @@ window.accuseNpc = function (accusedId) {
 
                             // Kasaba durumunu temizle
                             window.currentActiveTown = 'gizemli';
-                            document.body.classList.remove('golge-sehir-theme', 'sisoren-theme');
+                            document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme');
                             if (typeof window.resetHelperWidget === 'function') window.resetHelperWidget();
                             visitedBuildings.clear();
+                            if (window.YikikkoyEngine) {
+                                window.YikikkoyEngine.resetState();
+                            }
+                            window.submittedForensicCountYikikkoy = 0;
+                            window.isAutopsyReadyYikikkoy = false;
+                            window.isAutopsyTimerStartedYikikkoy = false;
                             if (window.GolgeSehirEngine) {
                                 window.GolgeSehirEngine.visitedGolgeBuildings.clear();
                                 window.GolgeSehirEngine.clearGolgeSehirMap();
@@ -4699,7 +4859,7 @@ function showCinematicHelper(message, isOneTime = true, contextKey = '', skipHis
     // Apply speaker details if provided
     if (speakerInfo) {
         if (speakerInfo.theme) {
-            box.classList.remove('rifat-speaking', 'cetin-speaking', 'ilyas-speaking');
+            box.classList.remove('rifat-speaking', 'cetin-speaking', 'ilyas-speaking', 'hizir-speaking');
             box.classList.add(speakerInfo.theme);
         }
         if (speakerInfo.avatar && avatarImg) {
@@ -4710,7 +4870,7 @@ function showCinematicHelper(message, isOneTime = true, contextKey = '', skipHis
         }
     } else {
         // Default to Çetin
-        box.classList.remove('rifat-speaking', 'ilyas-speaking');
+        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking');
         box.classList.add('cetin-speaking');
         if (avatarImg) avatarImg.src = 'images/dedektif_helper.png';
         if (nameEl) nameEl.textContent = 'YARDIMCI DEDEKTİF ÇETİN';
@@ -4723,7 +4883,7 @@ function showCinematicHelper(message, isOneTime = true, contextKey = '', skipHis
                 speaker: 'cetin',
                 speakerName: nameEl ? nameEl.textContent : 'YARDIMCI DEDEKTİF ÇETİN',
                 avatar: avatarImg ? avatarImg.src : 'images/dedektif_helper.png',
-                theme: box.classList.contains('rifat-speaking') ? 'rifat-speaking' : (box.classList.contains('ilyas-speaking') ? 'ilyas-speaking' : 'cetin-speaking')
+                theme: box.classList.contains('rifat-speaking') ? 'rifat-speaking' : (box.classList.contains('ilyas-speaking') ? 'ilyas-speaking' : (box.classList.contains('hizir-speaking') ? 'hizir-speaking' : 'cetin-speaking'))
             }
         };
         helperMessageHistory.push(historyItem);
@@ -4864,6 +5024,9 @@ document.getElementById('cinematic-helper-close')?.addEventListener('click', () 
         }
         if (window.currentActiveTown === 'sisoren' && document.body.classList.contains('sisoren-theme') && document.getElementById('tuccar-quick-tip-btn')) {
             document.getElementById('tuccar-quick-tip-btn').style.display = 'flex';
+        }
+        if (window.currentActiveTown === 'yikikkoy' && document.getElementById('hizir-quick-tip-btn')) {
+            document.getElementById('hizir-quick-tip-btn').style.display = 'flex';
         }
     }
     isHelperTyping = false;
