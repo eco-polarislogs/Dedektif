@@ -732,26 +732,34 @@ window.YikikkoyEngine = {
     // 12. BULDUM (SUÇLAMA) EKRANI KARTLARI
     // =============================
     renderFoundCards: function (grid, ctx) {
+        // Kart yapısı diğer kasabalarla (Gizemli, Gölgeşehir, Sisören) birebir aynıdır:
+        // polaroid kart, fotoğraf, isim, rol, soru sayısı, Notlar, Suçlu / Masum.
         this.registerData();
         grid.classList.remove('desk-photos-grid', 'golge-sehir-grid', 'sisoren-grid');
         grid.classList.add('yikikkoy-grid');
+        const accent = '#c2410c';
+        const photo = (id, npc) => `
+            <div class="found-npc-photo-wrap">
+                <img src="${npc.portrait}" alt="${npc.name}" class="found-npc-img" data-npc-id="${id}" title="Konuşma geçmişini görüntüle"
+                     onerror="this.outerHTML='<div class=&quot;yikikkoy-photo-fallback&quot; data-npc-id=&quot;${id}&quot; title=&quot;Konuşma geçmişini görüntüle&quot;><i class=&quot;fa-solid fa-user-secret&quot;></i><span>ŞÜPHELİ #${id - 400}</span></div>'">
+            </div>`;
 
-        const card = (id, npc, isExtra) => {
+        // Ana şüpheliler (21)
+        this.cfg().buildings.forEach(b => {
+            const id = b.npcId;
+            const npc = window.NPC_DATA[id];
+            if (!npc) return;
             const asked = ctx.askedQuestionCount[id] || 0;
             const talked = ctx.dialogHistory[id] && ctx.dialogHistory[id].length > 0;
             const innocent = ctx.isInnocent(id);
-            const el = document.createElement('div');
-            el.className = `found-npc-card yikikkoy-card ${isExtra ? 'yikikkoy-extra-card' : ''} ${innocent ? 'innocent-marked' : ''}`;
-            el.innerHTML = `
+            const card = document.createElement('div');
+            card.className = `found-npc-card yikikkoy-card ${innocent ? 'innocent-marked' : ''}`;
+            card.innerHTML = `
                 ${innocent ? '<div class="innocent-stamp">MASUM</div>' : ''}
-                <div class="found-npc-photo-wrap">
-                    <img src="${npc.portrait}" alt="${npc.name}" class="found-npc-img" data-npc-id="${id}" title="Konuşma geçmişini görüntüle" onerror="this.outerHTML='<div class=&quot;yikikkoy-photo-fallback&quot;><i class=&quot;fa-solid fa-user-secret&quot;></i><span>ŞÜPHELİ #${id}</span></div>'">
-                </div>
+                ${photo(id, npc)}
                 <div class="found-npc-name">${npc.name}</div>
-                <div class="found-npc-role">${npc.building} (${npc.role})</div>
-                ${talked
-                    ? `<div class="yikikkoy-asked"><i class="fa-solid fa-comment-dots"></i> ${asked} Soru Soruldu</div>`
-                    : '<div class="yikikkoy-not-asked">Henüz konuşulmadı</div>'}
+                <div class="found-npc-role">${npc.building} (${npc.role || npc.building})</div>
+                ${talked ? `<div style="font-size:0.8rem; color:${accent}; font-weight:bold; margin-bottom:6px;"><i class="fa-solid fa-comment-check"></i> ${asked} Soru Soruldu</div>` : '<div style="font-size:0.8rem; color:#888; margin-bottom:6px;">Henüz konuşulmadı</div>'}
                 <div class="found-npc-actions">
                     <button class="btn btn-outline" style="width:100%; margin-bottom:6px;" onclick="window.showNpcHistory(${id})"><i class="fa-solid fa-comments"></i> Notlar</button>
                 </div>
@@ -761,21 +769,51 @@ window.YikikkoyEngine = {
                         : `<button class="btn btn-danger" style="flex:1;" onclick="if(typeof window.playJudgeGavelTripleStrike==='function')window.playJudgeGavelTripleStrike(); window.accuseNpc(${id});"><i class="fa-solid fa-handcuffs"></i> Suçlu</button>
                            <button class="btn btn-success" style="flex:1;" onclick="window.innocentNpc(${id})"><i class="fa-solid fa-shield-halved"></i> Masum</button>`}
                 </div>`;
-            el.querySelector('.found-npc-img')?.addEventListener('click', () => window.showNpcHistory(id));
-            return el;
-        };
+            grid.appendChild(card);
+        });
 
-        this.cfg().buildings.forEach(b => grid.appendChild(card(b.npcId, window.NPC_DATA[b.npcId], false)));
-
+        // Konuşulan yan karakterler (Sisören'deki "Yan Şüpheliler" bölümüyle aynı)
         const talkedExtras = window.yikikkoyTalkedExtraNpcs ? [...window.yikikkoyTalkedExtraNpcs] : [];
         if (talkedExtras.length > 0) {
-            const sep = document.createElement('div');
-            sep.className = 'yikikkoy-found-separator';
-            sep.innerHTML = '<span><i class="fa-solid fa-users"></i> KONUŞULAN KÖYLÜLER (Yan Şüpheliler)</span>';
-            grid.appendChild(sep);
+            const separator = document.createElement('div');
+            separator.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 12px; border-top: 1px solid rgba(234, 88, 12, 0.35); margin-top: 10px;';
+            separator.innerHTML = '<span style="color: #fdba74; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px;"><i class="fa-solid fa-users"></i> KONUŞULAN KÖYLÜLER (Yan Şüpheliler)</span>';
+            grid.appendChild(separator);
+
             talkedExtras.forEach(id => {
                 const npc = window.NPC_DATA[id];
-                if (npc) grid.appendChild(card(id, npc, true));
+                if (!npc) return;
+                const asked = ctx.askedQuestionCount[id] || 0;
+                const talked = ctx.dialogHistory[id] && ctx.dialogHistory[id].length > 0;
+                const innocent = ctx.isInnocent(id);
+                const card = document.createElement('div');
+                card.className = `found-npc-card yikikkoy-card yikikkoy-extra-card ${innocent ? 'innocent-marked' : ''}`;
+                card.innerHTML = `
+                    ${innocent ? '<div class="innocent-stamp">MASUM</div>' : ''}
+                    <div class="found-npc-photo-wrap" data-npc-id="${id}" title="${npc.name}">
+                        <img src="${npc.portrait}" class="found-npc-photo" alt="${npc.name}" onerror="this.onerror=null; this.src='images/dedektif.png';">
+                    </div>
+                    <div class="found-npc-name" style="font-size: 0.8rem;">${npc.name}</div>
+                    <div class="found-npc-role">${npc.building || 'Sokak'} (${npc.role || 'Köylü'})</div>
+                    ${talked ? `<div style="font-size:0.75rem; color:${accent}; font-weight:bold; margin-bottom:6px;"><i class="fa-solid fa-comment-check"></i> ${asked} Soru</div>` : ''}
+                    <div class="found-npc-actions" style="display:flex; gap:6px; width:100%;">
+                        ${innocent
+                            ? '<button class="btn btn-success" style="width:100%; pointer-events:none; font-size:0.75rem;" disabled><i class="fa-solid fa-shield-check"></i> MASUM</button>'
+                            : `<button class="btn btn-danger" style="flex:1; font-size:0.75rem;" onclick="window.accuseNpc(${id})"><i class="fa-solid fa-handcuffs"></i> Suçla</button>
+                               <button class="btn btn-success" style="flex:1; font-size:0.75rem;" onclick="window.innocentNpc(${id})"><i class="fa-solid fa-shield-halved"></i> Masum</button>`}
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        // Fotoğrafa (ya da yer tutucuya) tıklayınca konuşma geçmişi — diğer kasabalardaki gibi.
+        // Izgara tüm kasabalarda ortak olduğundan dinleyici bir kez bağlanır ve yalnızca Yıkıkköy'de çalışır.
+        if (!grid.dataset.yikikkoyHistoryBound) {
+            grid.dataset.yikikkoyHistoryBound = '1';
+            grid.addEventListener('click', e => {
+                if (window.currentActiveTown !== 'yikikkoy') return;
+                const t = e.target.closest('.found-npc-img, .yikikkoy-photo-fallback');
+                if (t && grid.contains(t)) window.showNpcHistory(parseInt(t.getAttribute('data-npc-id')));
             });
         }
     },

@@ -4233,7 +4233,7 @@ function renderFoundScreen() {
     }
 
     // KASABAYA GÖRE GRID DÜZENİNİ AYIR
-    grid.classList.remove('desk-photos-grid', 'golge-sehir-grid', 'sisoren-grid');
+    grid.classList.remove('desk-photos-grid', 'golge-sehir-grid', 'sisoren-grid', 'yikikkoy-grid');
     if (isSisoren) {
         grid.classList.add('sisoren-grid');
     } else if (isGolge) {
