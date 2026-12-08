@@ -44,6 +44,13 @@
         const interior = `${IMG}/interiors/${s.id}_interior.jpg`;
         const portrait = `${IMG}/npcler/npc_${s.npcId}.jpg`;
         const questions = toQuestions(s.rounds);
+        // Hazır butonlarda da ince bir ele veriş: bu kişi katilse baskı turunun ilk cevabı ve son turun
+        // son cevabı, karakterin gerginlik cümlesiyle biter (app.js question.guiltyResponse'u okur).
+        if (s.nervous) {
+            [questions.find(q => q.round === 3), questions.filter(q => q.round === 4).pop()].forEach(q => {
+                if (q) q.guiltyResponse = { [s.npcId]: `${q.a} *Bir an duraksar* ${s.nervous}` };
+            });
+        }
         return {
             id: s.id,
             npcId: s.npcId,

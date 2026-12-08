@@ -113,7 +113,7 @@ public static class YikikkoyAiEngine
                 return new Reply($"*Gözleri bir an o yöne kayar* {me.Nervous} Ben... onu en son ne zaman gördüğümü hatırlamıyorum.", "Panik", 30);
             var prepared = BestPrepared(me.Rounds, tokens, 0.34, clue != null ? Tokens(TurkishTextEngine.NormalizeToAscii(clue.Name.ToLower(Tr))) : null);
             if (prepared != null) return new Reply(prepared, guilty ? "Gergin" : "Tedirgin", guilty ? 15 : 6);
-            string desc = clue != null ? $"«{clue.Name}» mi? " : "";
+            string desc = clue != null ? $"«{clue.Name}» {TurkishTextEngine.Q(clue.Name).Split(' ').Last()}? " : "";
             return guilty
                 ? new Reply($"{desc}Her evde böyle şeyler olur amirim. Neden bunu bana soruyorsunuz? *Sesi titrer*", "Gergin", 18)
                 : new Reply($"{desc}O benim işimin bir parçası amirim. İsterseniz alın, inceleyin; saklayacak bir şeyim yok.", "Sakin", 4);
@@ -147,7 +147,7 @@ public static class YikikkoyAiEngine
                 : new Reply($"{me.Motive} Kızgındım, inkâr etmem. Ama {victim}'in düşmanı bütün köydü amirim.", "Sakin", 5);
 
         if (Has(raw, ascii, "nazif", "kurban", "tahsildar", "olen adam", "maktul"))
-            return new Reply(PreparedContaining(me.Rounds, "Nazif") ?? $"{victim} mi? {me.Motive}", guilty ? "Tedirgin" : "Sakin", guilty ? 8 : 3);
+            return new Reply(PreparedContaining(me.Rounds, "Nazif") ?? $"{TurkishTextEngine.Q(victim)}? {me.Motive}", guilty ? "Tedirgin" : "Sakin", guilty ? 8 : 3);
 
         if (Has(raw, ascii, "sir", "sakliyorsun", "sakliyorsunuz", "gizli", "yalan", "dogruyu soyle", "sakladigin", "itiraf edecegin"))
             return stress >= 40 || !guilty
@@ -165,7 +165,7 @@ public static class YikikkoyAiEngine
             if (guilty)
             {
                 var scape = Scapegoat(story, me);
-                return new Reply($"Bence {scape.Name}'e bakın. O gece {scape.Title} tarafında dolaşıyordu, tuhaftı.", "Tedirgin", 12);
+                return new Reply($"Bence {TurkishTextEngine.Dative(scape.Name)} bakın. O gece {scape.Title} tarafında dolaşıyordu, tuhaftı.", "Tedirgin", 12);
             }
             if (witness) return new Reply($"Kimseyi suçlamam ama... {killer!.Title} tarafından gelen sesleri araştırın amirim. O gece orada bir şeyler oldu.", "Ciddi", 5);
             return new Reply(PreparedContaining(me.Rounds, "şüphe") ?? "Bu köyde herkesin bir sebebi vardı amirim. Ben kimseyi göstermem, günaha girerim.", "Sakin", 3);
@@ -183,6 +183,18 @@ public static class YikikkoyAiEngine
         if (Has(raw, ascii, "kizil ay", "ay", "fener", "isik"))
             return new Reply(PreparedContaining(me.Rounds, "fener", "ay", "gördün") ?? "Kızıl ay doğunca köpekler uludu, fener bir ara söndü. Köyde herkes bunu konuşuyor amirim.", "Tedirgin", 3);
 
+        if (Has(raw, ascii, "dogrula", "tanik", "sahit", "kim gordu", "goren var", "kanitla", "ispat", "kim bilir", "biri gordu"))
+            return guilty
+                ? new Reply("*Yutkunur* Doğrulayan... kimse yok amirim. O saatte kim uyanık olur ki? Ama yalan söylemiyorum.", "Gergin", 16)
+                : new Reply(witness
+                    ? $"Kimse yemin etmez belki ama ben biliyorum nerede olduğumu. Siz asıl {killer!.Title} tarafında o saatte uyanık olanı arayın."
+                    : "Bu köyde gece herkes kendi yasıyla yalnızdır amirim, şahidim yok. Ama delillerime bakın; beni yalanlayan bir şey bulamazsınız.", "Sakin", 4);
+
+        if (Has(raw, ascii, "hava", "soguk", "yagmur", "ruzgar", "cay", "kahve", "yemek", "ac misin"))
+            return new Reply(guilty
+                ? "*Dalgın dalgın göle bakar* Hava mı? Bu köyde üç yıldır kimse ısınamadı amirim. Ama siz buraya havadan söz etmeye gelmediniz, değil mi?"
+                : $"*Hafifçe gülümser, sonra yüzü düşer* Taşkından beri göl hep soğuk amirim. {me.Daily.Split('.').First()}. Hayat böyle geçiyor işte.", guilty ? "Tedirgin" : "Sakin", guilty ? 5 : 0);
+
         // 7) Karakterine uygun yönlendirme
         return new Reply($"*{(guilty ? "Sesi titrer" : "Omuz silker")}* Ne demek istediğinizi tam anlamadım amirim. O geceyi, {victim}'i ya da bulduğunuz delilleri sorun, bildiğimi anlatırım.", guilty ? "Tedirgin" : "Sakin", guilty ? 6 : 0);
     }
@@ -196,12 +208,12 @@ public static class YikikkoyAiEngine
             return new Reply(line + extra, "Sakin", 3);
         }
         if (guilty)
-            return new Reply($"{name} mi? *Hızla atılır* Ondan şüphelenmekte haklısınız amirim, o gece çok tuhaftı.", "Tedirgin", 10);
+            return new Reply($"{TurkishTextEngine.Q(name)}? *Hızla atılır* Ondan şüphelenmekte haklısınız amirim, o gece çok tuhaftı.", "Tedirgin", 10);
         if (witness && other == guiltyId)
             return new Reply($"{name}... *Sesini alçaltır* O gece onu yerinde göremedim. Bundan fazlasını söylemem, günahını almam.", "Ciddi", 5);
         var o = story.Suspect(other);
         string about = o != null ? $"{o.Title} onun yeridir. Taşkın onu da yaktı, herkesi yaktığı gibi." : "Bu köyde herkes birbirini tanır ama kimse kimsenin içini bilmez.";
-        return new Reply($"{name} mi? Çok konuşmayız amirim. {about}", "Sakin", 2);
+        return new Reply($"{TurkishTextEngine.Q(name)}? Çok konuşmayız amirim. {about}", "Sakin", 2);
     }
 
     private static Reply? FollowUp(YikikkoySuspect me, string raw, string ascii, List<DialogLog> history, bool guilty, bool witness, YikikkoySuspect? killer)
@@ -242,8 +254,8 @@ public static class YikikkoyAiEngine
             var prepared = BestPrepared(me.Rounds, tokens, 0.34, Tokens(TurkishTextEngine.NormalizeToAscii(story.NameOf(other).ToLower(Tr))));
             if (prepared != null) return new Reply(prepared, "Sakin", 2);
             if (knows && other == guiltyId)
-                return new Reply($"{story.NameOf(other)} mi? *Etrafına bakınır* O gece onu iskele yolunda gördüm sanki {sir}. Ama karanlıktı.", "Tedirgin", 4);
-            return new Reply($"{story.NameOf(other)} mi? Tanırım {sir}, bu köyde herkes birbirini tanır. Ama içini bilmem.", "Sakin", 1);
+                return new Reply($"{TurkishTextEngine.Q(story.NameOf(other))}? *Etrafına bakınır* O gece onu iskele yolunda gördüm sanki {sir}. Ama karanlıktı.", "Tedirgin", 4);
+            return new Reply($"{TurkishTextEngine.Q(story.NameOf(other))}? Tanırım {sir}, bu köyde herkes birbirini tanır. Ama içini bilmem.", "Sakin", 1);
         }
 
         var best = BestPrepared(me.Rounds, tokens, 0.5, null);

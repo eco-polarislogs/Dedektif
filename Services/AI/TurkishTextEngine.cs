@@ -15,6 +15,31 @@ public static class TurkishTextEngine
 {
     private static readonly CultureInfo _cultureTr = new CultureInfo("tr-TR");
 
+    /// <summary>Kelimeye ünlü uyumuna göre soru eki ekler: "Mahmut mu?", "Fadime mi?", "Şaban mı?", "Gül mü?".</summary>
+    public static string Q(string word)
+    {
+        if (string.IsNullOrEmpty(word)) return word;
+        const string vowels = "aeıioöuüAEIİOÖUÜ";
+        char v = 'e';
+        for (int i = word.Length - 1; i >= 0; i--)
+            if (vowels.IndexOf(word[i]) >= 0) { v = char.ToLowerInvariant(word[i]); break; }
+        string p = v switch { 'a' or 'ı' or 'I' => "mı", 'o' or 'u' => "mu", 'ö' or 'ü' => "mü", _ => "mi" };
+        return word + " " + p;
+    }
+
+    /// <summary>Özel isme kesme işaretiyle yönelme (-e/-a, -ye/-ya) eki ekler: "Şaban" → "Şaban'a", "Fadime" → "Fadime'ye".</summary>
+    public static string Dative(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return name;
+        const string vowels = "aeıioöuüAEIİOÖUÜ";
+        char? last = null;
+        for (int i = name.Length - 1; i >= 0; i--)
+            if (vowels.IndexOf(name[i]) >= 0) { last = name[i]; break; }
+        bool back = last != null && "aıouAIOU".IndexOf(last.Value) >= 0;
+        bool endsVowel = vowels.IndexOf(name[^1]) >= 0;
+        return name + "'" + (endsVowel ? "y" : "") + (back ? "a" : "e");
+    }
+
     public static string NormalizeToAscii(string text)
     {
         if (string.IsNullOrWhiteSpace(text)) return "";
