@@ -1380,8 +1380,12 @@ document.getElementById('start-btn').addEventListener('click', () => {
     // Çetin bölge haritasında konuşsun (Geçmiş tecrübeyi ve çözülen kasabaları hatırlar)
     setTimeout(() => {
         if (!worldMapScreen.classList.contains('hidden')) {
-            if (window.gizemliSolved && window.golgeSolved) {
-                showCinematicHelper("Harika bir iş çıkardık Amirims! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi diğer kasabalardaki yeni gizemlere odaklanalım!", false, 'world_map_both_solved');
+            if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved && window.yikikkoySolved) {
+                showCinematicHelper("Dört kasabanın dosyası kapandı Amirim! Yıkıkköy'ün Kızıl Ay gecesini de aydınlattık. Karaorman'ın yolu henüz kapalı, haber gelince ilk biz gideriz.", false, 'world_map_yikikkoy_solved');
+            } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
+                showCinematicHelper("Sisören'in sisini de dağıttık Amirim! Masamızda yeni bir mühürlü zarf var: gölün karşı kıyısındaki Yıkıkköy'den. Kızıl Ay doğmadan oraya geçelim!", false, 'world_map_all_solved');
+            } else if (window.gizemliSolved && window.golgeSolved) {
+                showCinematicHelper("Harika bir iş çıkardık Amirim! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in sisli dağlarına odaklanalım!", false, 'world_map_both_solved');
             } else if (window.gizemliSolved) {
                 showCinematicHelper("Tebrikler Amirims! Gizemli Kasaba davasını başarıyla çözdük ve Gölge Şehir'in kilidini açtık. Hazır olduğunuzda yeni kasabaya geçelim!", false, 'world_map_gizemli_solved');
             } else {
@@ -1518,6 +1522,34 @@ function markTownSolved(townId) {
     applyTownProgression();
 }
 window.markTownSolved = markTownSolved;
+
+// Yeni dava (yeni katil) başlarken aktif kasabanın önceki davadan kalan tüm ilerlemesini sil.
+// Aksi halde yanlış suçlamadan sonra dönüldüğünde eski çanta, girilmiş binalar, lab bulguları ve
+// hazır otopsi raporu yeni katille birlikte geri yüklenir.
+function startFreshTownCase(townId) {
+    if (!townId) return;
+    window.townStates[townId] = createFreshTownState();
+    if (window.currentActiveTown !== townId) return;
+    currentBag = []; window.currentBag = currentBag;
+    visitedBuildings.clear();
+    innocentNpcIds.clear();
+    submittedBloodClueIds.clear();
+    submittedPrintClueIds.clear();
+    dialogHistory = {};
+    npcQuestionPools = {};
+    askedQuestionCount = {};
+    npcStressLevels = {};
+    npcTalkCompleted = {};
+    helperMessageHistory = [];
+    currentHelperHistoryIndex = -1;
+    if (autopsyTimer) { clearInterval(autopsyTimer); autopsyTimer = null; }
+    autopsyTimeLeft = 60;
+    isAutopsyReady = false; window.isAutopsyReady = false;
+    isAutopsyTimerStarted = false; window.isAutopsyTimerStarted = false;
+    if (typeof renderBagItems === 'function') renderBagItems();
+    if (typeof updateForensicBadge === 'function') updateForensicBadge();
+}
+window.startFreshTownCase = startFreshTownCase;
 
 // NPC / delil kimliğinden kasaba çözümle (kesin aralıklar)
 function getTownByNpcId(id) {
@@ -4653,7 +4685,7 @@ window.accuseNpc = function (accusedId) {
                                 if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved && window.yikikkoySolved) {
                                     showCinematicHelper("Yıkıkköy'ün kızıl ay gecesini de aydınlattık Amirim! Dört kasaba, dört dosya... Sırada Karaorman'ın karanlık ormanı var.", false, 'world_map_yikikkoy_solved');
                                 } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
-                                    showCinematicHelper("İnanılmaz bir başarı Amirims! Sisören'in dondurucu sırlarını da çözdük. Üç kasabayı da karanlıktan kurtardın, efsanevi bir dedektifsin!", false, 'world_map_all_solved');
+                                    showCinematicHelper("İnanılmaz bir başarı Amirim! Sisören'in dondurucu sırlarını da çözdük. Yıkıkköy'ün dosyası artık açık: gölün karşı kıyısında Kızıl Ay doğuyor.", false, 'world_map_all_solved');
                                 } else if (window.gizemliSolved && window.golgeSolved) {
                                     showCinematicHelper("Harika bir iş çıkardık Amirims! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in soğuk dağlarına odaklanalım!", false, 'world_map_both_solved');
                                 } else if (window.gizemliSolved) {
@@ -5421,8 +5453,10 @@ startThunder();
     document.getElementById('world-helper-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         let advice = "Amirims! Kasabalar haritasındayız. Soruşturma yürütmek istediğiniz kasabayı seçebilirsiniz.";
-        if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
-            advice = "İnanılmazsınız Amirims! Gizemli Kasaba, Gölge Şehir ve Sisören vakalarının hepsini başarıyla çözdük! Efsanevi bir dedektifsiniz!";
+        if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved && window.yikikkoySolved) {
+            advice = "Dört dosya, dört katil Amirim! Yıkıkköy'de gölün sakladığını da kıyıya çıkardık. Karaorman açılana kadar dosyaları yeniden inceleyebiliriz.";
+        } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
+            advice = "Gizemli Kasaba, Gölge Şehir ve Sisören çözüldü Amirim! Sırada Yıkıkköy var: göl kıyısında yarısı yıkık bir köy ve iskelede ölü bulunan Tahsildar Nazif Bey. Haritada kızıl parlayan kasabaya tıklayın.";
         } else if (window.gizemliSolved && window.golgeSolved) {
             advice = "Tebrikler Amirims! Gizemli Kasaba ve Gölge Şehir davalarını çözdük. Şimdi Sisören kasabasındaki gizemi aydınlatalım!";
         } else if (window.gizemliSolved) {

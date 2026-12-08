@@ -457,6 +457,17 @@ window.YikikkoyEngine = {
         document.body.classList.remove('theme-golge', 'theme-gizemli', 'golge-sehir-theme', 'sisoren-theme');
         document.body.classList.add('yikikkoy-theme');
         this.registerData();
+
+        // Yeni dava: önceki Yıkıkköy davasından kalan çanta, bina, lab, sorgu ve otopsi durumu silinir
+        if (typeof window.startFreshTownCase === 'function') window.startFreshTownCase('yikikkoy');
+        this.hasShownDualIntro = false;
+        this.introDialogCompleted = false;
+        this.dualDialogStep = 0;
+        this.visitedYikikkoyBuildings.clear();
+        if (window.yikikkoyTalkedExtraNpcs) window.yikikkoyTalkedExtraNpcs.clear();
+        window.submittedForensicCountYikikkoy = 0;
+        window.isAutopsyReadyYikikkoy = false;
+        window.isAutopsyTimerStartedYikikkoy = false;
         window.isAutopsyReady = false;
         window.isAutopsyTimerStarted = false;
 
@@ -466,6 +477,8 @@ window.YikikkoyEngine = {
             .then(data => {
                 if (data && data.guiltyNpcId) {
                     window.guiltyNpcId = data.guiltyNpcId;
+                    // app.js'in kendi (let) değişkeni de güncellenmeli; yoksa önceki kasabanın katil numarası kalır
+                    if (typeof guiltyNpcId !== 'undefined') guiltyNpcId = data.guiltyNpcId;
                     if (window.townStates && window.townStates.yikikkoy) window.townStates.yikikkoy.guiltyNpcId = data.guiltyNpcId;
                 }
             })

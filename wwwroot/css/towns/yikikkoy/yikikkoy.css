@@ -206,22 +206,35 @@ body.yikikkoy-theme .map-building.building-yikikkoy-kasabali_evi_3 .building-hov
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.85) !important;
 }
 
-/* Bölge Haritasındaki Kızıl Yıkıkköy Butonu */
+/* Bölge Haritasındaki Kızıl Yıkıkköy Butonu
+   Kasabanın tema rengi: Kızıl Ay / kor kızılı (#e5482a). Gölgeşehir sarı, Sisören yeşil
+   parladığı gibi Yıkıkköy de üzerine gelindiğinde yalnızca bu renkte parlar (eski camgöbeği neon yok). */
 .region-town.town-yikikkoy-btn.town-active {
     border: 2px solid transparent !important;
     box-shadow: none !important;
 }
 
-.region-town.town-yikikkoy-btn.town-active:hover {
-    background: rgba(189, 35, 12, 0.18) !important;
-    border-color: #d74630 !important;
-    box-shadow: 0 0 35px rgba(189, 35, 12, 0.8), inset 0 0 20px rgba(215, 70, 48, 0.3) !important;
+.region-town.town-yikikkoy-btn.town-active:hover,
+.region-town.town-yikikkoy-active:hover {
+    background: rgba(229, 72, 42, 0.16) !important;
+    border-color: #e5482a !important;
+    box-shadow: 0 0 35px rgba(229, 72, 42, 0.75), inset 0 0 20px rgba(255, 122, 82, 0.28) !important;
     transform: scale(1.05) !important;
 }
 
-.region-town-tag.tag-yikikkoy.tag-active {
-    border-color: #bd230c !important;
-    box-shadow: 0 0 20px rgba(189, 35, 12, 0.6) !important;
+.region-town-tag.tag-active.tag-yikikkoy {
+    border-color: #e5482a !important;
+    box-shadow: 0 0 15px rgba(229, 72, 42, 0.45) !important;
+    animation: pulse-glow-yikikkoy 2.5s infinite alternate !important;
+}
+
+.region-town.town-yikikkoy-btn:hover .region-town-tag.tag-active.tag-yikikkoy {
+    box-shadow: 0 0 24px rgba(229, 72, 42, 0.8) !important;
+}
+
+@keyframes pulse-glow-yikikkoy {
+    0% { box-shadow: 0 0 10px rgba(229, 72, 42, 0.3); }
+    100% { box-shadow: 0 0 25px rgba(229, 72, 42, 0.7); }
 }
 
 /* ==========================================================================
@@ -924,21 +937,14 @@ body.yikikkoy-theme {
     100% { opacity: 1; }
 }
 
-/* ---------- Bölge haritasındaki Yıkıkköy butonu ---------- */
-.region-town.town-yikikkoy-active:hover {
-    background: rgba(234, 88, 12, 0.16) !important;
-    border-color: #f97316 !important;
-    box-shadow: 0 0 35px rgba(234, 88, 12, 0.8), inset 0 0 20px rgba(251, 146, 60, 0.3) !important;
-    transform: scale(1.05) !important;
-}
-
+/* ---------- Bölge haritasındaki Yıkıkköy rozeti (hover kuralları yukarıda, tek renk) ---------- */
 .status-open.status-open-yikikkoy,
 .region-town[data-town-id="yikikkoy"] .status-open {
-    background: rgba(234, 88, 12, 0.18) !important;
-    color: #fb923c !important;
-    border: 1px solid rgba(234, 88, 12, 0.6) !important;
-    box-shadow: 0 0 10px rgba(234, 88, 12, 0.35) !important;
-    text-shadow: 0 0 8px rgba(234, 88, 12, 0.5) !important;
+    background: rgba(229, 72, 42, 0.18) !important;
+    color: #ff8a65 !important;
+    border: 1px solid rgba(229, 72, 42, 0.6) !important;
+    box-shadow: 0 0 10px rgba(229, 72, 42, 0.35) !important;
+    text-shadow: 0 0 8px rgba(229, 72, 42, 0.5) !important;
 }
 
 /* ---------- Görev zarfı ---------- */
