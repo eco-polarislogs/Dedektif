@@ -132,3 +132,11 @@
 - [ ] `4191, 4192, 4194, 4196` (Dokumahane)
 - [ ] `4201, 4202, 4203, 4205` (Tabakhane)
 - [ ] `4211, 4213, 4215, 4216` (Muhtarlık)
+
+## 6. Gölün Getirdiği Delil (0 / 1)
+- [ ] `deliller/4999.jpg` — Islak Borç Defteri Sayfaları (iskele, 4. binadan sonra)
+
+## 7. Rehber Hızır Reis — şüpheli #22 (0 / 7)
+> Portre gerekmez: rehber görseli (`kayikci_hizir_helper.png`) kullanılır.
+- [ ] `interiors/hizir_kayigi_interior.jpg` — Hızır'ın Kayığı (iskele dibinde kırk yıllık kayık, kıç sandığı, isli fener)
+- [ ] `deliller/4221.jpg … 4226.jpg` — Kırık Kürek Palası, Kayıkçının Defteri, Islak Halat, Altın Lira Kesesi, İsli Kayık Feneri, Küçük Çocuk Pabucu

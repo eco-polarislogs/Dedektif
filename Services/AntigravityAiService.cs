@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -23,9 +23,31 @@ public class AntigravityAiService
         _modelName = modelName;
         _httpClient = new HttpClient
         {
-            Timeout = TimeSpan.FromSeconds(30)
+            Timeout = TimeSpan.FromSeconds(15)
         };
     }
+
+    // Anahtar geçersizse (401/403), model yoksa (404) ya da kota dolduysa (429) her soruda boşuna beklememek için
+    // Gemini bir süre devre dışı kalır; bu sürede yerel yapay zekâ cevap verir.
+    private static DateTime _pausedUntilUtc = DateTime.MinValue;
+    public static bool IsPaused => DateTime.UtcNow < _pausedUntilUtc;
+    public static bool IsFailure(AIInteractionResponse? r) =>
+        r == null || string.IsNullOrWhiteSpace(r.Dialogue) || r.Dialogue.StartsWith("[");
+
+    /// <summary>Hazır bir karakter talimatıyla (Yıkıkköy/Karaorman hikâye verisi) cevap ister. Başarısızsa null.</summary>
+    public async Task<AIInteractionResponse?> GetStoryResponseAsync(string systemPrompt, string playerQuestion)
+    {
+        if (IsPaused) return null;
+        var r = await CallGeminiApiAsync(systemPrompt + JsonRules, playerQuestion);
+        return IsFailure(r) ? null : r;
+    }
+
+    private const string JsonRules = """
+
+YANITINI SADECE ŞU JSON BİÇİMİNDE VER, BAŞKA HİÇBİR ŞEY YAZMA:
+{"dialogue": "birinci ağızdan cevabın (mimik gerekiyorsa başta *kısa* olarak)", "emotion": "sakin/tedirgin/sinirli/korkmuş/samimi/pişman/panik", "trustChange": 0, "revealedSecret": null}
+trustChange -10 ile +10 arası tam sayıdır.
+""";
 
     /// <summary>
     /// NPC bağlamı, diyalog geçmişi ve oyuncunun sorusuna göre AI'dan cevap üretir.
@@ -57,7 +79,17 @@ public class AntigravityAiService
 
         string victimName = "Osman Bey";
         string townName = "Gizemli Kasaba";
-        if (npc.NPCId >= 200)
+        if (npc.NPCId >= 600)
+        {
+            victimName = "kayıp oduncu Tevfik";
+            townName = "Karaorman";
+        }
+        else if (npc.NPCId >= 400)
+        {
+            victimName = "Tahsildar Nazif Bey";
+            townName = "Yıkıkköy";
+        }
+        else if (npc.NPCId >= 200)
         {
             victimName = "Madenci Halil Efendi";
             townName = "Sisören Kasabası";
@@ -120,7 +152,8 @@ revealedSecret: Eğer güven yüksekse ve oyuncu doğru soruları soruyorsa, sen
     /// </summary>
     private async Task<AIInteractionResponse> CallGeminiApiAsync(string systemPrompt, string userMessage)
     {
-        var url = $"https://generativelanguage.googleapis.com/v1beta/models/{_modelName}:generateContent?key={_apiKey}";
+        // Anahtar adreste değil başlıkta gider (günlüklere/hata mesajlarına sızmaz; yeni AQ. anahtarları da böyle çalışır)
+        var url = $"https://generativelanguage.googleapis.com/v1beta/models/{_modelName}:generateContent";
 
         var requestBody = new
         {
@@ -150,15 +183,20 @@ revealedSecret: Eğer güven yüksekse ve oyuncu doğru soruları soruyorsa, sen
             WriteIndented = false
         });
 
-        var content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+        using var content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+        using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = content };
+        request.Headers.Add("x-goog-api-key", _apiKey);
 
         try
         {
-            var response = await _httpClient.PostAsync(url, content);
+            using var response = await _httpClient.SendAsync(request);
             var responseBody = await response.Content.ReadAsStringAsync();
 
             if (!response.IsSuccessStatusCode)
             {
+                int code = (int)response.StatusCode;
+                if (code is 401 or 403 or 404 or 429)
+                    _pausedUntilUtc = DateTime.UtcNow.AddMinutes(code == 429 ? 5 : 30);
                 return new AIInteractionResponse
                 {
                     Dialogue = $"[AI Bağlantı Hatası: {response.StatusCode}] NPC şu an konuşamıyor...",
@@ -233,7 +271,7 @@ revealedSecret: Eğer güven yüksekse ve oyuncu doğru soruları soruyorsa, sen
     {
         return new AIInteractionResponse
         {
-            Dialogue = $"*{reason}* NPC sessizce sizi süzüyor...",
+            Dialogue = $"[Hata] {reason}",
             Emotion = "belirsiz",
             TrustChange = 0,
             RevealedSecret = null

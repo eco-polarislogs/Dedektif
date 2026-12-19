@@ -23,25 +23,30 @@ public static class YikikkoyEndpoints
     private static string NameOf(int id) => Story.NameOf(id);
     private static int Guilty(PlayerSession s) => s.GetGuiltyId(PlayerSession.TownYikikkoy);
     public static bool IsYikikkoyClue(int clueId) => clueId >= 4000 && clueId < 5000;
+    /// <summary>Gölün 4. binadan sonra iskeleye vurduğu borç defteri (istemci: YikikkoyEngine.NIGHT.ledgerClueId).</summary>
+    public const int LedgerClueId = 4999;
 
     public static void MapYikikkoyEndpoints(this WebApplication app)
     {
-        // Yeni dava: 401-421 arası rastgele katil, bulgular sıfırlanır
+        // Yeni dava: 401-422 arası rastgele katil (422 = rehber Hızır Reis), bulgular sıfırlanır
         app.MapPost("/api/yikikkoy/reset", (PlayerSession session) =>
         {
-            int guilty = Random.Shared.Next(401, 422);
+            int previous = session.GetGuiltyId(PlayerSession.TownYikikkoy);
+            int guilty;
+            do guilty = Random.Shared.Next(401, 423); while (guilty == previous);
             session.ResetTown(PlayerSession.TownYikikkoy);
             session.SetGuiltyId(PlayerSession.TownYikikkoy, guilty);
             lock (session.YikikkoyFindings) session.YikikkoyFindings.Clear();
             return Results.Ok(new { success = true, message = "Yıkıkköy sıfırlandı.", guiltyNpcId = guilty });
         });
 
-        app.MapPost("/api/yikikkoy/interrogate", (InterrogationRequest request, PlayerSession session) =>
+        // Serbest sorgu: önce API anahtarlı genel yapay zekâ (Gemini), olmazsa kendi yerel motorumuz
+        app.MapPost("/api/yikikkoy/interrogate", async (InterrogationRequest request, PlayerSession session, DedektiflikRPG.Core.Interfaces.IAIService ai) =>
         {
             if (request == null || string.IsNullOrWhiteSpace(request.Question))
                 return Results.BadRequest("Geçersiz sorgu.");
-            var (text, emotion, stress) = YikikkoyAiEngine.Answer(session, request.NpcId, Guilty(session), request.Question);
-            return Results.Ok(new { success = true, dialogue = text, emotion, trustChange = 0, stressIncrease = stress, npcId = request.NpcId, town = "yikikkoy" });
+            var (reply, source) = await YikikkoyAiEngine.AnswerHybridAsync(session, ai, request.NpcId, Guilty(session), request.Question);
+            return Results.Ok(new { success = true, dialogue = reply.Text, emotion = reply.Emotion, trustChange = 0, stressIncrease = reply.Stress, npcId = request.NpcId, town = "yikikkoy", source });
         });
 
         app.MapPost("/api/yikikkoy/accuse", (AccuseRequest request, PlayerSession session) =>
@@ -94,6 +99,8 @@ public static class YikikkoyEndpoints
     public static string ClueDetail(PlayerSession session, int clueId)
     {
         var g = Find(Guilty(session));
+        if (clueId == LedgerClueId)
+            return "Kurbanın kayıp borç defterinden kopmuş yapraklar. Göl üç ismi bırakmış; birinin alibisi çürük. Üç ismin binalarındaki delilleri ve otopsideki yara tarifini karşılaştırın.";
         bool owner = clueId / 10 == g?.NpcId;
         if (g != null && clueId == g.WeaponClueId)
             return "Bu nesnenin üzerinde temizlenmeye çalışılmış izler var. Otopsideki yara tarifiyle şaşırtıcı biçimde örtüşüyor.";

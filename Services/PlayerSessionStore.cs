@@ -17,6 +17,7 @@ public class PlayerSession
     public const string TownGolge = "golge_sehir";
     public const string TownSisoren = "sisoren";
     public const string TownYikikkoy = "yikikkoy";
+    public const string TownKaraorman = "karaorman";
 
     private readonly object _lock = new();
     private readonly Dictionary<string, int> _guilty = new();
@@ -46,12 +47,13 @@ public class PlayerSession
 
     public PlayerSession(string id) { Id = id; }
 
-    public static string TownOfNpc(int npcId) => npcId >= 400 ? TownYikikkoy : npcId >= 200 ? TownSisoren : (npcId >= 100 ? TownGolge : TownGizemli);
-    public static string TownOfClue(int clueId) => clueId >= 4000 && clueId < 5000 ? TownYikikkoy : clueId >= 2000 ? TownSisoren : (clueId >= 1000 ? TownGolge : TownGizemli);
+    public static string TownOfNpc(int npcId) => npcId >= 600 && npcId < 700 ? TownKaraorman : npcId >= 400 ? TownYikikkoy : npcId >= 200 ? TownSisoren : (npcId >= 100 ? TownGolge : TownGizemli);
+    public static string TownOfClue(int clueId) => clueId >= 6000 && clueId < 7000 ? TownKaraorman : clueId >= 4000 && clueId < 5000 ? TownYikikkoy : clueId >= 2000 ? TownSisoren : (clueId >= 1000 ? TownGolge : TownGizemli);
 
     private static int RandomGuilty(string town) => town switch
     {
-        TownYikikkoy => Random.Shared.Next(401, 422),
+        TownKaraorman => Random.Shared.Next(601, 608),
+        TownYikikkoy => Random.Shared.Next(401, 423),
         TownSisoren => Random.Shared.Next(201, 214),
         TownGolge => Random.Shared.Next(101, 109),
         _ => Random.Shared.Next(1, 6)
@@ -111,7 +113,7 @@ public class PlayerSession
             foreach (var id in _npcStats.Keys.Where(k => TownOfNpc(k) == town).ToList()) _npcStats.Remove(id);
             foreach (var id in _clueStatus.Keys.Where(k => TownOfClue(k) == town).ToList()) _clueStatus.Remove(id);
             _dialogs.RemoveAll(d => TownOfNpc(d.NPCId) == town);
-            if (town == TownYikikkoy) _yikikkoyStress.Clear();
+            foreach (var id in _yikikkoyStress.Keys.Where(k => TownOfNpc(k) == town).ToList()) _yikikkoyStress.Remove(id);
         }
     }
 

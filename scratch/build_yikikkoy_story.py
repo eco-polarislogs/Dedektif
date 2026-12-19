@@ -1,6 +1,6 @@
 """Yıkıkköy hikâye verisini tek kaynaktan üretir.
 
-Kaynak : scratch/yikikkoy_story/p1.json, p2.json, p3.json (21 şüpheli) + p4.json (köy metinleri, yan karakterler)
+Kaynak : scratch/yikikkoy_story/p1.json, p2.json, p3.json (21 köylü) + p5.json (rehber Hızır Reis, 422) + p4.json (köy metinleri, yan karakterler)
 Çıktı  : Data/yikikkoy_story.json                          (sunucu: yerel yapay zekâ, otopsi, suçlama)
          wwwroot/js/towns/yikikkoy/YikikkoyStoryData.js     (istemci: window.YIKIKKOY_STORY)
 
@@ -51,7 +51,8 @@ def write_image_list(suspects, extras):
     for i, s in enumerate(suspects, 1):
         L += [f"## {i}. {s['title']} — {s['name']} ({s['role']})", "",
               f"- İç mekân: `{IMG}/interiors/{s['id']}_interior.jpg` — {s['details']}",
-              f"- Portre: `{IMG}/npcler/npc_{s['npcId']}.jpg` — {s['name']}, {s['role']}, {s['age']} yaşında {sex[s['gender']]}. {s['personality']}"]
+              (f"- Portre: gerekmez, rehber görseli `{IMG}/npcler/kayikci_hizir_helper.png` kullanılır" if s['npcId'] == 422 else
+               f"- Portre: `{IMG}/npcler/npc_{s['npcId']}.jpg` — {s['name']}, {s['role']}, {s['age']} yaşında {sex[s['gender']]}. {s['personality']}")]
         for j, (name, desc, _fp, _blood) in enumerate(s["clues"], 1):
             cid = s["npcId"] * 10 + j
             L.append(f"- Delil {cid}: `{IMG}/deliller/{cid}.jpg` — {name}: {desc}")
@@ -61,19 +62,21 @@ def write_image_list(suspects, extras):
         kid = " (çocuk)" if e.get("isChild") else ""
         L.append(f"- `{IMG}/npcler/npc_{e['numericId']}.jpg` — {e['name']}, {e['role']}, {e['age']} yaşında {sex[e['gender']]}{kid}. {e['background']}")
     L.append("")
+    L += ["## Gölün getirdiği delil (4. binadan sonra iskelede belirir)", "",
+          f"- Delil 4999: `{IMG}/deliller/4999.jpg` — Islak Borç Defteri Sayfaları: iskele tahtası üstünde, gölden çıkmış, mürekkebi dağılmış üç kâğıt yaprağı; okunabilir isim çizme.", ""]
     OUT_DOC.write_text("\n".join(L), encoding="utf-8")
 
 
 def main():
     suspects = []
-    for name in ("p1.json", "p2.json", "p3.json"):
+    for name in ("p1.json", "p2.json", "p3.json", "p5.json"):
         suspects += json.loads((SRC / name).read_text(encoding="utf-8"))
     town = json.loads((SRC / "p4.json").read_text(encoding="utf-8"))
     boxes = load_boxes()
 
     ids = [s["npcId"] for s in suspects]
-    if ids != list(range(401, 422)):
-        fail(f"şüpheli kimlikleri 401-421 sırasında değil: {ids}")
+    if ids != list(range(401, 423)):
+        fail(f"şüpheli kimlikleri 401-422 sırasında değil: {ids}")
 
     allowed = set(ids) | {e["numericId"] for e in town["extras"]}
     for s in suspects:

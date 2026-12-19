@@ -43,6 +43,8 @@ class Program
         if (dbConnected)
         {
             await repository.SeedDataAsync();
+            // Yıkıkköy / Karaorman: JSON hikâyesi ortak veritabanına yazılır, sunucu oradan okur
+            await repository.EnsureStoryTownTablesAsync();
             try
             {
                 await repository.EnsureHelperTablesAsync();
@@ -140,6 +142,7 @@ class Program
         app.MapGameEndpoints();
         GameEndpoints.MapSisorenEndpoints(app);
         app.MapYikikkoyEndpoints();
+        app.MapKaraormanEndpoints();
         app.MapStudioEndpoints();
 
         Console.ForegroundColor = ConsoleColor.Green;

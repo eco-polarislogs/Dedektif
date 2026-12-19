@@ -1053,8 +1053,35 @@ public class DatabaseRepository : IGameRepository
     }
 
 
+    /// <summary>JSON hikâyeli kasabaların (Yıkıkköy, Karaorman) tablolarını ortak veritabanında kurar ve sunucu hikâyesini oradan yükler.</summary>
+    public async Task EnsureStoryTownTablesAsync()
+    {
+        foreach (var (prefix, file) in new[] { ("Yikikkoy", "yikikkoy_story.json"), ("Karaorman", "karaorman_story.json") })
+        {
+            try
+            {
+                using var db = CreateConnection();
+                int n = await TownStoryTables.SeedAsync(db, prefix, file);
+                if (n > 0) Console.WriteLine($"  🗄️ {prefix}: {n} kişi ortak veritabanına yazıldı.");
+            }
+            catch (Exception ex) { Console.WriteLine($"  ⚠️ {prefix} tabloları kurulamadı (JSON'dan okunacak): {ex.Message}"); }
+        }
+        try
+        {
+            using var db = CreateConnection();
+            DedektiflikRPG.Services.AI.YikikkoyStory.UseDatabase(db);
+            DedektiflikRPG.Services.AI.KaraormanStory.UseDatabase(db);
+        }
+        catch { /* JSON yedeği kullanılır */ }
+    }
+
     public async Task<IEnumerable<NPC>> GetNPCsByTownAsync(string townId)
     {
+        if (townId == "yikikkoy" || townId == "karaorman")
+        {
+            using var db = CreateConnection();
+            return TownStoryTables.Npcs(db, townId == "yikikkoy" ? "Yikikkoy" : "Karaorman").ToList();
+        }
         if (townId == "sisoren") return await GetSisorenNPCsAsync();
         if (townId == "golge_sehir") return await GetGolgeSehirNPCsAsync();
         return await GetAllNPCsAsync();
@@ -1062,6 +1089,11 @@ public class DatabaseRepository : IGameRepository
 
     public async Task<IEnumerable<Clue>> GetCluesByTownAsync(string townId)
     {
+        if (townId == "yikikkoy" || townId == "karaorman")
+        {
+            using var db = CreateConnection();
+            return TownStoryTables.Clues(db, townId == "yikikkoy" ? "Yikikkoy" : "Karaorman").ToList();
+        }
         if (townId == "sisoren") return await GetSisorenCluesAsync();
         if (townId == "golge_sehir") return await GetGolgeSehirCluesAsync();
         return await GetAllCluesAsync();

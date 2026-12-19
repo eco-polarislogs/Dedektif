@@ -207,6 +207,9 @@ window.GolgeSehirEngine = {
         document.body.classList.add('golge-sehir-theme');
         this.registerGolgeSehirData();
 
+        // Yeni dava: önceki davadan kalan çanta, bina, lab ve sorgu durumu yeni katille geri gelmesin
+        if (typeof window.startFreshTownCase === 'function') window.startFreshTownCase('golge_sehir');
+
         // Kasabaya özel çanta ve otopsi izolasyonu
         // Bag is isolated by app.js setter
         window.isAutopsyReady = false;
