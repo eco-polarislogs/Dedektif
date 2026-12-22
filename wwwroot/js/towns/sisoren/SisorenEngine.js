@@ -732,6 +732,9 @@ window.SisorenEngine = {
         document.body.classList.add('sisoren-theme');
         this.registerSisorenData();
 
+        // Yeni dava: önceki davadan kalan çanta, bina, lab ve sorgu durumu yeni katille geri gelmesin
+        if (typeof window.startFreshTownCase === 'function') window.startFreshTownCase('sisoren');
+
         // Kasabaya özel çanta izolasyonu (Gölge Şehir patternine uyumlu)
         // Bag is isolated by app.js setter
 
@@ -835,7 +838,7 @@ window.SisorenEngine = {
         const isVisited = this.visitedSisorenBuildings.has(bld.npcId) || (window.visitedBuildings && window.visitedBuildings.has(bld.npcId));
         if (isVisited) {
             if (typeof window.showCinematicHelper === 'function') {
-                window.showCinematicHelper(`Amirims, ${bld.title} binasını zaten inceledik. Başka bir binaya bakalım!`, false, `sisoren_visited_${bld.id}`);
+                window.showCinematicHelper(`Amirim, ${bld.title} binasını zaten inceledik. Başka bir binaya bakalım!`, false, `sisoren_visited_${bld.id}`);
             }
             return;
         }
@@ -1026,7 +1029,7 @@ window.SisorenEngine = {
                     ? `\n\n👥 Mekanda ayrıca konuşabileceğiniz kişiler var: ${extraNames}`
                     : '';
                 window.showCinematicHelper(
-                    `Amirims, ${bld.title} içine girdik. Hem mekan sahibi ${npc.name} ile hem de mekandaki diğer kişilerle konuşabilirsiniz!${extraMsg}`,
+                    `Amirim, ${bld.title} içine girdik. Hem mekan sahibi ${npc.name} ile hem de mekandaki diğer kişilerle konuşabilirsiniz!${extraMsg}`,
                     false, `sisoren_enter_${bld.id}`
                 );
             }

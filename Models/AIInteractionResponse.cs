@@ -1,4 +1,4 @@
-﻿namespace DedektiflikRPG.Models;
+namespace DedektiflikRPG.Models;
 
 /// <summary>
 /// AI servisinden dönen yanıtı temsil eder.
@@ -11,4 +11,6 @@ public class AIInteractionResponse
     public int TrustChange { get; set; }
     public string? RevealedSecret { get; set; }
     public int StressIncrease { get; set; }
+    /// <summary>Cevabı kim üretti: "gemini" (API anahtarlı genel yapay zekâ) ya da "local" (kendi yerel motorumuz).</summary>
+    public string Source { get; set; } = "local";
 }

@@ -814,15 +814,15 @@ public static class GameEndpoints
             {
                 var fallbackMessages = new Dictionary<string, string>
                 {
-                    ["splash"] = "Hoş geldin Amirims! Ben Yardımcı Dedektif Çetin. Bu karanlık davada sana yardımcı olacağım!",
+                    ["splash"] = "Hoş geldin Amirim! Ben Yardımcı Dedektif Çetin. Bu karanlık davada sana yardımcı olacağım!",
                     ["story_end"] = "Kasabada 5 bina ve 5 şüpheli var. Delilleri dikkatle incele ve çantana al!",
                     ["map_enter"] = "Haritadaki binalara tıklayarak soruşturmana başlayabilirsin.",
                     ["building_enter"] = "Olay yerindeki delilleri inceleyebilir, çantana atabilirsin.",
                     ["bag_open"] = "Çantandaki delilleri 'İncele' butonuyla detaylı inceleyebilirsin.",
-                    ["npc_talk"] = "Dikkatli soru sor Amirims!",
-                    ["accuse"] = "Son kararını vermeden önce tüm delilleri gözden geçir Amirims."
+                    ["npc_talk"] = "Dikkatli soru sor Amirim!",
+                    ["accuse"] = "Son kararını vermeden önce tüm delilleri gözden geçir Amirim."
                 };
-                var msg = fallbackMessages.GetValueOrDefault(context, "Amirims, soruşturmaya devam edin!");
+                var msg = fallbackMessages.GetValueOrDefault(context, "Amirim, soruşturmaya devam edin!");
                 return Results.Ok(new { success = true, message = msg, context = context, priority = 1 });
             }
         });
@@ -853,8 +853,8 @@ public static class GameEndpoints
             catch (Exception ex)
             {
                 string fallback = request.ClueIds?.Count > 0
-                    ? $"Amirims, {request.ClueIds.Count} delil toplamışsınız. Delilleri dikkatlice inceleyin!"
-                    : "Amirims, çantanızda henüz delil yok! Binalara girip delilleri toplamalısınız.";
+                    ? $"Amirim, {request.ClueIds.Count} delil toplamışsınız. Delilleri dikkatlice inceleyin!"
+                    : "Amirim, çantanızda henüz delil yok! Binalara girip delilleri toplamalısınız.";
                 return Results.Ok(new { success = true, analysis = fallback });
             }
         });
@@ -1085,7 +1085,7 @@ public static class GameEndpoints
             }
             catch (Exception ex)
             {
-                return Results.Ok(new { success = true, message = "Amirims, Gölge Şehir soruşturmasına devam edelim!", speaker = "cetin", context = context });
+                return Results.Ok(new { success = true, message = "Amirim, Gölge Şehir soruşturmasına devam edelim!", speaker = "cetin", context = context });
             }
         });
     }
@@ -1207,8 +1207,10 @@ public static class GameEndpoints
             int guiltyId = rnd.Next(201, 214); // 201-213 arası şüpheli
             await repo.ResetSisorenSessionAsync(guiltyId);
             forensicService.ClearSisorenFindings();
-            await repo.ClearDialogLogsByTownAsync(200, 999);
-            await repo.ClearPlayerInventoryByTownAsync(2000, 9999);
+            // Yalnızca Sisören'in aralıkları: eskiden 200-999 / 2000-9999 siliniyordu ve Yıkıkköy'ün
+            // (401-599 konuşma, 4000-4999 delil) kayıtları da gidiyordu.
+            await repo.ClearDialogLogsByTownAsync(200, 399);
+            await repo.ClearPlayerInventoryByTownAsync(2000, 2999);
             return Results.Ok(new 
             { 
                 success = true, 

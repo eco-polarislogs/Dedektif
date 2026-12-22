@@ -3871,6 +3871,193 @@ window.YIKIKKOY_STORY = {
     13.5,
     22.3
    ]
+  },
+  {
+   "id": "hizir_kayigi",
+   "npcId": 422,
+   "title": "Hızır'ın Kayığı",
+   "tag": "HIZIR'IN KAYIĞI",
+   "icon": "fa-solid fa-sailboat",
+   "name": "Kayıkçı Hızır Reis",
+   "age": 65,
+   "gender": "male",
+   "role": "Kayıkçı (Rehber)",
+   "details": "İskelenin dibine bağlı, kırk yıllık, karnı katranlı ahşap kayık. Kıç tarafında bir sandık ve yarı sönmüş bir fener.",
+   "greeting": "Kayığıma hoş geldiniz beyler. Burada su sesi var, yalan sesi yok.",
+   "floodLoss": "Taşkın gecesi kardeşinin iki oğlu göle gitti. 'On dört kişiyi kurtardım' der, kurtaramadıklarını hiç saymaz.",
+   "personality": "Ağır konuşan, babacan, köyün hafızası gibi davranan yaşlı kayıkçı. Herkese yardım eder ama kimseyi kayığının kıç sandığına yaklaştırmaz.",
+   "daily": "Sabah ağları toplarım, öğlen karşı kıyıya yolcu taşırım, akşam kayığı katranlarım. Gece de göle bakarım; göl bazen konuşur.",
+   "secret": "Taşkın gecesi kayığa ilk aldığı kişi Nazif Bey'di. Nazif ona bir kese altın verip bent parasının sandığıyla birlikte karşıya geçirtti; Hızır döndüğünde aşağı mahalledeki altı çocuk suya gitmişti. Defterindeki on beşinci isim Nazif'tir.",
+   "alibi": "Gece boyu iskeledeydim, kayığımın içinde. Kızıl ay doğunca ağları kontrol ettim, sonra fenerin altında uyuyakaldım.",
+   "motive": "Nazif Bey üç yıl sonra kayığı ve iskeleyi de tapuya geçirmek istedi; Hızır karşı çıkınca 'Taşkın gecesi kimi önce aldığını köye anlatırım' diye tehdit etti.",
+   "nervous": "Göl... göl her şeyi geri getirir derler. Ben de inanırdım.",
+   "guiltyLine": "*Küreğin kırık sapını okşar* O gece önce onu aldım. Altını vardı... Ben döndüğümde çocuklar yoktu. Üç yıl sustum. O ise gülüyordu.",
+   "weaponName": "kayık küreği",
+   "weaponKeywords": [
+    "kurek",
+    "kureg",
+    "pala",
+    "kayik"
+   ],
+   "wound": "Şakakta geniş ve yassı bir darbe; yaranın içinde çam reçinesi ve göl yosunu. Ceset ölümden sonra sudan iskeleye taşınmış.",
+   "murderStory": "Kayıkçı Hızır Reis, taşkın gecesi altı çocuğu bırakıp Nazif Bey'i ve bent parasının sandığını karşıya geçirmişti. Üç yıl bu yükü tek başına taşıdı. Kızıl Ay gecesi Nazif kayığı da tapuya geçireceğini, karşı çıkarsa o geceyi köye anlatacağını söyledi. Hızır onu 'tapuyu karşı kıyıda imzalarız' diye kayığa aldı; gölün ortasında küreğin palasıyla şakağına vurdu. Cesedi kayıkla iskelenin ucuna getirdi, yüzünü göle çevirip bıraktı. Sonra sizi karşı kıyıdan almaya gitti. Sizi karşıya ben getirdim... geri götürmeyeceğim.",
+   "clues": [
+    [
+     "Kırık Kürek Palası",
+     "Kayığın dibinde, ucu çatlamış kürek palası. Çatlağa kurumuş kan ve birkaç saç teli sıkışmış.",
+     true,
+     true
+    ],
+    [
+     "Kayıkçının Defteri",
+     "Taşkın gecesi kurtarılanların isimleri. On dört isim mürekkeple, on beşincisi kurşun kalemle yazılmış ve üstü karalanmış.",
+     true,
+     false
+    ],
+    [
+     "Islak Halat",
+     "Kıç babasına sarılı, ucunda koyu leke olan ıslak halat. Bir ağırlık sürüklenmiş gibi lifleri ezik.",
+     false,
+     true
+    ],
+    [
+     "Altın Lira Kesesi",
+     "Kıç sandığında, üç yıllık küf bağlamış deri kese. Ağzında Nazif Bey'in mührü.",
+     true,
+     false
+    ],
+    [
+     "İsli Kayık Feneri",
+     "Camı isli, fitili sonuna kadar yanmış fener. Kızıl Ay gecesi saatlerce yanık kalmış.",
+     false,
+     false
+    ],
+    [
+     "Küçük Çocuk Pabucu",
+     "Sandıkta bir bez parçasına sarılı tek bir çocuk pabucu. Taşkında kaybolan çocuklardan birine ait.",
+     false,
+     false
+    ]
+   ],
+   "weapon": 0,
+   "print": 1,
+   "relations": {
+    "405": "Fenerci Bahri gölün en iyi gözüdür. O gece fener sönüp yandıysa bir sebebi vardır, ama bana sormayın.",
+    "407": "Gülizar benden kürek çekmeyi öğrendi. Taşkından sonra kayığını hiç suya indirmedi, korkuyor.",
+    "406": "Hüsnü cesedi buldu, ama iskelenin ucuna kadar tek başına yürümezdi o korkak adam.",
+    "421": "Muhtar İsmet ile Nazif bent parasını bölüştü. Bunu bilmeyen yok, söyleyen yok.",
+    "501": "Deli Dursun geceleri iskelede dolaşır. Deli derler, ama gördüğünü unutmaz.",
+    "502": "Küçük Leyla'ya her bayram bir balık getiririm. Gölün ona borcu var."
+   },
+   "rounds": [
+    [
+     [
+      "Kaç yıldır bu gölde kürek çekiyorsun?",
+      "Kırk yıl evlat. Babam da bu gölde boğuldu, ben de bu gölde yaşlandım. Kayığımın her tahtasını tanırım."
+     ],
+     [
+      "Cinayet gecesi neredeydin?",
+      "İskeledeydim, kayığın içinde. Kızıl ay doğunca ağlara baktım, sonra fenerin altında uyuyakalmışım."
+     ],
+     [
+      "Nazif Bey'i en son ne zaman gördün?",
+      "Akşam ezanından önce iskelede dolaşıyordu. Bir şey ölçer gibiydi, adımlarını sayıyordu."
+     ],
+     [
+      "Bizi neden karşı kıyıdan sen aldın?",
+      "Bu gölde kayık çeken başka kim kaldı ki? Gülizar korkar, Şaban'ın kayığı çürük. Ben geldim."
+     ]
+    ],
+    [
+     [
+      "Taşkın gecesini anlat.",
+      "Bent gece yarısı yarıldı. Su aşağı mahalleye bir duvar gibi indi. On dört kişiyi kayığa aldım, sırtımda taşıdım. Gerisine yetişemedim."
+     ],
+     [
+      "On dört kişinin adını biliyor musun?",
+      "Hepsini defterime yazdım. Her gece okurum, uyumadan önce. Ölüleri değil, yaşayanları sayarım."
+     ],
+     [
+      "Nazif Bey o gece neredeydi?",
+      "*Küreği bırakır* Nazif'in evi yukarıdaydı, ona su değmedi. O gece... o gece onu görmedim."
+     ],
+     [
+      "İskele kimin malı?",
+      "Köyün malı. Kırk yıldır ben bakarım. Tapusu yok, tapusu olmaz da; suyun tapusu mu olur?"
+     ]
+    ],
+    [
+     [
+      "Defterinde kaç isim var?",
+      "*Duraksar* On dört dedim ya evlat. Göz yaşlandı, sayılar karışıyor bazen."
+     ],
+     [
+      "Nazif Bey kayığını istiyor muydu?",
+      "İstemediği şey mi vardı? Ölülerin evini aldı, mezarlığı aldı. Sıra kayığa da gelirdi elbet."
+     ],
+     [
+      "Kürek palan neden kırık?",
+      "Kayalara vurdum. Kırk yıllık kürek bu, bir gün kırılacaktı."
+     ],
+     [
+      "Fenerin neden sabaha kadar yanık kaldı?",
+      "Uyuyakaldım dedim ya. Yaşlı adamın feneri yanık kalır, gözü kapanır."
+     ]
+    ],
+    [
+     [
+      "Taşkın gecesi kayığa ilk kimi aldın?",
+      "*Uzun süre susar* İlk... Karanlıktı evlat. Kim elini uzattıysa onu aldım."
+     ],
+     [
+      "Sandığında ne var?",
+      "Ağ iğnesi, katran, eski bir yorgan. Bir yaşlının sandığında ne olur?"
+     ],
+     [
+      "Ceset iskeleye nasıl gelmiş?",
+      "Hüsnü öyle buldu. Ben uyuyordum. Göl getirdiyse göl getirmiştir."
+     ],
+     [
+      "Nazif seni tehdit ediyor muydu?",
+      "Nazif herkesi tehdit ederdi. Benim kaybedecek neyim var? Bir kayık, bir kürek."
+     ]
+    ],
+    [
+     [
+      "On beşinci isim kimin?",
+      "*Elleri titrer* Kurşun kalemle yazılmış bir isim yok evlat. Siz yorgunsunuz, ay kırmızı, insan gördüğüne inanır."
+     ],
+     [
+      "Altı çocuk o gece neden kurtarılamadı?",
+      "Çünkü ben... çünkü su hızlıydı. Bunu bir daha sorma bana."
+     ],
+     [
+      "Bizi geri götürecek misin?",
+      "Götürürüm elbet. Şafak sökünce. Önce siz işinizi bitirin."
+     ],
+     [
+      "Göl yalan söylemez demiştin. Doğru mu?",
+      "Doğru. Göl yalan söylemez. Ama gölün dili yok evlat, insanlar konuşur onun yerine."
+     ]
+    ]
+   ],
+   "tip": "Hızır Reis bizi buraya getiren adam amirim. Ama kayığına kimseyi yaklaştırmıyor. Defterine ve küreğine bakmak lazım.",
+   "banter": [
+    [
+     "cetin",
+     "Reis, kayığına girmemize izin verir misin? Usulen bakmamız gerek."
+    ],
+    [
+     "hizir",
+     "Bakın Çetin Bey, bakın. Kırk yıllık tahtadan başka bir şey bulamazsınız."
+    ]
+   ],
+   "box": [
+    90.5,
+    39.5,
+    6.5,
+    8.0
+   ]
   }
  ],
  "extras": [

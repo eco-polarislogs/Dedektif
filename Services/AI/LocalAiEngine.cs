@@ -29,6 +29,9 @@ public class LocalAiEngine : IAIService
     private readonly DatabaseRepository? _repository;
     private readonly AntigravityAiService? _geminiService;
 
+    /// <summary>API anahtarlı genel yapay zekâ (Gemini). Anahtar yoksa null; o zaman yalnızca yerel motor çalışır.</summary>
+    public AntigravityAiService? Gemini => _geminiService;
+
     public LocalAiEngine(DatabaseRepository? repository = null, string geminiApiKey = "", string geminiModel = "gemini-2.0-flash")
     {
         _repository = repository;
@@ -61,17 +64,14 @@ public class LocalAiEngine : IAIService
         var history = recentDialogs?.ToList() ?? new List<DialogLog>();
 
         // 1. ÖNCE GELİŞMİŞ LLM (GEMINI) İLE YANIT ALMAYI DENE (Canlı, her kelimeyi kavrayan yapay zeka)
-        if (_geminiService != null)
+        if (_geminiService != null && !AntigravityAiService.IsPaused)
         {
             try
             {
                 var geminiResponse = await _geminiService.GetNPCResponseAsync(npc, userQuestion, clues, isGuilty, history);
-                if (geminiResponse != null && 
-                    !string.IsNullOrWhiteSpace(geminiResponse.Dialogue) && 
-                    !geminiResponse.Dialogue.Contains("[AI Bağlantı Hatası") &&
-                    !geminiResponse.Dialogue.Contains("[Zaman Aşımı]") &&
-                    !geminiResponse.Dialogue.Contains("[Hata]"))
+                if (!AntigravityAiService.IsFailure(geminiResponse))
                 {
+                    geminiResponse.Source = "gemini";
                     return geminiResponse;
                 }
             }
@@ -591,7 +591,7 @@ public class LocalAiEngine : IAIService
 
         if (isGuilty && npcCluesInBagCount > 0 && _random.Next(100) < 40 && revealedSecret == null)
         {
-            revealedSecret = $"Amirims, Çetin olarak söylüyorum: {npc.Name} konuşurken gözlerini kaçırıyor ve aşırı terliyor. Şu konuyla ilgisi var: '{npc.SecretInfo}'";
+            revealedSecret = $"Amirim, Çetin olarak söylüyorum: {npc.Name} konuşurken gözlerini kaçırıyor ve aşırı terliyor. Şu konuyla ilgisi var: '{npc.SecretInfo}'";
         }
 
         return new AIInteractionResponse

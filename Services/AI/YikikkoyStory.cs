@@ -18,7 +18,19 @@ public sealed class YikikkoyStory
     public List<YikikkoyExtra> Extras { get; init; } = new();
 
     private static readonly Lazy<YikikkoyStory> _instance = new(Load);
-    public static YikikkoyStory Instance => _instance.Value;
+    private static YikikkoyStory? _fromDatabase;
+    /// <summary>Veritabanından yüklendiyse o, yoksa Data/yikikkoy_story.json.</summary>
+    public static YikikkoyStory Instance => _fromDatabase ?? _instance.Value;
+    public static bool LoadedFromDatabase => _fromDatabase != null;
+
+    /// <summary>Ortak veritabanındaki Yikikkoy* tablolarından hikâyeyi kurar (Program başlangıcında çağrılır).</summary>
+    public static bool UseDatabase(System.Data.IDbConnection db)
+    {
+        var json = DedektiflikRPG.Data.TownStoryTables.LoadRootJson(db, "Yikikkoy");
+        if (json == null) return false;
+        try { _fromDatabase = Parse(json); return _fromDatabase.Suspects.Count > 0; }
+        catch { _fromDatabase = null; return false; }
+    }
 
     public YikikkoySuspect? Suspect(int id) => Suspects.FirstOrDefault(s => s.NpcId == id);
     public YikikkoyExtra? Extra(int id) => Extras.FirstOrDefault(e => e.NumericId == id);
@@ -36,7 +48,15 @@ public sealed class YikikkoyStory
         if (path == null)
             throw new FileNotFoundException("Data/yikikkoy_story.json bulunamadı. 'python scratch/build_yikikkoy_story.py' çalıştırın.");
 
-        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        return Parse(File.ReadAllText(path));
+    }
+
+    /// <summary>Aynı şemadaki başka bir kasabanın (Karaorman) hikâyesini okur.</summary>
+    public static YikikkoyStory FromJson(string json) => Parse(json);
+
+    private static YikikkoyStory Parse(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
         return new YikikkoyStory
         {
@@ -73,6 +93,7 @@ public sealed class YikikkoyStory
             WeaponName = Str(e, "weaponName"),
             WeaponKeywords = e.GetProperty("weaponKeywords").EnumerateArray().Select(x => x.GetString() ?? "").ToList(),
             Wound = Str(e, "wound"),
+            MurderStory = Str(e, "murderStory"),
             Relations = e.GetProperty("relations").EnumerateObject().ToDictionary(p => int.Parse(p.Name), p => p.Value.GetString() ?? ""),
             Rounds = ParseRounds(e),
             Clues = clues,
@@ -127,6 +148,7 @@ public sealed class YikikkoySuspect
     public string WeaponName { get; init; } = "";
     public List<string> WeaponKeywords { get; init; } = new();
     public string Wound { get; init; } = "";
+    public string MurderStory { get; init; } = "";
     public Dictionary<int, string> Relations { get; init; } = new();
     public List<(string Q, string A)> Rounds { get; init; } = new();
     public List<YikikkoyClue> Clues { get; init; } = new();

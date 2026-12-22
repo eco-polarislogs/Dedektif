@@ -24,7 +24,7 @@ public static class YikikkoyAiEngine
         "mezarlik", "bekcisi", "imam", "hoca", "hanim", "ogretmen", "fenerci", "ambarci", "kayikci", "balikci",
         "degirmenci", "hanci", "hamamci", "onbasi", "kahveci", "posta", "memuru", "seyis", "aktar", "demirci",
         "firinci", "dokumaci", "tabak", "muhtar", "bey", "deli", "kucuk", "bohcaci", "ciragi", "emekli", "topcu",
-        "hamamcinin", "kizi"
+        "hamamcinin", "kizi", "reis"
     };
 
     // Meslek / lakapla anılma (ör. "imam ne yapıyordu?")
@@ -34,7 +34,7 @@ public static class YikikkoyAiEngine
         ["ambarci"] = 406, ["balikci"] = 408, ["degirmenci"] = 409, ["hanci"] = 410, ["hamamci"] = 411,
         ["onbasi"] = 412, ["jandarma"] = 412, ["kahveci"] = 413, ["postaci"] = 414, ["memure"] = 414, ["seyis"] = 415,
         ["aktar"] = 416, ["sifaci"] = 416, ["demirci"] = 417, ["firinci"] = 418, ["dokumaci"] = 419, ["tabak"] = 420,
-        ["muhtar"] = 421, ["deli"] = 501, ["bohcaci"] = 503, ["cirak"] = 504, ["topcu"] = 505, ["cavus"] = 505
+        ["muhtar"] = 421, ["hizir"] = 422, ["reis"] = 422, ["deli"] = 501, ["bohcaci"] = 503, ["cirak"] = 504, ["topcu"] = 505, ["cavus"] = 505
     };
 
     private static readonly HashSet<string> StopWords = new()
@@ -45,6 +45,42 @@ public static class YikikkoyAiEngine
     };
 
     // ------------------------------------------------------------------ giriş
+    /// <summary>Önce Gemini (API anahtarı varsa), olmazsa yerel motor. Her iki yol da baskıyı ve konuşmayı oturuma yazar.</summary>
+    public static async System.Threading.Tasks.Task<(Reply Reply, string Source)> AnswerHybridAsync(
+        PlayerSession session, DedektiflikRPG.Core.Interfaces.IAIService ai, int npcId, int guiltyId, string question)
+    {
+        var story = YikikkoyStory.Instance;
+        var history = session.RecentDialogs(npcId, 3);
+        int stress = session.GetYikikkoyStress(npcId);
+        HybridStoryAi.Person? person = null;
+        var me = story.Suspect(npcId);
+        if (me != null)
+        {
+            bool guilty = me.NpcId == guiltyId;
+            person = new HybridStoryAi.Person("Yıkıkköy (taşkından sonra yarı terk edilmiş göl köyü, Kızıl Ay gecesi)", story.Victim,
+                me.Name, me.Role, me.Age, me.Gender, me.Personality, $"{me.FloodLoss} {me.Daily}", me.Secret, me.Alibi, me.Motive,
+                me.Relations.Select(r => $"{story.NameOf(r.Key)}: {r.Value}"), guilty,
+                guilty ? $"Silahın: {me.WeaponName}. Yara: {me.Wound} Olan: {me.MurderStory}" : "", stress);
+        }
+        else if (story.Extra(npcId) is { } ex)
+        {
+            person = new HybridStoryAi.Person("Yıkıkköy", story.Victim, ex.Name, ex.Role, ex.Age, ex.Gender, "", ex.Background,
+                "", "", "", Array.Empty<string>(), false, "", 0, ex.IsChild);
+        }
+
+        if (person != null)
+        {
+            var g = await HybridStoryAi.TryGeminiAsync(ai, person, history, question);
+            if (g != null)
+            {
+                session.AddYikikkoyStress(npcId, g.StressIncrease);
+                session.AddDialog(new DialogLog { NPCId = npcId, PlayerQuestion = question ?? "", NPCResponse = g.Dialogue, DetectedEmotion = g.Emotion, CreatedAt = DateTime.UtcNow });
+                return (new Reply(g.Dialogue, g.Emotion, g.StressIncrease), "gemini");
+            }
+        }
+        return (Answer(session, npcId, guiltyId, question ?? ""), "local");
+    }
+
     public static Reply Answer(PlayerSession session, int npcId, int guiltyId, string question)
     {
         var story = YikikkoyStory.Instance;

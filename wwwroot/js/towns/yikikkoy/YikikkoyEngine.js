@@ -125,6 +125,7 @@ window.YikikkoyEngine = {
         this.dualDialogStep = 0;
         this.visitedYikikkoyBuildings.clear();
         if (window.yikikkoyTalkedExtraNpcs) window.yikikkoyTalkedExtraNpcs.clear();
+        this.resetNight();
         document.body.classList.remove('yikikkoy-theme');
         const w = document.getElementById('hizir-quick-tip-btn');
         if (w) w.style.display = 'none';
@@ -158,7 +159,16 @@ window.YikikkoyEngine = {
     triggerGuideTip: function () {
         if (window.currentActiveTown !== 'yikikkoy') return;
         const bld = this.cfg().buildings.find(b => b.npcId === window.activeNpcId);
-        const msg = bld ? bld.tip : 'Göl yalan söylemez amirim, her şeyi er geç iskeleye getirir. Şüphelilerin anlattıklarını birbiriyle karşılaştırın.';
+        let msg = bld ? bld.tip : 'Göl yalan söylemez amirim, her şeyi er geç iskeleye getirir. Şüphelilerin anlattıklarını birbiriyle karşılaştırın.';
+        // Rehber katilse ipuçları sessizce yanlış kişiyi gösterir
+        if (this.isGuideGuilty() && bld) {
+            if (bld.npcId === this.GUIDE_ID) {
+                msg = 'Kayığımda kırk yıllık tahtadan başka bir şey yok Dedektif Bey. Vaktinizi burada harcamayın.';
+            } else {
+                const sc = this.guideScapegoat();
+                if (sc && sc.npcId !== bld.npcId) msg = `Benden duymuş olmayın Dedektif Bey, ama o gece ${sc.npc.name} iskelenin oralarındaydı. ${sc.title} tarafına bakın derim.`;
+            }
+        }
         if (typeof window.showCinematicHelper === 'function') {
             window.showCinematicHelper(msg, false, 'hizir_tip', false, this.guideInfo());
         }
@@ -176,6 +186,7 @@ window.YikikkoyEngine = {
                 document.body.classList.remove('theme-golge', 'theme-gizemli', 'golge-sehir-theme', 'sisoren-theme');
                 document.body.classList.add('yikikkoy-theme');
                 if (!screen.classList.contains('yikikkoy-active')) this.applyState();
+                else this.applyNight(document.getElementById('town-map-stage'));
                 this.updateAutopsyUI();
             } else if (screen.classList.contains('yikikkoy-active')) {
                 this.clearMap();
@@ -354,6 +365,8 @@ window.YikikkoyEngine = {
             };
             stage.appendChild(marker);
         });
+
+        this.applyNight(stage);
     },
 
     isVisited: function (npcId) {
@@ -465,13 +478,14 @@ window.YikikkoyEngine = {
         this.dualDialogStep = 0;
         this.visitedYikikkoyBuildings.clear();
         if (window.yikikkoyTalkedExtraNpcs) window.yikikkoyTalkedExtraNpcs.clear();
+        this.resetNight();
         window.submittedForensicCountYikikkoy = 0;
         window.isAutopsyReadyYikikkoy = false;
         window.isAutopsyTimerStartedYikikkoy = false;
         window.isAutopsyReady = false;
         window.isAutopsyTimerStarted = false;
 
-        // Her yeni Yıkıkköy oturumunda 401-421 arası rastgele yeni katil
+        // Her yeni Yıkıkköy oturumunda 401-422 arası rastgele yeni katil (422 = rehber Hızır Reis)
         fetch('/api/yikikkoy/reset', { method: 'POST' })
             .then(res => res.json())
             .then(data => {
@@ -536,6 +550,7 @@ window.YikikkoyEngine = {
     // 9. BİNA GİRİŞİ
     // =============================
     enterBuilding: function (bld, div) {
+        if (!this.isVisited(bld.npcId) && this.nightBlocksEntry(bld)) return;
         if (this.isVisited(bld.npcId)) {
             if (typeof window.showCinematicHelper === 'function') {
                 window.showCinematicHelper(`Amirim, ${bld.title} binasını zaten inceledik. Başka bir binaya bakalım!`, false, `yikikkoy_visited_${bld.id}`);
@@ -727,7 +742,7 @@ window.YikikkoyEngine = {
         const screen = document.getElementById('town-map-screen');
         const stage = document.getElementById('town-map-stage');
         this.clearInteriorMarkers();
-        document.querySelectorAll('.yikikkoy-street-npc').forEach(el => el.remove());
+        document.querySelectorAll('.yikikkoy-street-npc, .yk-night-hud, .yk-ledger-spot').forEach(el => el.remove());
         if (screen) screen.classList.remove('yikikkoy-active');
         if (stage) {
             stage.classList.remove('yikikkoy-active');
@@ -834,6 +849,187 @@ window.YikikkoyEngine = {
     // =============================
     // 13. OTOPSİ GÖSTERGESİ
     // =============================
+    // 11.5 REHBER DE ŞÜPHELİ: Kayıkçı Hızır Reis (422) katil olabilir
+    // =============================
+    GUIDE_ID: 422,
+    isGuideGuilty: function () { return Number(window.guiltyNpcId) === this.GUIDE_ID; },
+    guideScapegoat: function () {
+        if (!this._scapegoat) {
+            const pool = [421, 406, 413, 410]; // Muhtar, Ambarcı, Kahveci, Hancı: iskeleye yakın, motifi güçlü
+            this._scapegoat = pool[Math.floor(Math.random() * pool.length)];
+        }
+        return this.cfg().buildings.find(b => b.npcId === this._scapegoat);
+    },
+
+    // =============================
+    // 12. KIZIL AY GECESİ: ay alçalır, göl yükselir, göl bir delil geri getirir
+    // Saat = girilen bina sayısı (her bina gecenin bir saati). Durum bina sayısından türetilir;
+    // app.js'in kasaba başına sakladığı visitedBuildings kaydıyla birlikte taşınır.
+    // =============================
+    NIGHT: {
+        moonSetAt: 12,          // 12. binadan sonra ay batar: yeni binaya girilemez, suçlama açılır
+        ledgerAt: 4,            // 4. binadan sonra göl, Nazif'in borç defterinin sayfalarını iskeleye vurur
+        ledgerClueId: 4999,
+        ledgerPos: { top: '41%', left: '87%' },
+        floods: [               // kıyıdaki binalar sırayla su altında kalır (girilmemiş olanlar kapanır)
+            { at: 5, ids: ['iskele_ambari', 'balikci_barakasi'] },
+            { at: 8, ids: ['kayikhane', 'su_degirmeni'] },
+            { at: 10, ids: ['gol_feneri'] }
+        ]
+    },
+
+    resetNight: function () {
+        this.nightAnnounced = 0;
+        this.ledgerNames = null;
+        this._scapegoat = null;
+        this.moonSetHandled = false;
+        document.querySelectorAll('.yk-night-hud, .yk-ledger-spot').forEach(el => el.remove());
+    },
+
+    floodedIds: function (count) {
+        if (count === undefined) count = this.visitedCount();
+        const ids = new Set();
+        this.NIGHT.floods.forEach(f => { if (count >= f.at) f.ids.forEach(id => ids.add(id)); });
+        return ids;
+    },
+
+    isFlooded: function (bld) {
+        return !this.isVisited(bld.npcId) && this.floodedIds().has(bld.id);
+    },
+
+    isMoonDown: function () { return this.visitedCount() >= this.NIGHT.moonSetAt; },
+
+    nightBlocksEntry: function (bld) {
+        const say = (t, key) => {
+            if (typeof window.showCinematicHelper === 'function') window.showCinematicHelper(t, false, key, false, this.guideInfo());
+        };
+        if (this.isMoonDown()) {
+            if (this.isGuideGuilty()) {
+                if (typeof window.showCinematicHelper === 'function') window.showCinematicHelper('Amirim, Hızır Reis ortada yok! Kayığı da iskelede değil. Bizi buraya getiren adam şafakla kaçıyor. Ya şimdi suçlarız ya hiç!', false, 'yikikkoy_moon_block_hizir', false, this.cetinInfo());
+                return true;
+            }
+            say('Ay battı Dedektif Bey. Bu karanlıkta kapı açan olmaz. Elinizdekiyle karar verin; şafak sökmeden katil gölü geçer.', 'yikikkoy_moon_block');
+            return true;
+        }
+        if (this.isFlooded(bld)) {
+            say(`${bld.title} su altında kaldı. Göl içindekileri aldı, geri vermez. ${bld.npc.name} iskelede titriyor; onu suçlama panosunda bulursunuz.`, `yikikkoy_flood_${bld.id}`);
+            return true;
+        }
+        return false;
+    },
+
+    // Kurbanın borç defterinden üç isim: biri katil, ikisi rastgele. Bir davada bir kez seçilir.
+    getLedgerNames: function () {
+        if (this.ledgerNames) return this.ledgerNames;
+        const r = this.cfg().npcRange;
+        const g = Number(window.guiltyNpcId) || 0;
+        const pool = [];
+        for (let id = r[0]; id <= r[1]; id++) if (id !== g) pool.push(id);
+        const picks = [];
+        while (picks.length < 2 && pool.length) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        if (g >= r[0] && g <= r[1]) picks.splice(Math.floor(Math.random() * 3), 0, g);
+        this.ledgerNames = picks.map(id => (window.NPC_DATA[id] || {}).name || `#${id}`);
+        return this.ledgerNames;
+    },
+
+    ledgerClue: function () {
+        const n = this.getLedgerNames();
+        return {
+            id: this.NIGHT.ledgerClueId,
+            name: 'Islak Borç Defteri Sayfaları',
+            desc: `Göl, kurbanın cebinden eksik çıkan borç defterinin üç yaprağını iskeleye vurdu. Mürekkep dağılmış; okunabilen tek satır: "Kızıl Ay gecesi tahsil edilecek: ${n.join(', ')}." Üç isimden biri o gece borcunu kanla kapattı.`,
+            img: `images/towns/yikikkoy/deliller/${this.NIGHT.ledgerClueId}.jpg`,
+            relatedNPCId: 0,
+            town: 'yikikkoy',
+            fingerprintSpot: null,
+            bloodSpot: null
+        };
+    },
+
+    applyNight: function (stage) {
+        if (window.currentActiveTown !== 'yikikkoy') return;
+        const N = this.NIGHT;
+        const count = this.visitedCount();
+        const flooded = this.floodedIds(count);
+
+        // Su altındaki binalar
+        this.cfg().buildings.forEach(bld => {
+            const el = stage.querySelector(`.building-yikikkoy-${bld.id}`);
+            if (!el) return;
+            const isFlood = flooded.has(bld.id) && !this.isVisited(bld.npcId);
+            el.classList.toggle('yk-flooded', isFlood);
+            if (isFlood) {
+                const tag = el.querySelector('.building-hover-tag');
+                if (tag) tag.innerHTML = `<i class="fa-solid fa-water"></i> ${bld.hoverTag} — SULAR ALTINDA`;
+            }
+        });
+
+        // Ay / saat göstergesi
+        let hud = document.querySelector('.yk-night-hud');
+        if (!hud) {
+            hud = document.createElement('div');
+            hud.className = 'yk-night-hud';
+            stage.appendChild(hud);
+        }
+        const left = Math.max(0, N.moonSetAt - count);
+        const pct = Math.min(100, Math.round(count / N.moonSetAt * 100));
+        hud.classList.toggle('yk-moon-down', left === 0);
+        hud.innerHTML = `
+            <div class="yk-moon" style="--yk-moon-drop:${pct}%"><span></span></div>
+            <div class="yk-night-text">
+                <strong>${left === 0 ? 'AY BATTI' : 'KIZIL AY'}</strong>
+                <small>${left === 0 ? 'Şafak sökmeden suçlayın' : `Batmasına ${left} bina`}${flooded.size ? ` · ${flooded.size} bina sular altında` : ''}</small>
+            </div>`;
+        hud.title = 'Her girilen bina gecenin bir saatidir. Ay battığında yeni binaya girilemez.';
+
+        // Gölün geri getirdiği delil
+        document.querySelectorAll('.yk-ledger-spot').forEach(el => el.remove());
+        if (count >= N.ledgerAt) {
+            const clue = this.ledgerClue();
+            const inBag = (window.currentBag || []).some(b => b.id === clue.id);
+            const spot = document.createElement('div');
+            spot.className = 'yk-ledger-spot clue-hotspot' + (inBag ? ' yk-taken' : '');
+            spot.style.top = N.ledgerPos.top;
+            spot.style.left = N.ledgerPos.left;
+            spot.title = clue.name;
+            spot.innerHTML = '<i class="fa-solid fa-scroll"></i><span>Göl bir şey getirdi</span>';
+            spot.onclick = (e) => {
+                e.preventDefault(); e.stopPropagation();
+                if (typeof window.openBuildingClueModal === 'function') window.openBuildingClueModal(clue, 0);
+            };
+            stage.appendChild(spot);
+        }
+
+        this.announceNight(count);
+    },
+
+    // Yeni bir gece eşiği geçildiyse rehber bir kez haber verir (geçilen en yüksek eşik)
+    announceNight: function (count) {
+        const N = this.NIGHT;
+        const title = id => (this.cfg().buildings.find(b => b.id === id) || {}).title;
+        const steps = [
+            { at: N.ledgerAt, text: 'Dedektif Bey, iskeleye bakın! Göl kıyıya bir şey vurdu... Islak kâğıtlar. Göl yalan söylemez demiştim.' },
+            ...N.floods.map(f => ({
+                at: f.at,
+                text: `Su yükseliyor! ${f.ids.map(title).filter(Boolean).join(' ve ')} göle gömülüyor. Girmediğimiz yere artık giremeyiz.`
+            })),
+            { at: N.moonSetAt, text: 'Ay battı... Kayığım iskelede yok Dedektif Bey! Katil şafakla karşı kıyıya geçecek. Şimdi suçlayın, yoksa hiç.' }
+        ].filter(st => count >= st.at).sort((a, b) => a.at - b.at);
+        const last = steps[steps.length - 1];
+        if (!last || last.at <= (this.nightAnnounced || 0)) return;
+        this.nightAnnounced = last.at;
+        setTimeout(() => {
+            if (window.currentActiveTown !== 'yikikkoy') return;
+            const hizirGone = last.at === N.moonSetAt && this.isGuideGuilty();
+            const text = hizirGone ? 'Amirim! Hızır Reis kayboldu, kayığı da yok! Kızıl Ay battı... Bizi bu köye getiren adam şafakla gölü geçecek. Hemen karar verin!' : last.text;
+            if (typeof window.showCinematicHelper === 'function') window.showCinematicHelper(text, false, `yikikkoy_night_${last.at}`, false, hizirGone ? this.cetinInfo() : this.guideInfo());
+            if (last.at === N.moonSetAt && !this.moonSetHandled) {
+                this.moonSetHandled = true;
+                setTimeout(() => document.getElementById('found-btn')?.click(), 2600);
+            }
+        }, 900);
+    },
+
     visitedCount: function () {
         const r = this.cfg().npcRange;
         const set = new Set(this.visitedYikikkoyBuildings);

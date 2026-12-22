@@ -244,6 +244,17 @@ Bu liste `python scratch/build_yikikkoy_story.py` ile hikâye dosyasından üret
 - Delil 4215: `wwwroot/images/towns/yikikkoy/deliller/4215.jpg` — Paltodaki Kan Sıçraması: Muhtarın askıdaki paltosunun kolunda küçük kan damlaları.
 - Delil 4216: `wwwroot/images/towns/yikikkoy/deliller/4216.jpg` — Sevda'nın Yonca Demeti: Muhtarın masasında cam altında saklanan, kurumuş küçük yonca demeti.
 
+## 22. Hızır'ın Kayığı — Kayıkçı Hızır Reis (Kayıkçı (Rehber))
+
+- İç mekân: `wwwroot/images/towns/yikikkoy/interiors/hizir_kayigi_interior.jpg` — İskelenin dibine bağlı, kırk yıllık, karnı katranlı ahşap kayık. Kıç tarafında bir sandık ve yarı sönmüş bir fener.
+- Portre: gerekmez, rehber görseli `wwwroot/images/towns/yikikkoy/npcler/kayikci_hizir_helper.png` kullanılır
+- Delil 4221: `wwwroot/images/towns/yikikkoy/deliller/4221.jpg` — Kırık Kürek Palası: Kayığın dibinde, ucu çatlamış kürek palası. Çatlağa kurumuş kan ve birkaç saç teli sıkışmış.
+- Delil 4222: `wwwroot/images/towns/yikikkoy/deliller/4222.jpg` — Kayıkçının Defteri: Taşkın gecesi kurtarılanların isimleri. On dört isim mürekkeple, on beşincisi kurşun kalemle yazılmış ve üstü karalanmış.
+- Delil 4223: `wwwroot/images/towns/yikikkoy/deliller/4223.jpg` — Islak Halat: Kıç babasına sarılı, ucunda koyu leke olan ıslak halat. Bir ağırlık sürüklenmiş gibi lifleri ezik.
+- Delil 4224: `wwwroot/images/towns/yikikkoy/deliller/4224.jpg` — Altın Lira Kesesi: Kıç sandığında, üç yıllık küf bağlamış deri kese. Ağzında Nazif Bey'in mührü.
+- Delil 4225: `wwwroot/images/towns/yikikkoy/deliller/4225.jpg` — İsli Kayık Feneri: Camı isli, fitili sonuna kadar yanmış fener. Kızıl Ay gecesi saatlerce yanık kalmış.
+- Delil 4226: `wwwroot/images/towns/yikikkoy/deliller/4226.jpg` — Küçük Çocuk Pabucu: Sandıkta bir bez parçasına sarılı tek bir çocuk pabucu. Taşkında kaybolan çocuklardan birine ait.
+
 ## Yan karakterler (portre)
 
 - `wwwroot/images/towns/yikikkoy/npcler/npc_501.jpg` — Deli Dursun, Eski Bent Ustası, 60 yaşında erkek. Bendi yapan ustaydı. Taşkından önce «bent yıkılacak» diye bağırdı, kimse dinlemedi. Taşkında karısını ve oğlunu kaybedince aklını yitirdi. Şimdi mezarlıkta uyuyor, her şeyi sayıyor.
@@ -252,3 +263,7 @@ Bu liste `python scratch/build_yikikkoy_story.py` ile hikâye dosyasından üret
 - `wwwroot/images/towns/yikikkoy/npcler/npc_504.jpg` — Hancı Çırağı Yakup, Han Çırağı, 16 yaşında erkek. Taşkında annesini ve babasını kaybetti, on üç yaşında hanın kapısına geldi. Hancı Mahmut onu oğlu gibi büyütüyor. Seyis Bilal'in tek arkadaşı.
 - `wwwroot/images/towns/yikikkoy/npcler/npc_505.jpg` — Emekli Topçu Necip, Emekli Topçu Çavuşu, 71 yaşında erkek. Plevne'de savaşmış emekli çavuş. Kahvehanenin demirbaşı. Taşkında karısını kaybetti; gece uykusu kaçar, her sesi duyar.
 - `wwwroot/images/towns/yikikkoy/npcler/npc_506.jpg` — Hamamcının Kızı Saliha, Hamam Yardımcısı, 11 yaşında kadın (çocuk). Hamamcı Hayriye'nin küçük kızı. Ablası Zeynep taşkında öldü, cesedi hamamın önündeki kıyıya vurdu. Ablasının tarağını taşır.
+
+## Gölün getirdiği delil (4. binadan sonra iskelede belirir)
+
+- Delil 4999: `wwwroot/images/towns/yikikkoy/deliller/4999.jpg` — Islak Borç Defteri Sayfaları: iskele tahtası üstünde, gölden çıkmış, mürekkebi dağılmış üç kâğıt yaprağı; okunabilir isim çizme.

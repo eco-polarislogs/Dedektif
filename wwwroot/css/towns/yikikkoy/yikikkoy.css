@@ -1315,3 +1315,49 @@ body.yikikkoy-theme #cinematic-helper-box .btn.btn-accent:hover {
 body.yikikkoy-theme #cinematic-helper-box {
     border-top-color: #b91c1c !important;
 }
+
+/* ===== KIZIL AY GECESİ: ay göstergesi, su altındaki binalar, gölün getirdiği delil ===== */
+.yk-night-hud {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+    display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px;
+    background: rgba(10, 4, 3, 0.78); border: 1px solid rgba(229, 72, 42, 0.55); border-radius: 999px;
+    color: #f3c9b6; font-family: Georgia, serif; pointer-events: auto; cursor: help;
+    box-shadow: 0 0 18px rgba(229, 72, 42, 0.25);
+}
+.yk-night-hud .yk-moon { position: relative; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #12070a; border: 1px solid #5b1d12; }
+.yk-night-hud .yk-moon span {
+    position: absolute; left: 4px; width: 26px; height: 26px; border-radius: 50%;
+    top: calc(4px + var(--yk-moon-drop, 0%) * 0.34);
+    background: radial-gradient(circle at 38% 36%, #ff7a4d, #b3261b 60%, #5e0f0b);
+    box-shadow: 0 0 12px #e5482a; transition: top 1.2s ease;
+}
+.yk-night-hud .yk-night-text { display: flex; flex-direction: column; line-height: 1.1; }
+.yk-night-hud strong { letter-spacing: 3px; font-size: 0.82rem; color: #ff8a63; }
+.yk-night-hud small { font-size: 0.72rem; opacity: 0.85; }
+.yk-night-hud.yk-moon-down { border-color: #7a1a10; animation: yk-pulse 1.6s ease-in-out infinite; }
+.yk-night-hud.yk-moon-down .yk-moon span { opacity: 0.15; }
+@keyframes yk-pulse { 50% { box-shadow: 0 0 26px rgba(229, 72, 42, 0.7); } }
+
+.map-building.yk-flooded {
+    background: linear-gradient(180deg, rgba(20, 60, 70, 0) 0%, rgba(14, 48, 58, 0.55) 45%, rgba(8, 30, 40, 0.85) 100%);
+    cursor: not-allowed; filter: saturate(0.4);
+}
+.map-building.yk-flooded::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
+    background: repeating-linear-gradient(170deg, rgba(160, 210, 220, 0.12) 0 3px, transparent 3px 9px);
+    animation: yk-water 3s linear infinite;
+}
+@keyframes yk-water { to { background-position: 0 18px; } }
+
+.yk-ledger-spot {
+    position: absolute; z-index: 35; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    color: #ffd2bd; font-size: 0.7rem; text-shadow: 0 1px 3px #000;
+}
+.yk-ledger-spot i {
+    font-size: 1.3rem; padding: 8px; border-radius: 50%;
+    background: rgba(18, 40, 48, 0.85); border: 1px solid #e5482a; box-shadow: 0 0 14px rgba(229, 72, 42, 0.6);
+    animation: yk-pulse 2s ease-in-out infinite;
+}
+.yk-ledger-spot.yk-taken { opacity: 0.45; }
+.yk-ledger-spot.yk-taken i { animation: none; }

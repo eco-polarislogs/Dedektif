@@ -2,7 +2,7 @@
  * YIKIKKÖY KONFİGÜRASYON MODÜLÜ (v2.0)
  * Göl kıyısında yarı terk edilmiş köy — 1887 — Kızıl Ay
  * 21 isimli bina = 21 şüpheli (Gizemli 5, Gölgeşehir 8, Sisören 13, Yıkıkköy 21)
- * NPC: 401-421 | Yan karakterler: 501-506 | Delil ID: npcId*10 + 1..6 (bina başına 6 delil)
+ * NPC: 401-422 (422 = rehber Kayıkçı Hızır Reis, o da katil olabilir) | Yan karakterler: 501-506 | Delil ID: npcId*10 + 1..6 (bina başına 6 delil)
  * Otopsi sayacı: 6 bina + 6 delil | Çanta: 10 delil
  *
  * Hikâye verisi (konuşmalar, sırlar, deliller, ilişkiler) YikikkoyStoryData.js'ten gelir.
@@ -42,7 +42,8 @@
 
     const buildings = STORY.suspects.map(s => {
         const interior = `${IMG}/interiors/${s.id}_interior.jpg`;
-        const portrait = `${IMG}/npcler/npc_${s.npcId}.jpg`;
+        // Rehber Hızır Reis (422) için ayrı portre çizilmez; mevcut rehber görseli kullanılır
+        const portrait = s.npcId === 422 ? `${IMG}/npcler/kayikci_hizir_helper.png` : `${IMG}/npcler/npc_${s.npcId}.jpg`;
         const questions = toQuestions(s.rounds);
         // Hazır butonlarda da ince bir ele veriş: bu kişi katilse baskı turunun ilk cevabı ve son turun
         // son cevabı, karakterin gerginlik cümlesiyle biter (app.js question.guiltyResponse'u okur).
@@ -121,7 +122,7 @@
         requiredLabs: 6,
         maxBagSize: 10,
         roundCategories: ROUND_CATEGORIES,
-        npcRange: [401, 421],
+        npcRange: [401, 422],
         extraRange: [501, 599],
         clueRange: [4000, 4999],
 

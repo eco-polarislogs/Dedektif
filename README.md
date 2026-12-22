@@ -480,7 +480,7 @@ Dedektif/
 └── Program.cs                       # Sunucu başlangıcı
 ```
 
-Kök klasördeki `fix_*.py` ve `Fix_*.js` dosyaları geçmişte kullanılmış bakım betikleridir, oyunu çalıştırmak için gerekmez.
+Eski tek seferlik bakım betikleri (fix_*.py, Fix_*.js) 2026-12-15 temizliğinde kaldırıldı; gerekirse git geçmişinden alınabilir.
 
 </details>
 

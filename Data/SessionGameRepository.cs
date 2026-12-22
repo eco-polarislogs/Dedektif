@@ -68,6 +68,7 @@ public class SessionGameRepository : IGameRepository
     {
         if (townId == PlayerSession.TownSisoren) return await GetSisorenNPCsAsync();
         if (townId == PlayerSession.TownGolge) return await GetGolgeSehirNPCsAsync();
+        if (townId == PlayerSession.TownYikikkoy || townId == PlayerSession.TownKaraorman) return Overlay(await _inner.GetNPCsByTownAsync(townId));
         return await GetAllNPCsAsync();
     }
 
@@ -105,6 +106,7 @@ public class SessionGameRepository : IGameRepository
     {
         if (townId == PlayerSession.TownSisoren) return await GetSisorenCluesAsync();
         if (townId == PlayerSession.TownGolge) return await GetGolgeSehirCluesAsync();
+        if (townId == PlayerSession.TownYikikkoy || townId == PlayerSession.TownKaraorman) return OverlayClues(await _inner.GetCluesByTownAsync(townId));
         return await GetAllCluesAsync();
     }
 

@@ -37,7 +37,7 @@ window.switchToWorldMapThemeAndHelper = function () {
     const avatarImg = document.querySelector('.cinematic-helper-avatar img');
     const nameEl = document.querySelector('.cinematic-helper-name');
     if (box) {
-        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking');
+        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking', 'karaorman-inner');
         box.classList.add('cetin-speaking');
     }
     if (avatarImg) {
@@ -246,6 +246,7 @@ Object.defineProperty(window, 'currentActiveTown', {
         }
 
         // 3. GÖRSEL VE TEMA İZOLASYONU
+        if (typeof document !== 'undefined' && oldTown !== val) purgeTownResidue(val);
         if (typeof document !== 'undefined') {
             const body = document.body;
             const mapScreen = document.getElementById('town-map-screen');
@@ -303,8 +304,8 @@ Object.defineProperty(window, 'currentActiveTown', {
                 }
                 if (tuccarBtn) tuccarBtn.style.display = 'none';
                 if (bekciBtn) bekciBtn.style.display = 'flex';
-                if (window.GolgeSehirEngine && typeof window.GolgeSehirEngine.applyGolgeState === 'function') {
-                    window.GolgeSehirEngine.applyGolgeState();
+                if (window.GolgeSehirEngine && typeof window.GolgeSehirEngine.applyGolgeSehirState === 'function' && mapScreen && !mapScreen.classList.contains('hidden')) {
+                    window.GolgeSehirEngine.applyGolgeSehirState();
                 }
             } else {
                 body.classList.remove('sisoren-theme', 'golge-sehir-theme');
@@ -332,7 +333,44 @@ Object.defineProperty(window, 'currentActiveTown', {
 });
 // ----------------------------------------------------
 
-const getMaxBagSize = () => (window.currentActiveTown === 'yikikkoy' ? 10 : (window.currentActiveTown === 'sisoren' ? 8 : 5));
+// Bir kasabadan çıkınca onun ortak ekranlara (kasaba haritası, iç mekân, konuşma kutusu) bıraktığı
+// her şey burada silinir. Yeni kasaba öğesi eklerken seçicisini buraya da yazın; aksi halde öğe
+// sonraki kasabaya taşar (ör. Yıkıkköy'ün ay göstergesi Gizemli haritasında kalıyordu).
+const TOWN_RESIDUE = {
+    golge_sehir: { body: ['golge-sehir-theme', 'theme-golge'], active: 'golge-sehir-active', remove: ['[class*="building-golge-"]', '.golge-clue-hotspot', '.bekci-walk-cutscene'], hideIds: ['bekci-quick-tip-btn'] },
+    sisoren: { body: ['sisoren-theme', 'theme-sisoren'], active: 'sisoren-active', remove: ['[class*="building-sisoren-"]', '.sisoren-street-npc', '.sisoren-interior-npc-marker', '.sisoren-primary-npc-marker', '.sisoren-clue-hotspot'], hideIds: ['tuccar-quick-tip-btn'] },
+    yikikkoy: { body: ['yikikkoy-theme'], active: 'yikikkoy-active', remove: ['[class*="building-yikikkoy-"]', '.yikikkoy-street-npc', '.yk-night-hud', '.yk-ledger-spot', '.yikikkoy-interior-npc-marker', '.yikikkoy-clue-hotspot'], hideIds: ['hizir-quick-tip-btn'] },
+    karaorman: { body: ['karaorman-theme'], active: null, remove: [], hideIds: ['kr-screen', 'kr-intro', 'kr-timeline', 'kr-finale'] }
+};
+function purgeTownResidue(activeTown) {
+    const mapScreen = document.getElementById('town-map-screen');
+    const mapStage = document.getElementById('town-map-stage');
+    Object.entries(TOWN_RESIDUE).forEach(([town, r]) => {
+        if (town === activeTown) return;
+        r.body.forEach(c => document.body.classList.remove(c));
+        if (r.active) { mapScreen?.classList.remove(r.active); mapStage?.classList.remove(r.active); }
+        r.remove.forEach(sel => document.querySelectorAll(sel).forEach(el => el.remove()));
+        r.hideIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id.startsWith('kr-')) el.classList.add('hidden'); else el.style.display = 'none';
+        });
+    });
+    // İç mekân ekranındaki satır içi arka planlar (Sisören yeşil, Yıkıkköy kızıl zemin) bir sonraki kasabaya geçmesin
+    const interior = document.getElementById('interior-screen');
+    const canvas = document.getElementById('interior-stage-canvas');
+    ['background-image', 'background-color', 'background-size', 'background-position', 'background-repeat'].forEach(prop => {
+        interior?.style.removeProperty(prop);
+        canvas?.style.removeProperty(prop);
+    });
+    if (mapScreen) mapScreen.style.removeProperty('background-image');
+    if (mapStage) mapStage.style.removeProperty('background-image');
+    // Konuşma kutusunun kasabaya özel teması (Rıfat, İlyas, Hızır, Karaorman iç sesi)
+    document.getElementById('cinematic-helper-box')?.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking', 'karaorman-inner');
+}
+window.purgeTownResidue = purgeTownResidue;
+
+const getMaxBagSize = () => (window.currentActiveTown === 'karaorman' ? 12 : window.currentActiveTown === 'yikikkoy' ? 10 : (window.currentActiveTown === 'sisoren' ? 8 : 5));
 
 // === GAME DATA ===
 const NPC_DATA = {
@@ -991,7 +1029,7 @@ function start60SecAutopsyCountdown() {
     }
 
     showGlobalNotification("BİLGİ", `📋 OTOPSİ RAPORU HAZIRLANIYOR!\n\nEn az ${reqBuildings} bina incelendi ve ${reqLabs} delil adli tıbba gönderildi. Adli Tıp Kurumu otopsi raporunu hazırlamaya başladı! Ekrandaki 60 saniyelik sayacı takip ediniz.`, false);
-    showCinematicHelper(`Amirims! ${reqBuildings} bina incelemesi ve ${reqLabs} lab gönderimi tamamlandı. Adli Tıp otopsi raporu hazırlanıyor, ekrandaki 60 saniyelik sayacı takip edebilirsiniz!`, false);
+    showCinematicHelper(`Amirim! ${reqBuildings} bina incelemesi ve ${reqLabs} lab gönderimi tamamlandı. Adli Tıp otopsi raporu hazırlanıyor, ekrandaki 60 saniyelik sayacı takip edebilirsiniz!`, false);
 
     if (autopsyTimer) clearInterval(autopsyTimer);
 
@@ -1033,7 +1071,7 @@ function start60SecAutopsyCountdown() {
             }
 
             showGlobalNotification("BİLGİ", "📋 OTOPSİ RAPORU GELDİ!\n\nAdli Tıp Kurumu'ndan beklenen detaylı otopsi raporu ve laboratuvar analizleri merkeze ulaştı. Haritadaki 'OTOPSİ RAPORU HAZIR' butonuna tıklayarak hemen inceleyebilirsiniz.", false);
-            showCinematicHelper("Amirims! Adli Tıp otopsi raporu hazır! Haritadaki 'OTOPSİ RAPORU HAZIR' butonuna tıklayarak hemen inceleyin!", false);
+            showCinematicHelper("Amirim! Adli Tıp otopsi raporu hazır! Haritadaki 'OTOPSİ RAPORU HAZIR' butonuna tıklayarak hemen inceleyin!", false);
         }
     }, 1000);
 }
@@ -1221,13 +1259,13 @@ document.getElementById('autopsy-timer-container').addEventListener('click', () 
 
     if (!isAutopsyTimerStarted && !isAutopsyReady) {
         showGlobalNotification("UYARI", `Otopsi raporunun hazırlanmaya başlaması için en az ${reqBuildings} bina incelenmeli (Şu an: ${buildingCount}/${reqBuildings}) ve en az ${reqLabs} delil adli tıbba gönderilmelidir (Şu an: ${labCount}/${reqLabs})!`, true);
-        showCinematicHelper(`Amirims! Otopsi raporunun başlaması için en az ${reqBuildings} bina gezilmeli (${buildingCount}/${reqBuildings}) ve ${reqLabs} delil adli tıbba gönderilmeli (${labCount}/${reqLabs}).`, false);
+        showCinematicHelper(`Amirim! Otopsi raporunun başlaması için en az ${reqBuildings} bina gezilmeli (${buildingCount}/${reqBuildings}) ve ${reqLabs} delil adli tıbba gönderilmeli (${labCount}/${reqLabs}).`, false);
         return;
     }
 
     if (isAutopsyTimerStarted && !isAutopsyReady) {
         showGlobalNotification("BİLGİ", `Adli Tıp Kurumu otopsi raporunu hazırlıyor! Raporun tamamlanmasına kalan süre: ${autopsyTimeLeft} saniye.`, false);
-        showCinematicHelper(`Amirims! Adli Tıp otopsi raporunu hazırlıyor. Kalan süre: ${autopsyTimeLeft} saniye.`, false);
+        showCinematicHelper(`Amirim! Adli Tıp otopsi raporunu hazırlıyor. Kalan süre: ${autopsyTimeLeft} saniye.`, false);
         return;
     }
 
@@ -1387,7 +1425,7 @@ document.getElementById('start-btn').addEventListener('click', () => {
             } else if (window.gizemliSolved && window.golgeSolved) {
                 showCinematicHelper("Harika bir iş çıkardık Amirim! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in sisli dağlarına odaklanalım!", false, 'world_map_both_solved');
             } else if (window.gizemliSolved) {
-                showCinematicHelper("Tebrikler Amirims! Gizemli Kasaba davasını başarıyla çözdük ve Gölge Şehir'in kilidini açtık. Hazır olduğunuzda yeni kasabaya geçelim!", false, 'world_map_gizemli_solved');
+                showCinematicHelper("Tebrikler Amirim! Gizemli Kasaba davasını başarıyla çözdük ve Gölge Şehir'in kilidini açtık. Hazır olduğunuzda yeni kasabaya geçelim!", false, 'world_map_gizemli_solved');
             } else {
                 triggerHelperMessage('splash');
             }
@@ -1448,13 +1486,16 @@ const TOWN_PROGRESS_KEY = 'dedektiflik_town_progress_v1';
         window.golgeSolved = !!saved.golge_sehir;
         window.sisorenSolved = !!saved.sisoren;
         window.yikikkoySolved = !!saved.yikikkoy;
+        window.karaormanSolved = !!saved.karaorman;
     } catch (e) {
-        window.gizemliSolved = false; window.golgeSolved = false; window.sisorenSolved = false; window.yikikkoySolved = false;
+        window.gizemliSolved = false; window.golgeSolved = false; window.sisorenSolved = false; window.yikikkoySolved = false; window.karaormanSolved = false;
     }
     // Geliştirici testi: ?test=yikikkoy önceki üç kasabayı YALNIZCA bu sayfa açıkken çözülmüş sayar (kayda yazılmaz)
     try {
-        if (new URLSearchParams(location.search).get('test') === 'yikikkoy') {
+        const testTown = new URLSearchParams(location.search).get('test');
+        if (testTown === 'yikikkoy' || testTown === 'karaorman') {
             window.gizemliSolved = true; window.golgeSolved = true; window.sisorenSolved = true;
+            if (testTown === 'karaorman') window.yikikkoySolved = true;
             window.__testUnlockNoSave = true;
         }
     } catch (e) { /* yoksay */ }
@@ -1467,7 +1508,8 @@ function saveTownProgress() {
             gizemli: !!window.gizemliSolved,
             golge_sehir: !!window.golgeSolved,
             sisoren: !!window.sisorenSolved,
-            yikikkoy: !!window.yikikkoySolved
+            yikikkoy: !!window.yikikkoySolved,
+            karaorman: !!window.karaormanSolved
         }));
     } catch (e) { /* storage kapalı olabilir */ }
 }
@@ -1475,7 +1517,7 @@ function saveTownProgress() {
 function setTownLockUI(townId, unlocked) {
     const el = document.querySelector(`.region-town[data-town-id="${townId}"]`);
     if (!el) return;
-    const label = townId === 'golge_sehir' ? 'GÖLGEŞEHİR' : (townId === 'yikikkoy' ? 'YIKIKKÖY' : 'SİSÖREN');
+    const label = townId === 'golge_sehir' ? 'GÖLGEŞEHİR' : (townId === 'yikikkoy' ? 'YIKIKKÖY' : (townId === 'karaorman' ? 'KARAORMAN' : 'SİSÖREN'));
     const tagEl = el.querySelector('.region-town-tag');
     el.classList.toggle('town-locked', !unlocked);
     el.classList.toggle('town-active', unlocked);
@@ -1485,7 +1527,7 @@ function setTownLockUI(townId, unlocked) {
         tagEl.classList.toggle('tag-locked', !unlocked);
         tagEl.classList.toggle('tag-active', unlocked);
         tagEl.innerHTML = unlocked
-            ? `<i class="fa-solid fa-magnifying-glass"></i> ${label} <span class="status-badge status-open status-open-${townId === 'golge_sehir' ? 'golge' : (townId === 'yikikkoy' ? 'yikikkoy' : 'sisoren')}">Soruşturmaya Açık</span>`
+            ? `<i class="fa-solid fa-magnifying-glass"></i> ${label} <span class="status-badge status-open status-open-${townId === 'golge_sehir' ? 'golge' : (townId === 'yikikkoy' || townId === 'karaorman' ? townId : 'sisoren')}">Soruşturmaya Açık</span>`
             : `<i class="fa-solid fa-lock"></i> ${label} <span class="status-badge status-locked">Kilitli Bölge</span>`;
     }
 }
@@ -1495,6 +1537,7 @@ function isTownUnlocked(townId) {
     if (townId === 'golge_sehir') return !!window.gizemliSolved;
     if (townId === 'sisoren') return !!window.gizemliSolved && !!window.golgeSolved;
     if (townId === 'yikikkoy') return !!window.gizemliSolved && !!window.golgeSolved && !!window.sisorenSolved;
+    if (townId === 'karaorman') return isTownUnlocked('yikikkoy') && !!window.yikikkoySolved;
     return true;
 }
 window.isTownUnlocked = isTownUnlocked;
@@ -1503,6 +1546,7 @@ function applyTownProgression() {
     setTownLockUI('golge_sehir', isTownUnlocked('golge_sehir'));
     setTownLockUI('sisoren', isTownUnlocked('sisoren'));
     setTownLockUI('yikikkoy', isTownUnlocked('yikikkoy'));
+    setTownLockUI('karaorman', isTownUnlocked('karaorman'));
 }
 window.applyTownProgression = applyTownProgression;
 
@@ -1518,6 +1562,7 @@ function markTownSolved(townId) {
     else if (townId === 'golge_sehir') window.golgeSolved = true;
     else if (townId === 'sisoren') window.sisorenSolved = true;
     else if (townId === 'yikikkoy') window.yikikkoySolved = true;
+    else if (townId === 'karaorman') window.karaormanSolved = true;
     saveTownProgress();
     applyTownProgression();
 }
@@ -1532,6 +1577,12 @@ function startFreshTownCase(townId) {
     if (window.currentActiveTown !== townId) return;
     currentBag = []; window.currentBag = currentBag;
     visitedBuildings.clear();
+    // Kasaba motorlarının kendi ziyaret kümeleri de temizlenmeli (harita bunlara da bakar)
+    if (townId === 'sisoren' && window.SisorenEngine && window.SisorenEngine.visitedSisorenBuildings) window.SisorenEngine.visitedSisorenBuildings.clear();
+    if (townId === 'golge_sehir' && window.GolgeSehirEngine && window.GolgeSehirEngine.visitedGolgeBuildings) window.GolgeSehirEngine.visitedGolgeBuildings.clear();
+    if (townId === 'yikikkoy' && window.YikikkoyEngine && window.YikikkoyEngine.visitedYikikkoyBuildings) window.YikikkoyEngine.visitedYikikkoyBuildings.clear();
+    if (townId === 'sisoren' && window.sisorenTalkedExtraNpcs) window.sisorenTalkedExtraNpcs.clear();
+    if (townId === 'yikikkoy' && window.yikikkoyTalkedExtraNpcs) window.yikikkoyTalkedExtraNpcs.clear();
     innocentNpcIds.clear();
     submittedBloodClueIds.clear();
     submittedPrintClueIds.clear();
@@ -1554,6 +1605,7 @@ window.startFreshTownCase = startFreshTownCase;
 // NPC / delil kimliğinden kasaba çözümle (kesin aralıklar)
 function getTownByNpcId(id) {
     id = Number(id);
+    if (id >= 601 && id <= 699) return 'karaorman';
     if (id >= 401 && id <= 599) return 'yikikkoy';
     if (id >= 201 && id <= 399) return 'sisoren';
     if (id >= 101 && id <= 199) return 'golge_sehir';
@@ -1564,6 +1616,7 @@ function getTownByClue(clue) {
     if (!clue) return null;
     if (clue.town) return clue.town;
     const id = Number(clue.id);
+    if (id >= 6000 && id <= 6999) return 'karaorman';
     if (id >= 4000 && id <= 4999) return 'yikikkoy';
     if (id >= 2000 && id <= 2999) return 'sisoren';
     if (id >= 1000 && id <= 1999) return 'golge_sehir';
@@ -1627,8 +1680,14 @@ document.querySelectorAll('.region-town').forEach(townEl => {
             if (window.YikikkoyEngine) {
                 window.YikikkoyEngine.showSuccessModalBeforeStory();
             }
+        } else if (townId === 'karaorman' || townName === 'Karaorman') {
+            if (!isTownUnlocked('karaorman')) {
+                showTownLocked('Karaorman', 'Karaorman dosyası henüz açılmadı. Önce Yıkıkköy davasını çözmelisiniz.');
+                return;
+            }
+            if (window.KaraormanEngine) window.KaraormanEngine.open();
         } else {
-            // Diğer Kilitli Kasabalar (5: Karaorman)
+            // Bilinmeyen kilitli bölge
             document.getElementById('locked-town-title').textContent = `${(townName || '').toUpperCase()} - KİLİTLİ BÖLGE`;
             document.getElementById('locked-town-desc').textContent = `${townName} kasabasında yol kapalı ve henüz soruşturma izni verilmedi. Gelecek güncellemelerde açılacaktır!`;
             if (townLockedModal) townLockedModal.classList.remove('hidden');
@@ -2001,7 +2060,7 @@ function openBuilding(npcId) {
     activeNpcId = npcId;
 
     // Yıkıkköy Binaları
-    if (npcId >= 401 && npcId <= 421 && window.YikikkoyEngine && window.YIKIKKOY_CONFIG) {
+    if (npcId >= 401 && npcId <= 422 && window.YikikkoyEngine && window.YIKIKKOY_CONFIG) {
         const yBld = window.YIKIKKOY_CONFIG.buildings.find(b => b.npcId === npcId);
         if (yBld) {
             window.YikikkoyEngine.onBuildingClick(yBld);
@@ -2196,6 +2255,7 @@ document.getElementById('building-clue-take-btn')?.addEventListener('click', () 
     if (activeTown === 'golge_sehir' && (objId < 1000 || objId >= 2000)) wrongTown = true;
     if (activeTown === 'sisoren' && (objId < 2000 || objId >= 3000)) wrongTown = true;
     if (activeTown === 'yikikkoy' && (objId < 4000 || objId >= 5000)) wrongTown = true;
+    if (activeTown === 'karaorman' && (objId < 6000 || objId >= 7000)) wrongTown = true;
 
     if (wrongTown) {
         showGlobalNotification('Uyarı', 'Bu delil başka bir kasabaya aittir.', true);
@@ -2375,6 +2435,7 @@ document.getElementById('clue-take-btn').addEventListener('click', () => {
     if (activeTown === 'golge_sehir' && (objId < 1000 || objId >= 2000)) wrongTown = true;
     if (activeTown === 'sisoren' && (objId < 2000 || objId >= 3000)) wrongTown = true;
     if (activeTown === 'yikikkoy' && (objId < 4000 || objId >= 5000)) wrongTown = true;
+    if (activeTown === 'karaorman' && (objId < 6000 || objId >= 7000)) wrongTown = true;
 
     if (wrongTown) {
         showGlobalNotification('Uyarı', 'Bu delil başka bir kasabaya aittir.', true);
@@ -3518,7 +3579,9 @@ function loadContextualQuestions(npcId) {
             }
 
             let questionsToShow = [];
-            if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
+            if (npcId >= 601 && window.KaraormanEngine && window.currentActiveTown === 'karaorman') {
+                questionsToShow = window.KaraormanEngine.getQuestions(npcId, askedCount);
+            } else if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
                 questionsToShow = window.YikikkoyEngine.getQuestions(npcId, askedCount);
             } else if (npcId >= 200 && window.SISOREN_CONFIG) {
                 // Sisören Frontend Fallback (SISOREN_CONFIG içinden hazır soru havuzu) API'den önce tercih et
@@ -3554,7 +3617,9 @@ function loadContextualQuestions(npcId) {
             console.warn("Diyalog API uyarısı, yerel havuz kullanılıyor:", err);
             container.innerHTML = '';
             let fallbackQuestions = [];
-            if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
+            if (npcId >= 601 && window.KaraormanEngine && window.currentActiveTown === 'karaorman') {
+                fallbackQuestions = window.KaraormanEngine.getQuestions(npcId, askedCount);
+            } else if (npcId >= 401 && window.YikikkoyEngine && window.currentActiveTown === 'yikikkoy') {
                 fallbackQuestions = window.YikikkoyEngine.getQuestions(npcId, askedCount);
             } else if (npcId >= 200) {
                 fallbackQuestions = getSisorenFallbackQuestions(npcId, askedCount);
@@ -3998,10 +4063,11 @@ function askFreeAiQuestion() {
     }
 
     // Backend Yerel Yapay Zeka Motoruna İstek Gönder (Gölge Şehir veya Gizemli Kasaba)
-    const isYikikkoyTalk = window.currentActiveTown === 'yikikkoy' && activeNpcId >= 401;
-    const isSisoren = !isYikikkoyTalk && window.currentActiveTown === 'sisoren' && activeNpcId >= 200;
-    const isGolge = !isYikikkoyTalk && !isSisoren && (activeNpcId >= 100);
-    const targetEndpoint = isYikikkoyTalk ? '/api/yikikkoy/interrogate' : (isSisoren ? '/api/sisoren/interrogate' : (isGolge ? '/api/golge-sehir/interrogate' : '/api/game/interrogate'));
+    const isKaraormanTalk = window.currentActiveTown === 'karaorman' && activeNpcId >= 601;
+    const isYikikkoyTalk = !isKaraormanTalk && window.currentActiveTown === 'yikikkoy' && activeNpcId >= 401;
+    const isSisoren = !isKaraormanTalk && !isYikikkoyTalk && window.currentActiveTown === 'sisoren' && activeNpcId >= 200;
+    const isGolge = !isKaraormanTalk && !isYikikkoyTalk && !isSisoren && (activeNpcId >= 100);
+    const targetEndpoint = isKaraormanTalk ? '/api/karaorman/interrogate' : isYikikkoyTalk ? '/api/yikikkoy/interrogate' : (isSisoren ? '/api/sisoren/interrogate' : (isGolge ? '/api/golge-sehir/interrogate' : '/api/game/interrogate'));
 
     fetch(targetEndpoint, {
         method: 'POST',
@@ -4206,10 +4272,10 @@ function openBag() {
 
     // Çetin çanta açıldığında tam sayı ve delil isimleri versin
     if (currentBag.length === 0) {
-        showCinematicHelper("Amirims, çantamız henüz bomboş (0/5 delil)! Binalardaki nesnelere tıklayarak delilleri toplayın.", false);
+        showCinematicHelper("Amirim, çantamız henüz bomboş (0/5 delil)! Binalardaki nesnelere tıklayarak delilleri toplayın.", false);
     } else {
         const itemNames = currentBag.map(c => `'${c.name}'`).join(', ');
-        showCinematicHelper(`Amirims, çantamızda şu an tam ${currentBag.length} delil var: ${itemNames}. Şüphelileri sorgularken bu deliller büyük kozumuz!`, false);
+        showCinematicHelper(`Amirim, çantamızda şu an tam ${currentBag.length} delil var: ${itemNames}. Şüphelileri sorgularken bu deliller büyük kozumuz!`, false);
     }
     logAction('open_bag', null, `${currentBag.length} delil`);
 }
@@ -4573,7 +4639,7 @@ window.accuseNpc = function (accusedId) {
 
     // Animasyon sırasında API'ye sor (Sisören, Gölge Şehir veya Gizemli Kasaba)
     let accuseEndpoint;
-    if ((accusedId >= 401 && accusedId <= 421) || window.currentActiveTown === 'yikikkoy') {
+    if ((accusedId >= 401 && accusedId <= 422) || window.currentActiveTown === 'yikikkoy') {
         accuseEndpoint = '/api/yikikkoy/accuse';
     } else if (accusedId >= 201 || window.currentActiveTown === 'sisoren') {
         accuseEndpoint = '/api/sisoren/accuse';
@@ -4687,9 +4753,9 @@ window.accuseNpc = function (accusedId) {
                                 } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
                                     showCinematicHelper("İnanılmaz bir başarı Amirim! Sisören'in dondurucu sırlarını da çözdük. Yıkıkköy'ün dosyası artık açık: gölün karşı kıyısında Kızıl Ay doğuyor.", false, 'world_map_all_solved');
                                 } else if (window.gizemliSolved && window.golgeSolved) {
-                                    showCinematicHelper("Harika bir iş çıkardık Amirims! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in soğuk dağlarına odaklanalım!", false, 'world_map_both_solved');
+                                    showCinematicHelper("Harika bir iş çıkardık Amirim! Hem Gizemli Kasaba'yı hem de Gölge Şehir'i aydınlattık! Şimdi Sisören'in soğuk dağlarına odaklanalım!", false, 'world_map_both_solved');
                                 } else if (window.gizemliSolved) {
-                                    showCinematicHelper("Tebrikler Amirims! Gizemli Kasaba davasını başarıyla çözdük ve Gölge Şehir'in kilidini açtık. Hazır olduğunuzda yeni kasabaya geçelim!", false, 'world_map_gizemli_solved');
+                                    showCinematicHelper("Tebrikler Amirim! Gizemli Kasaba davasını başarıyla çözdük ve Gölge Şehir'in kilidini açtık. Hazır olduğunuzda yeni kasabaya geçelim!", false, 'world_map_gizemli_solved');
                                 }
                             }
                         }, 800);
@@ -4738,6 +4804,9 @@ window.accuseNpc = function (accusedId) {
                                 window.GolgeSehirEngine.visitedGolgeBuildings.clear();
                                 window.GolgeSehirEngine.clearGolgeSehirMap();
                                 window.GolgeSehirEngine.resetGolgeState();
+                            }
+                            if (window.SisorenEngine) {
+                                window.SisorenEngine.resetSisorenState();
                             }
                             currentBag = [];
                             submittedBloodClueIds.clear();
@@ -4830,12 +4899,12 @@ document.getElementById('result-retry-btn')?.addEventListener('click', () => {
 // =============================================================
 
 const HELPER_TIPS = [
-    "Amirims! Kasap Hasan'ın dükkânındaki kara kaplı veresiye defterine dikkat ettiniz mi? Kurbanın adı çizilmiş!",
-    "Eczacı Selma sarmaşıklardan ilaç yaptığını söylüyor ama tezgâh altındaki şişe zehir barındırıyor olabilir amirims.",
+    "Amirim! Kasap Hasan'ın dükkânındaki kara kaplı veresiye defterine dikkat ettiniz mi? Kurbanın adı çizilmiş!",
+    "Eczacı Selma sarmaşıklardan ilaç yaptığını söylüyor ama tezgâh altındaki şişe zehir barındırıyor olabilir amirim.",
     "Muhtar Kemal arazi anlaşmazlıklarını reddediyor ama kasasında sahte tapu evrakları bulduk!",
-    "Komiser Güneş olay yerindeki delilleri gizli tutmaya çalışıyor. Polis rozetini sorgulayın amirims!",
+    "Komiser Güneş olay yerindeki delilleri gizli tutmaya çalışıyor. Polis rozetini sorgulayın amirim!",
     "Terzi Yahya ceketlerin astarına gizli cepler diker. Kurbanın son ceketindeki notu ve USB'yi arayın!",
-    "Amirims, çantanıza aldığınız ipuçlarını 'İncele' butonuna basarak detaylı okuyabilirsiniz. Şifreler orada gizli!"
+    "Amirim, çantanıza aldığınız ipuçlarını 'İncele' butonuna basarak detaylı okuyabilirsiniz. Şifreler orada gizli!"
 ];
 
 let currentTipIndex = 0;
@@ -4843,24 +4912,24 @@ let currentTipIndex = 0;
 
 // Fallback mesajlar (API çalışmazsa)
 const HELPER_FALLBACK_MESSAGES = {
-    'splash': 'Hoş geldin Amirims! Ben Yardımcı Dedektif Çetin. Bu karanlık davada sana yardımcı olacağım. Hazır olduğunda dosyayı aç ve soruşturmaya başlayalım!',
-    'story_end': 'Soruşturmaya başlamadan önce şunu bil Amirims: Kasabada binaları gezmeli, delilleri toplamalı ve şüphelileri sorgulamalısınız. Katili kesin olarak belirlediğinizde, ana haritanın sağ altında sabit duran kırmızı \'BULDUM!\' butonuna basarak mahkemeye sevk edebilirsiniz!',
-    'map_enter': 'İşte kasaba haritası Amirims! Binalara girip delilleri toplayın ve şüphelileri sorgulayın. Katili tespit ettiğinizde haritanın sağ alt köşesinde sabit yer alan kırmızı \'BULDUM!\' butonuyla suçlamanızı yapabilirsiniz!',
+    'splash': 'Hoş geldin Amirim! Ben Yardımcı Dedektif Çetin. Bu karanlık davada sana yardımcı olacağım. Hazır olduğunda dosyayı aç ve soruşturmaya başlayalım!',
+    'story_end': 'Soruşturmaya başlamadan önce şunu bil Amirim: Kasabada binaları gezmeli, delilleri toplamalı ve şüphelileri sorgulamalısınız. Katili kesin olarak belirlediğinizde, ana haritanın sağ altında sabit duran kırmızı \'BULDUM!\' butonuna basarak mahkemeye sevk edebilirsiniz!',
+    'map_enter': 'İşte kasaba haritası Amirim! Binalara girip delilleri toplayın ve şüphelileri sorgulayın. Katili tespit ettiğinizde haritanın sağ alt köşesinde sabit yer alan kırmızı \'BULDUM!\' butonuyla suçlamanızı yapabilirsiniz!',
     'building_enter': 'Olay yerindeki delilleri inceleyebilir, çantana atabilirsin. Karakterle konuşmak için sağ alttaki konuşma butonuna tıklayabilirsin!',
-    'bag_open': 'Çantandaki delilleri İncele butonuyla detaylı inceleyebilirsin Amirims. Suçluyu bulmak için ipuçlarını birleştir!',
-    'clue_inspect': 'Bu delili dikkatle incele Amirims. Suçluya ait olabilecek izler görebilirsin!',
-    'npc_talk': 'Dikkatli soru sor Amirims, şüphelinin tepkilerini iyi analiz et!',
-    'autopsy_ready': 'Amirims! Adli Tıp Merkezi\'nden otopsi raporu geldi! Haritadaki otopsi butonuna basıp hemen inceleyin!',
-    'accuse': 'Son kararını vermeden önce tüm delilleri gözden geçir Amirims. Yanlış suçlama kasaba için felaket olur!'
+    'bag_open': 'Çantandaki delilleri İncele butonuyla detaylı inceleyebilirsin Amirim. Suçluyu bulmak için ipuçlarını birleştir!',
+    'clue_inspect': 'Bu delili dikkatle incele Amirim. Suçluya ait olabilecek izler görebilirsin!',
+    'npc_talk': 'Dikkatli soru sor Amirim, şüphelinin tepkilerini iyi analiz et!',
+    'autopsy_ready': 'Amirim! Adli Tıp Merkezi\'nden otopsi raporu geldi! Haritadaki otopsi butonuna basıp hemen inceleyin!',
+    'accuse': 'Son kararını vermeden önce tüm delilleri gözden geçir Amirim. Yanlış suçlama kasaba için felaket olur!'
 };
 
 // Bina-bazlı fallback mesajlar
 const BUILDING_HELPER_MESSAGES = {
-    'Kasap': 'Burası Kasap Hasan\'ın dükkânı Amirims. Tezgahtaki satıra, deftere ve yırtık önlüğe dikkat et. Hasan sert bir adam, ama gözlerinde korku var...',
-    'Eczane': 'Eczacı Selma\'nın dükkânındayız Amirims. Tezgah altına, reçete defterine ve ilaç şişelerine dikkat et. Bu kadın zehirler konusunda uzman...',
-    'Muhtarlık': 'Muhtar Kemal\'in ofisindeyiz Amirims. Çekmecesindeki mektuplara, kırık gözlüğe ve kasasına dikkat et. Bu adam her şeyi kontrol etmek istiyor...',
-    'Karakol': 'Komiser Güneş\'in karakolundayız Amirims. Polis rozetine, gizli dosyaya ve kayıp düğmeye dikkat et. Bir polis neden delilleri saklasın ki?',
-    'Terzi': 'Terzi Yahya\'nın atölyesindeyiz Amirims. İplik makarasına, yırtık kumaşa ve gizli cebe dikkat et. Bu yaşlı adam bildiklerinden fazlasını saklıyor...'
+    'Kasap': 'Burası Kasap Hasan\'ın dükkânı Amirim. Tezgahtaki satıra, deftere ve yırtık önlüğe dikkat et. Hasan sert bir adam, ama gözlerinde korku var...',
+    'Eczane': 'Eczacı Selma\'nın dükkânındayız Amirim. Tezgah altına, reçete defterine ve ilaç şişelerine dikkat et. Bu kadın zehirler konusunda uzman...',
+    'Muhtarlık': 'Muhtar Kemal\'in ofisindeyiz Amirim. Çekmecesindeki mektuplara, kırık gözlüğe ve kasasına dikkat et. Bu adam her şeyi kontrol etmek istiyor...',
+    'Karakol': 'Komiser Güneş\'in karakolundayız Amirim. Polis rozetine, gizli dosyaya ve kayıp düğmeye dikkat et. Bir polis neden delilleri saklasın ki?',
+    'Terzi': 'Terzi Yahya\'nın atölyesindeyiz Amirim. İplik makarasına, yırtık kumaşa ve gizli cebe dikkat et. Bu yaşlı adam bildiklerinden fazlasını saklıyor...'
 };
 
 /**
@@ -4891,7 +4960,7 @@ function showCinematicHelper(message, isOneTime = true, contextKey = '', skipHis
     // Apply speaker details if provided
     if (speakerInfo) {
         if (speakerInfo.theme) {
-            box.classList.remove('rifat-speaking', 'cetin-speaking', 'ilyas-speaking', 'hizir-speaking');
+            box.classList.remove('rifat-speaking', 'cetin-speaking', 'ilyas-speaking', 'hizir-speaking', 'karaorman-inner');
             box.classList.add(speakerInfo.theme);
         }
         if (speakerInfo.avatar && avatarImg) {
@@ -4902,7 +4971,7 @@ function showCinematicHelper(message, isOneTime = true, contextKey = '', skipHis
         }
     } else {
         // Default to Çetin
-        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking');
+        box.classList.remove('rifat-speaking', 'ilyas-speaking', 'hizir-speaking', 'karaorman-inner');
         box.classList.add('cetin-speaking');
         if (avatarImg) avatarImg.src = 'images/dedektif_helper.png';
         if (nameEl) nameEl.textContent = 'YARDIMCI DEDEKTİF ÇETİN';
@@ -4992,7 +5061,7 @@ function triggerHelperMessage(context, building = null, isOneTime = true) {
                 if (building && BUILDING_HELPER_MESSAGES[building]) {
                     msg = BUILDING_HELPER_MESSAGES[building];
                 } else {
-                    msg = HELPER_FALLBACK_MESSAGES[context] || 'Amirims, soruşturmaya devam edin!';
+                    msg = HELPER_FALLBACK_MESSAGES[context] || 'Amirim, soruşturmaya devam edin!';
                 }
                 showCinematicHelper(msg, isOneTime, contextKey);
             }
@@ -5002,7 +5071,7 @@ function triggerHelperMessage(context, building = null, isOneTime = true) {
             if (building && BUILDING_HELPER_MESSAGES[building]) {
                 msg = BUILDING_HELPER_MESSAGES[building];
             } else {
-                msg = HELPER_FALLBACK_MESSAGES[context] || 'Amirims, soruşturmaya devam edin!';
+                msg = HELPER_FALLBACK_MESSAGES[context] || 'Amirim, soruşturmaya devam edin!';
             }
             showCinematicHelper(msg, isOneTime, contextKey);
         });
@@ -5011,14 +5080,14 @@ function triggerHelperMessage(context, building = null, isOneTime = true) {
 // Helper Butonları & Akıllı Mekan İpucu Sistem
 function provideBuildingSpecificHint(npcId = activeNpcId) {
     if (!npcId || !NPC_DATA[npcId]) {
-        showCinematicHelper('Amirims, mekan içerisindeki delilleri ve ipuçlarını öğrenmek için binalardan birine girmeliyiz!', false);
+        showCinematicHelper('Amirim, mekan içerisindeki delilleri ve ipuçlarını öğrenmek için binalardan birine girmeliyiz!', false);
         return;
     }
     const npc = NPC_DATA[npcId];
     const objects = SCENE_OBJECTS[npcId] || [];
     const clueNames = objects.map(o => `'${o.name}'`).join(', ');
 
-    let hintMsg = `Amirims, ${npc.building} binasındayız! Odada incelenebilecek deliller: ${clueNames}. `;
+    let hintMsg = `Amirim, ${npc.building} binasındayız! Odada incelenebilecek deliller: ${clueNames}. `;
     if (npcId === 1) { // Kasap
         hintMsg += `Tezgaha saplanan Kanlı Satır'daki kan izlerine, Kara Kaplı Defter'e ve Yırtık Önlük'e dikkat et. Şüpheli sırrı: "${npc.secret}"`;
     } else if (npcId === 2) { // Eczane
@@ -5143,11 +5212,11 @@ document.getElementById('helper-tip-btn')?.addEventListener('click', () => provi
 function handleHelperBagClick() {
     openBag();
     if (currentBag.length === 0) {
-        showCinematicHelper(`Amirims, çantamız henüz bomboş (0/${getMaxBagSize()} delil)! Binalara girip nesnelere tıklayarak delilleri toplayın. Hatırlatırım, çantanıza yalnızca ${getMaxBagSize()} delil alabilirsiniz, dikkatli seçin!`, false);
+        showCinematicHelper(`Amirim, çantamız henüz bomboş (0/${getMaxBagSize()} delil)! Binalara girip nesnelere tıklayarak delilleri toplayın. Hatırlatırım, çantanıza yalnızca ${getMaxBagSize()} delil alabilirsiniz, dikkatli seçin!`, false);
     } else {
         const names = currentBag.map(c => `'${c.name}'`).join(', ');
         const inspectedCount = currentBag.filter(c => c.inspected).length;
-        let msg = `Amirims, çantamızda ${currentBag.length}/${getMaxBagSize()} delil var: ${names}. `;
+        let msg = `Amirim, çantamızda ${currentBag.length}/${getMaxBagSize()} delil var: ${names}. `;
         if (inspectedCount > 0) {
             msg += `${inspectedCount} tanesi zaten incelendi. `;
         }
@@ -5173,7 +5242,7 @@ function handleHelperAnalyzeClick() {
 
     // Çantada hiç delil yoksa direkt bildir
     if (clueIds.length === 0) {
-        showCinematicHelper('Amirims, çantamızda henüz hiçbir delil yok! Binalara girin, nesnelere tıklayın ve delilleri çantaya alın. Analiz edecek bir şeyimiz olsun önce!', false);
+        showCinematicHelper('Amirim, çantamızda henüz hiçbir delil yok! Binalara girin, nesnelere tıklayın ve delilleri çantaya alın. Analiz edecek bir şeyimiz olsun önce!', false);
         return;
     }
 
@@ -5190,13 +5259,13 @@ function handleHelperAnalyzeClick() {
             if (data.success) {
                 showCinematicHelper(data.analysis, false);
             } else {
-                showCinematicHelper(`Amirims, çantamızdaki ${currentBag.length} delili inceledim: ${clueNames}. Bunları şüphelilerin ifadeleriyle karşılaştırmanızı öneririm!`, false);
+                showCinematicHelper(`Amirim, çantamızdaki ${currentBag.length} delili inceledim: ${clueNames}. Bunları şüphelilerin ifadeleriyle karşılaştırmanızı öneririm!`, false);
             }
         })
         .catch(() => {
             // Backend erişilemezse bile çantadaki bilgiyi göster
             const inspectedCount = currentBag.filter(c => c.inspected).length;
-            let msg = `Amirims, çantamızda toplam ${currentBag.length}/${getMaxBagSize()} delil var: ${clueNames}. `;
+            let msg = `Amirim, çantamızda toplam ${currentBag.length}/${getMaxBagSize()} delil var: ${clueNames}. `;
             if (inspectedCount > 0) {
                 msg += `Bunlardan ${inspectedCount} tanesi incelendi. `;
             }
@@ -5326,7 +5395,7 @@ function saveTestimonyToBag(npcName, testimonyText) {
     currentBag.push(testimonyClue);
     window.currentBag = currentBag;
     showClueBadge();
-    triggerHelperMessage('testimony_saved', `Amirims, ${npcName} karakterinin bu sözünü kaydettim! Diğer şüphelilere bu ifadeyi kanıt olarak sunabilirsiniz.`, true);
+    triggerHelperMessage('testimony_saved', `Amirim, ${npcName} karakterinin bu sözünü kaydettim! Diğer şüphelilere bu ifadeyi kanıt olarak sunabilirsiniz.`, true);
     saveGameState();
 }
 
@@ -5452,17 +5521,17 @@ startThunder();
 
     document.getElementById('world-helper-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
-        let advice = "Amirims! Kasabalar haritasındayız. Soruşturma yürütmek istediğiniz kasabayı seçebilirsiniz.";
+        let advice = "Amirim! Kasabalar haritasındayız. Soruşturma yürütmek istediğiniz kasabayı seçebilirsiniz.";
         if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved && window.yikikkoySolved) {
             advice = "Dört dosya, dört katil Amirim! Yıkıkköy'de gölün sakladığını da kıyıya çıkardık. Karaorman açılana kadar dosyaları yeniden inceleyebiliriz.";
         } else if (window.gizemliSolved && window.golgeSolved && window.sisorenSolved) {
             advice = "Gizemli Kasaba, Gölge Şehir ve Sisören çözüldü Amirim! Sırada Yıkıkköy var: göl kıyısında yarısı yıkık bir köy ve iskelede ölü bulunan Tahsildar Nazif Bey. Haritada kızıl parlayan kasabaya tıklayın.";
         } else if (window.gizemliSolved && window.golgeSolved) {
-            advice = "Tebrikler Amirims! Gizemli Kasaba ve Gölge Şehir davalarını çözdük. Şimdi Sisören kasabasındaki gizemi aydınlatalım!";
+            advice = "Tebrikler Amirim! Gizemli Kasaba ve Gölge Şehir davalarını çözdük. Şimdi Sisören kasabasındaki gizemi aydınlatalım!";
         } else if (window.gizemliSolved) {
-            advice = "Harika gidiyoruz Amirims! Gizemli Kasaba davasını çözdük ve Gölge Şehir'in kilidini açtık. Gölge Şehir'deki sırları ortaya çıkarmaya hazır mısınız?";
+            advice = "Harika gidiyoruz Amirim! Gizemli Kasaba davasını çözdük ve Gölge Şehir'in kilidini açtık. Gölge Şehir'deki sırları ortaya çıkarmaya hazır mısınız?";
         } else {
-            advice = "Amirims! Öncelikle Gizemli Kasaba davasını aydınlatmalıyız. Olay yerindeki delilleri toplayıp şüphelileri sorgulamak için Gizemli Kasaba'ya giriş yapın!";
+            advice = "Amirim! Öncelikle Gizemli Kasaba davasını aydınlatmalıyız. Olay yerindeki delilleri toplayıp şüphelileri sorgulamak için Gizemli Kasaba'ya giriş yapın!";
         }
         showCinematicHelper(advice, false, 'world_helper_click_' + Date.now(), true);
     });
