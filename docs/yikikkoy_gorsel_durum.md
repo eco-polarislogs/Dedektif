@@ -1,34 +1,34 @@
 # Yıkıkköy Görsel Üretim Durum Takibi
 
 **Toplam Görsel:** 175 (1 yardımcı + 21 bina içi + 21 şüpheli portresi + 6 ek NPC portresi + 126 delil)  
-**Tamamlanan:** 47 / 175  
-**Kalan:** 128 / 175 (`generate_image` servisi kota sınırına ulaştı: `HTTP 429 RESOURCE_EXHAUSTED`, kota ~168 saat sonra sıfırlanacak)
+**Tamamlanan:** 55 / 175  
+**Kalan:** 120 / 175 (`generate_image` servisi kota sınırına ulaştı: `HTTP 429 RESOURCE_EXHAUSTED`, kota ~168 saat sonra sıfırlanacak)
 
 ---
 
 ## 1. Yardımcı Karakter (1 / 1)
 - [x] `wwwroot/images/towns/yikikkoy/npcler/kayikci_hizir_helper.png` — Kayıkçı Hızır
 
-## 2. Bina İç Mekanları (6 / 21)
+## 2. Bina İç Mekanları (14 / 21)
 > Oyun iç mekânı `interiors/<bina_id>_interior.jpg` adıyla arar (numarayla değil).
-- [ ] `mezarlik_bekcisi_interior.jpg` — Mezarlık Bekçisi Kulübesi
-- [ ] `cami_interior.jpg` — Yıkık Cami
+- [x] `mezarlik_bekcisi_interior.jpg` — Mezarlık Bekçisi Kulübesi
+- [x] `cami_interior.jpg` — Yıkık Cami
 - [x] `aga_konagi_interior.jpg` — Ağa Konağı
 - [x] `mektep_interior.jpg` — Mektep
-- [ ] `gol_feneri_interior.jpg` — Göl Feneri
-- [ ] `iskele_ambari_interior.jpg` — İskele Ambarı
+- [x] `gol_feneri_interior.jpg` — Göl Feneri
+- [x] `iskele_ambari_interior.jpg` — İskele Ambarı
 - [ ] `kayikhane_interior.jpg` — Kayıkhane
 - [ ] `balikci_barakasi_interior.jpg` — Balıkçı Barakası
 - [ ] `su_degirmeni_interior.jpg` — Su Değirmeni
 - [ ] `han_interior.jpg` — Yıkık Han
 - [x] `hamam_interior.jpg` — Hamam
-- [ ] `jandarma_karakolu_interior.jpg` — Jandarma Karakolu
+- [x] `jandarma_karakolu_interior.jpg` — Jandarma Karakolu
 - [ ] `kahvehane_interior.jpg` — Kahvehane
-- [ ] `postane_interior.jpg` — Postane / Telgrafhane
+- [x] `postane_interior.jpg` — Postane / Telgrafhane
 - [ ] `ahir_interior.jpg` — Ahır
-- [ ] `aktar_interior.jpg` — Aktar
+- [x] `aktar_interior.jpg` — Aktar
 - [x] `demirci_interior.jpg` — Demirci Ocağı
-- [ ] `firin_interior.jpg` — Fırın
+- [x] `firin_interior.jpg` — Fırın
 - [x] `dokumahane_interior.jpg` — Dokumahane
 - [ ] `tabakhane_interior.jpg` — Tabakhane
 - [x] `muhtarlik_interior.jpg` — Muhtarlık
