@@ -92,7 +92,7 @@ namespace Dedektif3D.World
         }
 
         // ------------------------------------------------------------------ MPFB karakterleri (Tools/Humans)
-        [System.Serializable] class LookRow { public string key; public float[] tint; public string[] clothes; public string[] tex; public string[] nrm; }
+        [System.Serializable] class LookRow { public string key; public float[] tint; public string[] clothes; public string[] tex; public string[] nrm; public string hair; public int years; }
         static readonly int BaseMapId = Shader.PropertyToID("_BaseMap"), BumpMapId = Shader.PropertyToID("_BumpMap");
         static Dictionary<string, LookRow> _looks;
 
@@ -140,7 +140,7 @@ namespace Dedektif3D.World
                 {
                     if (m == null) continue;
                     string mn = (m.name + " " + on).ToLowerInvariant();
-                    bool strands = mn.Contains("hair") || mn.Contains("eyebrow") || mn.Contains("eyelash") || (row?.clothes != null && row.clothes.Any(c => c.Contains("veil") && mn.Contains("veil")));
+                    bool strands = mn.Contains("hair") || (!string.IsNullOrEmpty(row?.hair) && mn.Contains(row.hair.ToLowerInvariant())) || mn.Contains("braid") || mn.Contains("bun") || mn.Contains("updo") || mn.Contains("eyebrow") || mn.Contains("eyelash") || (row?.clothes != null && row.clothes.Any(c => c.Contains("veil") && mn.Contains("veil")));
                     bool isClothes = row?.clothes != null && row.clothes.Any(c => mn.Contains(c.ToLowerInvariant())) || mn.Contains("clothes");
                     bool skin = mn.Contains("skin") || mn.Contains("body") || mn.Contains("basemesh");
                     if (strands)
@@ -148,6 +148,15 @@ namespace Dedektif3D.World
                         m.SetFloat(AlphaClipId, 1f); m.SetFloat(CutoffId, 0.45f); m.EnableKeyword("_ALPHATEST_ON");
                         m.SetFloat(CullId, 0f); m.SetFloat(SmoothId, 0.25f);
                         m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                        // Topuz saç dokuları (bunstex) neredeyse beyaz sarışın: iç mekân ışığında yüzü de soldurur.
+                        // Anadolu kadını için koyu kahve; yaşlılarda kır.
+                        string hn = (row?.hair ?? "").ToLowerInvariant();
+                        if ((hn.Contains("bun") || hn.Contains("updo")) && (mn.Contains(hn) || mn.Contains("bun") || mn.Contains("updo")))
+                        {
+                            var hc = row.years >= 58 ? new Color(0.62f, 0.6f, 0.57f) : new Color(0.3f, 0.21f, 0.16f);
+                            var bc = m.HasProperty(BaseColorId) ? m.GetColor(BaseColorId) : Color.white;
+                            m.SetColor(BaseColorId, new Color(bc.r * hc.r, bc.g * hc.g, bc.b * hc.b, bc.a));
+                        }
                     }
                     else if (isClothes)
                     {
@@ -173,7 +182,14 @@ namespace Dedektif3D.World
                         }
                         m.SetFloat(SmoothId, 0.12f);
                     }
-                    else if (skin) m.SetFloat(SmoothId, 0.32f);
+                    else if (skin)
+                    {
+                        // MPFB ten dokuları açık (kuzey Avrupa); Anadolu teni için hafif buğday tonu, parlaklık düşük (ışıkta solmasın)
+                        var bc = m.HasProperty(BaseColorId) ? m.GetColor(BaseColorId) : Color.white;
+                        m.SetColor(BaseColorId, new Color(bc.r * 0.86f, bc.g * 0.73f, bc.b * 0.62f, bc.a));
+                        m.SetFloat(SmoothId, 0.18f);
+                        m.DisableKeyword("_EMISSION"); m.SetColor("_EmissionColor", Color.black);
+                    }
                 }
                 r.materials = mats;
             }

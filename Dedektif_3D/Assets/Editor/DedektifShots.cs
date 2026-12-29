@@ -101,6 +101,23 @@ public static class DedektifShots
                             bi++;
                         }
                     }
+                    if (Mode.Contains("studyo"))
+                    {
+                        // Aynı ışıkta yan yana: solgun görünenler ile normal görünenler (oda ışığı mı, model mi?)
+                        var keys = new[] { "npc_204", "npc_105_talk", "npc_212", "selma", "gunes", "npc_607" };
+                        var root = new GameObject("Studyo").transform; root.position = cs + new Vector3(0, 0, -8f);
+                        for (int k = 0; k < keys.Length; k++)
+                        {
+                            var slot = new GameObject(keys[k]).transform; slot.SetParent(root, false); slot.localPosition = new Vector3((k - 2.5f) * 0.9f, 0, 0);
+                            if (Physics.Raycast(slot.position + Vector3.up * 30f, Vector3.down, out var hit, 60f)) slot.position = hit.point;
+                            slot.rotation = Quaternion.Euler(0, 180, 0);
+                            var ha = Dedektif3D.World.HumanLibrary.Spawn(slot, keys[k], true, false, null);
+                            Log($"studyo {keys[k]}: {(ha != null ? ha.name : "YOK")}");
+                        }
+                        yield return new WaitForSeconds(0.5f);
+                        Render(cam, root.position + new Vector3(0, 1.5f, -4.2f), root.position + Vector3.up * 1.2f, $"{reg.Id}_studyo", 1600, 700);
+                        Object.Destroy(root.gameObject);
+                    }
                     if (Mode.Contains("insan"))
                     {
                         // Üretilmiş (MPFB) insanlar: her NPC'ye önden, göğüs hizasından bak
@@ -108,9 +125,20 @@ public static class DedektifShots
                         foreach (var npc in Object.FindObjectsByType<NpcInteractable>(FindObjectsSortMode.None).Take(10))
                         {
                             var t = npc.transform; var p = t.position;
-                            Render(cam, p + t.forward * 2.4f + Vector3.up * 1.6f, p + Vector3.up * 1.25f, $"{reg.Id}_insan{ni++}", 960, 720);
+                            Render(cam, p + t.forward * 2.4f + Vector3.up * 1.6f, p + Vector3.up * 1.25f, $"{reg.Id}_insan{ni}", 960, 720);
+                            var an = npc.GetComponentInChildren<Animator>();
+                            var hb = an != null && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
+                            if (hb != null)
+                            {
+                                var face = hb.position + Vector3.up * 0.08f; var fw = t.forward; fw.y = 0; fw.Normalize();
+                                Render(cam, face + fw * 0.75f + Vector3.up * 0.03f, face, $"{reg.Id}_yuz{ni}_{npc.name.Replace("NPC_", "")}", 480, 480);
+                            }
+                            ni++;
                             var smr = npc.GetComponentsInChildren<SkinnedMeshRenderer>(true);
                             Log($"{reg.Id} insan {npc.name}: smr={smr.Length} anim={(npc.GetComponentInChildren<Animator>()?.runtimeAnimatorController != null)}");
+                            if (System.Environment.GetEnvironmentVariable("DEDEKTIF_MATDUMP") == "1")
+                                foreach (var r in smr) foreach (var m in r.sharedMaterials)
+                                    if (m != null) Log($"   mat {npc.name} r={r.name} m={m.name} sh={m.shader.name} bc={(m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor").ToString() : "-")} tex={(m.HasProperty("_BaseMap") && m.GetTexture("_BaseMap") ? m.GetTexture("_BaseMap").name : "-")} em={(m.HasProperty("_EmissionColor") ? m.GetColor("_EmissionColor").ToString() : "-")}/{m.IsKeywordEnabled("_EMISSION")} surf={(m.HasProperty("_Surface") ? m.GetFloat("_Surface") : -1)} q={m.renderQueue} kw={string.Join(",", m.shaderKeywords)}");
                         }
                     }
                     if (Mode.Contains("yerlesim"))

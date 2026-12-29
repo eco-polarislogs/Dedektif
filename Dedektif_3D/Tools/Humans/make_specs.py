@@ -84,6 +84,9 @@ def spec(key, female, role, label):
         if "imam" in r:
             clothes = ["toigo_male_double-breasted_suit", "mindfront_knitted_hat_01"]
         hair = ["short02", "short03", "short04", "short01", "elvs_grump_hair"][h(key + "r", 5)]
+        # Kabarık saç (grump, short03) şapkanın içinden taşıyor: şapkalılara kısa saç
+        if hair in ("elvs_grump_hair", "short03") and any(w in c for c in clothes for w in ("hat", "cap", "bowler", "fedora")):
+            hair = "short01"
         tint = (TINTS_GENT if (gent or uniform) else TINTS_WORK)[h(key + "t", 5 if not (gent or uniform) else 4)]
         if uniform:
             tint = (0.17, 0.2, 0.28)

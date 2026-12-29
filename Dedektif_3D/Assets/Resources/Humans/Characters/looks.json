@@ -70,7 +70,7 @@
 "",
 "shoes01_normal"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 75
 },
@@ -117,7 +117,7 @@
 "",
 "shoes01_normal"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 45
 },
@@ -289,7 +289,7 @@
 "",
 "shoes01_normal"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 72
 },
@@ -476,7 +476,7 @@
 "",
 ""
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 38
 },
@@ -579,7 +579,7 @@
 "",
 "shoes01_normal"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 39
 },
@@ -626,7 +626,7 @@
 "",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 38
 },
@@ -729,7 +729,7 @@
 "",
 ""
 ],
-"hair": "short03",
+"hair": "short01",
 "female": false,
 "years": 43
 },
@@ -982,7 +982,7 @@
 "newsboy_cap_normals",
 ""
 ],
-"hair": "short03",
+"hair": "short01",
 "female": false,
 "years": 37
 },
@@ -1360,7 +1360,7 @@
 "",
 "BootsAnkle-norm"
 ],
-"hair": "short03",
+"hair": "short01",
 "female": false,
 "years": 63
 },
@@ -1438,7 +1438,7 @@
 "",
 ""
 ],
-"hair": "short03",
+"hair": "short01",
 "female": false,
 "years": 35
 },
@@ -1466,7 +1466,7 @@
 "",
 "BootsAnkle-norm"
 ],
-"hair": "short03",
+"hair": "short01",
 "female": false,
 "years": 39
 },
@@ -1519,7 +1519,7 @@
 "",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_grump_hair",
+"hair": "short01",
 "female": false,
 "years": 41
 },
