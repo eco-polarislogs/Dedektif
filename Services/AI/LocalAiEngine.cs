@@ -82,6 +82,36 @@ public class LocalAiEngine : IAIService
         string rawTrLower = userQuestion.ToLower(_cultureTr).Trim();
         string normalizedAscii = TurkishTextEngine.NormalizeToAscii(rawTrLower);
 
+        // 0. SOHBET NİYETİ (ortak katman, ConversationIntents): teşekkür/övgü, özür, veda, hava ve konu dışı, hakaret,
+        //    "sence katil kim?". Takip sorusu sanılmasın diye bağlam motorundan önce bakılır.
+        var talkKind = ConversationIntents.Detect(normalizedAscii);
+        if (talkKind == ConversationIntents.Kind.AskSuspicion)
+        {
+            string op = npc.NPCId >= 200 ? SisorenSuspicion(npc.NPCId, guiltyNpcId, history.Count)
+                : npc.NPCId >= 100 ? GetRandomGolgeSuspectOpinion(npc.NPCId, guiltyNpcId) : GetRandomSuspectOpinion(npc.NPCId, guiltyNpcId);
+            return new AIInteractionResponse
+            {
+                Dialogue = (isGuilty ? "*Hemen atılır* " : "*Bir süre düşünür* ") + op,
+                Emotion = isGuilty ? "Savunmacı" : "Ciddi",
+                TrustChange = 1,
+                StressIncrease = isGuilty ? 4 : 1
+            };
+        }
+        bool engineHandlesTalk = talkKind == ConversationIntents.Kind.Greeting || (talkKind == ConversationIntents.Kind.HowAreYou && npc.NPCId < 200);
+        if (talkKind != ConversationIntents.Kind.None && !engineHandlesTalk)
+        {
+            var talk = ConversationIntents.Answer(talkKind, npc.Name, string.IsNullOrWhiteSpace(npc.Role) ? npc.Name : npc.Role, isGuilty, npc.StressLevel,
+                PlayerSession.TownOfNpc(npc.NPCId), history);
+            if (talk != null)
+                return new AIInteractionResponse
+                {
+                    Dialogue = talk.Value.Text,
+                    Emotion = talk.Value.Emotion,
+                    TrustChange = talkKind == ConversationIntents.Kind.Thanks ? 2 : talkKind == ConversationIntents.Kind.Insult ? -3 : 0,
+                    StressIncrease = talk.Value.Stress
+                };
+        }
+
         // 0. GELİŞMİŞ ÇOK TURLU BAĞLAM HAFIZASI (3-Turn Deep Memory & Context Engine)
         var lastLog = history.FirstOrDefault();
         var prevLog = history.Skip(1).FirstOrDefault();
@@ -1593,8 +1623,7 @@ public class LocalAiEngine : IAIService
 
     private static string GetRandomSuspectOpinion(int currentNpcId, int guiltyId)
     {
-        var possibleIds = Enumerable.Range(1, 5).Where(id => id != currentNpcId).ToList();
-        int targetId = possibleIds[_random.Next(possibleIds.Count)];
+        int targetId = ConversationIntents.SuspicionTarget(currentNpcId, guiltyId, Enumerable.Range(1, 5).ToList(), _random.Next(100));
 
         return targetId switch
         {
@@ -1609,8 +1638,7 @@ public class LocalAiEngine : IAIService
 
     private static string GetRandomGolgeSuspectOpinion(int currentNpcId, int guiltyId)
     {
-        var possibleIds = Enumerable.Range(101, 8).Where(id => id != currentNpcId).ToList();
-        int targetId = possibleIds[_random.Next(possibleIds.Count)];
+        int targetId = ConversationIntents.SuspicionTarget(currentNpcId, guiltyId, Enumerable.Range(101, 8).ToList(), _random.Next(100));
 
         return targetId switch
         {
@@ -1624,6 +1652,28 @@ public class LocalAiEngine : IAIService
             108 => "Kunduracı Rasim'in atölyesindeki mumlu ayakkabı iplerini ve 42 numara çamurlu çizmelerini kontrol edin.",
             _ => "Gölge Şehir'de 8 şüphelinin her biri potansiyel katildir amirim. İpuçlarını birleştirin."
         };
+    }
+
+    private static readonly Dictionary<int, string> SisorenNames = new()
+    {
+        [201] = "Telgrafçı Rüstem", [202] = "Kahveci İrfan", [203] = "Hayalî Nejat", [204] = "Bakkal Cemile", [205] = "Sahaf Hikmet",
+        [206] = "Muhtar Meliha Hanım", [207] = "Tütüncü Nermin Hanım", [208] = "Çoban Durmuş", [209] = "Gazyağcı Şevket", [210] = "Hurdacı Zehra",
+        [211] = "Zeynep Teyze", [212] = "Hatice Nine", [213] = "Emine Hanım",
+    };
+
+    /// <summary>Sisören'de "sence katil kim?": masum yarı yarıya gerçek katili sezer, katil hep başkasını gösterir.</summary>
+    private static string SisorenSuspicion(int npcId, int guiltyId, int turn)
+    {
+        int target = ConversationIntents.SuspicionTarget(npcId, guiltyId, SisorenNames.Keys.ToList(), turn + _random.Next(10));
+        string name = ConversationIntents.NameOf?.Invoke(target) ?? (SisorenNames.TryGetValue(target, out var n) ? n : "o adam");
+        string[] lines =
+        {
+            $"{name}... O gece sisin içinde fenerini söndürüp yürüdüğünü gördüm sanki amirim. Yanılıyor da olabilirim ama gözünüz onun üzerinde olsun.",
+            $"Bana sorarsanız {name} üzerinde durun. Son günlerde kimseyle göz göze gelmiyor, kasabada herkes fark etti.",
+            $"{name} ile kurbanın arasında bir hesap vardı, kahvede herkes konuşuyordu. Ben söylemedim deyin ama.",
+            $"Ben kimseye iftira atmam amirim. Yalnız {name} o gece evinde değildi, bunu biliyorum.",
+        };
+        return lines[(npcId + turn + _random.Next(4)) % lines.Length];
     }
 
     private static string GetSisorenFallbackContext(int npcId, string intent, bool isGuilty, string userQuestion)

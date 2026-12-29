@@ -467,6 +467,7 @@ namespace Dedektif3D.Core
         void StartNewCase(RegionDef r)
         {
             SaveSystem.Delete(r.Id);
+            Dedektif3D.AI.LocalAi.Reset();
             UI.FadeTransition(null, Color.black, () =>
             {
                 ExitMap();
@@ -1056,10 +1057,17 @@ namespace Dedektif3D.Core
                 });
             }
 
+            // Kendi yerel yapay zekâmız (sunucudakiyle aynı motor): sunucu yoksa ya da cevap veremezse o konuşur
+            void Local()
+            {
+                var bag = Bag.Select(c => c.Def).ToList();
+                var r = Dedektif3D.AI.LocalAi.Answer(GameData.Current.Id, n.Def, GuiltyId, text, bag);
+                Answer(r.Text, Mathf.Max(3, r.Stress));
+            }
             if (Api.IsOnline)
-                Api.Interrogate(n.Id, text, r => Answer(r?.dialogue, r != null ? Mathf.Max(3, r.stressIncrease) : 5), _ => Answer(null, 3));
+                Api.Interrogate(n.Id, text, r => { if (!string.IsNullOrWhiteSpace(r?.dialogue)) Answer(r.dialogue, Mathf.Max(3, r.stressIncrease)); else Local(); }, _ => Local());
             else
-                Delay(0.8f, () => Answer(null, 3));
+                Delay(0.6f, Local);
         }
 
         /// <summary>checkAndDropClues: ifadede geçen deliller çantaya eklenir (yer varsa).</summary>

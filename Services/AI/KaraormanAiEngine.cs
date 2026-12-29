@@ -70,6 +70,12 @@ public static class KaraormanAiEngine
         var tokens = Tokens(ascii);
         if (tokens.Count == 0) return new("*Sisin içinden size bakar* Soracaksanız sorun.", "Sakin", 0);
 
+        // Sohbet niyeti (ortak katman): selam, hal hatır, teşekkür/övgü, özür, veda, hava, hakaret, "sence katil kim?"
+        var talkKind = ConversationIntents.Detect(ascii);
+        var talk = ConversationIntents.Answer(talkKind, me.Name, me.Role, guilty, stress, "karaorman", history);
+        if (talk != null) return new(talk.Value.Text, talk.Value.Emotion, talk.Value.Stress);
+        if (talkKind == ConversationIntents.Kind.AskSuspicion) return YikikkoyAiEngine.Suspicion(Story, me, guiltyId, history.Count);
+
         // 1) Suçlama
         if (Has(ascii, "katil sensin", "sen oldurdun", "sen mi oldurdun", "itiraf", "sen yaptin", "katilsin", "suclusun", "oldurdun mu"))
         {

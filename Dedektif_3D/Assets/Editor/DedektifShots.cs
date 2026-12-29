@@ -101,6 +101,19 @@ public static class DedektifShots
                             bi++;
                         }
                     }
+                    if (Mode.Contains("yz"))
+                    {
+                        // Yerel yapay zekâ: her kasabada iki kişiye selam, hal hatır, övgü, suçlama, takip ve konu dışı sorular
+                        string[] qs = { "Merhaba", "Nasılsın, naber?", "Çok yardımcı oldun, teşekkür ederim", "Katil sensin, itiraf et!",
+                                        "O gece neredeydin?", "Neden peki?", "Kanıtla o zaman", "Hava bugün nasıl sence?", "Kurbanı kim öldürmüş olabilir?" };
+                        Dedektif3D.AI.LocalAi.Reset();
+                        foreach (var n in GameData.Npcs.Take(2))
+                            foreach (var q in qs)
+                            {
+                                var r = Dedektif3D.AI.LocalAi.Answer(reg.Id, n, gm.GuiltyId, q, System.Linq.Enumerable.Empty<ClueDef>());
+                                Log($"yz {reg.Id} {n.Name}{(n.Id == gm.GuiltyId ? " (KATİL)" : "")} | S: {q} | C: {r.Text} [{r.Emotion}, +{r.Stress}]");
+                            }
+                    }
                     if (Mode.Contains("studyo"))
                     {
                         // Aynı ışıkta yan yana: solgun görünenler ile normal görünenler (oda ışığı mı, model mi?)

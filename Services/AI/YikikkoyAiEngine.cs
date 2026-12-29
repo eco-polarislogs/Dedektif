@@ -92,7 +92,15 @@ public static class YikikkoyAiEngine
 
         Reply reply;
         var me = story.Suspect(npcId);
-        if (me != null)
+        // Sohbet niyeti (ortak katman): hal hatır, teşekkür/övgü, özür, veda, hava, hakaret, "sence katil kim?"
+        var talkKind = ConversationIntents.Detect(ascii);
+        var talk = me != null && talkKind != ConversationIntents.Kind.Greeting
+            ? ConversationIntents.Answer(talkKind, me.Name, me.Role, npcId == guiltyId, stress, "yikikkoy", history) : null;
+        if (talk != null)
+            reply = new Reply(talk.Value.Text, talk.Value.Emotion, talk.Value.Stress);
+        else if (me != null && talkKind == ConversationIntents.Kind.AskSuspicion)
+            reply = Suspicion(story, me, guiltyId, history.Count);
+        else if (me != null)
             reply = SuspectAnswer(story, me, guiltyId, raw, ascii, tokens, history, stress);
         else
         {
@@ -109,6 +117,20 @@ public static class YikikkoyAiEngine
         session.AddYikikkoyStress(npcId, reply.Stress);
         session.AddDialog(new DialogLog { NPCId = npcId, PlayerQuestion = question ?? "", NPCResponse = reply.Text, DetectedEmotion = reply.Emotion, CreatedAt = DateTime.UtcNow });
         return reply;
+    }
+
+    /// <summary>"Sence katil kim?": masum yarı yarıya gerçek katili sezer, katil hep başkasını gösterir; kişinin o adam hakkındaki sözü eklenir.</summary>
+    internal static Reply Suspicion(YikikkoyStory story, YikikkoySuspect me, int guiltyId, int turn)
+    {
+        var others = story.Suspects.Where(s => s.NpcId != me.NpcId).Select(s => s.NpcId).ToList();
+        int target = ConversationIntents.SuspicionTarget(me.NpcId, guiltyId, others, turn);
+        string name = story.NameOf(target);
+        string rel = me.Relations.TryGetValue(target, out var l) ? " " + l : "";
+        bool guilty = me.NpcId == guiltyId;
+        string text = guilty
+            ? $"*Sesini alçaltır* Ben olsam {name} ile konuşurdum amirim.{rel}"
+            : $"*Bir süre susar* Bana sorarsanız amirim, {name} üzerinde durun.{rel}";
+        return new Reply(text, guilty ? "Savunmacı" : "Ciddi", guilty ? 4 : 2);
     }
 
     // ------------------------------------------------------------------ şüpheliler
