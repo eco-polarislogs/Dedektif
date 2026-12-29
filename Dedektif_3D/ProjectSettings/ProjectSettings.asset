@@ -948,7 +948,7 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
   activeInputHandler: 1
-  windowsGamepadBackendHint: 0
+  windowsGamepadBackendHint: 1
   enableDirectStorage: 0
   cloudProjectId: 
   framebufferDepthMemorylessMode: 0

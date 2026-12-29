@@ -531,6 +531,10 @@ namespace Dedektif3D.UI
             {
                 if (MenuLink(new Rect(x, my, 520, 56), "KALDIĞIN YERDEN DEVAM ET", true)) Do(() => GM.ResumeCase(savedTown));
                 my += 64;
+                if (MenuLink(new Rect(x, my, 520, 44), "YENİ DAVA BAŞLAT", false))
+                    Do(() => Confirm("YENİ DAVA", "Yarım kalan soruşturmaların kaydı silinecek, davaya baştan başlayacaksınız. Çözdüğünüz kasabalar açık kalır. Emin misiniz?",
+                        () => { SaveSystem.DeleteAll(); GM.StartFromSplash(); }));
+                my += 50;
                 if (MenuLink(new Rect(x, my, 520, 44), "BÖLGE HARİTASI", false)) Do(GM.StartFromSplash);
                 my += 50;
             }
