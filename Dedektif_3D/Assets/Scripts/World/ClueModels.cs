@@ -12,7 +12,7 @@ namespace Dedektif3D.World
     /// Ölçüler metre: oda sehpasında, delil fotoğrafında ve 3D inceleme masasında aynı model kullanılır.
     /// Model merkezi tabanın ortasıdır (y = 0 masanın yüzeyi).
     /// </summary>
-    public static class ClueModels
+    public static partial class ClueModels
     {
         static Material Steel => M.Get("clue_steel", new Color(0.62f, 0.63f, 0.66f), 0.78f, 0.9f, M.NoiseTexture);
         static Material Rust => M.Get("clue_rust", new Color(0.34f, 0.19f, 0.11f), 0.22f, 0.55f, M.NoiseTexture);
@@ -150,28 +150,28 @@ namespace Dedektif3D.World
                 case Kind.Hammer: BuildHammer(t); break;
                 case Kind.Lantern: BuildLantern(t); break;
                 case Kind.Candlestick: BuildCandlestick(t); break;
-                case Kind.Bottle: BuildBottle(t, seed); break;
+                case Kind.Bottle: BuildBottleV(t, c.Name, seed); break;
                 case Kind.Cup: BuildCup(t); break;
                 case Kind.Letter: BuildLetter(t); break;
-                case Kind.Ledger: BuildLedger(t, seed); break;
-                case Kind.Sheet: BuildSheet(t, c.Name, seed); break;
+                case Kind.Ledger: BuildLedgerV(t, c.Name, seed); break;
+                case Kind.Sheet: BuildSheetV(t, c.Name, seed); break;
                 case Kind.Rope: BuildRope(t); break;
                 case Kind.Spool: BuildSpool(t, c.Name); break;
-                case Kind.Boot: BuildBoot(t); break;
-                case Kind.Cloth: BuildCloth(t, c.Name, seed); break;
-                case Kind.Key: BuildKey(t); break;
-                case Kind.Purse: BuildPurse(t); break;
+                case Kind.Boot: BuildBootV(t, c.Name, seed); break;
+                case Kind.Cloth: BuildClothV(t, c.Name, seed); break;
+                case Kind.Key: if (L(c.Name).Contains("kilit") || L(c.Name).Contains("kilid")) BuildPadlock(t, c.Name); else BuildKey(t); break;
+                case Kind.Purse: BuildPurseV(t, c.Name, seed); break;
                 case Kind.Glasses: BuildGlasses(t); break;
                 case Kind.Button: BuildButton(t); break;
                 case Kind.Seal: BuildSeal(t); break;
-                case Kind.Badge: BuildBadge(t, c.Name); break;
-                case Kind.Box: BuildBox(t); break;
+                case Kind.Badge: BuildBadgeV(t, c.Name, seed); break;
+                case Kind.Box: BuildBoxV(t, c.Name, seed); break;
                 case Kind.Herbs: BuildHerbs(t); break;
                 case Kind.Comb: BuildComb(t); break;
                 case Kind.Bone: BuildBone(t); break;
-                case Kind.Print: BuildPrint(t); break;
+                case Kind.Print: BuildPrintV(t, c.Name, seed, c.HasBlood); break;
                 case Kind.Whip: BuildWhip(t); break;
-                case Kind.Stone: BuildStone(t, seed); break;
+                case Kind.Stone: BuildStoneV(t, c.Name, seed); break;
                 case Kind.Gun: BuildGun(t, c.Name); break;
                 case Kind.Bar: BuildBar(t, c.Name); break;
                 case Kind.Beads: BuildBeads(t, seed); break;
@@ -179,7 +179,7 @@ namespace Dedektif3D.World
                 case Kind.Fruit: BuildFruit(t, seed); break;
                 case Kind.Stain: BuildStain(t, c.Name, seed); break;
                 case Kind.Shard: BuildShard(t, seed); break;
-                default: BuildPlank(t); break;
+                default: BuildPlankV(t, c.Name, seed); break;
             }
             if (c.HasBlood && kind != Kind.Print && kind != Kind.Stain)
             {

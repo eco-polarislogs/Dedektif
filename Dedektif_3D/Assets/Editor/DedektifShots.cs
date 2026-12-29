@@ -159,11 +159,11 @@ public static class DedektifShots
                     // İç mekân ve simülasyonun kendi delil fotoğrafı
                     foreach (var inst in town.Interiors.Values)
                         Render(cam, inst.Root.position + new Vector3(0, 1.7f, -3.6f), inst.Root.position + new Vector3(0, 1.2f, 2.5f), reg.Id + "_ic_" + inst.Def.Key);
-                    foreach (var c in GameData.Clues.Where(x => x.Id % 10 <= 3 && x.Id < 4040 || x.Node != null).Take(8))
+                    foreach (var c in (System.Environment.GetEnvironmentVariable("DEDEKTIF_ALLCLUES") == "1" ? GameData.Clues : GameData.Clues.Where(x => x.Id % 10 <= 3 && x.Id < 4040 || x.Node != null).Take(8)))
                     {
                         var snap = Dedektif3D.World.ClueSnapshot.Get(c);
                         if (snap != null) File.WriteAllBytes(Path.Combine(OutDir, reg.Id + "_delil_" + c.Id + ".png"), snap.EncodeToPNG());
-                        Log($"{reg.Id} delil {c.Id} {c.Name}: foto {(snap != null ? "var" : "YOK")}");
+                        Log($"{reg.Id} delil {c.Id} {c.Name}: tür={ClueModels.KindFor(c.Name)} kan={c.HasBlood} foto {(snap != null ? "var" : "YOK")}");
                     }
                     // 3D inceleme masası: normal, UV ve toz ışığında birer kare
                     var insp = ClueInspector.Ensure(); insp.Standalone = true;
