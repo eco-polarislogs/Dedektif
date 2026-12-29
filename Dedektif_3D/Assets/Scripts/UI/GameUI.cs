@@ -175,7 +175,14 @@ namespace Dedektif3D.UI
 
         public void ShowDoorEntry(BuildingDef def) { _door = def; _modal = Modal.DoorEntry; }
         public void ShowBuildingClue(ClueRuntime c) { _clue = c; _showDoc = false; _modal = Modal.BuildingClue; }
-        public void ShowLab(ClueRuntime c) { _clue = c; _tool = Tool.None; _scanTime = _spotTime = 0f; _showDoc = false; _modal = Modal.Lab; }
+        public void ShowLab(ClueRuntime c)
+        {
+            _clue = c; _tool = Tool.None; _scanTime = _spotTime = 0f; _showDoc = false; _modal = Modal.Lab; _observation = null;
+            Dedektif3D.World.ClueInspector.Ensure().Open(c.Def);
+            AudioManager.Instance?.PaperRustle();
+        }
+        readonly HashSet<string> _seenObservations = new HashSet<string>();
+        string _observation; float _observationAt;
         public void ShowExitWarning(string text) { _exitText = text; _modal = Modal.ExitWarning; }
         public void OpenInterrogation(NpcRuntime n) { _npc = n; _question = ""; _lastChatCount = -1; _modal = Modal.Interrogation; AudioManager.Instance?.DoorClose(); }
         public void ShowFound() => _modal = Modal.Found;
@@ -190,6 +197,9 @@ namespace Dedektif3D.UI
         void Update()
         {
             while (_actions.Count > 0) _actions.Dequeue()?.Invoke();
+            // Laboratuvar başka yoldan kapandıysa (kasaba değişimi, sonuç ekranı) inceleme masası da kapanır
+            var inspector = Dedektif3D.World.ClueInspector.Instance;
+            if (_modal != Modal.Lab && inspector != null && inspector.IsOpen && !inspector.Standalone) { inspector.Close(); AudioManager.Instance?.ToolSound(0); }
 
             if (FadeActive && !_fadeMidDone && Time.time - _fadeStart > FadeDuration * 0.5f)
             {
@@ -300,7 +310,7 @@ namespace Dedektif3D.UI
         }
 
         void OpenBag() { _modal = Modal.Bag; GM.TriggerHelper("bag_open"); }
-        void CloseModal() { _modal = Modal.None; GUIUtility.keyboardControl = 0; GM?.EndCinematicShot(); }
+        void CloseModal() { if (_modal == Modal.Lab) { Dedektif3D.World.ClueInspector.Instance?.Close(); AudioManager.Instance?.ToolSound(0); } _modal = Modal.None; GUIUtility.keyboardControl = 0; GM?.EndCinematicShot(); }
         void CloseBox(bool yes)
         {
             if (_boxes.Count == 0) return;
@@ -1103,21 +1113,71 @@ namespace Dedektif3D.UI
             if (GlowButton("Laboratuvardan Ayrıl", TextMuted, 490, 50)) Do(CloseModal);
             GUILayout.EndArea();
 
-            // Görsel alanı
-            var bg = T(GameData.Npc(c.Def.BuildingNpcId)?.Portrait);
-            Fill(vis, new Color(0.03f, 0.04f, 0.06f, 1f));
+            // Görsel alanı: canlı 3D inceleme masası (ClueInspector)
+            Fill(vis, new Color(0.02f, 0.02f, 0.025f, 1f));
             Border(vis, new Color(themeAcc.r, themeAcc.g, themeAcc.b, 0.25f), 1);
-            if (bg != null) { var p = GUI.color; GUI.color = new Color(1, 1, 1, 0.10f); GUI.DrawTexture(vis, bg, ScaleMode.ScaleAndCrop); GUI.color = p; }
-            float s = Mathf.Min(vis.width - 160, vis.height - 60);
-            var img = new Rect(vis.x + (vis.width - 120 - s) / 2, vis.y + (vis.height - s) / 2, s, s);
-            var tex = ClueTex(c.Def);
-            if (tex != null) GUI.DrawTexture(img, tex, ScaleMode.ScaleToFit);
-            if (_tool == Tool.UV) Fill(img, new Color(0.2f, 0.05f, 0.7f, 0.38f));
-            // Bulunan izleri delilin üstüne çiz
-            if (c.BloodFound && (_tool == Tool.UV || c.BloodSent)) Stamp(img, c.Def.BloodSpot, T("real_blood_stain"), new Color(1f, 0.2f, 0.25f, 0.95f));
-            if (c.PrintFound && (_tool == Tool.Dust || c.PrintSent)) Stamp(img, c.Def.PrintSpot, T("real_fingerprint"), new Color(0.7f, 0.92f, 1f, 0.95f));
+            var insp = Dedektif3D.World.ClueInspector.Instance;
+            float s = Mathf.Min(vis.width - 140, vis.height - 80);
+            var img = new Rect(vis.x + 14 + (vis.width - 140 - s) / 2, vis.y + 18, s, s);
+            bool uvOn = _tool == Tool.UV, dustOn = _tool == Tool.Dust;
+            if (insp != null && insp.IsOpen && insp.Texture != null)
+            {
+                insp.SetMode(uvOn ? Dedektif3D.World.ClueInspector.LightMode.UV : dustOn ? Dedektif3D.World.ClueInspector.LightMode.Dust : Dedektif3D.World.ClueInspector.LightMode.Normal,
+                    c.BloodFound && (uvOn || c.BloodSent), c.PrintFound && (dustOn || c.PrintSent));
+                GUI.DrawTexture(img, insp.Texture, ScaleMode.ScaleToFit, false);
+            }
+            // Olay yeri fotoğrafı (web görseli varsa): masanın köşesine iliştirilmiş polaroid
+            if (!string.IsNullOrEmpty(c.Def.Image) && !WebTextures.HasFailed(c.Def.Image))
+            {
+                var photo = T(c.Def.Image);
+                if (photo != null)
+                {
+                    var pol = new Rect(vis.x + 18, vis.y + 18, 150, 168);
+                    Fill(new Rect(pol.x + 4, pol.y + 5, pol.width, pol.height), new Color(0, 0, 0, 0.5f));
+                    Fill(pol, new Color(0.9f, 0.87f, 0.78f));
+                    GUI.DrawTexture(new Rect(pol.x + 8, pol.y + 8, 134, 134), photo, ScaleMode.ScaleAndCrop);
+                    GUI.Label(new Rect(pol.x, pol.y + 142, pol.width, 24), "Olay yeri fotoğrafı", Styled(_centerSmallBold, new Color(0.15f, 0.12f, 0.1f)));
+                }
+            }
 
-            // Araç butonları (forensic-tools: UV, Toz, Büyüteç)
+            // Gözlem noktaları: büyüteçle tıklanınca dedektifin gözlemi açılır, deftere yazılır
+            var ev = Event.current;
+            if (insp != null && insp.IsOpen)
+            {
+                for (int oi = 0; oi < insp.Observations.Count; oi++)
+                {
+                    var o = insp.Observations[oi];
+                    if (!insp.ToImage(o.World, out var ouv)) continue;
+                    var op = new Vector2(img.x + ouv.x * img.width, img.y + ouv.y * img.height);
+                    if (!img.Contains(op)) continue;
+                    string key = c.Id + ":" + oi;
+                    bool seen = _seenObservations.Contains(key);
+                    float pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 3f + oi);
+                    var dot = new Rect(op.x - 13, op.y - 13, 26, 26);
+                    Border(dot, seen ? new Color(0.4f, 0.8f, 0.5f, 0.9f) : new Color(1f, 0.8f, 0.4f, pulse), 2);
+                    Fill(new Rect(op.x - 3, op.y - 3, 6, 6), seen ? new Color(0.4f, 0.8f, 0.5f) : new Color(1f, 0.85f, 0.45f, pulse));
+                    if (_tool == Tool.Magnifier && ev.type == EventType.MouseDown && ev.button == 0 && Vector2.Distance(ev.mousePosition, op) < 26f)
+                    {
+                        ev.Use();
+                        if (!seen)
+                        {
+                            _seenObservations.Add(key);
+                            GM.DetectiveNotes = (GM.DetectiveNotes ?? "") + (string.IsNullOrEmpty(GM.DetectiveNotes) ? "" : "\n") + "• " + c.Def.Name + ": " + o.Text;
+                            AudioManager.Instance?.Ding();
+                        }
+                        _observation = o.Text; _observationAt = Time.unscaledTime;
+                    }
+                }
+                if (!string.IsNullOrEmpty(_observation) && Time.unscaledTime - _observationAt < 7f)
+                {
+                    var box = new Rect(img.x + 20, img.yMax - 120, img.width - 40, 100);
+                    Fill(box, new Color(0.05f, 0.04f, 0.03f, 0.9f));
+                    Border(box, new Color(1f, 0.8f, 0.4f, 0.8f), 1);
+                    GUI.Label(new Rect(box.x + 16, box.y + 10, box.width - 32, box.height - 20), "GÖZLEM — " + _observation, _body);
+                }
+            }
+
+            // Araç butonları (UV / toz / büyüteç)
             var tools = new[] { (Tool.UV, "UV Kan\nAyıracı", new Color(0.45f, 0.35f, 1f)), (Tool.Dust, "Tozlama\nFırçası", new Color(0.85f, 0.85f, 0.9f)), (Tool.Magnifier, "Büyüteç", themeAcc) };
             for (int i = 0; i < tools.Length; i++)
             {
@@ -1125,32 +1185,38 @@ namespace Dedektif3D.UI
                 bool on = _tool == tools[i].Item1;
                 Panel(tr, on ? new Color(tools[i].Item3.r * 0.25f, tools[i].Item3.g * 0.25f, tools[i].Item3.b * 0.25f, 0.85f) : BgGlass, on ? tools[i].Item3 : new Color(tools[i].Item3.r, tools[i].Item3.g, tools[i].Item3.b, 0.4f));
                 var t = tools[i].Item1;
-                if (GUI.Button(tr, tools[i].Item2, Styled(_centerSmallBold, on ? Color.white : tools[i].Item3))) Do(() => { _tool = _tool == t ? Tool.None : t; _scanTime = _spotTime = 0f; });
+                if (GUI.Button(tr, tools[i].Item2, Styled(_centerSmallBold, on ? Color.white : tools[i].Item3))) Do(() => { _tool = _tool == t ? Tool.None : t; _scanTime = _spotTime = 0f; AudioManager.Instance?.ToolSound((int)_tool); });
             }
 
-            // Tarama etkileşimi
-            var mp = Event.current.mousePosition;
-            if (_tool != Tool.None && img.Contains(mp) && !_showDoc)
+            // Etkileşim: sürükleyerek döndür (araç yokken sol tık, her zaman sağ tık), tekerlekle yaklaş, araçla tara
+            var mp = ev.mousePosition;
+            if (insp != null && insp.IsOpen && img.Contains(mp) && !_showDoc)
             {
-                var lens = new Rect(mp.x - 70, mp.y - 70, 140, 140);
-                if (_tool == Tool.Magnifier && tex != null)
+                if (ev.type == EventType.MouseDrag && (ev.button == 1 || (ev.button == 0 && (_tool == Tool.None || _tool == Tool.Magnifier)))) { insp.Orbit(ev.delta); ev.Use(); }
+                if (ev.type == EventType.ScrollWheel) { insp.Zoom(ev.delta.y); ev.Use(); }
+                if (_tool != Tool.None)
                 {
-                    float u = (mp.x - img.x) / img.width, v = 1f - (mp.y - img.y) / img.height;
-                    GUI.DrawTextureWithTexCoords(lens, tex, new Rect(u - 0.12f, v - 0.12f, 0.24f, 0.24f));
+                    var lens = new Rect(mp.x - 80, mp.y - 80, 160, 160);
+                    if (_tool == Tool.Magnifier && insp.Texture != null)
+                    {
+                        float u = (mp.x - img.x) / img.width, v = 1f - (mp.y - img.y) / img.height;
+                        GUI.DrawTextureWithTexCoords(lens, insp.Texture, new Rect(u - 0.07f, v - 0.07f, 0.14f, 0.14f));
+                    }
+                    else Fill(lens, _tool == Tool.UV ? new Color(0.4f, 0.15f, 0.9f, 0.18f) : new Color(1f, 1f, 1f, 0.1f));
+                    Border(lens, _tool == Tool.UV ? new Color(0.5f, 0.3f, 1f) : themeAcc, 2);
+                    if (ev.type == EventType.Repaint && Mouse.current != null && Mouse.current.leftButton.isPressed && _tool != Tool.Magnifier)
+                        Scan(c, img, mp);
                 }
-                else Fill(lens, _tool == Tool.UV ? new Color(0.4f, 0.15f, 0.9f, 0.30f) : new Color(1f, 1f, 1f, 0.15f));
-                Border(lens, _tool == Tool.UV ? new Color(0.5f, 0.3f, 1f) : themeAcc, 2);
-                if (Event.current.type == EventType.Repaint && Mouse.current != null && Mouse.current.leftButton.isPressed && _tool != Tool.Magnifier)
-                    Scan(c, img, mp);
             }
+            GUI.Label(new Rect(vis.x, img.yMax + 4, vis.width - 120, 24), "Sol tık sürükle: döndür  •  Tekerlek: yaklaş  •  Büyüteç: parlayan noktalara tıkla  •  UV / Toz: basılı tutup yüzeyi tara", _centerMuted);
             if (_tool == Tool.UV || _tool == Tool.Dust)
             {
                 bool blood = _tool == Tool.UV;
                 bool checkedAlready = blood ? c.BloodChecked : c.PrintChecked;
-                string hint = checkedAlready ? (blood ? (c.BloodFound ? "✓ Kan lekesi tespit edildi!" : "○ Kan ayıracı tepki vermedi — temiz.") : (c.PrintFound ? "✓ Parmak izi tespit edildi!" : "○ Tozlama tamamlandı — iz bulunamadı."))
-                                             : _scanTime >= 2.5f ? "Bir reaksiyon var... Basılı tutarak delilin farklı yerlerini tarayın."
-                                             : $"Taranıyor... {Mathf.RoundToInt(Mathf.Clamp01(_scanTime / 2.5f) * 100)}%  (sol tık basılı tutarak gezdirin)";
-                GUI.Label(new Rect(vis.x, vis.yMax - 44, vis.width - 120, 30), hint, _centerMuted);
+                string hint = checkedAlready ? (blood ? (c.BloodFound ? "✓ Kan lekesi tespit edildi! Luminol mavi-beyaz parlıyor." : "○ Kan ayıracı tepki vermedi — temiz.") : (c.PrintFound ? "✓ Parmak izi tozla belirdi!" : "○ Tozlama tamamlandı — iz bulunamadı."))
+                                             : _scanTime >= 2.5f ? "Bir reaksiyon var... Delili çevirip farklı yüzleri tarayın (sağ tık sürükle)."
+                                             : "Taranıyor... " + Mathf.RoundToInt(Mathf.Clamp01(_scanTime / 2.5f) * 100) + "%  (sol tık basılı tutarak gezdirin)";
+                GUI.Label(new Rect(vis.x, vis.yMax - 40, vis.width - 120, 30), hint, _centerMuted);
             }
             if (_showDoc && c.Def.Document != null) DrawDocument(vis, c);
         }
@@ -1164,7 +1230,9 @@ namespace Dedektif3D.UI
             var rel = new Vector2((mp.x - img.x) / img.width, (mp.y - img.y) / img.height);
             float dt = Time.unscaledDeltaTime;
             _scanTime += dt;
-            if (has && Vector2.Distance(rel, spot) < 0.14f) _spotTime += dt;
+            var insp = Dedektif3D.World.ClueInspector.Instance;
+            float near = insp != null && insp.IsOpen ? insp.SpotCloseness(blood, rel) : Vector2.Distance(rel, spot) / 0.14f;
+            if (has && near < 1f) _spotTime += dt;
             int id = c.Id;
             if (has && _spotTime > 0.6f) { _spotTime = 0; Do(() => GM.ReportForensicScan(id, blood)); }
             else if (!has && _scanTime > 2.5f) { _scanTime = 0; Do(() => GM.ReportForensicScan(id, blood)); }

@@ -201,6 +201,8 @@ namespace Dedektif3D.World
             if (key == "dirtroad") return "mud";
             if (key == "grass" || key.StartsWith("grass_") || key == "terrace_grass") return "grass";
             if (key == "floorboards") return "floor";
+            // Delil modelleri (kâğıt, çelik, deri...): taş/tuğla fotoğraf dokusu almasın
+            if (key.StartsWith("clue_") || key == "cork") return null;
             if (key == "asphalt" || tex == null) return null;
             if (tex == _brick) return key.Contains("stone") ? "stone" : "brick";
             if (tex == _wood) return "wood";

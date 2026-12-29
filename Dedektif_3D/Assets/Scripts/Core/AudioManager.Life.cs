@@ -28,7 +28,7 @@ namespace Dedektif3D.Core
         //  KONUŞMA MIRILTISI
         // =================================================================
         /// <summary>Şüphelinin cevabı yazılırken arkada kendi sesiyle mırıldanması (yaklaşık metnin okunma süresi kadar).</summary>
-        public void Murmur(bool female, int age, int seed, float seconds)
+        public void Murmur(bool female, int age, int seed, float seconds, int stress = 0)
         {
             EnsureLife();
             if (female && _voiceF == null) _voiceF = MakeBabble("ses_kadin", 9f, 205f, 11);
@@ -36,7 +36,8 @@ namespace Dedektif3D.Core
             _voice.clip = female ? _voiceF : _voiceM;
             // Kişiye özgü perde: yaşlılar daha pes, gençler daha tiz; her şüphelinin sesi biraz farklı
             float ageK = Mathf.InverseLerp(20f, 75f, age <= 0 ? 40 : age);
-            _voice.pitch = Mathf.Lerp(1.1f, 0.88f, ageK) * (0.94f + (seed * 37 % 13) / 100f);
+            // Gerginlik arttıkça ses tizleşir ve hızlanır (stres 100'de yaklaşık %12)
+            _voice.pitch = Mathf.Lerp(1.1f, 0.88f, ageK) * (0.94f + (seed * 37 % 13) / 100f) * (1f + Mathf.Clamp(stress, 0, 100) * 0.0012f);
             _voice.time = Random.Range(0f, _voice.clip.length * 0.7f);
             _voice.volume = Muted ? 0f : 0.32f * GameSettings.Effects;
             if (!_voice.isPlaying) _voice.Play();
@@ -52,6 +53,7 @@ namespace Dedektif3D.Core
             EnsureLife();
             _roomKind = archetype == null ? null : Classify(archetype, rawKey);
             ApplyBed();
+            ApplyReverb();
             _nextAccent = Time.time + Random.Range(2f, 6f);
         }
 
@@ -375,6 +377,87 @@ namespace Dedektif3D.Core
             }
             Normalize(d, 0.5f);
             return OneShot("şıpırtı", d);
+        }
+
+        // =================================================================
+        //  LABORATUVAR SESLERİ + YANKI
+        // =================================================================
+        AudioSource _tool;
+        AudioClip _uvHum, _brush, _paper, _lensClick;
+        AudioReverbFilter _voiceReverb, _bedReverb;
+
+        /// <summary>Laboratuvar aracı: 1 = UV lambası uğultusu, 2 = tozlama fırçası, 3 = büyüteç; 0 = sustur.</summary>
+        public void ToolSound(int kind)
+        {
+            if (_tool == null) _tool = Src(true, 0f);
+            _tool.Stop();
+            if (Muted || kind == 0) return;
+            if (kind == 3) { _sfx.PlayOneShot(_lensClick ?? (_lensClick = MakeLensClick()), 0.5f * GameSettings.Effects); return; }
+            _tool.clip = kind == 1 ? (_uvHum ?? (_uvHum = MakeUvHum(4f))) : (_brush ?? (_brush = MakeBrush(4f)));
+            _tool.volume = (kind == 1 ? 0.16f : 0.22f) * GameSettings.Effects;
+            _tool.Play();
+        }
+
+        public void PaperRustle() { if (!Muted) _sfx.PlayOneShot(_paper ?? (_paper = MakePaper()), 0.45f * GameSettings.Effects); }
+
+        /// <summary>İç mekânda konuşma ve oda sesi yankılanır (taş yapılarda daha uzun); dışarıda kuru.</summary>
+        void ApplyReverb()
+        {
+            if (_voice == null) return;
+            if (_voiceReverb == null) { _voiceReverb = _voice.gameObject.AddComponent<AudioReverbFilter>(); }
+            bool stone = _roomKind == "water" || _roomKind == "forge";
+            _voiceReverb.enabled = _roomKind != null;
+            _voiceReverb.reverbPreset = stone ? AudioReverbPreset.Stoneroom : AudioReverbPreset.Livingroom;
+        }
+
+        static AudioClip MakeUvHum(float seconds)
+        {
+            int n = (int)(Rate * seconds); var d = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                d[i] = Mathf.Sin(2f * Mathf.PI * 100f * t) * 0.5f + Mathf.Sin(2f * Mathf.PI * 200f * t) * 0.25f + Mathf.Sin(2f * Mathf.PI * 300f * t) * 0.12f + Mathf.Sin(2f * Mathf.PI * 4100f * t) * 0.02f;
+            }
+            Normalize(d, 0.4f);
+            return LoopClip("uv", d, Rate);
+        }
+
+        static AudioClip MakeBrush(float seconds)
+        {
+            int n = (int)(Rate * seconds); var d = new float[n]; var rnd = new System.Random(13);
+            float hp = 0f, prev = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float w = (float)(rnd.NextDouble() * 2 - 1);
+                hp = 0.9f * (hp + w - prev); prev = w;
+                float stroke = Mathf.Pow(Mathf.Abs(Mathf.Sin(Mathf.PI * 1.6f * t)), 1.5f);
+                d[i] = hp * stroke;
+            }
+            Normalize(d, 0.45f);
+            return LoopClip("fırça", d, Rate);
+        }
+
+        static AudioClip MakePaper()
+        {
+            int n = (int)(Rate * 0.7f); var d = new float[n]; var rnd = new System.Random(17);
+            var bp = new Reso(2500f, 2200f);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)n;
+                float crackle = rnd.NextDouble() < 0.02 ? 3f : 1f;
+                d[i] = bp.Run((float)(rnd.NextDouble() * 2 - 1)) * crackle * Mathf.Sin(Mathf.PI * t) * (0.6f + 0.4f * Mathf.Sin(t * 40f));
+            }
+            Normalize(d, 0.5f);
+            return OneShot("kâğıt", d);
+        }
+
+        static AudioClip MakeLensClick()
+        {
+            int n = Rate / 8; var d = new float[n];
+            for (int i = 0; i < n; i++) { float t = i / (float)Rate; d[i] = Mathf.Sin(2f * Mathf.PI * 1800f * t) * Mathf.Exp(-t * 90f) + Mathf.Sin(2f * Mathf.PI * 900f * t) * Mathf.Exp(-t * 60f) * 0.5f; }
+            Normalize(d, 0.4f);
+            return OneShot("mercek", d);
         }
 
         /// <summary>Test için: sentezlenen her sesin uzunluğu ve ortalama gücü (sessiz ses = 0).</summary>

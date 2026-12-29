@@ -111,9 +111,11 @@ namespace Dedektif3D.World
             var t = g.transform;
             Box("Sehpa", t, new Vector3(0, 0.38f, 0), new Vector3(0.62f, 0.76f, 0.5f), M.Wood(new Color(0.3f, 0.2f, 0.12f)));
             Box("Örtü", t, new Vector3(0, 0.77f, 0), new Vector3(0.66f, 0.02f, 0.54f), M.Get("felt_green", new Color(0.08f, 0.18f, 0.12f), 0.1f), collider: false);
-            var prop = PropFactory.BuildClue(ShapeFor(clue.Name), t, new Vector3(0, 0.79f, 0));
-            // Kasa gibi iri delil sehpayı ve odayı kapatmasın
-            prop.transform.localScale = Vector3.one * (ShapeFor(clue.Name) == ClueShape.Safe ? 0.42f : 0.9f);
+            // Ayrıntılı, gerçek boyutlu delil modeli (ClueModels); sehpaya sığmayan uzun aletler küçültülmez, çaprazlanır
+            var prop = ClueModels.Build(clue, t, new Vector3(0, 0.79f, 0));
+            var pb = ClueModels.Bounds(prop);
+            float span = Mathf.Max(pb.size.x, pb.size.z);
+            if (span > 0.75f) prop.transform.localScale = Vector3.one * (0.75f / span);
             return g;
         }
 

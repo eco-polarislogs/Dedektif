@@ -1010,7 +1010,7 @@ namespace Dedektif3D.Core
                 if (string.IsNullOrWhiteSpace(answer)) answer = "Söyleyecek bir şeyim yok amirim.";
                 var line = new DialogueLine { Speaker = n.Def.Name, Text = answer, StartTime = Time.time };
                 n.Log.Add(line);
-                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, answer.Length / DialogueLine.CharsPerSecond);
+                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, answer.Length / DialogueLine.CharsPerSecond, n.Stress);
                 n.Waiting = false;
                 Delay(answer.Length / DialogueLine.CharsPerSecond + 0.2f, () =>
                 {
@@ -1041,7 +1041,7 @@ namespace Dedektif3D.Core
             {
                 if (string.IsNullOrWhiteSpace(ans)) ans = GameData.AnswerFree(n.Def, text, GuiltyId);
                 n.Log.Add(new DialogueLine { Speaker = n.Def.Name, Text = ans, StartTime = Time.time });
-                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, ans.Length / DialogueLine.CharsPerSecond);
+                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, ans.Length / DialogueLine.CharsPerSecond, n.Stress);
                 n.Waiting = false;
                 Delay(ans.Length / DialogueLine.CharsPerSecond + 0.2f, () =>
                 {

@@ -45,8 +45,7 @@ namespace Dedektif3D.World
                 Prism("Kart", card, Vector3.zero, new Vector3(0.11f, 0.09f, 0.08f), M.Emissive("evidencecard", new Color(1f, 0.82f, 0.1f), 0.4f), 0);
                 Text3D("No", card, new Vector3(0, 0.035f, -0.03f), (c.Id % 100).ToString(), Color.black, 0.01f);
 
-                var shape = InteriorGenerator.ShapeFor(c.Name);
-                var prop = PropFactory.BuildClue(shape, r, Vector3.zero);
+                var prop = ClueModels.Build(c, r, Vector3.zero);
                 prop.transform.localRotation = Quaternion.Euler(0, (c.Id * 37) % 60 - 30, 0);
                 // Objeyi kadraja sığdır
                 var bounds = new Bounds(prop.transform.position, Vector3.zero);

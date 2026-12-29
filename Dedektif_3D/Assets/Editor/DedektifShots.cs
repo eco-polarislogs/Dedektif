@@ -110,6 +110,26 @@ public static class DedektifShots
                         if (snap != null) File.WriteAllBytes(Path.Combine(OutDir, reg.Id + "_delil_" + c.Id + ".png"), snap.EncodeToPNG());
                         Log($"{reg.Id} delil {c.Id} {c.Name}: foto {(snap != null ? "var" : "YOK")}");
                     }
+                    // 3D inceleme masası: normal, UV ve toz ışığında birer kare
+                    var insp = ClueInspector.Ensure(); insp.Standalone = true;
+                    foreach (var c in GameData.Clues.Where(x => x.HasBlood || x.HasPrint).Take(2))
+                    {
+                        insp.Open(c);
+                        foreach (var mode in new[] { ClueInspector.LightMode.Normal, ClueInspector.LightMode.UV, ClueInspector.LightMode.Dust })
+                        {
+                            insp.SetMode(mode, mode == ClueInspector.LightMode.UV && c.HasBlood, mode == ClueInspector.LightMode.Dust && c.HasPrint);
+                            insp.Orbit(new Vector2(25f, 0f));
+                            yield return null; yield return null;
+                            insp.RenderNow(); // batch modunda WaitForEndOfFrame hiç dönmez
+                            var prev = RenderTexture.active; RenderTexture.active = insp.Texture;
+                            var tex = new Texture2D(insp.Texture.width, insp.Texture.height, TextureFormat.RGB24, false);
+                            tex.ReadPixels(new Rect(0, 0, tex.width, tex.height), 0, 0); tex.Apply(); RenderTexture.active = prev;
+                            File.WriteAllBytes(Path.Combine(OutDir, $"{reg.Id}_inceleme_{c.Id}_{mode}.png"), tex.EncodeToPNG());
+                        }
+                        Log($"{reg.Id} inceleme {c.Id} {c.Name}: model={ClueModels.KindFor(c.Name)}, gözlem={insp.Observations.Count}, kan noktası={insp.BloodPoint}");
+                        insp.Close();
+                    }
+                    insp.Standalone = false;
                     Log($"{reg.Id}: {town.Buildings.Count} bina, {town.Interiors.Count} oda, {GameData.Npcs.Count} şüpheli, {GameData.Clues.Count} delil");
                     gm.BackToSplash(); yield return new WaitForSeconds(2.5f);
                 }
