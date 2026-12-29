@@ -58,6 +58,7 @@ namespace Dedektif3D.World
 
             // Deliller — gizli olanlar bir saklama yerine konur (çekmece, sandık, tablo arkası, döşeme altı, halı altı)
             int slot = 0;
+            ClueStaging.RoomScan scan = null;
             foreach (var clue in GameData.Clues)
             {
                 if (clue.BuildingNpcId != def.NpcId) continue;
@@ -70,7 +71,13 @@ namespace Dedektif3D.World
                 }
                 else
                 {
-                    go = clue.Shape == ClueShape.Card ? ClueCard(root, clue) : PropFactory.BuildClue(clue.Shape, root, clue.RoomPos);
+                    if (clue.Shape == ClueShape.Card)
+                    {
+                        // Delil odadaki gerçek eşyaya konur (tezgâh, raf, masa, duvar dibi); sehpa yok
+                        if (scan == null) scan = ClueStaging.Scan(root, rig.Root);
+                        go = ClueStaging.Place(root, scan, clue);
+                    }
+                    else go = PropFactory.BuildClue(clue.Shape, root, clue.RoomPos);
                     if (clue.Shape == ClueShape.Apron) go.transform.localRotation = Quaternion.Euler(0, 90, 0);
                     if (clue.Shape == ClueShape.Lining) go.transform.localRotation = Quaternion.Euler(0, 0, 0);
                     if (clue.Shape == ClueShape.Cleaver) go.transform.localRotation = Quaternion.Euler(0, 70, 0);
@@ -102,20 +109,13 @@ namespace Dedektif3D.World
         }
 
         /// <summary>
-        /// Gölgeşehir / Sisören delilleri: web görseli yapıştırılmaz; delilin adından türetilen 3D obje
-        /// (mektup, şişe, bıçak, anahtar, kese, kablo...) küçük bir delil sehpasının üstüne konur.
+        /// Açık havadaki delil (iskele, orman yolu, bataklık): sehpa yok, delil yere bırakılmış gibi yatar.
         /// </summary>
         public static GameObject ClueCard(Transform root, ClueDef clue)
         {
             var g = Group("Clue_" + clue.Id, root, clue.RoomPos);
-            var t = g.transform;
-            Box("Sehpa", t, new Vector3(0, 0.38f, 0), new Vector3(0.62f, 0.76f, 0.5f), M.Wood(new Color(0.3f, 0.2f, 0.12f)));
-            Box("Örtü", t, new Vector3(0, 0.77f, 0), new Vector3(0.66f, 0.02f, 0.54f), M.Get("felt_green", new Color(0.08f, 0.18f, 0.12f), 0.1f), collider: false);
-            // Ayrıntılı, gerçek boyutlu delil modeli (ClueModels); sehpaya sığmayan uzun aletler küçültülmez, çaprazlanır
-            var prop = ClueModels.Build(clue, t, new Vector3(0, 0.79f, 0));
-            var pb = ClueModels.Bounds(prop);
-            float span = Mathf.Max(pb.size.x, pb.size.z);
-            if (span > 0.75f) prop.transform.localScale = Vector3.one * (0.75f / span);
+            var prop = ClueModels.Build(clue, g.transform, new Vector3(0, 0.01f, 0));
+            prop.transform.localRotation = Quaternion.Euler(0, (clue.Id * 47) % 360, 0);
             return g;
         }
 
@@ -195,7 +195,7 @@ namespace Dedektif3D.World
         static void Counter(Transform t, Color wood, float width = 4f)
         {
             Box("CounterBase", t, new Vector3(0, 0.48f, 1.6f), new Vector3(width, 0.96f, 0.8f), M.Wood(wood));
-            Box("CounterTop", t, new Vector3(0, 0.99f, 1.6f), new Vector3(width + 0.2f, 0.06f, 0.95f), M.Get("countertop", new Color(0.3f, 0.22f, 0.15f), 0.6f));
+            Box("CounterTop", t, new Vector3(0, 0.99f, 1.6f), new Vector3(width + 0.2f, 0.06f, 0.95f), M.Get("countertop_oak", new Color(0.42f, 0.29f, 0.18f), 0.55f, 0f, M.WoodTexture), texTiling: 1.5f);
             Box("CounterPanel", t, new Vector3(0, 0.48f, 1.19f), new Vector3(width - 0.3f, 0.7f, 0.02f), M.Wood(wood * 0.8f), collider: false);
         }
 

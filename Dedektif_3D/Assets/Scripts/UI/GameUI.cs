@@ -643,10 +643,8 @@ namespace Dedektif3D.UI
                 GUI.Label(new Rect(0, VH - 58, VW, 28), "Kasabanın üstüne gelin ya da tıklayın   •   [← →] kasabalar arasında gezin   •   [Enter] dosyayı aç", _centerMuted);
             if (ColoredButton(new Rect(40, VH - 84, 190, 46), "← Ana Menü", new Color(0.13f, 0.12f, 0.12f))) Do(GM.BackToSplash);
             if (ColoredButton(new Rect(244, VH - 84, 160, 46), "Ayarlar", new Color(0.13f, 0.12f, 0.12f))) Do(OpenSettings);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (ColoredButton(new Rect(418, VH - 84, 290, 46), GM.UnlockAllForTesting ? "Test: Tüm Leveller Açık ✓" : "Test: Tüm Levelleri Aç", new Color(0.16f, 0.14f, 0.11f)))
+            if (ColoredButton(new Rect(418, VH - 84, 290, 46), GM.UnlockAllForTesting ? "Tüm Kasabalar Açık ✓" : "Tüm Kasabaların Kilidini Aç", new Color(0.16f, 0.14f, 0.11f)))
                 Do(() => GM.UnlockAllForTesting = !GM.UnlockAllForTesting);
-#endif
             if (map.Selected == null) HelperWidget(new Rect(VW - 150, VH - 175, 130, 155));
             GUI.color = prev;
 
@@ -775,10 +773,8 @@ namespace Dedektif3D.UI
                 if (GUI.Button(rr, GUIContent.none, GUIStyle.none)) { var copy = reg; Do(() => GM.SelectRegion(copy)); }
             }
             if (ColoredButton(new Rect(25, 25, 170, 50), "← Ana Menü", new Color(0.15f, 0.17f, 0.2f))) Do(GM.BackToSplash);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (ColoredButton(new Rect(25, VH - 75, 290, 46), GM.UnlockAllForTesting ? "Test: Tüm Leveller Açık ✓" : "Test: Tüm Levelleri Aç", new Color(0.18f, 0.16f, 0.12f)))
+            if (ColoredButton(new Rect(25, VH - 75, 290, 46), GM.UnlockAllForTesting ? "Tüm Kasabalar Açık ✓" : "Tüm Kasabaların Kilidini Aç", new Color(0.18f, 0.16f, 0.12f)))
                 Do(() => GM.UnlockAllForTesting = !GM.UnlockAllForTesting);
-#endif
             HelperWidget(new Rect(VW - 150, VH - 175, 130, 155));
         }
 

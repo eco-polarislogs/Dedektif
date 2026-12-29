@@ -89,7 +89,12 @@ namespace Dedektif3D.Core
         // =================================================================
         //  LEVEL SİSTEMİ (web: markTownSolved — Gizemli 1 → Gölgeşehir 2 → Sisören 3)
         // =================================================================
-        public bool UnlockAllForTesting { get; set; }
+        /// <summary>Tüm kasabaların kilidi açık (menüdeki düğme; tercih kalıcıdır).</summary>
+        public bool UnlockAllForTesting
+        {
+            get => PlayerPrefs.GetInt("dedektif_unlock_all", 0) == 1;
+            set { PlayerPrefs.SetInt("dedektif_unlock_all", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
         public bool IsSolved(string townId) => PlayerPrefs.GetInt("dedektif_solved_" + townId, 0) == 1;
         public bool IsTownUnlocked(RegionDef r)
         {

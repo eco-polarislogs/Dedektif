@@ -17,7 +17,7 @@ public class HumanImport : AssetPostprocessor
 {
     string P => assetPath.Replace('\\', '/');
     /// <summary>Ayar değişince Unity varlıkları yeniden içe aktarsın.</summary>
-    public override uint GetVersion() => 4;
+    public override uint GetVersion() => 6;
 
     bool InHumans => P.Contains("/Resources/Humans/");
     bool IsAnimation => P.Contains("/Resources/Humans/Animations/");
@@ -92,7 +92,8 @@ public class HumanImport : AssetPostprocessor
         if (!InHumans) return;
         var ti = (TextureImporter)assetImporter;
         string n = Path.GetFileNameWithoutExtension(assetPath);
-        bool normal = n.EndsWith("_Normal");
+        string nl = n.ToLowerInvariant();
+        bool normal = n.EndsWith("_Normal") || nl.EndsWith("_nrm") || nl.EndsWith("-norm") || nl.EndsWith("_normals") || nl.EndsWith("_normal") || nl.StartsWith("normals");
         ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
         ti.sRGBTexture = !normal;
         bool outfit = n.Contains("Peasant") || n.Contains("Ranger");

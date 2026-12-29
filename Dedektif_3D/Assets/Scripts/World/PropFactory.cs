@@ -67,8 +67,12 @@ namespace Dedektif3D.World
                     rig.LegR = Group("LegR", bodyG, new Vector3(0.13f, 0.9f, 0)).transform;
                     rig.ArmL = Group("ArmL", bodyG, new Vector3(-0.31f, 1.52f, 0)).transform;
                     rig.ArmR = Group("ArmR", bodyG, new Vector3(0.31f, 1.52f, 0)).transform;
-                    Headwear.Put(rig.Head, spec.Hat, hash, spec.HatColor);
-                    Garments.Accessorize(rig, spec);
+                    if (ha.Generated) Garments.PropOnly(rig, spec);
+                    else
+                    {
+                        Headwear.Put(rig.Head, spec.Hat, hash, spec.HatColor);
+                        Garments.Accessorize(rig, spec);
+                    }
                     return rig;
                 }
                 Object.Destroy(bodyG.gameObject);

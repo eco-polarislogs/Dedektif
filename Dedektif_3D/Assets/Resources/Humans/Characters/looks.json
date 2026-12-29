@@ -1,0 +1,1626 @@
+{
+"hasan": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short04",
+"female": false,
+"years": 45
+},
+"selma": {
+"tint": [
+0.3,
+0.32,
+0.4
+],
+"clothes": [
+"mindfront_f_dress_05",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 37
+},
+"kemal": {
+"tint": [
+0.18,
+0.2,
+0.24
+],
+"clothes": [
+"toigo_suit_with_jacket_and_bowtie",
+"elvs_tophat1",
+"shoes01"
+],
+"tex": [
+"SuitBowtie-diff2",
+"tophat1",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 75
+},
+"gunes": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_05",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 48
+},
+"yahya": {
+"tint": [
+0.25,
+0.2,
+0.17
+],
+"clothes": [
+"toigo_suit_with_jacket_and_bowtie",
+"elvs_tophat1",
+"shoes01"
+],
+"tex": [
+"SuitBowtie-diff2",
+"tophat1",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 45
+},
+"npc_101_talk": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 49
+},
+"npc_102_talk": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"mindfront_f_dress_05",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 31
+},
+"npc_103_talk": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 45
+},
+"npc_104_talk": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"mindfront_f_dress_05",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_50s_updo",
+"female": true,
+"years": 44
+},
+"npc_105_talk": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_09",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 41
+},
+"npc_106_talk": {
+"tint": [
+0.25,
+0.2,
+0.17
+],
+"clothes": [
+"elvs_male_shirt_tie_tucked1",
+"toigo_wool_pants",
+"culturalibre_cl_bowler_hat",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"bowler",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "short02",
+"female": false,
+"years": 66
+},
+"npc_107_talk": {
+"tint": [
+0.25,
+0.2,
+0.17
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"shoes01"
+],
+"tex": [
+"Suit-tie-Jacket-diff",
+"bowler",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 72
+},
+"npc_108_talk": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"",
+"",
+"",
+""
+],
+"hair": "short04",
+"female": false,
+"years": 32
+},
+"npc_601": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"",
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 30
+},
+"npc_602": {
+"tint": [
+0.35,
+0.22,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_05",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_50s_updo",
+"female": true,
+"years": 30
+},
+"npc_603": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 48
+},
+"npc_604": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_05",
+"mindfront_cardigan_long_open_front",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"F_Cardigan_Long_Open_Front",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_reverse_french_braid_bun",
+"female": true,
+"years": 47
+},
+"npc_605": {
+"tint": [
+0.45,
+0.38,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short01",
+"female": false,
+"years": 38
+},
+"npc_606": {
+"tint": [
+0.38,
+0.27,
+0.2
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 38
+},
+"npc_607": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 42
+},
+"npc_201": {
+"tint": [
+0.28,
+0.26,
+0.24
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"shoes01"
+],
+"tex": [
+"Suit-tie-Jacket-diff",
+"bowler",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "short01",
+"female": false,
+"years": 44
+},
+"npc_202": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"jujube_newsboy_cap",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"newsboy_cap",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"newsboy_cap_normals",
+""
+],
+"hair": "short04",
+"female": false,
+"years": 48
+},
+"npc_203": {
+"tint": [
+0.2,
+0.2,
+0.22
+],
+"clothes": [
+"toigo_suit_with_jacket_and_bowtie",
+"elvs_tophat1",
+"shoes01"
+],
+"tex": [
+"SuitBowtie-diff2",
+"tophat1",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 39
+},
+"npc_204": {
+"tint": [
+0.4,
+0.36,
+0.28
+],
+"clothes": [
+"mindfront_f_dress_05",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 38
+},
+"npc_205": {
+"tint": [
+0.28,
+0.26,
+0.24
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"Suit-tie-Jacket-diff",
+"bowler",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 38
+},
+"npc_206": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"punkduck_evening_gown",
+"mindfront_cardigan_long_open_front",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"eveninggown",
+"F_Cardigan_Long_Open_Front",
+"BootsAnkle"
+],
+"nrm": [
+"eveninggown_normals",
+"F_Cardigan_Long_Open_Front_NRM",
+"BootsAnkle-norm"
+],
+"hair": "rehmanpolanski_hair_bun_brown",
+"female": true,
+"years": 66
+},
+"npc_207": {
+"tint": [
+0.3,
+0.32,
+0.4
+],
+"clothes": [
+"mindfront_f_dress_09",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 30
+},
+"npc_208": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 49
+},
+"npc_209": {
+"tint": [
+0.42,
+0.33,
+0.24
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"",
+"",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 43
+},
+"npc_210": {
+"tint": [
+0.28,
+0.36,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_09",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "braid01",
+"female": true,
+"years": 47
+},
+"npc_211": {
+"tint": [
+0.28,
+0.36,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_09",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_reverse_french_braid_bun",
+"female": true,
+"years": 33
+},
+"npc_212": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"punkduck_evening_gown",
+"mindfront_cardigan_long_open_front",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"eveninggown",
+"F_Cardigan_Long_Open_Front",
+"BootsAnkle"
+],
+"nrm": [
+"eveninggown_normals",
+"F_Cardigan_Long_Open_Front_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 64
+},
+"npc_213": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"punkduck_medieval_dress",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"medievaldress",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"medievaldress_norm",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 43
+},
+"npc_401": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 75
+},
+"npc_402": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"shoes01"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"shoes01_diffuse"
+],
+"nrm": [
+"",
+"",
+"shoes01_normal"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 30
+},
+"npc_403": {
+"tint": [
+0.35,
+0.22,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_09",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "rehmanpolanski_hair_bun_brown",
+"female": true,
+"years": 65
+},
+"npc_404": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_05",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 48
+},
+"npc_405": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"mindfront_knitted_sweater_02",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_02",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_02_NRM",
+"",
+""
+],
+"hair": "short04",
+"female": false,
+"years": 58
+},
+"npc_406": {
+"tint": [
+0.38,
+0.27,
+0.2
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"jujube_newsboy_cap",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"newsboy_cap",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"newsboy_cap_normals",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 37
+},
+"npc_407": {
+"tint": [
+0.35,
+0.22,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
+"BootsAnkle-norm"
+],
+"hair": "braid01",
+"female": true,
+"years": 43
+},
+"npc_408": {
+"tint": [
+0.42,
+0.33,
+0.24
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 40
+},
+"npc_409": {
+"tint": [
+0.4,
+0.36,
+0.28
+],
+"clothes": [
+"mindfront_f_dress_09",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 49
+},
+"npc_410": {
+"tint": [
+0.25,
+0.2,
+0.17
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"Suit-tie-Jacket-diff",
+"bowler",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "short04",
+"female": false,
+"years": 36
+},
+"npc_411": {
+"tint": [
+0.35,
+0.22,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_05",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 47
+},
+"npc_412": {
+"tint": [
+0.17,
+0.2,
+0.28
+],
+"clothes": [
+"toigo_male_double-breasted_suit",
+"mindfront_patrol_cap",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"DB-suit",
+"Patrol_Cap",
+"BootsAnkleM"
+],
+"nrm": [
+"DB-suit-norm",
+"Patrol_Cap_NRM",
+"BootsAnkle-norm"
+],
+"hair": "short02",
+"female": false,
+"years": 44
+},
+"npc_413": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_02",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_02",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_02_NRM",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 38
+},
+"npc_414": {
+"tint": [
+0.28,
+0.36,
+0.3
+],
+"clothes": [
+"mindfront_f_dress_09",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"BootsAnkle-norm"
+],
+"hair": "braid01",
+"female": true,
+"years": 32
+},
+"npc_415": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"jujube_newsboy_cap",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"newsboy_cap",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"newsboy_cap_normals",
+""
+],
+"hair": "short01",
+"female": false,
+"years": 33
+},
+"npc_416": {
+"tint": [
+0.4,
+0.36,
+0.28
+],
+"clothes": [
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
+"BootsAnkle-norm"
+],
+"hair": "elvs_50s_updo",
+"female": true,
+"years": 32
+},
+"npc_417": {
+"tint": [
+0.42,
+0.33,
+0.24
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"jujube_newsboy_cap",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"newsboy_cap",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"newsboy_cap_normals",
+""
+],
+"hair": "short01",
+"female": false,
+"years": 42
+},
+"npc_418": {
+"tint": [
+0.4,
+0.36,
+0.28
+],
+"clothes": [
+"mindfront_f_dress_05",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "braid01",
+"female": true,
+"years": 48
+},
+"npc_419": {
+"tint": [
+0.3,
+0.32,
+0.4
+],
+"clothes": [
+"mindfront_f_dress_09",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_09",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_09_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 33
+},
+"npc_420": {
+"tint": [
+0.38,
+0.27,
+0.2
+],
+"clothes": [
+"elvs_male_shirt_untucked_bd1",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 44
+},
+"npc_421": {
+"tint": [
+0.2,
+0.2,
+0.22
+],
+"clothes": [
+"toigo_suit_with_jacket_and_bowtie",
+"elvs_tophat1",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"SuitBowtie-diff2",
+"tophat1",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "short03",
+"female": false,
+"years": 63
+},
+"dedektif": {
+"tint": [
+0.16,
+0.15,
+0.15
+],
+"clothes": [
+"toigo_male_double-breasted_suit",
+"fedora_cocked",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"DB-suit",
+"fedora_diffuse",
+"BootsAnkleM"
+],
+"nrm": [
+"DB-suit-norm",
+"fedora_normal",
+"BootsAnkle-norm"
+],
+"hair": "short02",
+"female": false,
+"years": 32
+},
+"erkek_kasabali_1": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"mindfront_knitted_sweater_02",
+"toigo_wool_pants",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_02",
+"Pants_wool",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_02_NRM",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 42
+},
+"erkek_kasabali_2": {
+"tint": [
+0.3,
+0.33,
+0.3
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short03",
+"female": false,
+"years": 35
+},
+"erkek_kasabali_3": {
+"tint": [
+0.18,
+0.2,
+0.24
+],
+"clothes": [
+"elvs_male_shirt_tie_tucked1",
+"toigo_wool_pants",
+"culturalibre_cl_bowler_hat",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"shirttietex1",
+"Pants_wool",
+"bowler",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "short03",
+"female": false,
+"years": 39
+},
+"erkek_kasabali_4": {
+"tint": [
+0.33,
+0.3,
+0.26
+],
+"clothes": [
+"mindfront_knitted_sweater_01",
+"toigo_wool_pants",
+"elvs_male_flat_cap1",
+"culturalibre_male_boots"
+],
+"tex": [
+"Knitted_Sweater_01",
+"Pants_wool",
+"blackwhitecloth",
+"boot"
+],
+"nrm": [
+"Knitted_Sweater_01_NRM",
+"",
+"",
+""
+],
+"hair": "short02",
+"female": false,
+"years": 61
+},
+"erkek_kasabali_5": {
+"tint": [
+0.28,
+0.26,
+0.24
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"toigo_ankle_boots_male"
+],
+"tex": [
+"Suit-tie-Jacket-diff",
+"bowler",
+"BootsAnkleM"
+],
+"nrm": [
+"",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_grump_hair",
+"female": false,
+"years": 41
+},
+"kadin_kasabali_6": {
+"tint": [
+0.45,
+0.2,
+0.18
+],
+"clothes": [
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
+"BootsAnkle-norm"
+],
+"hair": "elvs_french_braid_variation",
+"female": true,
+"years": 46
+},
+"kadin_kasabali_7": {
+"tint": [
+0.28,
+0.36,
+0.3
+],
+"clothes": [
+"punkduck_evening_gown",
+"mindfront_cardigan_long_open_front",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"eveninggown",
+"F_Cardigan_Long_Open_Front",
+"BootsAnkle"
+],
+"nrm": [
+"eveninggown_normals",
+"F_Cardigan_Long_Open_Front_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_50s_updo",
+"female": true,
+"years": 40
+},
+"kadin_kasabali_8": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_05",
+"elvs_charity_veil1",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_05",
+"veiltexture1",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_05_NRM",
+"",
+"BootsAnkle-norm"
+],
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 60
+},
+"kadin_kasabali_9": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
+"BootsAnkle"
+],
+"nrm": [
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
+"BootsAnkle-norm"
+],
+"hair": "elvs_reverse_french_braid_bun",
+"female": true,
+"years": 36
+}
+}

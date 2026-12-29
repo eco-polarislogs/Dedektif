@@ -1,0 +1,1866 @@
+[
+ {
+  "key": "hasan",
+  "label": "Kasap Hasan",
+  "role": "Kasabadaki eski kasap",
+  "female": false,
+  "age": 0.654,
+  "years": 45,
+  "muscle": 0.72,
+  "weight": 0.57,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow003",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "selma",
+  "label": "Eczacı Selma",
+  "role": "Eczane sahibi",
+  "female": true,
+  "age": 0.592,
+  "years": 37,
+  "muscle": 0.5,
+  "weight": 0.65,
+  "height": 0.68,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow003",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.3,
+   0.32,
+   0.4
+  ]
+ },
+ {
+  "key": "kemal",
+  "label": "Muhtar Kemal",
+  "role": "Kasabanın muhtarı",
+  "female": false,
+  "age": 0.885,
+  "years": 75,
+  "muscle": 0.5,
+  "weight": 0.66,
+  "height": 0.55,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_old_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow008",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_suit_with_jacket_and_bowtie",
+   "elvs_tophat1",
+   "shoes01"
+  ],
+  "tint": [
+   0.18,
+   0.2,
+   0.24
+  ]
+ },
+ {
+  "key": "gunes",
+  "label": "Komiser Güneş",
+  "role": "Zaptiye komiseri",
+  "female": true,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.5,
+  "weight": 0.7,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow004",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "yahya",
+  "label": "Terzi Yahya",
+  "role": "Kasabanın terzisi",
+  "female": false,
+  "age": 0.654,
+  "years": 45,
+  "muscle": 0.5,
+  "weight": 0.47,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow011",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_suit_with_jacket_and_bowtie",
+   "elvs_tophat1",
+   "shoes01"
+  ],
+  "tint": [
+   0.25,
+   0.2,
+   0.17
+  ]
+ },
+ {
+  "key": "npc_101_talk",
+  "label": "Oduncu Tahsin",
+  "role": "Oduncu",
+  "female": false,
+  "age": 0.685,
+  "years": 49,
+  "muscle": 0.72,
+  "weight": 0.64,
+  "height": 0.44,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow004",
+  "hair": "short02",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_102_talk",
+  "label": "Manav Ayşe",
+  "role": "Manav",
+  "female": true,
+  "age": 0.546,
+  "years": 31,
+  "muscle": 0.5,
+  "weight": 0.57,
+  "height": 0.43,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_young_eurasian_female",
+  "eyebrows": "eyebrow009",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "npc_103_talk",
+  "label": "Demirci Kazım",
+  "role": "Demirci",
+  "female": false,
+  "age": 0.654,
+  "years": 45,
+  "muscle": 0.72,
+  "weight": 0.65,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow007",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_104_talk",
+  "label": "Bakkal Naciye",
+  "role": "Bakkal",
+  "female": true,
+  "age": 0.646,
+  "years": 44,
+  "muscle": 0.5,
+  "weight": 0.59,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow004",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "npc_105_talk",
+  "label": "Hekim Sevgi",
+  "role": "Hekim",
+  "female": true,
+  "age": 0.623,
+  "years": 41,
+  "muscle": 0.5,
+  "weight": 0.66,
+  "height": 0.7,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow005",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "npc_106_talk",
+  "label": "Muhtar Cevdet",
+  "role": "Muhtar",
+  "female": false,
+  "age": 0.815,
+  "years": 66,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "height": 0.59,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_old_eurasian_male",
+  "eyebrows": "eyebrow003",
+  "hair": "short02",
+  "clothes": [
+   "elvs_male_shirt_tie_tucked1",
+   "toigo_wool_pants",
+   "culturalibre_cl_bowler_hat",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.25,
+   0.2,
+   0.17
+  ]
+ },
+ {
+  "key": "npc_107_talk",
+  "label": "Fehmi Bey",
+  "role": "Emekli Öğretmen",
+  "female": false,
+  "age": 0.862,
+  "years": 72,
+  "muscle": 0.5,
+  "weight": 0.65,
+  "height": 0.63,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_old_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow002",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "shoes01"
+  ],
+  "tint": [
+   0.25,
+   0.2,
+   0.17
+  ]
+ },
+ {
+  "key": "npc_108_talk",
+  "label": "Kunduracı Rasim",
+  "role": "Kunduracı",
+  "female": false,
+  "age": 0.554,
+  "years": 32,
+  "muscle": 0.72,
+  "weight": 0.69,
+  "height": 0.68,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male2",
+  "eyebrows": "eyebrow008",
+  "hair": "short04",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "npc_601",
+  "label": "Kafile Reisi Rüstem Usta",
+  "role": "Kereste Kafilesinin Reisi",
+  "female": false,
+  "age": 0.538,
+  "years": 30,
+  "muscle": 0.72,
+  "weight": 0.47,
+  "height": 0.66,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male",
+  "eyebrows": "eyebrow008",
+  "hair": "short02",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "npc_602",
+  "label": "Kömürcü Hatice",
+  "role": "Kömürcü",
+  "female": true,
+  "age": 0.538,
+  "years": 30,
+  "muscle": 0.5,
+  "weight": 0.7,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_young_eurasian_female",
+  "eyebrows": "eyebrow008",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.35,
+   0.22,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_603",
+  "label": "Avcı Yusuf",
+  "role": "Avcı",
+  "female": false,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.72,
+  "weight": 0.71,
+  "height": 0.43,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow012",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "npc_604",
+  "label": "Şifacı Gülbahar Nine",
+  "role": "Şifacı",
+  "female": true,
+  "age": 0.669,
+  "years": 47,
+  "muscle": 0.5,
+  "weight": 0.48,
+  "height": 0.6,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow005",
+  "hair": "elvs_reverse_french_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "mindfront_cardigan_long_open_front",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "npc_605",
+  "label": "Hızarcı Ohannes Usta",
+  "role": "Hızarcı",
+  "female": false,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.72,
+  "weight": 0.62,
+  "height": 0.63,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow006",
+  "hair": "short01",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.45,
+   0.38,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_606",
+  "label": "Arabacı Selim",
+  "role": "Arabacı",
+  "female": false,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.72,
+  "weight": 0.47,
+  "height": 0.45,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow008",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.38,
+   0.27,
+   0.2
+  ]
+ },
+ {
+  "key": "npc_607",
+  "label": "Melek Hanım",
+  "role": "Tevfik'in Karısı",
+  "female": true,
+  "age": 0.631,
+  "years": 42,
+  "muscle": 0.5,
+  "weight": 0.6,
+  "height": 0.69,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow012",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "npc_201",
+  "label": "Telgrafçı Rüstem",
+  "role": "Telgrafçı",
+  "female": false,
+  "age": 0.646,
+  "years": 44,
+  "muscle": 0.5,
+  "weight": 0.45,
+  "height": 0.53,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow011",
+  "hair": "short01",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "shoes01"
+  ],
+  "tint": [
+   0.28,
+   0.26,
+   0.24
+  ]
+ },
+ {
+  "key": "npc_202",
+  "label": "Kahveci İrfan",
+  "role": "Kahveci",
+  "female": false,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.72,
+  "weight": 0.53,
+  "height": 0.6,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow009",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "jujube_newsboy_cap",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_203",
+  "label": "Hayalî Nejat",
+  "role": "Hayal feneri göstericisi",
+  "female": false,
+  "age": 0.608,
+  "years": 39,
+  "muscle": 0.5,
+  "weight": 0.54,
+  "height": 0.68,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow006",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_suit_with_jacket_and_bowtie",
+   "elvs_tophat1",
+   "shoes01"
+  ],
+  "tint": [
+   0.2,
+   0.2,
+   0.22
+  ]
+ },
+ {
+  "key": "npc_204",
+  "label": "Bakkal Cemile",
+  "role": "Bakkal",
+  "female": true,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.5,
+  "weight": 0.53,
+  "height": 0.61,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow006",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.4,
+   0.36,
+   0.28
+  ]
+ },
+ {
+  "key": "npc_205",
+  "label": "Sahaf Hikmet",
+  "role": "Sahaf",
+  "female": false,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.5,
+  "weight": 0.71,
+  "height": 0.71,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.28,
+   0.26,
+   0.24
+  ]
+ },
+ {
+  "key": "npc_206",
+  "label": "Muhtar Meliha Hanım",
+  "role": "Köy Muhtarı",
+  "female": true,
+  "age": 0.815,
+  "years": 66,
+  "muscle": 0.5,
+  "weight": 0.71,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_female",
+  "eyebrows": "eyebrow003",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "clothes": [
+   "punkduck_evening_gown",
+   "mindfront_cardigan_long_open_front",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "npc_207",
+  "label": "Tütüncü Nermin Hanım",
+  "role": "Tütüncü",
+  "female": true,
+  "age": 0.538,
+  "years": 30,
+  "muscle": 0.5,
+  "weight": 0.74,
+  "height": 0.62,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_young_eurasian_female",
+  "eyebrows": "eyebrow002",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.3,
+   0.32,
+   0.4
+  ]
+ },
+ {
+  "key": "npc_208",
+  "label": "Çoban Durmuş",
+  "role": "Çiftçi & Çoban",
+  "female": false,
+  "age": 0.685,
+  "years": 49,
+  "muscle": 0.72,
+  "weight": 0.68,
+  "height": 0.58,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow009",
+  "hair": "short02",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_209",
+  "label": "Gazyağcı Şevket",
+  "role": "Gazyağı satıcısı",
+  "female": false,
+  "age": 0.638,
+  "years": 43,
+  "muscle": 0.72,
+  "weight": 0.72,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow004",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.42,
+   0.33,
+   0.24
+  ]
+ },
+ {
+  "key": "npc_210",
+  "label": "Hurdacı Zehra",
+  "role": "Hurdacı",
+  "female": true,
+  "age": 0.669,
+  "years": 47,
+  "muscle": 0.5,
+  "weight": 0.68,
+  "height": 0.65,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow008",
+  "hair": "braid01",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_211",
+  "label": "Zeynep Teyze",
+  "role": "Ev Hanımı",
+  "female": true,
+  "age": 0.562,
+  "years": 33,
+  "muscle": 0.5,
+  "weight": 0.58,
+  "height": 0.57,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow009",
+  "hair": "elvs_reverse_french_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_212",
+  "label": "Hatice Nine",
+  "role": "Kasaba Büyüğü",
+  "female": true,
+  "age": 0.8,
+  "years": 64,
+  "muscle": 0.5,
+  "weight": 0.46,
+  "height": 0.43,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_female",
+  "eyebrows": "eyebrow012",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "punkduck_evening_gown",
+   "mindfront_cardigan_long_open_front",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "npc_213",
+  "label": "Emine Hanım",
+  "role": "Dağ Sakini & Dokumacı",
+  "female": true,
+  "age": 0.638,
+  "years": 43,
+  "muscle": 0.5,
+  "weight": 0.58,
+  "height": 0.58,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow012",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "punkduck_medieval_dress",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "npc_401",
+  "label": "Mezarlık Bekçisi Kadir",
+  "role": "Mezarlık Bekçisi",
+  "female": false,
+  "age": 0.885,
+  "years": 75,
+  "muscle": 0.72,
+  "weight": 0.55,
+  "height": 0.61,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_male",
+  "eyebrows": "eyebrow005",
+  "hair": "short02",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_402",
+  "label": "İmam Lütfi Hoca",
+  "role": "Köy İmamı",
+  "female": false,
+  "age": 0.538,
+  "years": 30,
+  "muscle": 0.5,
+  "weight": 0.63,
+  "height": 0.52,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male",
+  "eyebrows": "eyebrow007",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "shoes01"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "npc_403",
+  "label": "Saadet Hanım",
+  "role": "Ağanın Dul Karısı",
+  "female": true,
+  "age": 0.808,
+  "years": 65,
+  "muscle": 0.5,
+  "weight": 0.71,
+  "height": 0.54,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_female",
+  "eyebrows": "eyebrow006",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.35,
+   0.22,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_404",
+  "label": "Öğretmen Nuriye Hanım",
+  "role": "Köy Öğretmeni",
+  "female": true,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.5,
+  "weight": 0.51,
+  "height": 0.55,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow012",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "npc_405",
+  "label": "Fenerci Bahri",
+  "role": "Fener Bekçisi",
+  "female": false,
+  "age": 0.754,
+  "years": 58,
+  "muscle": 0.72,
+  "weight": 0.72,
+  "height": 0.5,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_male",
+  "eyebrows": "eyebrow009",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_02",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "npc_406",
+  "label": "Ambarcı Hüsnü",
+  "role": "İskele Ambarcısı",
+  "female": false,
+  "age": 0.592,
+  "years": 37,
+  "muscle": 0.72,
+  "weight": 0.7,
+  "height": 0.5,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow002",
+  "hair": "short03",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "jujube_newsboy_cap",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.38,
+   0.27,
+   0.2
+  ]
+ },
+ {
+  "key": "npc_407",
+  "label": "Kayıkçı Gülizar",
+  "role": "Kayık Ustası",
+  "female": true,
+  "age": 0.638,
+  "years": 43,
+  "muscle": 0.5,
+  "weight": 0.7,
+  "height": 0.48,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow002",
+  "hair": "braid01",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.35,
+   0.22,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_408",
+  "label": "Balıkçı Şaban",
+  "role": "Balıkçı",
+  "female": false,
+  "age": 0.615,
+  "years": 40,
+  "muscle": 0.72,
+  "weight": 0.56,
+  "height": 0.65,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow002",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.42,
+   0.33,
+   0.24
+  ]
+ },
+ {
+  "key": "npc_409",
+  "label": "Değirmenci Fadime",
+  "role": "Değirmenci",
+  "female": true,
+  "age": 0.685,
+  "years": 49,
+  "muscle": 0.5,
+  "weight": 0.59,
+  "height": 0.62,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow004",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.4,
+   0.36,
+   0.28
+  ]
+ },
+ {
+  "key": "npc_410",
+  "label": "Hancı Mahmut",
+  "role": "Hancı",
+  "female": false,
+  "age": 0.585,
+  "years": 36,
+  "muscle": 0.5,
+  "weight": 0.47,
+  "height": 0.5,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow011",
+  "hair": "short04",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.25,
+   0.2,
+   0.17
+  ]
+ },
+ {
+  "key": "npc_411",
+  "label": "Hamamcı Hayriye",
+  "role": "Hamamcı Kadın",
+  "female": true,
+  "age": 0.669,
+  "years": 47,
+  "muscle": 0.5,
+  "weight": 0.73,
+  "height": 0.65,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.35,
+   0.22,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_412",
+  "label": "Onbaşı Ferhat",
+  "role": "Jandarma Onbaşısı",
+  "female": false,
+  "age": 0.646,
+  "years": 44,
+  "muscle": 0.5,
+  "weight": 0.49,
+  "height": 0.47,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow009",
+  "hair": "short02",
+  "clothes": [
+   "toigo_male_double-breasted_suit",
+   "mindfront_patrol_cap",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.17,
+   0.2,
+   0.28
+  ]
+ },
+ {
+  "key": "npc_413",
+  "label": "Kahveci Sabri",
+  "role": "Kahveci",
+  "female": false,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.72,
+  "weight": 0.53,
+  "height": 0.57,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow001",
+  "hair": "short03",
+  "clothes": [
+   "mindfront_knitted_sweater_02",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_414",
+  "label": "Posta Memuru Nadide",
+  "role": "Posta ve Telgraf Memuru",
+  "female": true,
+  "age": 0.554,
+  "years": 32,
+  "muscle": 0.5,
+  "weight": 0.67,
+  "height": 0.45,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_female",
+  "eyebrows": "eyebrow008",
+  "hair": "braid01",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_415",
+  "label": "Seyis Bilal",
+  "role": "Seyis",
+  "female": false,
+  "age": 0.562,
+  "years": 33,
+  "muscle": 0.72,
+  "weight": 0.64,
+  "height": 0.52,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow004",
+  "hair": "short01",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "jujube_newsboy_cap",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "npc_416",
+  "label": "Aktar Şükrüye",
+  "role": "Aktar ve Şifacı",
+  "female": true,
+  "age": 0.554,
+  "years": 32,
+  "muscle": 0.5,
+  "weight": 0.65,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_young_eurasian_female",
+  "eyebrows": "eyebrow002",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.4,
+   0.36,
+   0.28
+  ]
+ },
+ {
+  "key": "npc_417",
+  "label": "Demirci Halim",
+  "role": "Demirci",
+  "female": false,
+  "age": 0.631,
+  "years": 42,
+  "muscle": 0.72,
+  "weight": 0.52,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow006",
+  "hair": "short01",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "jujube_newsboy_cap",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.42,
+   0.33,
+   0.24
+  ]
+ },
+ {
+  "key": "npc_418",
+  "label": "Fırıncı Kevser",
+  "role": "Fırıncı",
+  "female": true,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.5,
+  "weight": 0.64,
+  "height": 0.57,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "braid01",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.4,
+   0.36,
+   0.28
+  ]
+ },
+ {
+  "key": "npc_419",
+  "label": "Dokumacı Hacer",
+  "role": "Dokumacı",
+  "female": true,
+  "age": 0.562,
+  "years": 33,
+  "muscle": 0.5,
+  "weight": 0.53,
+  "height": 0.57,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow005",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_09",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.3,
+   0.32,
+   0.4
+  ]
+ },
+ {
+  "key": "npc_420",
+  "label": "Tabak Cafer",
+  "role": "Deri Tabakçısı",
+  "female": false,
+  "age": 0.646,
+  "years": 44,
+  "muscle": 0.72,
+  "weight": 0.67,
+  "height": 0.59,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow008",
+  "hair": "short02",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.38,
+   0.27,
+   0.2
+  ]
+ },
+ {
+  "key": "npc_421",
+  "label": "Muhtar İsmet Bey",
+  "role": "Köy Muhtarı",
+  "female": false,
+  "age": 0.792,
+  "years": 63,
+  "muscle": 0.5,
+  "weight": 0.47,
+  "height": 0.69,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_male",
+  "eyebrows": "eyebrow012",
+  "hair": "short03",
+  "clothes": [
+   "toigo_suit_with_jacket_and_bowtie",
+   "elvs_tophat1",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.2,
+   0.2,
+   0.22
+  ]
+ },
+ {
+  "key": "dedektif",
+  "label": "Dedektif",
+  "role": "komiser",
+  "female": false,
+  "age": 0.6,
+  "years": 32,
+  "muscle": 0.6,
+  "weight": 0.56,
+  "height": 0.62,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male",
+  "eyebrows": "eyebrow010",
+  "hair": "short02",
+  "clothes": [
+   "toigo_male_double-breasted_suit",
+   "fedora_cocked",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.16,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "key": "erkek_kasabali_1",
+  "label": "Kasabalı",
+  "role": "çiftçi",
+  "female": false,
+  "age": 0.631,
+  "years": 42,
+  "muscle": 0.72,
+  "weight": 0.55,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow005",
+  "hair": "short03",
+  "clothes": [
+   "mindfront_knitted_sweater_02",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "erkek_kasabali_2",
+  "label": "Kasabalı",
+  "role": "hamal",
+  "female": false,
+  "age": 0.577,
+  "years": 35,
+  "muscle": 0.72,
+  "weight": 0.47,
+  "height": 0.53,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow012",
+  "hair": "short03",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "erkek_kasabali_3",
+  "label": "Kasabalı",
+  "role": "bakkal",
+  "female": false,
+  "age": 0.608,
+  "years": 39,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "height": 0.71,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow007",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_tie_tucked1",
+   "toigo_wool_pants",
+   "culturalibre_cl_bowler_hat",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.18,
+   0.2,
+   0.24
+  ]
+ },
+ {
+  "key": "erkek_kasabali_4",
+  "label": "Kasabalı",
+  "role": "yaşlı oduncu",
+  "female": false,
+  "age": 0.777,
+  "years": 61,
+  "muscle": 0.72,
+  "weight": 0.52,
+  "height": 0.55,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_old_eurasian_male",
+  "eyebrows": "eyebrow005",
+  "hair": "short02",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.33,
+   0.3,
+   0.26
+  ]
+ },
+ {
+  "key": "erkek_kasabali_5",
+  "label": "Kasabalı",
+  "role": "tütüncü",
+  "female": false,
+  "age": 0.623,
+  "years": 41,
+  "muscle": 0.5,
+  "weight": 0.71,
+  "height": 0.42,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_grump_hair",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.28,
+   0.26,
+   0.24
+  ]
+ },
+ {
+  "key": "kadin_kasabali_6",
+  "label": "Kasabalı",
+  "role": "dokumacı",
+  "female": true,
+  "age": 0.662,
+  "years": 46,
+  "muscle": 0.5,
+  "weight": 0.67,
+  "height": 0.51,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow008",
+  "hair": "elvs_french_braid_variation",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.45,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "key": "kadin_kasabali_7",
+  "label": "Kasabalı",
+  "role": "ev hanımı ağa",
+  "female": true,
+  "age": 0.615,
+  "years": 40,
+  "muscle": 0.5,
+  "weight": 0.57,
+  "height": 0.68,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow011",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "punkduck_evening_gown",
+   "mindfront_cardigan_long_open_front",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "kadin_kasabali_8",
+  "label": "Kasabalı",
+  "role": "yaşlı nine",
+  "female": true,
+  "age": 0.769,
+  "years": 60,
+  "muscle": 0.5,
+  "weight": 0.56,
+  "height": 0.55,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_female",
+  "eyebrows": "eyebrow006",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_05",
+   "elvs_charity_veil1",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "key": "kadin_kasabali_9",
+  "label": "Kasabalı",
+  "role": "manav",
+  "female": true,
+  "age": 0.585,
+  "years": 36,
+  "muscle": 0.5,
+  "weight": 0.46,
+  "height": 0.71,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_reverse_french_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.5,
+   0.42,
+   0.34
+  ]
+ }
+]

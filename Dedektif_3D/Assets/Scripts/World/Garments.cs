@@ -262,6 +262,12 @@ namespace Dedektif3D.World
             Tailoring.Accessorize(rig, l);
         }
 
+        /// <summary>Üretilmiş modeller: yalnızca eldeki eşya (şapka/gözlük/kravat modelin kendisinde).</summary>
+        public static void PropOnly(PropFactory.PersonRig rig, CharLook l)
+        {
+            if (rig.Human != null && l != null && !string.IsNullOrEmpty(l.Prop) && rig.Human.HandAnchor != null) Prop(rig, l.Prop);
+        }
+
         static void Prop(PropFactory.PersonRig rig, string prop)
         {
             var h = rig.Human; var hand = h.HandAnchor;

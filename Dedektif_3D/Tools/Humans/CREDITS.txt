@@ -1,0 +1,68 @@
+İnsan modelleri: MakeHuman / MPFB (makehumancommunity.org) ile üretildi. Taban model ve sistem varlıkları CC0.
+Aşağıdaki varlıklar kullanıldı; CC-BY olanlar yazarına atıf yapılarak kullanılmaktadır.
+
+clothes/culturalibre_cl_bowler_hat — culturalibre — CC-BY
+clothes/culturalibre_male_boots — culturalibre — CC-0
+clothes/elvs_charity_veil1 — Elvaerwyn — CC-BY
+clothes/elvs_male_flat_cap1 — Elvaerwyn — CC BY 4.0
+clothes/elvs_male_shirt_tie_tucked1 — Elvaerwyn — CC_by
+clothes/elvs_male_shirt_untucked_bd1 — Elvaerwyn — CC_by
+clothes/elvs_tophat1 — Elvaerwyn — CC-by
+clothes/fedora_cocked — MakeHuman Team — CC0
+clothes/janexx_old_female_sweater — janexx — CC0
+clothes/jujube_newsboy_cap — Unknown — AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)
+clothes/mindfront_cardigan_long_open_front — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_f_dress_05 — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_f_dress_07 — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_f_dress_09 — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_knitted_sweater_01 — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_knitted_sweater_02 — Mindfront (Sweden) — CC BY 4.0
+clothes/mindfront_patrol_cap — Mindfront (Sweden) — CC BY 4.0
+clothes/punkduck_evening_gown — punkduck — CC BY 3.0
+clothes/punkduck_medieval_dress — punkduck — CC BY 4.0
+clothes/shoes01 — MakeHuman Team — CC0
+clothes/toigo_ankle_boots_female — MRT — CC0
+clothes/toigo_ankle_boots_male — MRT — CC0
+clothes/toigo_male_double-breasted_suit — MRT — CC0
+clothes/toigo_male_suit_tie_and_jacket — MRT — CC0
+clothes/toigo_suit_with_jacket_and_bowtie — MRT — CC0
+clothes/toigo_wool_pants — MRT — CC0
+eyebrows/eyebrow001 — MakeHuman Team — CC0
+eyebrows/eyebrow002 — MakeHuman Team — CC0
+eyebrows/eyebrow003 — MakeHuman Team — CC0
+eyebrows/eyebrow004 — MakeHuman Team — CC0
+eyebrows/eyebrow005 — MakeHuman Team — CC0
+eyebrows/eyebrow006 — MakeHuman Team — CC0
+eyebrows/eyebrow007 — MakeHuman Team — CC0
+eyebrows/eyebrow008 — MakeHuman Team — CC0
+eyebrows/eyebrow009 — MakeHuman Team — CC0
+eyebrows/eyebrow010 — MakeHuman Team — CC0
+eyebrows/eyebrow011 — MakeHuman Team — CC0
+eyebrows/eyebrow012 — MakeHuman Team — CC0
+eyelashes/eyelashes01 — MakeHuman Team — CC0
+eyes/low-poly — MakeHuman Team — CC0
+hair/braid01 — MakeHuman Team — CC0
+hair/elvs_50s_updo — Elvaerwyn — CC_by
+hair/elvs_braid_bun — Elvaerwyn — CC-BY
+hair/elvs_french_braid_variation — Unknown — AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)
+hair/elvs_grump_hair — Elvaerwyn — CC-BY
+hair/elvs_reverse_french_braid_bun — Elvaerwyn — CC_by
+hair/rehmanpolanski_hair_bun_brown — Rehman Polanski — AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)
+hair/short01 — MakeHuman Team — CC0
+hair/short02 — MakeHuman Team — CC0
+hair/short03 — MakeHuman Team — CC0
+hair/short04 — MakeHuman Team — CC0
+skins/jartur69_middleage_slavic_male_with_genitals_and_beard — MakeHuman Team — CC0
+skins/jartur69_old_slavic_male_with_genitals_and_beard — MakeHuman Team — CC0
+skins/middleage_caucasian_female — MakeHuman Team — CC0
+skins/middleage_caucasian_male — MakeHuman Team — CC0
+skins/old_caucasian_female — MakeHuman Team — CC0
+skins/old_caucasian_male — MakeHuman Team — CC0
+skins/onlytheghosts_middle_aged_eurasian_female — MakeHuman Team — CC0
+skins/onlytheghosts_old_eurasian_male — MakeHuman Team — CC0
+skins/onlytheghosts_young_eurasian_female — MakeHuman Team — CC0
+skins/young_caucasian_female — MakeHuman Team — CC0
+skins/young_caucasian_male — MakeHuman Team — CC0
+skins/young_caucasian_male2 — MakeHuman Team — CC0
+teeth/teeth_base — MakeHuman Team — CC0
+tongue/tongue01 — MakeHuman Team — CC0

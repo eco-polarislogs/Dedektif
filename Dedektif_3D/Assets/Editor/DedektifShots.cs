@@ -101,6 +101,33 @@ public static class DedektifShots
                             bi++;
                         }
                     }
+                    if (Mode.Contains("insan"))
+                    {
+                        // Üretilmiş (MPFB) insanlar: her NPC'ye önden, göğüs hizasından bak
+                        int ni = 0;
+                        foreach (var npc in Object.FindObjectsByType<NpcInteractable>(FindObjectsSortMode.None).Take(10))
+                        {
+                            var t = npc.transform; var p = t.position;
+                            Render(cam, p + t.forward * 2.4f + Vector3.up * 1.6f, p + Vector3.up * 1.25f, $"{reg.Id}_insan{ni++}", 960, 720);
+                            var smr = npc.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                            Log($"{reg.Id} insan {npc.name}: smr={smr.Length} anim={(npc.GetComponentInChildren<Animator>()?.runtimeAnimatorController != null)}");
+                        }
+                    }
+                    if (Mode.Contains("yerlesim"))
+                    {
+                        // Delil yerleşimi: her delile odanın içinden, insan gözü hizasından bakılır
+                        foreach (var inst in town.Interiors.Values.Where(i => i.ClueObjects.Count > 0).Take(4))
+                            foreach (var kv in inst.ClueObjects)
+                            {
+                                var p = kv.Value.transform.position;
+                                var local = inst.Root.InverseTransformPoint(p);
+                                var toCenter = (inst.Root.position + inst.Root.forward * -0.5f - p); toCenter.y = 0;
+                                var eye = p + toCenter.normalized * 1.5f; eye.y = inst.Root.position.y + 1.65f;
+                                var cd = GameData.Clue(kv.Key);
+                                Render(cam, eye, p + Vector3.up * 0.05f, $"{reg.Id}_yer_{inst.Def.Key}_{kv.Key}", 960, 640);
+                                Log($"{reg.Id} yer {inst.Def.Key} {kv.Key} {cd.Name}: tür={Dedektif3D.World.ClueModels.KindFor(cd.Name)} yerel=({local.x:0.0},{local.y:0.00},{local.z:0.0}) gizli={cd.Hidden}");
+                            }
+                    }
                     // İç mekân ve simülasyonun kendi delil fotoğrafı
                     foreach (var inst in town.Interiors.Values.Take(2))
                         Render(cam, inst.Root.position + new Vector3(0, 1.7f, -3.6f), inst.Root.position + new Vector3(0, 1.2f, 2.5f), reg.Id + "_ic_" + inst.Def.Key);

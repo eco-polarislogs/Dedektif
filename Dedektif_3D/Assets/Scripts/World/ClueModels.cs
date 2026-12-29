@@ -36,42 +36,101 @@ namespace Dedektif3D.World
         static Material Herb => M.Get("clue_herb", new Color(0.3f, 0.36f, 0.18f), 0.1f, 0f, M.NoiseTexture);
         static Material Red(string k, Color c) => M.Get("clue_c_" + k, c, 0.2f);
 
-        public enum Kind { Blade, Hook, Pick, Shovel, Hammer, Lantern, Candlestick, Bottle, Letter, Ledger, Sheet, Rope, Boot, Cloth, Key, Purse, Glasses, Button, Spool, Stone, Plank, Seal, Box, Herbs, Comb, Bone, Print, Whip, Cup, Badge }
+        public enum Kind { Blade, Hook, Pick, Shovel, Hammer, Lantern, Candlestick, Bottle, Letter, Ledger, Sheet, Rope, Boot, Cloth, Key, Purse, Glasses, Button, Spool, Stone, Plank, Seal, Box, Herbs, Comb, Bone, Print, Whip, Cup, Badge, Gun, Bar, Beads, Smoke, Fruit, Stain, Shard }
 
-        /// <summary>Delil adından model türü (Türkçe anahtar sözcükler).</summary>
+        // Kelime kökü → tür. Kök kelimenin başına bakar (mektup/mektubu, bıçak/bıçağı); '=' ile başlayan tam kelimedir.
+        // Sıra önemli: aynı kelimeye uyan ilk kayıt kazanır (fişeklik silahtan, kamçı bıçaktan önce).
+        static readonly (string stem, Kind kind)[] Stems =
+        {
+            ("=fişeklik", Kind.Purse), ("kırbaç", Kind.Whip), ("kamçı", Kind.Whip),
+            ("tüfe", Kind.Gun), ("altıpatlar", Kind.Gun), ("tabanca", Kind.Gun), ("revolver", Kind.Gun), ("kovan", Kind.Gun), ("fişek", Kind.Gun), ("dipçi", Kind.Gun),
+            ("kanca", Kind.Hook), ("kazma", Kind.Pick), ("kürek", Kind.Shovel), ("küreğ", Kind.Shovel),
+            ("çekiç", Kind.Hammer), ("çekic", Kind.Hammer), ("tokmak", Kind.Hammer), ("havan", Kind.Hammer), ("=örs", Kind.Hammer), ("örsün", Kind.Hammer),
+            ("levye", Kind.Bar), ("sürgü", Kind.Bar), ("=demir", Kind.Bar), ("=demiri", Kind.Bar), ("çivi", Kind.Bar), ("vana", Kind.Bar), ("=nal", Kind.Bar), ("=nalı", Kind.Bar),
+            ("bıçak", Kind.Blade), ("bıçağ", Kind.Blade), ("satır", Kind.Blade), ("neşter", Kind.Blade), ("makas", Kind.Blade), ("süngü", Kind.Blade), ("keski", Kind.Blade),
+            ("balta", Kind.Blade), ("kalemtıraş", Kind.Blade), ("testere", Kind.Blade), ("=kama", Kind.Blade), ("kesici", Kind.Blade), ("=alet", Kind.Blade), ("=aleti", Kind.Blade),
+            ("fener", Kind.Lantern), ("lamba", Kind.Lantern), ("kandil", Kind.Lantern), ("fitil", Kind.Lantern),
+            ("şamdan", Kind.Candlestick), ("=mum", Kind.Candlestick), ("=mumu", Kind.Candlestick),
+            ("şişe", Kind.Bottle), ("zehir", Kind.Bottle), ("zehri", Kind.Bottle), ("şurup", Kind.Bottle), ("kavanoz", Kind.Bottle), ("flakon", Kind.Bottle), ("arsenik", Kind.Bottle),
+            ("banotu", Kind.Bottle), ("numune", Kind.Bottle), ("tortu", Kind.Bottle), ("sıvı", Kind.Bottle), ("=ilaç", Kind.Bottle),
+            ("fincan", Kind.Cup), ("bardak", Kind.Cup), ("kadeh", Kind.Cup), ("=kase", Kind.Cup), ("=kasesi", Kind.Cup), ("=tas", Kind.Cup), ("=tası", Kind.Cup), ("cezve", Kind.Cup),
+            ("mektu", Kind.Letter), ("zarf", Kind.Letter), ("telgraf", Kind.Letter), ("pusula", Kind.Letter), ("=not", Kind.Letter), ("=notu", Kind.Letter), ("=notları", Kind.Letter),
+            ("ihtar", Kind.Letter), ("ihbar", Kind.Letter), ("mesaj", Kind.Letter),
+            ("defter", Kind.Ledger), ("kitap", Kind.Ledger), ("=kayıt", Kind.Ledger), ("kayd", Kind.Ledger), ("ansiklopedi", Kind.Ledger), ("albüm", Kind.Ledger), ("sicil", Kind.Ledger),
+            ("roman", Kind.Ledger), ("dosya", Kind.Ledger), ("=kütük", Kind.Ledger),
+            ("tapu", Kind.Sheet), ("senet", Kind.Sheet), ("sened", Kind.Sheet), ("makbuz", Kind.Sheet), ("harita", Kind.Sheet), ("liste", Kind.Sheet), ("sayfa", Kind.Sheet),
+            ("reçete", Kind.Sheet), ("belge", Kind.Sheet), ("kâğıt", Kind.Sheet), ("kağıt", Kind.Sheet), ("kâğıd", Kind.Sheet), ("kağıd", Kind.Sheet), ("çizelge", Kind.Sheet),
+            ("dilekçe", Kind.Sheet), ("=fiş", Kind.Sheet), ("=fişi", Kind.Sheet), ("vasiyet", Kind.Sheet), ("evrak", Kind.Sheet), ("rapor", Kind.Sheet), ("taslak", Kind.Sheet),
+            ("taslağ", Kind.Sheet), ("afiş", Kind.Sheet), ("bilet", Kind.Sheet), ("koçan", Kind.Sheet), ("rulo", Kind.Sheet), ("resim", Kind.Sheet), ("çizim", Kind.Sheet), ("karalama", Kind.Sheet),
+            ("halat", Kind.Rope), ("=ip", Kind.Rope), ("=ipi", Kind.Rope), ("urgan", Kind.Rope), ("kayış", Kind.Rope),
+            ("iplik", Kind.Spool), ("ipliğ", Kind.Spool), ("=yün", Kind.Spool), ("yumak", Kind.Spool), ("yumağ", Kind.Spool), ("çile", Kind.Spool), ("makara", Kind.Spool),
+            ("çizme", Kind.Boot), ("ayakkab", Kind.Boot), ("pabuç", Kind.Boot), ("nalın", Kind.Boot),
+            ("kumaş", Kind.Cloth), ("mendil", Kind.Cloth), ("eşarp", Kind.Cloth), ("=şal", Kind.Cloth), ("peştamal", Kind.Cloth), ("önlü", Kind.Cloth), ("cübbe", Kind.Cloth),
+            ("gömlek", Kind.Cloth), ("ceket", Kind.Cloth), ("palto", Kind.Cloth), ("atkı", Kind.Cloth), ("battaniye", Kind.Cloth), ("çuval", Kind.Cloth), ("eldiven", Kind.Cloth),
+            ("örtü", Kind.Cloth), ("yazma", Kind.Cloth), ("astar", Kind.Cloth), ("=bez", Kind.Cloth), ("kasket", Kind.Cloth), ("kilim", Kind.Cloth), ("yatağ", Kind.Cloth), ("yatak", Kind.Cloth),
+            ("eyer", Kind.Cloth), ("ceset", Kind.Cloth), ("cesed", Kind.Cloth),
+            ("anahtar", Kind.Key), ("kilit", Kind.Key), ("kilid", Kind.Key),
+            ("kese", Kind.Purse), ("=para", Kind.Purse), ("sikke", Kind.Purse), ("mecidiye", Kind.Purse), ("tütün", Kind.Purse),
+            ("gözlü", Kind.Glasses), ("dürbün", Kind.Glasses),
+            ("düğme", Kind.Button), ("=toka", Kind.Button), ("=tokası", Kind.Button),
+            ("mühür", Kind.Seal), ("mühr", Kind.Seal), ("damga", Kind.Seal),
+            ("rozet", Kind.Badge), ("madalya", Kind.Badge), ("yüzük", Kind.Badge), ("yüzüğ", Kind.Badge), ("kolye", Kind.Badge), ("=saat", Kind.Badge), ("=saati", Kind.Badge),
+            ("künye", Kind.Badge), ("mücevher", Kind.Badge), ("zincir", Kind.Badge),
+            ("sandık", Kind.Box), ("sandığ", Kind.Box), ("kutu", Kind.Box), ("=kasa", Kind.Box), ("=kasası", Kind.Box), ("çekmece", Kind.Box), ("tekne", Kind.Box),
+            ("makine", Kind.Box), ("tabaka", Kind.Box), ("körük", Kind.Box),
+            ("tespih", Kind.Beads),
+            ("pipo", Kind.Smoke), ("puro", Kind.Smoke), ("izmarit", Kind.Smoke),
+            ("=cam", Kind.Shard), ("elma", Kind.Fruit), ("armut", Kind.Fruit),
+            ("=ot", Kind.Herbs), ("=otu", Kind.Herbs), ("yaprak", Kind.Herbs), ("yaprağ", Kind.Herbs), ("çiçek", Kind.Herbs), ("bitki", Kind.Herbs), ("=kök", Kind.Herbs), ("=kökü", Kind.Herbs),
+            ("demet", Kind.Herbs), ("=gül", Kind.Herbs), ("=gülü", Kind.Herbs), ("mantar", Kind.Herbs), ("yonca", Kind.Herbs),
+            ("tarak", Kind.Comb), ("tarağ", Kind.Comb),
+            ("kemik", Kind.Bone),
+            ("=iz", Kind.Print), ("=izi", Kind.Print), ("=izleri", Kind.Print),
+            ("leke", Kind.Stain), ("=kan", Kind.Stain), ("damla", Kind.Stain), ("sıçrama", Kind.Stain),
+            ("=taş", Kind.Stone), ("=taşı", Kind.Stone), ("kaya", Kind.Stone), ("tuğla", Kind.Stone),
+            ("tahta", Kind.Plank), ("kalas", Kind.Plank), ("=dal", Kind.Plank), ("sopa", Kind.Plank), ("kütüğ", Kind.Plank), ("kabuk", Kind.Plank), ("baston", Kind.Plank),
+            ("oyuncak", Kind.Plank), ("levha", Kind.Plank), ("araba", Kind.Plank), ("harf", Kind.Plank),
+        };
+
+        // Baş isim olamayan kelimeler ("Kumaş Parçası", "Çekiç Başı", "Sürgülenen Kapı"); asıl tür önceki kelimededir.
+        static readonly string[] NotHead = { "parça", "kopya", "=başı", "=sapı", "=ve", "kalıb", "kapı" };
+
+        static bool Match(string word, string stem) => stem[0] == '=' ? word == stem.Substring(1) : word.StartsWith(stem, System.StringComparison.Ordinal);
+
+        static bool WordKind(string w, out Kind k)
+        {
+            foreach (var (stem, kind) in Stems) if (Match(w, stem)) { k = kind; return true; }
+            k = Kind.Sheet; return false;
+        }
+
+        /// <summary>
+        /// Delil adından model türü. Türkçede asıl nesne son kelimedir (Kasap Önlüğü, Meyve Kasası),
+        /// bu yüzden kelimelere sondan başa bakılır. "Anahtarındaki Leke" gibi adlarda leke taşınabilir bir eşyanın üstündeyse o eşya seçilir.
+        /// </summary>
         public static Kind KindFor(string name)
         {
-            string n = (name ?? "").ToLower(new System.Globalization.CultureInfo("tr-TR"));
-            bool Has(params string[] k) { foreach (var x in k) if (n.Contains(x)) return true; return false; }
-            if (Has("kanca")) return Kind.Hook;
-            if (Has("kazma")) return Kind.Pick;
-            if (Has("kürek")) return Kind.Shovel;
-            if (Has("çekiç", "tokmak", "örs")) return Kind.Hammer;
-            if (Has("bıçak", "satır", "kama", "neşter", "makas", "süngü", "keski", "balta", "kalemtıraş", "testere")) return Kind.Blade;
-            if (Has("kırbaç", "kamçı")) return Kind.Whip;
-            if (Has("fener", "lamba", "kandil")) return Kind.Lantern;
-            if (Has("şamdan", "mum")) return Kind.Candlestick;
-            if (Has("şişe", "ilaç", "zehir", "şurup", "kavanoz", "flakon", "arsenik", "banotu")) return Kind.Bottle;
-            if (Has("fincan", "bardak", "kadeh", "kase")) return Kind.Cup;
-            if (Has("mektup", "zarf", "telgraf", "pusula", "not ")) return Kind.Letter;
-            if (Has("defter", "kitap", "kayıt", "ansiklopedi", "albüm", "sicil")) return Kind.Ledger;
-            if (Has("tapu", "senet", "makbuz", "harita", "liste", "sayfa", "reçete", "belge", "kâğıt", "kağıt", "çizelge", "dilekçe", "fiş", "vasiyet", "evrak")) return Kind.Sheet;
-            if (Has("halat", "ip ", "ipi", "urgan", "iplik", "yün")) return n.Contains("iplik") || n.Contains("yün") ? Kind.Spool : Kind.Rope;
-            if (Has("çizme", "ayakkabı", "pabuç", "nalın")) return Kind.Boot;
-            if (Has("kumaş", "mendil", "eşarp", "şal", "peştamal", "önlük", "cübbe", "gömlek", "ceket", "palto", "atkı", "battaniye", "çuval", "parça", "eldiven", "örtü")) return Kind.Cloth;
-            if (Has("anahtar", "kilit")) return Kind.Key;
-            if (Has("kese", "para", "sikke", "altın", "mecidiye", "lira")) return Kind.Purse;
-            if (Has("gözlük")) return Kind.Glasses;
-            if (Has("düğme", "toka")) return Kind.Button;
-            if (Has("mühür", "damga")) return Kind.Seal;
-            if (Has("rozet", "madalya", "yüzük", "kolye", "saat", "künye")) return Kind.Badge;
-            if (Has("sandık", "kutu", "kasa", "çekmece")) return Kind.Box;
-            if (Has("ot", "yaprak", "çiçek", "bitki", "kök", "demet")) return Kind.Herbs;
-            if (Has("tarak")) return Kind.Comb;
-            if (Has("kemik", "diş")) return Kind.Bone;
-            if (Has("iz", "ayak izi", "kalıp")) return Kind.Print;
-            if (Has("taş", "kaya", "tuğla")) return Kind.Stone;
-            if (Has("tahta", "kalas", "dal", "sopa", "kütük", "kabuk", "sap")) return Kind.Plank;
+            var words = (name ?? "").ToLower(new System.Globalization.CultureInfo("tr-TR")).Split(new[] { ' ', '-', ',', '.' }, System.StringSplitOptions.RemoveEmptyEntries);
+            // "Para Kesesi ve Not": "ve"den önceki nesne asıldır
+            int ve = System.Array.IndexOf(words, "ve");
+            if (ve > 0)
+                for (int i = 0; i < ve; i++)
+                    if (WordKind(words[i], out _)) return KindFor(string.Join(" ", words, 0, ve));
+            for (int i = words.Length - 1; i >= 0; i--)
+            {
+                var w = words[i];
+                bool skip = false;
+                foreach (var nh in NotHead) if (Match(w, nh)) { skip = true; break; }
+                if (skip || !WordKind(w, out var k)) continue;
+                if (k == Kind.Stain && i > 0)
+                {
+                    int j = i - 1;
+                    if (j > 0 && words[j] == "kan") j--;
+                    var prev = words[j];
+                    if ((prev.EndsWith("daki") || prev.EndsWith("deki") || prev.EndsWith("taki") || prev.EndsWith("teki")) && WordKind(prev, out var pk)
+                        && (pk == Kind.Key || pk == Kind.Blade || pk == Kind.Hammer || pk == Kind.Cloth || pk == Kind.Bar)) return pk;
+                }
+                return k;
+            }
             return Kind.Sheet;
         }
 
@@ -113,9 +172,16 @@ namespace Dedektif3D.World
                 case Kind.Print: BuildPrint(t); break;
                 case Kind.Whip: BuildWhip(t); break;
                 case Kind.Stone: BuildStone(t, seed); break;
+                case Kind.Gun: BuildGun(t, c.Name); break;
+                case Kind.Bar: BuildBar(t, c.Name); break;
+                case Kind.Beads: BuildBeads(t, seed); break;
+                case Kind.Smoke: BuildSmoke(t, c.Name); break;
+                case Kind.Fruit: BuildFruit(t, seed); break;
+                case Kind.Stain: BuildStain(t, c.Name, seed); break;
+                case Kind.Shard: BuildShard(t, seed); break;
                 default: BuildPlank(t); break;
             }
-            if (c.HasBlood && kind != Kind.Print)
+            if (c.HasBlood && kind != Kind.Print && kind != Kind.Stain)
             {
                 // Kurumuş kan: modelin üst yüzeyinde iki düzensiz leke
                 var b = Bounds(g);
@@ -501,6 +567,220 @@ namespace Dedektif3D.World
             var r = TownTerrain.Rock("Taş", g, new Vector3(0, 0.05f, 0), new Vector3(0.16f, 0.1f, 0.13f), Stone, seed, true);
             r.transform.localRotation = Quaternion.Euler(8, seed * 37 % 360, 5);
             Box("Kırık Yüz", g, new Vector3(0.05f, 0.08f, 0), new Vector3(0.06f, 0.002f, 0.05f), M.Get("stone_fresh", new Color(0.6f, 0.58f, 0.54f), 0.15f, 0f, M.NoiseTexture), new Vector3(0, 0, -25), false);
+        }
+
+        // ------------------------------------------------------------------ yeni türler
+        static void BuildGun(Transform t, string name)
+        {
+            string n = name.ToLower(new System.Globalization.CultureInfo("tr-TR"));
+            if (n.Contains("kovan"))
+            {
+                // Boş pirinç kovan: yere düşmüş, yatık
+                var k = Group("Kovan", t, new Vector3(0, 0.006f, 0), 25f).transform;
+                Cyl("Gövde", k, Vector3.zero, new Vector3(0.012f, 0.022f, 0.012f), Brass, new Vector3(90, 0, 0), false);
+                Cyl("Tabla", k, new Vector3(0, 0, -0.022f), new Vector3(0.014f, 0.002f, 0.014f), Brass, new Vector3(90, 0, 0), false);
+                Cyl("Kapsül", k, new Vector3(0, 0, -0.0245f), new Vector3(0.005f, 0.0008f, 0.005f), Iron, new Vector3(90, 0, 0), false);
+                Cyl("İsAğız", k, new Vector3(0, 0, 0.022f), new Vector3(0.0105f, 0.0006f, 0.0105f), Ink, new Vector3(90, 0, 0), false);
+                return;
+            }
+            if (n.Contains("altıpatlar") || n.Contains("tabanca") || n.Contains("revolver"))
+            {
+                // Altıpatlar: yan yatmış; kabza, gövde, tambur, namlu, tetik korkuluğu
+                var r = Group("Altıpatlar", t, new Vector3(0, 0.018f, 0), 15f).transform;
+                Box("Gövde", r, new Vector3(0, 0, 0.0f), new Vector3(0.03f, 0.028f, 0.07f), Iron);
+                Cyl("Tambur", r, new Vector3(0, 0, 0.01f), new Vector3(0.042f, 0.022f, 0.042f), Iron, new Vector3(90, 0, 0), false);
+                for (int i = 0; i < 6; i++)
+                {
+                    float a = i * Mathf.PI / 3f;
+                    Cyl("Yiv", r, new Vector3(Mathf.Cos(a) * 0.017f, Mathf.Sin(a) * 0.017f, 0.033f), new Vector3(0.007f, 0.0008f, 0.007f), Ink, new Vector3(90, 0, 0), false);
+                }
+                Cyl("Namlu", r, new Vector3(0, 0.006f, 0.1f), new Vector3(0.014f, 0.065f, 0.014f), Steel, new Vector3(90, 0, 0), false);
+                Box("Arpacık", r, new Vector3(0, 0.015f, 0.16f), new Vector3(0.003f, 0.006f, 0.006f), Steel, null, false);
+                Box("Kabza", r, new Vector3(0, -0.035f, -0.045f), new Vector3(0.026f, 0.075f, 0.032f), DarkWood, new Vector3(-22, 0, 0), false);
+                Box("Kabza Pirinci", r, new Vector3(0, -0.071f, -0.062f), new Vector3(0.028f, 0.008f, 0.034f), Brass, new Vector3(-22, 0, 0), false);
+                Box("Horoz", r, new Vector3(0, 0.022f, -0.04f), new Vector3(0.008f, 0.02f, 0.012f), Steel, new Vector3(30, 0, 0), false);
+                Box("Korkuluk", r, new Vector3(0, -0.026f, -0.005f), new Vector3(0.006f, 0.004f, 0.04f), Brass, null, false);
+                Box("Tetik", r, new Vector3(0, -0.02f, -0.012f), new Vector3(0.004f, 0.016f, 0.004f), Steel, new Vector3(15, 0, 0), false);
+                return;
+            }
+            // Avcı tüfeği (ya da yalnız dipçiği): ceviz dipçik, kundak, mekanizma, uzun namlu
+            bool stockOnly = n.Contains("dipçi");
+            var g = Group("Tüfek", t, new Vector3(0, 0.025f, 0), 0f).transform;
+            var walnut = M.Wood(new Color(0.3f, 0.17f, 0.09f));
+            Box("Dipçik", g, new Vector3(0, -0.006f, -0.36f), new Vector3(0.04f, 0.075f, 0.24f), walnut, new Vector3(-6, 0, 0));
+            Box("Dipçik Plakası", g, new Vector3(0, -0.013f, -0.482f), new Vector3(0.042f, 0.085f, 0.006f), Iron, new Vector3(-6, 0, 0), false);
+            Box("Bilek", g, new Vector3(0, 0.004f, -0.21f), new Vector3(0.034f, 0.04f, 0.1f), walnut, null, false);
+            if (stockOnly)
+            {
+                Box("Kırık Uç", g, new Vector3(0, 0.004f, -0.155f), new Vector3(0.036f, 0.044f, 0.012f), M.Wood(new Color(0.55f, 0.4f, 0.24f)), new Vector3(0, 14, 0), false);
+                return;
+            }
+            Box("Mekanizma", g, new Vector3(0, 0.008f, -0.12f), new Vector3(0.032f, 0.036f, 0.09f), Iron);
+            Box("Horoz", g, new Vector3(0, 0.032f, -0.15f), new Vector3(0.008f, 0.018f, 0.012f), Steel, new Vector3(25, 0, 0), false);
+            Box("Kundak", g, new Vector3(0, -0.004f, 0.08f), new Vector3(0.034f, 0.026f, 0.3f), walnut, null, false);
+            Cyl("Namlu", g, new Vector3(0, 0.014f, 0.17f), new Vector3(0.016f, 0.3f, 0.016f), Iron, new Vector3(90, 0, 0), false);
+            Cyl("Harbi", g, new Vector3(0, -0.012f, 0.12f), new Vector3(0.005f, 0.22f, 0.005f), Steel, new Vector3(90, 0, 0), false);
+            foreach (var z in new[] { 0.02f, 0.2f }) Box("Bilezik", g, new Vector3(0, 0.004f, z), new Vector3(0.038f, 0.034f, 0.01f), Brass, null, false);
+            Box("Korkuluk", g, new Vector3(0, -0.02f, -0.12f), new Vector3(0.006f, 0.004f, 0.06f), Iron, null, false);
+            Box("Kayış", g, new Vector3(0.022f, -0.03f, -0.05f), new Vector3(0.003f, 0.004f, 0.42f), Leather, null, false);
+        }
+
+        static void BuildBar(Transform t, string name)
+        {
+            string n = name.ToLower(new System.Globalization.CultureInfo("tr-TR"));
+            if (n.Contains("çivi"))
+            {
+                // Dövme nalbant çivileri: kare kesitli, sivri, başlıklı
+                var c = Group("Çiviler", t, new Vector3(0, 0.004f, 0), 0f).transform;
+                for (int i = 0; i < 3; i++)
+                {
+                    var one = Group("Çivi", c, new Vector3((i - 1) * 0.022f, 0, (i % 2) * 0.012f), i * 37f).transform;
+                    Box("Şaft", one, Vector3.zero, new Vector3(0.004f, 0.004f, 0.05f), Iron, null, false);
+                    Box("Baş", one, new Vector3(0, 0, -0.026f), new Vector3(0.009f, 0.006f, 0.006f), Iron, null, false);
+                }
+                return;
+            }
+            if (n.Contains("nal"))
+            {
+                // At nalı: bükülmüş demir yay, çivi delikleri
+                var h = Group("Nal", t, new Vector3(0, 0.005f, 0), 20f).transform;
+                for (int i = 0; i <= 10; i++)
+                {
+                    float a = Mathf.Lerp(-150f, 150f, i / 10f) * Mathf.Deg2Rad;
+                    if (n.Contains("kırık") && i == 7) continue;
+                    var p = new Vector3(Mathf.Sin(a) * 0.055f, 0, Mathf.Cos(a) * 0.06f);
+                    Box("Yay", h, p, new Vector3(0.022f, 0.008f, 0.018f), Rust, new Vector3(0, a * Mathf.Rad2Deg, 0), false);
+                    if (i % 2 == 1) Box("Delik", h, p + Vector3.up * 0.0042f, new Vector3(0.004f, 0.0005f, 0.006f), Ink, new Vector3(0, a * Mathf.Rad2Deg, 0), false);
+                }
+                return;
+            }
+            if (n.Contains("vana"))
+            {
+                // Demir vana: el çarkı, mil, flanş; çark eğik (zorlanmış)
+                var v = Group("Vana", t, Vector3.zero, 0f).transform;
+                Cyl("Flanş", v, new Vector3(0, 0.012f, 0), new Vector3(0.09f, 0.012f, 0.09f), Iron);
+                Cyl("Gövde", v, new Vector3(0, 0.05f, 0), new Vector3(0.05f, 0.03f, 0.05f), Iron, null, false);
+                Cyl("Mil", v, new Vector3(0, 0.11f, 0), new Vector3(0.008f, 0.04f, 0.008f), Steel, null, false);
+                var wheel = Group("Çark", v, new Vector3(0, 0.15f, 0), 0f).transform;
+                wheel.localRotation = Quaternion.Euler(9, 0, 4);
+                for (int i = 0; i < 12; i++)
+                {
+                    float a = i * 30f;
+                    Box("Çember", wheel, Quaternion.Euler(0, a, 0) * new Vector3(0, 0, 0.055f), new Vector3(0.03f, 0.008f, 0.008f), Rust, new Vector3(0, a, 0), false);
+                }
+                for (int i = 0; i < 3; i++) Box("Kol", wheel, Vector3.zero, new Vector3(0.11f, 0.006f, 0.006f), Rust, new Vector3(0, i * 60f, 0), false);
+                Box("Kesik İz", v, new Vector3(0.025f, 0.05f, 0), new Vector3(0.002f, 0.022f, 0.03f), Steel, null, false);
+                return;
+            }
+            if (n.Contains("sürgü"))
+            {
+                // Kapı sürgüsü: delikli plaka, iki kulak, sürgü demiri
+                var s = Group("Sürgü", t, new Vector3(0, 0.006f, 0), 10f).transform;
+                Box("Plaka", s, Vector3.zero, new Vector3(0.06f, 0.006f, 0.2f), Iron);
+                foreach (var z in new[] { -0.06f, 0.06f }) Box("Kulak", s, new Vector3(0, 0.014f, z), new Vector3(0.03f, 0.022f, 0.016f), Iron, null, false);
+                Cyl("Demir", s, new Vector3(0, 0.02f, 0.03f), new Vector3(0.012f, 0.13f, 0.012f), Rust, new Vector3(90, 0, 0), false);
+                Box("Tutamak", s, new Vector3(0.016f, 0.02f, 0.0f), new Vector3(0.026f, 0.008f, 0.008f), Rust, null, false);
+                for (int i = 0; i < 4; i++) Cyl("Vida", s, new Vector3((i % 2 - 0.5f) * 0.04f, 0.0035f, (i / 2 - 0.5f) * 0.17f), new Vector3(0.008f, 0.001f, 0.008f), Rust, null, false);
+                return;
+            }
+            // Levye ya da bent demiri: uzun dövme demir, bir ucu yassı çatallı, bir ucu kıvrık
+            bool melted = n.Contains("erimiş");
+            var b = Group("Demir", t, new Vector3(0, 0.014f, 0), 0f).transform;
+            Cyl("Gövde", b, Vector3.zero, new Vector3(0.022f, 0.3f, 0.022f), melted ? Iron : Rust, new Vector3(90, 0, 0));
+            Box("Yassı Uç", b, new Vector3(0, -0.004f, 0.315f), new Vector3(0.032f, 0.008f, 0.05f), Iron, new Vector3(8, 0, 0), false);
+            Box("Kıvrık Uç", b, new Vector3(0, 0.025f, -0.31f), new Vector3(0.02f, 0.06f, 0.02f), Rust, new Vector3(-35, 0, 0), false);
+            if (melted)
+                for (int i = 0; i < 4; i++) Sphere("Erimiş Damla", b, new Vector3((i % 2) * 0.012f, -0.006f, -0.05f + i * 0.04f), new Vector3(0.03f, 0.014f, 0.026f), M.Get("slag", new Color(0.18f, 0.14f, 0.12f), 0.6f, 0.6f));
+        }
+
+        static void BuildBeads(Transform t, int seed)
+        {
+            // Tespih: 33 tane, imame ve püskül; yüzeye gelişigüzel bırakılmış oval halka
+            var g = Group("Tespih", t, new Vector3(0, 0.006f, 0), seed * 19 % 360).transform;
+            var bead = M.Get(seed % 2 == 0 ? "bead_amber" : "bead_oltu", seed % 2 == 0 ? new Color(0.55f, 0.27f, 0.06f) : new Color(0.08f, 0.07f, 0.06f), 0.85f, 0f);
+            for (int i = 0; i < 33; i++)
+            {
+                float a = i / 33f * Mathf.PI * 2f;
+                float wob = Mathf.Sin(a * 3f + seed) * 0.008f;
+                Sphere("Tane", g, new Vector3(Mathf.Cos(a) * (0.05f + wob), 0, Mathf.Sin(a) * (0.075f + wob)), Vector3.one * 0.011f, bead);
+            }
+            Cyl("İmame", g, new Vector3(0, 0, -0.094f), new Vector3(0.007f, 0.016f, 0.007f), bead, new Vector3(90, 0, 0), false);
+            for (int i = 0; i < 6; i++)
+                Box("Püskül", g, new Vector3((i - 2.5f) * 0.003f, 0, -0.125f), new Vector3(0.0015f, 0.0015f, 0.04f), Cloth(new Color(0.35f, 0.08f, 0.06f)), new Vector3(0, (i - 2.5f) * 4f, 0), false);
+        }
+
+        static void BuildSmoke(Transform t, string name)
+        {
+            string n = name.ToLower(new System.Globalization.CultureInfo("tr-TR"));
+            if (n.Contains("pipo"))
+            {
+                // Pipo: kök ağacından lüle, kavisli sap, ağızlık; içi boşaltılmış, külü yanında
+                var p = Group("Pipo", t, new Vector3(0, 0.0f, 0), 30f).transform;
+                var briar = M.Wood(new Color(0.32f, 0.16f, 0.08f));
+                Cyl("Lüle", p, new Vector3(0, 0.028f, 0.0f), new Vector3(0.036f, 0.028f, 0.036f), briar);
+                Cyl("Hazne", p, new Vector3(0, 0.0565f, 0.0f), new Vector3(0.026f, 0.0006f, 0.026f), Ink, null, false);
+                Cyl("Sap", p, new Vector3(0, 0.016f, -0.06f), new Vector3(0.009f, 0.045f, 0.009f), briar, new Vector3(80, 0, 0), false);
+                Cyl("Ağızlık", p, new Vector3(0, 0.024f, -0.118f), new Vector3(0.008f, 0.018f, 0.006f), Ink, new Vector3(80, 0, 0), false);
+                for (int i = 0; i < 5; i++) Sphere("Kül", p, new Vector3(0.05f + i * 0.006f, 0.002f, 0.01f - i * 0.004f), new Vector3(0.012f, 0.004f, 0.01f), M.Get("ash", new Color(0.4f, 0.39f, 0.37f), 0.05f));
+                return;
+            }
+            // Puro / izmarit: tütün yaprağı sarılı, kemer bandı, yanık ucu ve kül
+            bool butt = n.Contains("izmarit");
+            float half = butt ? 0.025f : 0.065f;
+            var c = Group("Puro", t, new Vector3(0, 0.009f, 0), 40f).transform;
+            var leaf = M.Get("cigar_leaf", new Color(0.36f, 0.2f, 0.1f), 0.15f, 0f, M.NoiseTexture);
+            Cyl("Gövde", c, Vector3.zero, new Vector3(0.017f, half, 0.017f), leaf, new Vector3(90, 0, 0), false);
+            Cyl("Bant", c, new Vector3(0, 0, -half * 0.6f), new Vector3(0.0175f, 0.006f, 0.0175f), Red("cigar_band", new Color(0.55f, 0.08f, 0.06f)), new Vector3(90, 0, 0), false);
+            Cyl("Yanık Uç", c, new Vector3(0, 0, half), new Vector3(0.0172f, 0.004f, 0.0172f), Ink, new Vector3(90, 0, 0), false);
+            Sphere("Kül", c, new Vector3(0.004f, -0.006f, half + 0.03f), new Vector3(0.022f, 0.006f, 0.03f), M.Get("ash", new Color(0.4f, 0.39f, 0.37f), 0.05f));
+        }
+
+        static void BuildFruit(Transform t, int seed)
+        {
+            // Elma: hafif basık, sapı ve yaprağı var; bir yanı ısırılmış
+            var g = Group("Elma", t, new Vector3(0, 0.036f, 0), seed * 29 % 360).transform;
+            var skin = M.Get("apple_skin", new Color(0.55f, 0.08f, 0.06f), 0.55f, 0f, M.NoiseTexture);
+            Sphere("Gövde", g, Vector3.zero, new Vector3(0.075f, 0.068f, 0.075f), skin, true);
+            Sphere("Isırık", g, new Vector3(0.033f, 0.004f, 0.0f), new Vector3(0.026f, 0.034f, 0.03f), M.Get("apple_flesh", new Color(0.86f, 0.78f, 0.55f), 0.2f));
+            Cyl("Sap", g, new Vector3(0, 0.038f, 0), new Vector3(0.0025f, 0.01f, 0.0025f), DarkWood, new Vector3(12, 0, 0), false);
+            Sphere("Yaprak", g, new Vector3(0.008f, 0.042f, 0.008f), new Vector3(0.022f, 0.003f, 0.011f), Herb);
+        }
+
+        static void BuildStain(Transform t, string name, int seed)
+        {
+            // Leke / kan izi: zemine ya da tezgâha yayılmış düzensiz birikinti ve sıçrama damlaları
+            string n = name.ToLower(new System.Globalization.CultureInfo("tr-TR"));
+            bool ink = n.Contains("mürekkep");
+            bool blood = n.Contains("kan") || !ink;
+            var mat = blood ? Blood : Ink;
+            var g = Group("Leke", t, new Vector3(0, 0.0012f, 0), seed * 41 % 360).transform;
+            var rnd = new System.Random(seed);
+            float R() => (float)rnd.NextDouble();
+            Cyl("Birikinti", g, Vector3.zero, new Vector3(0.16f + R() * 0.06f, 0.0012f, 0.11f + R() * 0.05f), mat, null, false);
+            for (int i = 0; i < 5; i++)
+                Cyl("Yayılma", g, new Vector3((R() - 0.5f) * 0.14f, 0.0002f, (R() - 0.5f) * 0.1f), new Vector3(0.05f + R() * 0.05f, 0.0012f, 0.04f + R() * 0.04f), mat, new Vector3(0, R() * 180f, 0), false);
+            for (int i = 0; i < 9; i++)
+            {
+                float a = R() * Mathf.PI * 2f, d = 0.13f + R() * 0.12f, s = 0.006f + R() * 0.012f;
+                Cyl("Damla", g, new Vector3(Mathf.Cos(a) * d, 0.0001f, Mathf.Sin(a) * d), new Vector3(s, 0.0012f, s * (1.2f + R())), mat, new Vector3(0, a * Mathf.Rad2Deg, 0), false);
+            }
+            if (ink) Cyl("Kan", g, new Vector3(0.06f, 0.0004f, 0.03f), new Vector3(0.07f, 0.0012f, 0.05f), Blood, null, false);
+            if (n.Contains("ovulmuş") || n.Contains("silin")) Box("Ovma İzi", g, new Vector3(0, 0.0004f, 0), new Vector3(0.34f, 0.0012f, 0.06f), M.Get("stain_rubbed", new Color(0.32f, 0.12f, 0.1f), 0.2f), new Vector3(0, 25, 0), false);
+        }
+
+        static void BuildShard(Transform t, int seed)
+        {
+            // Kırık cam: keskin kenarlı, farklı büyüklükte birkaç parça; biri hafif kalkık
+            var g = Group("Cam Kırıkları", t, new Vector3(0, 0.002f, 0), seed * 13 % 360).transform;
+            var glass = M.Get("clue_glass_clear", new Color(0.72f, 0.8f, 0.78f), 0.97f, 0.05f);
+            var rnd = new System.Random(seed);
+            for (int i = 0; i < 6; i++)
+            {
+                float sx = 0.02f + (float)rnd.NextDouble() * 0.045f, sz = 0.015f + (float)rnd.NextDouble() * 0.035f;
+                var pos = new Vector3(((float)rnd.NextDouble() - 0.5f) * 0.14f, 0.001f, ((float)rnd.NextDouble() - 0.5f) * 0.1f);
+                Prism("Parça", g, pos, new Vector3(sx, 0.002f, sz), glass, (float)rnd.NextDouble() * 360f);
+            }
+            Box("Kalkık Parça", g, new Vector3(0.03f, 0.008f, 0.02f), new Vector3(0.04f, 0.002f, 0.028f), glass, new Vector3(14, 35, 0), false);
         }
 
         static void BuildPlank(Transform t)

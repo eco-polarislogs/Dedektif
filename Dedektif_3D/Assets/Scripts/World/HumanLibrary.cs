@@ -91,6 +91,94 @@ namespace Dedektif3D.World
                       $"{_clips.Values.Sum(l => l.Count)} animasyon (idle {_clips["idle"].Count}, walk {_clips["walk"].Count}, talk {_clips["talk"].Count}, sit {_clips["sit"].Count}).");
         }
 
+        // ------------------------------------------------------------------ MPFB karakterleri (Tools/Humans)
+        [System.Serializable] class LookRow { public string key; public float[] tint; public string[] clothes; public string[] tex; public string[] nrm; }
+        static readonly int BaseMapId = Shader.PropertyToID("_BaseMap"), BumpMapId = Shader.PropertyToID("_BumpMap");
+        static Dictionary<string, LookRow> _looks;
+
+        static void LoadLooks()
+        {
+            if (_looks != null) return;
+            _looks = new Dictionary<string, LookRow>();
+            var ta = Resources.Load<TextAsset>("Humans/Characters/looks");
+            if (ta == null) return;
+            // looks.json: { "anahtar": { "tint": [r,g,b], "clothes": [...] }, ... } — JsonUtility sözlük okuyamaz, satır satır ayrıştır
+            var txt = ta.text;
+            int i = 0;
+            while ((i = txt.IndexOf("\": {", i)) > 0)
+            {
+                int ks = txt.LastIndexOf('"', i - 1);
+                string key = txt.Substring(ks + 1, i - ks - 1);
+                int end = txt.IndexOf('}', i);
+                var body = txt.Substring(i + 3, end - i - 2);
+                try { var row = JsonUtility.FromJson<LookRow>(body); row.key = key; _looks[key.ToLowerInvariant()] = row; } catch { }
+                i = end;
+            }
+        }
+
+        static readonly int BaseColorId = Shader.PropertyToID("_BaseColor"), SmoothId = Shader.PropertyToID("_Smoothness"),
+            CutoffId = Shader.PropertyToID("_Cutoff"), CullId = Shader.PropertyToID("_Cull"), AlphaClipId = Shader.PropertyToID("_AlphaClip");
+
+        /// <summary>
+        /// Üretilmiş (MPFB) karakterin malzemeleri: kıyafete kişinin dönem tonu, kumaş mat; saç / kaş / kirpik alfa kesimli ve çift yüzlü
+        /// (yoksa saç siyah kartlar gibi görünür); ten hafif yağlı parlaklıkta.
+        /// </summary>
+        /// <summary>Karakter dokusu: içeriği farklı olanlar modelin .fbm klasöründe, ortak olanlar Characters/Textures'ta.</summary>
+        static Texture2D CharTex(string key, string name) =>
+            Resources.Load<Texture2D>($"Humans/Characters/{key}.fbm/{name}") ?? Resources.Load<Texture2D>($"Humans/Characters/Textures/{name}");
+
+        static void ApplyGeneratedLook(GameObject go, string key)
+        {
+            LoadLooks();
+            _looks.TryGetValue(key, out var row);
+            if (row == null && !go.name.Contains("kasabali")) return;
+            foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+            {
+                string on = r.name.ToLowerInvariant();
+                var mats = r.materials;
+                foreach (var m in mats)
+                {
+                    if (m == null) continue;
+                    string mn = (m.name + " " + on).ToLowerInvariant();
+                    bool strands = mn.Contains("hair") || mn.Contains("eyebrow") || mn.Contains("eyelash") || (row?.clothes != null && row.clothes.Any(c => c.Contains("veil") && mn.Contains("veil")));
+                    bool isClothes = row?.clothes != null && row.clothes.Any(c => mn.Contains(c.ToLowerInvariant())) || mn.Contains("clothes");
+                    bool skin = mn.Contains("skin") || mn.Contains("body") || mn.Contains("basemesh");
+                    if (strands)
+                    {
+                        m.SetFloat(AlphaClipId, 1f); m.SetFloat(CutoffId, 0.45f); m.EnableKeyword("_ALPHATEST_ON");
+                        m.SetFloat(CullId, 0f); m.SetFloat(SmoothId, 0.25f);
+                        m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                    }
+                    else if (isClothes)
+                    {
+                        // Blender'daki ton düğümü FBX'te dokuyu koparıyor: kıyafet dokusunu modelin .fbm klasöründen kendimiz bağla
+                        if (row?.clothes != null && row.tex != null)
+                            for (int ci = 0; ci < row.clothes.Length && ci < row.tex.Length; ci++)
+                            {
+                                if (string.IsNullOrEmpty(row.tex[ci]) || !mn.Contains(row.clothes[ci].ToLowerInvariant())) continue;
+                                var dt = CharTex(key, row.tex[ci]);
+                                if (dt != null) { m.SetTexture(BaseMapId, dt); m.mainTexture = dt; }
+                                if (row.nrm != null && ci < row.nrm.Length && !string.IsNullOrEmpty(row.nrm[ci]))
+                                {
+                                    var nt = CharTex(key, row.nrm[ci]);
+                                    if (nt != null) { m.SetTexture(BumpMapId, nt); m.EnableKeyword("_NORMALMAP"); }
+                                }
+                                break;
+                            }
+                        if (row?.tint != null && row.tint.Length >= 3)
+                        {
+                            var t = new Color(Mathf.Min(1f, row.tint[0] * 1.9f), Mathf.Min(1f, row.tint[1] * 1.9f), Mathf.Min(1f, row.tint[2] * 1.9f));
+                            var bc = m.HasProperty(BaseColorId) ? m.GetColor(BaseColorId) : Color.white;
+                            m.SetColor(BaseColorId, new Color(bc.r * t.r, bc.g * t.g, bc.b * t.b, bc.a));
+                        }
+                        m.SetFloat(SmoothId, 0.12f);
+                    }
+                    else if (skin) m.SetFloat(SmoothId, 0.32f);
+                }
+                r.materials = mats;
+            }
+        }
+
         public static AnimationClip ClipNamed(string name)
         {
             Load();
@@ -119,8 +207,9 @@ namespace Dedektif3D.World
             var pool = _chars.Where(e => e.Female == female && e.Child == child).ToList();
             if (pool.Count == 0) pool = _chars.Where(e => e.Female == female).ToList();
             if (pool.Count == 0) pool = _chars;
-            // Portre anahtarına özel adlandırılmış modeller rastgele dağıtılmaz
-            var generic = pool.Where(e => !e.Name.StartsWith("npc_") && e.Name != "dedektif" && e.Name != "dedektif_helper").ToList();
+            // Portre anahtarına özel adlandırılmış modeller rastgele dağıtılmaz; üretilmiş kasabalı havuzu varsa o kullanılır
+            var generic = pool.Where(e => e.Name.Contains("kasabali")).ToList();
+            if (generic.Count == 0) generic = pool.Where(e => !e.Name.StartsWith("npc_") && e.Name != "dedektif" && e.Name != "dedektif_helper" && !(_looks != null && _looks.ContainsKey(e.Name))).ToList();
             if (generic.Count > 0) pool = generic;
             return pool[Hash(key ?? Random.value.ToString()) % pool.Count];
         }
@@ -149,6 +238,7 @@ namespace Dedektif3D.World
             {
                 go = Object.Instantiate(e.Prefab, parent, false);
                 go.name = "İnsan_" + e.Prefab.name;
+                ApplyGeneratedLook(go, e.Name);
             }
             else if (KitReady)
             {
@@ -190,6 +280,8 @@ namespace Dedektif3D.World
             // CullUpdateTransforms modunda kemikleri güncellemez ve figür T-pozunda kalır.
             anim.Rebind();
             var ha = go.AddComponent<HumanAnimator>();
+            LoadLooks();
+            ha.Generated = e != null && (e.Name.Contains("kasabali") || _looks.ContainsKey(e.Name.ToLowerInvariant()));
             ha.Init(anim, Hash(key), pose);
             ha.BuildAnchors(go.transform);
             var sp = look?.Spec;
@@ -577,6 +669,8 @@ namespace Dedektif3D.World
     /// </summary>
     public class HumanAnimator : MonoBehaviour
     {
+        /// <summary>MPFB ile üretilmiş tam model (kendi saçı, şapkası, kıyafeti var): eski aksesuarlar eklenmez.</summary>
+        public bool Generated;
         public Animator Animator { get; private set; }
         public Transform Head => Animator != null ? Animator.GetBoneTransform(HumanBodyBones.Head) : null;
         public Transform HandR => Animator != null ? Animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
