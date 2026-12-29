@@ -329,6 +329,24 @@ namespace Dedektif3D.World
             Cache[key] = m;
             return m;
         }
+        /// <summary>Sıçrama çıkartması (kan / mürekkep): alfa kesimli, yüzeye yapışık.</summary>
+        public static Material Splatter(Color tint, int variant, float smooth = 0.45f)
+        {
+            variant = ((variant % 4) + 4) % 4;
+            string key = "splat_" + ColorUtility.ToHtmlStringRGB(tint) + "_" + variant;
+            if (Cache.TryGetValue(key, out var m) && m != null) return m;
+            m = new Material(LitShader) { name = "M_" + key };
+            SetColor(m, tint);
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smooth);
+            if (m.HasProperty("_AlphaClip")) m.SetFloat("_AlphaClip", 1f);
+            if (m.HasProperty("_Cutoff")) m.SetFloat("_Cutoff", 0.5f);
+            m.EnableKeyword("_ALPHATEST_ON");
+            m.SetOverrideTag("RenderType", "TransparentCutout");
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest + 10;
+            if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", ProceduralTextures.Splatter(variant));
+            Cache[key] = m;
+            return m;
+        }
         public static Material Floorboards => Get("floorboards", new Color(0.45f, 0.3f, 0.18f), 0.35f, 0f, FloorTexture);
 
         // ---------- Prosedürel dokular ----------

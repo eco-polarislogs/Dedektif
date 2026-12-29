@@ -157,12 +157,15 @@ namespace Dedektif3D.World
         public static void Kilim(Transform t, Vector3 pos, Vector2 size, int seed)
         {
             var g = Group("Kilim", t, pos).transform;
-            Color[] reds = { new Color(0.42f, 0.09f, 0.07f), new Color(0.32f, 0.1f, 0.12f), new Color(0.38f, 0.16f, 0.06f) };
+            // Solmuş, yıpranmış dönem kilimi: koyu kök boya zemin, dokuma dokusu, küçük ve soluk göbek motifleri (parlak üçgen yok)
+            Color[] reds = { new Color(0.26f, 0.07f, 0.06f), new Color(0.2f, 0.08f, 0.09f), new Color(0.24f, 0.12f, 0.06f) };
             var baseCol = reds[Mathf.Abs(seed) % reds.Length];
-            Box("Zemin", g, Vector3.zero, new Vector3(size.x, 0.008f, size.y), M.Get("kilim_" + ColorUtility.ToHtmlStringRGB(baseCol), baseCol, 0.05f), collider: false);
-            Box("Çerçeve", g, new Vector3(0, -0.001f, 0), new Vector3(size.x + 0.16f, 0.008f, size.y + 0.16f), M.Get("kilim_border", new Color(0.12f, 0.1f, 0.18f), 0.05f), collider: false);
-            for (int i = -2; i <= 2; i++)
-                Box("Motif", g, new Vector3(i * size.x / 5.5f, 0.005f, 0), new Vector3(0.22f, 0.002f, 0.22f), M.Get("kilim_motif", new Color(0.78f, 0.6f, 0.26f), 0.05f), new Vector3(0, 45, 0), false);
+            Box("Zemin", g, Vector3.zero, new Vector3(size.x, 0.008f, size.y), M.Get("kilimw_" + ColorUtility.ToHtmlStringRGB(baseCol), baseCol, 0.04f, 0f, ProceduralTextures.Weave), collider: false);
+            Box("Çerçeve", g, new Vector3(0, -0.001f, 0), new Vector3(size.x + 0.16f, 0.008f, size.y + 0.16f), M.Get("kilimw_border", new Color(0.09f, 0.08f, 0.1f), 0.04f, 0f, ProceduralTextures.Weave), collider: false);
+            Box("İçÇerçeve", g, new Vector3(0, 0.0045f, 0), new Vector3(size.x - 0.22f, 0.001f, size.y - 0.22f), M.Get("kilimw_inner", new Color(0.33f, 0.26f, 0.15f), 0.04f, 0f, ProceduralTextures.Weave), collider: false);
+            Box("İçZemin", g, new Vector3(0, 0.005f, 0), new Vector3(size.x - 0.32f, 0.001f, size.y - 0.32f), M.Get("kilimw_" + ColorUtility.ToHtmlStringRGB(baseCol), baseCol, 0.04f, 0f, ProceduralTextures.Weave), collider: false);
+            for (int i = -1; i <= 1; i++)
+                Box("Motif", g, new Vector3(i * size.x / 3.6f, 0.0058f, 0), new Vector3(0.16f, 0.001f, 0.16f), M.Get("kilimw_motif", new Color(0.36f, 0.28f, 0.16f), 0.04f, 0f, ProceduralTextures.Weave), new Vector3(0, 45, 0), false);
         }
 
         static void DustMotes(Transform t)
@@ -186,7 +189,7 @@ namespace Dedektif3D.World
         // =================================================================
         //  YARDIMCI MOBİLYALAR
         // =================================================================
-        static void Table(Transform t, Vector3 pos, Vector2 size, float yaw = 0f, float h = 0.78f)
+        internal static void Table(Transform t, Vector3 pos, Vector2 size, float yaw = 0f, float h = 0.78f)
         {
             var g = Group("Masa", t, pos, yaw).transform;
             Box("Tabla", g, new Vector3(0, h, 0), new Vector3(size.x, 0.05f, size.y), MidWood);
@@ -194,7 +197,7 @@ namespace Dedektif3D.World
                 Box("Ayak", g, new Vector3(sx * (size.x / 2 - 0.06f), h / 2, sz * (size.y / 2 - 0.06f)), new Vector3(0.06f, h, 0.06f), DarkWood, collider: false);
         }
 
-        static void Chair(Transform t, Vector3 pos, float yaw)
+        internal static void Chair(Transform t, Vector3 pos, float yaw)
         {
             var g = Group("Sandalye", t, pos, yaw).transform;
             Box("Oturak", g, new Vector3(0, 0.45f, 0), new Vector3(0.42f, 0.04f, 0.42f), MidWood, collider: false);
@@ -204,7 +207,7 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Kitap / kavanoz dolu yüksek raf (duvara dayalı, yerel +Z odaya bakar).</summary>
-        static void Bookcase(Transform t, Vector3 pos, float yaw, float width, int levels = 5, float height = 2.4f, bool jars = false)
+        internal static void Bookcase(Transform t, Vector3 pos, float yaw, float width, int levels = 5, float height = 2.4f, bool jars = false)
         {
             var g = Group("Kitaplık", t, pos, yaw).transform;
             Box("Gövde", g, new Vector3(0, height / 2, -0.02f), new Vector3(width, height, 0.04f), DarkWood);
@@ -231,12 +234,12 @@ namespace Dedektif3D.World
             }
         }
 
-        static void Sack(Transform t, Vector3 pos, float s = 1f)
+        internal static void Sack(Transform t, Vector3 pos, float s = 1f)
         {
             Capsule("Çuval", t, pos + Vector3.up * 0.32f * s, new Vector3(0.45f, 0.34f, 0.4f) * s, M.Get("burlap", new Color(0.55f, 0.45f, 0.3f), 0.05f, 0f, M.NoiseTexture));
         }
 
-        static void HayBale(Transform t, Vector3 pos, float yaw)
+        internal static void HayBale(Transform t, Vector3 pos, float yaw)
         {
             Box("SamanBalyası", t, pos + Vector3.up * 0.25f, new Vector3(1.1f, 0.5f, 0.55f), M.Get("hay", new Color(0.36f, 0.3f, 0.16f), 0.05f, 0f, M.NoiseTexture), new Vector3(0, yaw, 0));
         }
@@ -250,7 +253,7 @@ namespace Dedektif3D.World
             Cyl("Bobin", g, new Vector3(-0.08f, 0.06f, 0.05f), new Vector3(0.05f, 0.04f, 0.05f), M.Get("copper", new Color(0.62f, 0.32f, 0.18f), 0.7f, 0.8f), collider: false);
         }
 
-        static void HerbBunches(Transform t, float z, float xFrom, float xTo, Color c, string key)
+        internal static void HerbBunches(Transform t, float z, float xFrom, float xTo, Color c, string key)
         {
             var mat = M.Get(key, c, 0.05f);
             for (float x = xFrom; x <= xTo; x += 0.45f)
@@ -260,7 +263,7 @@ namespace Dedektif3D.World
             }
         }
 
-        static void Fireplace(Transform t, bool rightWall, float z)
+        internal static void Fireplace(Transform t, bool rightWall, float z)
         {
             float x = rightWall ? W / 2 - 0.35f : -W / 2 + 0.35f;
             var g = Group("Şömine", t, new Vector3(x, 0, z), rightWall ? -90f : 90f).transform;

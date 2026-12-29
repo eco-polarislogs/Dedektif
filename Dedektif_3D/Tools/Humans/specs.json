@@ -46,9 +46,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow003",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_05",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -103,9 +104,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow004",
-  "hair": "elvs_braid_bun",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_05",
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -189,10 +191,10 @@
   },
   "skin": "onlytheghosts_young_eurasian_female",
   "eyebrows": "eyebrow009",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_05",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -247,9 +249,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow004",
-  "hair": "elvs_50s_updo",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -275,8 +278,9 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow005",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_50s_updo",
   "clothes": [
+   "toigo_female_suit",
    "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
@@ -424,8 +428,8 @@
   "eyebrows": "eyebrow008",
   "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_05",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -480,10 +484,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow005",
-  "hair": "elvs_reverse_french_braid_bun",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_05",
-   "mindfront_cardigan_long_open_front",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -569,10 +573,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow012",
-  "hair": "elvs_braid_bun",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_07",
-   "janexx_old_female_sweater",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -688,7 +692,8 @@
   "eyebrows": "eyebrow006",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -745,8 +750,8 @@
   "eyebrows": "eyebrow003",
   "hair": "rehmanpolanski_hair_bun_brown",
   "clothes": [
-   "punkduck_evening_gown",
-   "mindfront_cardigan_long_open_front",
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -774,6 +779,7 @@
   "eyebrows": "eyebrow002",
   "hair": "elvs_braid_bun",
   "clothes": [
+   "toigo_female_suit",
    "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
@@ -860,10 +866,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow008",
-  "hair": "braid01",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_09",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_05",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -889,10 +895,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow009",
-  "hair": "elvs_reverse_french_braid_bun",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_09",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_05",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -920,8 +926,8 @@
   "eyebrows": "eyebrow012",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "punkduck_evening_gown",
-   "mindfront_cardigan_long_open_front",
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -949,8 +955,8 @@
   "eyebrows": "eyebrow012",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "punkduck_medieval_dress",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1037,8 +1043,8 @@
   "eyebrows": "eyebrow006",
   "hair": "rehmanpolanski_hair_bun_brown",
   "clothes": [
+   "toigo_female_suit",
    "mindfront_f_dress_09",
-   "elvs_charity_veil1",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1066,7 +1072,8 @@
   "eyebrows": "eyebrow012",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1151,10 +1158,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow002",
-  "hair": "braid01",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_07",
-   "janexx_old_female_sweater",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1209,10 +1216,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow004",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_09",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_05",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1267,10 +1274,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow010",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1354,9 +1361,10 @@
   },
   "skin": "young_caucasian_female",
   "eyebrows": "eyebrow008",
-  "hair": "braid01",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_09",
+   "mindfront_f_dress_07",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1412,10 +1420,10 @@
   },
   "skin": "onlytheghosts_young_eurasian_female",
   "eyebrows": "eyebrow002",
-  "hair": "elvs_50s_updo",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_07",
-   "janexx_old_female_sweater",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1471,10 +1479,10 @@
   },
   "skin": "middleage_caucasian_female",
   "eyebrows": "eyebrow010",
-  "hair": "braid01",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1502,8 +1510,8 @@
   "eyebrows": "eyebrow005",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_09",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_05",
+   "mindfront_cardigan_long_open_front",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1764,10 +1772,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow008",
-  "hair": "elvs_french_braid_variation",
+  "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_07",
-   "janexx_old_female_sweater",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1795,8 +1803,8 @@
   "eyebrows": "eyebrow011",
   "hair": "elvs_50s_updo",
   "clothes": [
-   "punkduck_evening_gown",
-   "mindfront_cardigan_long_open_front",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1824,8 +1832,8 @@
   "eyebrows": "eyebrow006",
   "hair": "elvs_braid_bun",
   "clothes": [
-   "mindfront_f_dress_05",
-   "elvs_charity_veil1",
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
    "toigo_ankle_boots_female"
   ],
   "tint": [
@@ -1851,10 +1859,10 @@
   },
   "skin": "onlytheghosts_middle_aged_eurasian_female",
   "eyebrows": "eyebrow010",
-  "hair": "elvs_reverse_french_braid_bun",
+  "hair": "elvs_50s_updo",
   "clothes": [
-   "mindfront_f_dress_07",
-   "janexx_old_female_sweater",
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
    "toigo_ankle_boots_female"
   ],
   "tint": [

@@ -1,0 +1,507 @@
+using Dedektif3D.Core;
+using UnityEngine;
+using static Dedektif3D.World.Shapes;
+using D_ = Dedektif3D.World.InteriorDressing;
+using M = Dedektif3D.World.MaterialLibrary;
+
+namespace Dedektif3D.World
+{
+    /// <summary>
+    /// Dükkân olmayan binaların kendine özgü iç mekânları (cami, ev, hamam, mektep, konak, değirmen, orman kulübeleri...).
+    /// Bunlara tezgâh ve duvar boyu dükkân rafı konmaz. Oda yerel koordinatı InteriorDressing ile aynı:
+    /// X -5..5, Z -4..4, Y 0..4.2; kapı -Z ortasında; NPC (0,0,2.8)'de durur; saklama yerleri (±3.1 ön duvar,
+    /// yan duvarlarda Z=-1.9, zeminde (-2.3,-0.9) ve (2.4,-0.2)) boş bırakılır.
+    /// </summary>
+    public static class InteriorUnique
+    {
+        const float W = InteriorGenerator.W, D = InteriorGenerator.D, H = InteriorGenerator.H;
+
+        static Material Dark => M.Wood(new Color(0.2f, 0.13f, 0.08f));
+        static Material Mid => M.Wood(new Color(0.34f, 0.22f, 0.13f));
+        static Material Raw => M.Wood(new Color(0.42f, 0.32f, 0.2f));
+        static Material Iron => M.Get("castiron", new Color(0.06f, 0.07f, 0.06f), 0.45f, 0.75f);
+        static Material Brass => M.Get("brass", new Color(0.75f, 0.6f, 0.25f), 0.8f, 0.9f);
+        static Material Cloth(string k, Color c) => M.Get("u_cloth_" + k, c, 0.08f, 0f, M.NoiseTexture);
+        static Material Stone => M.Get("u_stone", new Color(0.45f, 0.44f, 0.41f), 0.25f, 0f, M.NoiseTexture);
+        static Material Marble => M.Get("u_marble", new Color(0.78f, 0.76f, 0.72f), 0.7f);
+        static Material Coal => M.Get("u_coal", new Color(0.035f, 0.035f, 0.04f), 0.35f, 0f, M.NoiseTexture);
+        static Material Paper => M.Get("paper", new Color(0.9f, 0.86f, 0.74f), 0.05f);
+
+        static readonly System.Collections.Generic.HashSet<string> Keys = new System.Collections.Generic.HashSet<string>
+        {
+            "cami", "mezarlik_bekcisi", "aga_konagi", "mektep", "hamam", "jandarma_karakolu", "gol_feneri", "su_degirmeni",
+            "kayikhane", "balikci_barakasi", "iskele_ambari", "han", "giris", "kesim", "hizar", "komur", "avci", "sifaci", "kayin", "ahir",
+        };
+
+        static readonly System.Collections.Generic.HashSet<string> Workshops = new System.Collections.Generic.HashSet<string>
+        {
+            "demirci", "oduncu", "hurdaci", "tupcu", "telgrafhane", "muhtar", "muhtarlik", "sinema",
+        };
+
+        /// <summary>Atölye / ofis (arketip anahtarı): tezgâh ve şişe rafı yok; InteriorDressing'in kendi donanımı + arka duvar parçası.</summary>
+        public static bool IsWorkshop(string baseKey) => baseKey != null && Workshops.Contains(baseKey);
+
+        /// <summary>Atölye ve ofislerin arka duvarı (raf yerine işe uygun ana parça).</summary>
+        public static void Workshop(Transform t, string baseKey, string rawKey)
+        {
+            var g = Group("Atölye", t, Vector3.zero).transform;
+            float z = D / 2 - 0.3f;
+            switch (baseKey)
+            {
+                case "demirci":
+                    // Alet panosu: çekiç, maşa, nal sırası; önünde su teknesi
+                    Box("Pano", g, new Vector3(1.6f, 2.0f, D / 2 - 0.05f), new Vector3(3.0f, 1.6f, 0.05f), Dark, collider: false);
+                    for (int i = 0; i < 7; i++) Box("Alet", g, new Vector3(0.4f + i * 0.4f, 2.0f, D / 2 - 0.1f), new Vector3(0.04f, 0.9f - (i % 3) * 0.15f, 0.04f), Iron, new Vector3(0, 0, (i % 2) * 6 - 3), false);
+                    Box("SuTeknesi", g, new Vector3(1.0f, 0.3f, 2.8f), new Vector3(1.4f, 0.6f, 0.6f), Raw);
+                    Box("Su", g, new Vector3(1.0f, 0.56f, 2.8f), new Vector3(1.3f, 0.02f, 0.5f), M.Get("u_water", new Color(0.05f, 0.07f, 0.07f), 0.95f), collider: false);
+                    for (int i = 0; i < 6; i++) Box("DemirÇubuk", g, new Vector3(3.4f, 0.05f + i * 0.04f, 3.2f), new Vector3(1.6f, 0.03f, 0.03f), Iron, new Vector3(0, i * 4, 0), false);
+                    break;
+                case "oduncu":
+                    for (int r = 0; r < 3; r++)
+                        for (int i = 0; i < 4 - r; i++)
+                            Cyl("Kütük", g, new Vector3(-3.2f + i * 0.55f + r * 0.27f, 0.25f + r * 0.45f, z - 0.2f), new Vector3(0.48f, 1.0f, 0.48f), M.Bark(new Color(0.3f, 0.22f, 0.15f)), new Vector3(0, 0, 90));
+                    var saw = Group("Tezgâh", g, new Vector3(1.8f, 0, 2.6f)).transform;
+                    foreach (var x in new[] { -0.7f, 0.7f }) Box("Ayak", saw, new Vector3(x, 0.35f, 0), new Vector3(0.08f, 0.7f, 0.6f), Dark, new Vector3(0, 0, x * 12), false);
+                    Cyl("Tomruk", saw, new Vector3(0, 0.82f, 0), new Vector3(0.36f, 1.0f, 0.36f), M.Bark(new Color(0.34f, 0.25f, 0.16f)), new Vector3(0, 0, 90));
+                    break;
+                case "hurdaci":
+                    for (int i = 0; i < 5; i++) PropFactory.Crate(g, new Vector3(-3.6f + (i % 3) * 0.8f, (i / 3) * 0.7f, z - 0.2f), 0.7f);
+                    Cyl("Teker", g, new Vector3(1.4f, 0.55f, z), new Vector3(1.1f, 0.05f, 1.1f), Raw, new Vector3(90, 0, 0), false);
+                    for (int i = 0; i < 6; i++) Cyl("Hurda", g, new Vector3(2.6f + (i % 3) * 0.4f, 0.1f + (i / 3) * 0.2f, 2.8f), new Vector3(0.14f, 0.2f, 0.14f), M.Get("u_rust", new Color(0.35f, 0.2f, 0.12f), 0.3f, 0.4f), new Vector3(i * 30, 0, 90), false);
+                    PropFactory.Barrel(g, new Vector3(3.8f, 0, 3.2f));
+                    break;
+                case "tupcu":
+                    // Gazyağcı: sıra sıra gaz yağı varilleri ve teneke bidonlar
+                    for (int i = 0; i < 6; i++) PropFactory.Barrel(g, new Vector3(-3.8f + i * 0.75f, 0, z - 0.15f));
+                    for (int i = 0; i < 10; i++) Box("Teneke", g, new Vector3(1.4f + (i % 5) * 0.32f, 0.17f + (i / 5) * 0.34f, 3.4f), new Vector3(0.28f, 0.34f, 0.2f), M.Get("u_tin", new Color(0.45f, 0.42f, 0.3f), 0.5f, 0.6f), collider: false);
+                    break;
+                case "telgrafhane":
+                    // Mektup gözleri: arka duvarda bölmeli posta dolabı
+                    var pig = Group("MektupGözleri", g, new Vector3(1.4f, 0, D / 2 - 0.25f)).transform;
+                    Box("Gövde", pig, new Vector3(0, 1.4f, 0), new Vector3(2.4f, 1.6f, 0.4f), Dark);
+                    for (int r = 0; r < 5; r++)
+                        for (int c = 0; c < 8; c++)
+                        {
+                            Box("Göz", pig, new Vector3(-1.05f + c * 0.3f, 0.75f + r * 0.3f, -0.18f), new Vector3(0.26f, 0.25f, 0.06f), M.Get("u_cubby", new Color(0.08f, 0.05f, 0.03f)), collider: false);
+                            if ((r * 3 + c * 5) % 4 != 0) Box("Zarf", pig, new Vector3(-1.05f + c * 0.3f, 0.7f + r * 0.3f, -0.2f), new Vector3(0.2f, 0.12f, 0.02f), Paper, new Vector3(0, 0, (c * 7) % 10 - 5), false);
+                        }
+                    D_.Table(g, new Vector3(1.4f, 0, 2.4f), new Vector2(1.6f, 0.7f));
+                    break;
+                case "muhtar": case "muhtarlik":
+                    D_.Table(g, new Vector3(0, 0, 2.2f), new Vector2(1.8f, 0.9f), 0f, 0.8f);
+                    D_.Chair(g, new Vector3(0, 0, 2.9f), 180f);
+                    Box("MühürKutusu", g, new Vector3(0.5f, 0.85f, 2.1f), new Vector3(0.15f, 0.08f, 0.12f), Brass, collider: false);
+                    for (int i = 0; i < 4; i++) Box("Defter", g, new Vector3(-0.5f, 0.84f + i * 0.05f, 2.2f), new Vector3(0.32f, 0.045f, 0.24f), Cloth("reg" + i, new Color(0.25f + i * 0.04f, 0.13f, 0.08f)), new Vector3(0, i * 6, 0), false);
+                    D_.Bookcase(g, new Vector3(-2.8f, 0, D / 2 - 0.25f), 180f, 2.2f, 5, 2.4f);
+                    break;
+                case "sinema":
+                    // Hayal feneri gösterisi: arka duvarda gerili beyaz perde
+                    Box("Perde", g, new Vector3(0, 2.2f, D / 2 - 0.08f), new Vector3(4.2f, 2.4f, 0.02f), M.Emissive("u_screen", new Color(0.85f, 0.8f, 0.68f), 0.35f), collider: false);
+                    Box("PerdeÇerçeve", g, new Vector3(0, 2.2f, D / 2 - 0.05f), new Vector3(4.5f, 2.7f, 0.03f), Dark, collider: false);
+                    foreach (var x in new[] { -2.6f, 2.6f }) Box("Kadife", g, new Vector3(x, 2.1f, D / 2 - 0.15f), new Vector3(0.6f, 3.2f, 0.08f), Cloth("velvet_c", new Color(0.4f, 0.05f, 0.07f)), collider: false);
+                    break;
+            }
+        }
+
+        /// <summary>Bu bina dükkân değil mi? (tezgâh ve raf kurulmaz). Kasabalı evleri de dahil.</summary>
+        public static bool Handles(string key) => key != null && (key.StartsWith("kasabali_evi") || Keys.Contains(key));
+
+        /// <summary>Duvar malzemesi: taş/sıva binalar ahşap görünmesin.</summary>
+        public static Material WallFor(string key)
+        {
+            switch (key)
+            {
+                case "cami": return M.Plaster(new Color(0.6f, 0.56f, 0.48f));
+                case "hamam": return M.Plaster(new Color(0.62f, 0.6f, 0.55f));
+                case "aga_konagi": return M.Plaster(new Color(0.5f, 0.4f, 0.3f));
+                case "mektep": case "jandarma_karakolu": return M.Plaster(new Color(0.42f, 0.4f, 0.34f));
+                case "komur": return M.Brick(new Color(0.22f, 0.2f, 0.19f));
+                default: return null;
+            }
+        }
+
+        public static Material FloorFor(string key) => key == "hamam" ? RoomDetail.TileFloor(new Color(0.66f, 0.64f, 0.6f)) : null;
+
+        public static void Furnish(Transform t, BuildingDef d)
+        {
+            string k = d.Key ?? "";
+            var g = Group("Özel", t, Vector3.zero).transform;
+            if (k.StartsWith("kasabali_evi")) { Ev(g); return; }
+            switch (k)
+            {
+                case "cami": Cami(g); break;
+                case "mezarlik_bekcisi": Bekci(g); break;
+                case "aga_konagi": Konak(g); break;
+                case "mektep": Mektep(g); break;
+                case "hamam": Hamam(g); break;
+                case "jandarma_karakolu": Jandarma(g); break;
+                case "gol_feneri": Fener(g); break;
+                case "su_degirmeni": Degirmen(g); break;
+                case "kayikhane": case "balikci_barakasi": case "iskele_ambari": Kayik(g, k); break;
+                case "han": Han(g); break;
+                case "giris": Kamp(g); break;
+                case "kesim": case "hizar": Hizar(g); break;
+                case "komur": Komur(g); break;
+                case "avci": Avci(g); break;
+                case "sifaci": case "kayin": Sifaci(g); break;
+                case "ahir": Ahir(g); break;
+            }
+        }
+
+        // ---------------------------------------------------------------- ortak parçalar
+        static void Bed(Transform t, Vector3 p, float yaw, Color quilt)
+        {
+            var b = Group("Karyola", t, p, yaw).transform;
+            Box("Çerçeve", b, new Vector3(0, 0.3f, 0), new Vector3(1.0f, 0.3f, 2.0f), Dark);
+            Box("Şilte", b, new Vector3(0, 0.5f, 0), new Vector3(0.95f, 0.14f, 1.9f), Cloth("sheet", new Color(0.7f, 0.66f, 0.58f)), collider: false);
+            Box("Yorgan", b, new Vector3(0, 0.6f, -0.2f), new Vector3(0.98f, 0.08f, 1.3f), Cloth("quilt" + ColorUtility.ToHtmlStringRGB(quilt), quilt), collider: false);
+            Box("Yastık", b, new Vector3(0, 0.62f, 0.75f), new Vector3(0.7f, 0.12f, 0.3f), Cloth("pillow", new Color(0.8f, 0.77f, 0.7f)), collider: false);
+            Box("BaşTahtası", b, new Vector3(0, 0.75f, 0.98f), new Vector3(1.0f, 0.9f, 0.06f), Dark, collider: false);
+        }
+
+        static void Leaning(Transform t, Vector3 p, string what, float lean)
+        {
+            var g = Group(what, t, p, 0f).transform;
+            g.localRotation = Quaternion.Euler(lean, 0, 0);
+            Cyl("Sap", g, new Vector3(0, 0.6f, 0), new Vector3(0.035f, 0.6f, 0.035f), Raw, collider: false);
+            if (what == "Kürek") Box("Ağız", g, new Vector3(0, 0.08f, 0), new Vector3(0.22f, 0.28f, 0.02f), Iron, collider: false);
+            else if (what == "Kazma") Box("Uç", g, new Vector3(0, 1.18f, 0), new Vector3(0.55f, 0.05f, 0.05f), Iron, new Vector3(0, 0, 8), false);
+            else if (what == "Kürekçi") Box("Pala", g, new Vector3(0, 0.1f, 0), new Vector3(0.16f, 0.5f, 0.02f), Mid, collider: false);
+            else if (what == "Tüfek") { Box("Kundak", g, new Vector3(0, 0.15f, 0), new Vector3(0.06f, 0.35f, 0.04f), Mid, collider: false); Cyl("Namlu", g, new Vector3(0, 0.75f, 0.01f), new Vector3(0.018f, 0.45f, 0.018f), Iron, collider: false); }
+        }
+
+        static void Lantern(Transform t, Vector3 p, float i = 1.1f) => D_.OilLamp(t, p, i);
+
+        static void Rope(Transform t, Vector3 p)
+        {
+            for (int i = 0; i < 4; i++)
+                Cyl("HalatKangal", t, p + new Vector3(0, 0.025f + i * 0.05f, 0), new Vector3(0.5f - i * 0.04f, 0.025f, 0.5f - i * 0.04f), Cloth("rope", new Color(0.5f, 0.42f, 0.28f)), collider: false);
+        }
+
+        static void Pelt(Transform t, Vector3 p, float yaw, Color c)
+        {
+            var g = Group("Post", t, p, yaw).transform;
+            Box("Deri", g, Vector3.zero, new Vector3(0.9f, 1.2f, 0.02f), Cloth("pelt" + ColorUtility.ToHtmlStringRGB(c), c), collider: false);
+            foreach (var s in new[] { -1, 1 }) Box("Bacak", g, new Vector3(s * 0.55f, 0.45f, 0), new Vector3(0.25f, 0.12f, 0.02f), Cloth("pelt" + ColorUtility.ToHtmlStringRGB(c), c), new Vector3(0, 0, s * 30), false);
+        }
+
+        // ---------------------------------------------------------------- binalar
+        static void Ev(Transform t)
+        {
+            // Ev (InteriorDressing.Home şömine, kitaplık/karyola ve köşe masasını koyar): ortada sofra, arka duvarda büfe
+            D_.Table(t, new Vector3(-0.9f, 0, 2.0f), new Vector2(1.6f, 0.9f));
+            foreach (var p in new[] { new Vector3(-1.4f, 0, 1.35f), new Vector3(-0.4f, 0, 1.35f) }) D_.Chair(t, p, 0f);
+            foreach (var p in new[] { new Vector3(-1.4f, 0, 2.65f), new Vector3(-0.4f, 0, 2.65f) }) D_.Chair(t, p, 180f);
+            for (int i = 0; i < 4; i++) Cyl("Tabak", t, new Vector3(-1.4f + (i % 2) * 1.0f, 0.81f, 1.75f + (i / 2) * 0.5f), new Vector3(0.22f, 0.008f, 0.22f), M.Get("porcelain", new Color(0.85f, 0.82f, 0.75f), 0.6f), collider: false);
+            Cyl("Sürahi", t, new Vector3(-0.9f, 0.92f, 2.0f), new Vector3(0.1f, 0.13f, 0.1f), M.Get("u_clay", new Color(0.55f, 0.3f, 0.18f), 0.2f), collider: false);
+            var b = Group("Büfe", t, new Vector3(2.0f, 0, D / 2 - 0.3f)).transform;
+            Box("Gövde", b, new Vector3(0, 0.5f, 0), new Vector3(1.8f, 1.0f, 0.5f), Dark);
+            Box("Üst", b, new Vector3(0, 1.6f, 0.08f), new Vector3(1.7f, 1.2f, 0.32f), Dark, collider: false);
+            for (int i = 0; i < 5; i++) Cyl("Tabak", b, new Vector3(-0.6f + i * 0.3f, 1.55f, -0.05f), new Vector3(0.22f, 0.008f, 0.22f), M.Get("porcelain", new Color(0.85f, 0.82f, 0.75f), 0.6f), new Vector3(80, 0, 0), false);
+            Box("Örtü", b, new Vector3(0, 1.01f, -0.02f), new Vector3(1.6f, 0.01f, 0.46f), Cloth("lace", new Color(0.82f, 0.8f, 0.72f)), collider: false);
+            Lantern(t, new Vector3(1.6f, 1.02f, D / 2 - 0.3f), 0.9f);
+        }
+
+        static void Cami(Transform t)
+        {
+            // Saf saf seccadeler, mihrap nişi, minber, kürsü, asma kandiller; tezgâh yok
+            var rugA = Cloth("seccade_a", new Color(0.42f, 0.1f, 0.09f)); var rugB = Cloth("seccade_b", new Color(0.14f, 0.22f, 0.3f));
+            for (int row = 0; row < 3; row++)
+                for (int i = 0; i < 7; i++)
+                {
+                    var p = new Vector3(-3.6f + i * 1.2f, 0.006f, -2.6f + row * 1.5f);
+                    if (Mathf.Abs(p.x - 2.4f) < 0.7f && Mathf.Abs(p.z + 0.2f) < 0.7f) continue;   // saklama yeri
+                    Box("Seccade", t, p, new Vector3(0.95f, 0.012f, 1.3f), (i + row) % 2 == 0 ? rugA : rugB, collider: false);
+                    Box("SeccadeKenar", t, p + new Vector3(0, -0.001f, 0), new Vector3(1.02f, 0.01f, 1.37f), Cloth("seccade_k", new Color(0.62f, 0.5f, 0.28f)), collider: false);
+                }
+            // Mihrap: arka duvarda sivri kemerli niş (yan yana dikmeler + kemer basamakları)
+            var mih = Group("Mihrap", t, new Vector3(-1.4f, 0, D / 2 - 0.08f)).transform;
+            var tile = M.Get("u_cini", new Color(0.18f, 0.38f, 0.45f), 0.6f, 0f, M.NoiseTexture);
+            Box("NişZemin", mih, new Vector3(0, 1.3f, 0.02f), new Vector3(1.1f, 2.6f, 0.04f), tile, collider: false);
+            for (int i = 0; i < 6; i++)
+            {
+                float w = 1.1f - i * 0.18f;
+                Box("Kemer", mih, new Vector3(0, 2.6f + i * 0.09f, 0.01f), new Vector3(w, 0.1f, 0.05f), tile, collider: false);
+            }
+            Box("Çerçeve", mih, new Vector3(0, 1.6f, -0.02f), new Vector3(1.45f, 3.3f, 0.03f), Marble, collider: false);
+            // Minber: sağda merdivenli kürsü
+            var min = Group("Minber", t, new Vector3(1.6f, 0, D / 2 - 0.8f), 90f).transform;
+            for (int s = 0; s < 6; s++) Box("Basamak", min, new Vector3(0, 0.12f + s * 0.24f, -0.9f + s * 0.3f), new Vector3(0.8f, 0.24f, 0.3f), Mid);
+            for (int s = 0; s < 6; s++) Cyl("Korkuluk", min, new Vector3(0.38f, 0.55f + s * 0.24f, -0.9f + s * 0.3f), new Vector3(0.03f, 0.3f, 0.03f), Dark, collider: false);
+            Box("Köşk", min, new Vector3(0, 2.4f, 0.75f), new Vector3(0.8f, 1.2f, 0.5f), Dark, collider: false);
+            Cyl("Külah", min, new Vector3(0, 3.25f, 0.75f), new Vector3(0.45f, 0.4f, 0.45f), Dark, collider: false);
+            // Kürsü ve rahle üstünde kitap
+            var rah = Group("Rahle", t, new Vector3(-3.6f, 0, 2.4f), 30f).transform;
+            Box("Ayak", rah, new Vector3(0, 0.15f, 0), new Vector3(0.5f, 0.3f, 0.04f), Dark, new Vector3(0, 0, 0), false);
+            Box("Kanat1", rah, new Vector3(0, 0.32f, -0.08f), new Vector3(0.5f, 0.02f, 0.25f), Dark, new Vector3(-20, 0, 0), false);
+            Box("Kitap", rah, new Vector3(0, 0.36f, -0.08f), new Vector3(0.32f, 0.05f, 0.22f), Cloth("quran", new Color(0.12f, 0.25f, 0.14f)), new Vector3(-20, 0, 0), false);
+            // Duvarda hat levhaları (koyu zemin üstü altın yazıyı andıran şeritler)
+            foreach (var x in new[] { -4.2f, 3.6f })
+            {
+                var lev = Group("HatLevhası", t, new Vector3(x, 2.6f, D / 2 - 0.05f)).transform;
+                Box("Zemin", lev, Vector3.zero, new Vector3(0.9f, 0.6f, 0.03f), M.Get("u_hat_zemin", new Color(0.08f, 0.12f, 0.1f), 0.4f), collider: false);
+                for (int i = 0; i < 3; i++) Box("Hat", lev, new Vector3(-0.1f + i * 0.12f, -0.05f + i * 0.08f, -0.02f), new Vector3(0.5f - i * 0.1f, 0.03f, 0.01f), Brass, new Vector3(0, 0, 12 - i * 9), false);
+            }
+            // Asma kandiller
+            foreach (var p in new[] { new Vector3(-2.5f, H, -0.5f), new Vector3(2.5f, H, -0.5f) })
+                D_.HangingLantern(t, p, 6f, false);
+        }
+
+        static void Bekci(Transform t)
+        {
+            Bed(t, new Vector3(-4.2f, 0, 2.6f), 0f, new Color(0.3f, 0.28f, 0.22f));
+            D_.Table(t, new Vector3(3.6f, 0, 2.4f), new Vector2(1.2f, 0.8f));
+            D_.Chair(t, new Vector3(3.6f, 0, 1.7f), 0f);
+            Lantern(t, new Vector3(3.9f, 0.81f, 2.5f));
+            Box("Defter", t, new Vector3(3.4f, 0.82f, 2.35f), new Vector3(0.28f, 0.04f, 0.2f), Cloth("ledger", new Color(0.25f, 0.13f, 0.08f)), collider: false);
+            // Arka duvara dayalı kürek, kazma; köşede tabut tahtaları
+            Leaning(t, new Vector3(-1.9f, 0, D / 2 - 0.25f), "Kürek", -12f);
+            Leaning(t, new Vector3(-1.4f, 0, D / 2 - 0.25f), "Kazma", -10f);
+            for (int i = 0; i < 4; i++) Box("TabutTahtası", t, new Vector3(4.6f, 0.9f, -0.4f + i * 0.05f), new Vector3(0.04f, 1.8f, 0.35f), Raw, new Vector3(0, 0, -8), false);
+            D_.Sack(t, new Vector3(1.6f, 0, 3.2f));
+            Rope(t, new Vector3(-3.9f, 0, 0.6f));
+        }
+
+        static void Konak(Transform t)
+        {
+            // Sedir: arka ve yan duvar boyunca minderli divan, alçak pirinç sini sehpa, avize, portreler
+            var cushion = Cloth("sedir", new Color(0.45f, 0.12f, 0.1f));
+            Box("SedirArka", t, new Vector3(0, 0.22f, D / 2 - 0.45f), new Vector3(W - 1.2f, 0.44f, 0.8f), Dark);
+            Box("MinderArka", t, new Vector3(0, 0.5f, D / 2 - 0.45f), new Vector3(W - 1.3f, 0.12f, 0.75f), cushion, collider: false);
+            for (int i = 0; i < 7; i++) Box("Yastık", t, new Vector3(-3.6f + i * 1.2f, 0.85f, D / 2 - 0.12f), new Vector3(0.9f, 0.55f, 0.18f), cushion, new Vector3(-12, 0, 0), false);
+            Box("SedirSol", t, new Vector3(-W / 2 + 0.45f, 0.22f, 1.4f), new Vector3(0.8f, 0.44f, 2.2f), Dark);
+            Box("MinderSol", t, new Vector3(-W / 2 + 0.45f, 0.5f, 1.4f), new Vector3(0.75f, 0.12f, 2.1f), cushion, collider: false);
+            var sini = Group("Sini", t, new Vector3(-0.8f, 0, 1.2f)).transform;
+            Cyl("Kürsü", sini, new Vector3(0, 0.2f, 0), new Vector3(0.35f, 0.2f, 0.35f), Dark);
+            Cyl("Tepsi", sini, new Vector3(0, 0.42f, 0), new Vector3(0.85f, 0.015f, 0.85f), Brass);
+            for (int i = 0; i < 3; i++) Cyl("Fincan", sini, new Vector3(-0.2f + i * 0.2f, 0.46f, 0.1f), new Vector3(0.06f, 0.03f, 0.06f), M.Get("porcelain", new Color(0.85f, 0.82f, 0.75f), 0.6f), collider: false);
+            D_.Kilim(t, new Vector3(-0.8f, 0.004f, 1.2f), new Vector2(3.4f, 2.2f), 7);
+            foreach (var x in new[] { -3.2f, 3.2f })
+            {
+                var f = Group("Portre", t, new Vector3(x, 2.6f, D / 2 - 0.05f)).transform;
+                Box("Çerçeve", f, Vector3.zero, new Vector3(0.8f, 1.0f, 0.05f), M.Get("u_gilt", new Color(0.55f, 0.42f, 0.18f), 0.6f, 0.7f), collider: false);
+                Box("Tuval", f, new Vector3(0, 0, -0.03f), new Vector3(0.66f, 0.86f, 0.01f), M.Get("u_portre" + (x > 0 ? 1 : 0), x > 0 ? new Color(0.16f, 0.12f, 0.09f) : new Color(0.12f, 0.1f, 0.12f), 0.3f), collider: false);
+            }
+            D_.HangingLantern(t, new Vector3(-0.8f, H, 1.2f), 8f, true);
+            D_.Bookcase(t, new Vector3(W / 2 - 0.08f, 0, 2.3f), -90f, 1.6f, 5, 2.2f);
+        }
+
+        static void Mektep(Transform t)
+        {
+            // Kara tahta, hoca kürsüsü, sıra sıra öğrenci sıraları
+            Box("KaraTahta", t, new Vector3(-1.2f, 1.9f, D / 2 - 0.06f), new Vector3(2.8f, 1.3f, 0.04f), M.Get("u_kara", new Color(0.06f, 0.09f, 0.07f), 0.15f), collider: false);
+            Box("TahtaÇerçeve", t, new Vector3(-1.2f, 1.9f, D / 2 - 0.04f), new Vector3(2.95f, 1.45f, 0.03f), Dark, collider: false);
+            for (int i = 0; i < 4; i++) Box("Tebeşir", t, new Vector3(-2.2f + i * 0.5f, 2.1f - (i % 2) * 0.2f, D / 2 - 0.085f), new Vector3(0.35f, 0.015f, 0.005f), Paper, new Vector3(0, 0, (i * 23) % 15 - 7), false);
+            D_.Table(t, new Vector3(2.2f, 0, 2.2f), new Vector2(1.3f, 0.7f), 0f, 0.82f);
+            D_.Chair(t, new Vector3(2.2f, 0, 2.9f), 180f);
+            Box("Kitaplar", t, new Vector3(2.5f, 0.88f, 2.2f), new Vector3(0.3f, 0.12f, 0.22f), Cloth("books", new Color(0.3f, 0.16f, 0.1f)), collider: false);
+            for (int r = 0; r < 2; r++)
+                for (int c = 0; c < 3; c++)
+                {
+                    var p = new Vector3(-3.4f + c * 2.0f, 0, 0.6f - r * 1.6f);
+                    if (Vector3.Distance(p, new Vector3(-2.3f, 0, -0.9f)) < 0.8f) p.x += 0.9f;
+                    var s = Group("Sıra", t, p).transform;
+                    Box("Tabla", s, new Vector3(0, 0.7f, 0.15f), new Vector3(1.3f, 0.04f, 0.4f), Mid, new Vector3(-8, 0, 0));
+                    Box("Oturak", s, new Vector3(0, 0.42f, -0.3f), new Vector3(1.3f, 0.04f, 0.3f), Mid, collider: false);
+                    foreach (var sx in new[] { -0.6f, 0.6f }) Box("Yan", s, new Vector3(sx, 0.35f, -0.05f), new Vector3(0.05f, 0.7f, 0.8f), Dark, collider: false);
+                }
+            Box("Harita", t, new Vector3(W / 2 - 0.05f, 2.2f, 1.6f), new Vector3(0.02f, 1.0f, 1.4f), M.Get("u_harita", new Color(0.72f, 0.66f, 0.5f), 0.1f, 0f, M.NoiseTexture), collider: false);
+        }
+
+        static void Hamam(Transform t)
+        {
+            // Mermer göbek taşı, duvar dibinde kurnalar, peştamal ve tas
+            Cyl("GöbekTaşı", t, new Vector3(0, 0.25f, 0.4f), new Vector3(2.6f, 0.25f, 2.6f), Marble);
+            for (int i = 0; i < 3; i++)
+            {
+                var k = Group("Kurna", t, new Vector3(-3.2f + i * 3.2f, 0, D / 2 - 0.35f)).transform;
+                Box("Gövde", k, new Vector3(0, 0.45f, 0), new Vector3(0.7f, 0.5f, 0.45f), Marble);
+                Box("Musluk", k, new Vector3(0, 0.95f, 0.18f), new Vector3(0.06f, 0.06f, 0.15f), Brass, collider: false);
+                Cyl("Tas", k, new Vector3(0.2f, 0.72f, -0.05f), new Vector3(0.18f, 0.03f, 0.18f), Brass, collider: false);
+            }
+            for (int i = 0; i < 3; i++) Box("Peştamal", t, new Vector3(-W / 2 + 0.06f, 1.6f, 1.0f + i * 0.7f), new Vector3(0.03f, 0.8f, 0.5f), Cloth("pestamal" + i, i % 2 == 0 ? new Color(0.55f, 0.18f, 0.16f) : new Color(0.2f, 0.3f, 0.45f)), collider: false);
+            // Buhar: soğuk ışık değil, ılık beyaz dolgu
+            PointLight("Buhar", t, new Vector3(0, 2.5f, 0.4f), new Color(1f, 0.92f, 0.82f), 1.2f, 7f);
+        }
+
+        static void Jandarma(Transform t)
+        {
+            D_.Table(t, new Vector3(-1.5f, 0, 2.0f), new Vector2(1.6f, 0.8f));
+            D_.Chair(t, new Vector3(-1.5f, 0, 2.7f), 180f);
+            Lantern(t, new Vector3(-0.9f, 0.81f, 2.1f));
+            for (int i = 0; i < 3; i++) Box("Evrak", t, new Vector3(-2.0f + i * 0.25f, 0.81f + i * 0.004f, 1.9f), new Vector3(0.22f, 0.004f, 0.3f), Paper, new Vector3(0, i * 9, 0), false);
+            // Silah askısı
+            for (int i = 0; i < 4; i++) Leaning(t, new Vector3(W / 2 - 0.25f, 0, 0.8f + i * 0.35f), "Tüfek", 8f);
+            // Nezarethane parmaklığı (sağ arka köşe)
+            for (int i = 0; i < 9; i++) Cyl("Parmaklık", t, new Vector3(1.6f + i * 0.3f, 1.3f, 2.2f), new Vector3(0.03f, 1.3f, 0.03f), Iron);
+            Box("ParmaklıkÜst", t, new Vector3(2.8f, 2.6f, 2.2f), new Vector3(2.6f, 0.06f, 0.06f), Iron, collider: false);
+            Box("Sedir", t, new Vector3(3.6f, 0.25f, 3.4f), new Vector3(1.6f, 0.5f, 0.6f), Raw);
+        }
+
+        static void Fener(Transform t)
+        {
+            // Fener bekçisi odası: büyük mercek fanusu, yağ bidonları, sarmal merdiven
+            var f = Group("Fanus", t, new Vector3(-2.8f, 0, 2.4f)).transform;
+            Cyl("Kaide", f, new Vector3(0, 0.4f, 0), new Vector3(0.7f, 0.4f, 0.7f), Iron);
+            Cyl("Mercek", f, new Vector3(0, 1.2f, 0), new Vector3(0.6f, 0.4f, 0.6f), M.Get("u_lens", new Color(0.7f, 0.75f, 0.6f), 0.95f), collider: false);
+            PointLight("FenerAlevi", f, new Vector3(0, 1.2f, 0), new Color(1f, 0.8f, 0.5f), 2.2f, 6f);
+            for (int i = 0; i < 3; i++) PropFactory.Barrel(t, new Vector3(3.6f + (i % 2) * 0.6f, 0, 2.6f + i * 0.4f));
+            for (int s = 0; s < 10; s++) Box("Basamak", t, new Vector3(0.9f + Mathf.Cos(s * 0.6f) * 0.7f, 0.2f + s * 0.25f, 3.0f + Mathf.Sin(s * 0.6f) * 0.7f), new Vector3(0.6f, 0.05f, 0.25f), Iron, new Vector3(0, -s * 34, 0), false);
+            D_.Table(t, new Vector3(-3.8f, 0, 0.4f), new Vector2(0.8f, 1.2f));
+            Lantern(t, new Vector3(-3.8f, 0.81f, 0.6f));
+        }
+
+        static void Degirmen(Transform t)
+        {
+            var m = Group("DeğirmenTaşı", t, new Vector3(-1.6f, 0, 1.8f)).transform;
+            Box("Kasnak", m, new Vector3(0, 0.45f, 0), new Vector3(1.8f, 0.9f, 1.8f), Raw);
+            Cyl("AltTaş", m, new Vector3(0, 0.95f, 0), new Vector3(1.4f, 0.12f, 1.4f), Stone);
+            Cyl("ÜstTaş", m, new Vector3(0, 1.15f, 0), new Vector3(1.35f, 0.12f, 1.35f), Stone);
+            Box("Ambar", m, new Vector3(0, 1.75f, 0), new Vector3(0.7f, 0.7f, 0.7f), Raw, new Vector3(0, 45, 0), false);
+            Cyl("Mil", t, new Vector3(-1.6f, 3.0f, 1.8f), new Vector3(0.12f, 1.2f, 0.12f), Dark, collider: false);
+            for (int i = 0; i < 8; i++) D_.Sack(t, new Vector3(2.6f + (i % 3) * 0.55f, (i / 3) * 0.55f, 2.6f + (i % 2) * 0.3f));
+            Box("Un", t, new Vector3(-1.6f, 0.01f, 0.7f), new Vector3(1.6f, 0.01f, 0.6f), M.Get("u_flour", new Color(0.85f, 0.83f, 0.78f), 0.05f), collider: false);
+        }
+
+        static void Kayik(Transform t, string k)
+        {
+            // Kayıkhane / balıkçı barakası / iskele ambarı: ters kayık, ağlar, kürekler, sandıklar
+            var b = Group("Kayık", t, new Vector3(-1.8f, 0, 2.2f), 10f).transform;
+            Box("Omurga", b, new Vector3(0, 0.25f, 0), new Vector3(0.9f, 0.5f, 3.2f), Raw);
+            foreach (var s in new[] { -1, 1 }) Box("Borda", b, new Vector3(s * 0.5f, 0.45f, 0), new Vector3(0.12f, 0.5f, 3.0f), Mid, new Vector3(0, 0, s * 18), false);
+            Box("Pruva", b, new Vector3(0, 0.45f, 1.65f), new Vector3(0.3f, 0.7f, 0.3f), Mid, new Vector3(0, 45, 0), false);
+            Leaning(t, new Vector3(1.0f, 0, D / 2 - 0.2f), "Kürekçi", -10f);
+            Leaning(t, new Vector3(1.35f, 0, D / 2 - 0.2f), "Kürekçi", -14f);
+            var net = Cloth("net", new Color(0.32f, 0.3f, 0.24f));
+            Box("Ağ", t, new Vector3(3.4f, 2.4f, D / 2 - 0.06f), new Vector3(2.4f, 1.6f, 0.02f), net, collider: false);
+            for (int i = 0; i < 4; i++) Cyl("Mantar", t, new Vector3(2.4f + i * 0.6f, 1.6f, D / 2 - 0.08f), new Vector3(0.08f, 0.04f, 0.08f), M.Get("u_cork", new Color(0.6f, 0.45f, 0.25f), 0.1f), new Vector3(90, 0, 0), false);
+            Rope(t, new Vector3(-4.0f, 0, 0.5f));
+            PropFactory.Crate(t, new Vector3(3.8f, 0, 1.6f), 0.7f);
+            PropFactory.Barrel(t, new Vector3(4.4f, 0, 2.6f));
+            if (k == "balikci_barakasi") for (int i = 0; i < 5; i++) Capsule("Balık", t, new Vector3(-0.5f + i * 0.3f, 2.6f, D / 2 - 0.1f), new Vector3(0.07f, 0.18f, 0.03f), M.Get("u_fish", new Color(0.5f, 0.52f, 0.5f), 0.7f, 0.3f));
+            Lantern(t, new Vector3(3.8f, 0.72f, 1.6f));
+        }
+
+        static void Han(Transform t)
+        {
+            foreach (var p in new[] { new Vector3(-3.3f, 0, 0.6f), new Vector3(3.4f, 0, 0.8f) })
+            {
+                D_.Table(t, p, new Vector2(1.4f, 0.8f));
+                D_.Chair(t, p + new Vector3(0, 0, 0.7f), 180f); D_.Chair(t, p + new Vector3(0, 0, -0.7f), 0f);
+                Cyl("Testi", t, p + new Vector3(0.3f, 0.92f, 0), new Vector3(0.12f, 0.14f, 0.12f), M.Get("u_clay", new Color(0.55f, 0.3f, 0.18f), 0.2f), collider: false);
+            }
+            D_.Fireplace(t, false, 2.4f);
+            for (int i = 0; i < 4; i++) PropFactory.Barrel(t, new Vector3(2.2f + i * 0.7f, 0, D / 2 - 0.5f));
+            Box("AnahtarPanosu", t, new Vector3(0, 2.4f, D / 2 - 0.05f), new Vector3(1.0f, 0.6f, 0.04f), Dark, collider: false);
+            for (int i = 0; i < 6; i++) Cyl("Anahtar", t, new Vector3(-0.38f + i * 0.15f, 2.3f, D / 2 - 0.09f), new Vector3(0.02f, 0.06f, 0.02f), Brass, collider: false);
+        }
+
+        static void Kamp(Transform t)
+        {
+            // Kafile kampı: ranzalar, eyerler, sandıklar, harita serili masa
+            foreach (var x in new[] { -4.3f, 4.3f })
+            {
+                var r = Group("Ranza", t, new Vector3(x, 0, 2.4f)).transform;
+                foreach (var y in new[] { 0.35f, 1.5f })
+                {
+                    Box("Kat", r, new Vector3(0, y, 0), new Vector3(0.9f, 0.12f, 2.0f), Raw);
+                    Box("Battaniye", r, new Vector3(0, y + 0.1f, -0.1f), new Vector3(0.86f, 0.08f, 1.6f), Cloth("blanket" + (x > 0 ? 1 : 0), x > 0 ? new Color(0.35f, 0.15f, 0.12f) : new Color(0.25f, 0.27f, 0.22f)), collider: false);
+                }
+                foreach (var sz in new[] { -0.95f, 0.95f }) Box("Direk", r, new Vector3(0.42f, 1.0f, sz), new Vector3(0.08f, 2.0f, 0.08f), Dark, collider: false);
+            }
+            D_.Table(t, new Vector3(-0.6f, 0, 1.4f), new Vector2(1.6f, 1.0f));
+            Box("Harita", t, new Vector3(-0.6f, 0.81f, 1.4f), new Vector3(1.0f, 0.004f, 0.7f), M.Get("u_harita", new Color(0.72f, 0.66f, 0.5f), 0.1f, 0f, M.NoiseTexture), collider: false);
+            Lantern(t, new Vector3(-0.1f, 0.81f, 1.6f));
+            for (int i = 0; i < 2; i++)
+            {
+                var e = Group("Eyer", t, new Vector3(1.6f + i * 0.9f, 0, 3.4f)).transform;
+                Box("Sehpa", e, new Vector3(0, 0.4f, 0), new Vector3(0.1f, 0.8f, 0.7f), Dark, collider: false);
+                Capsule("Eyer", e, new Vector3(0, 0.88f, 0), new Vector3(0.45f, 0.18f, 0.6f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
+            }
+            PropFactory.Crate(t, new Vector3(-3.0f, 0, 3.4f), 0.7f);
+            PropFactory.Crate(t, new Vector3(-3.0f, 0.7f, 3.4f), 0.55f);
+            Rope(t, new Vector3(3.9f, 0, 0.3f));
+        }
+
+        static void Hizar(Transform t)
+        {
+            // Hızar / kesim alanı barakası: tomruk, testere tezgâhı, talaş
+            Cyl("Tomruk", t, new Vector3(-1.4f, 0.4f, 2.4f), new Vector3(0.7f, 1.8f, 0.7f), M.Bark(new Color(0.3f, 0.22f, 0.15f)), new Vector3(0, 0, 90));
+            var b = Group("TestereTezgâhı", t, new Vector3(2.4f, 0, 2.5f)).transform;
+            Box("Tabla", b, new Vector3(0, 0.85f, 0), new Vector3(2.4f, 0.1f, 0.7f), Raw);
+            foreach (var x in new[] { -1f, 1f }) Box("Ayak", b, new Vector3(x, 0.4f, 0), new Vector3(0.12f, 0.8f, 0.6f), Dark, collider: false);
+            Box("Testere", b, new Vector3(0, 1.3f, 0), new Vector3(2.0f, 0.18f, 0.01f), M.Get("detail_steel", new Color(0.55f, 0.56f, 0.58f), 0.75f, 0.9f), collider: false);
+            for (int i = 0; i < 6; i++) Box("Talaş", t, new Vector3(1.2f + i * 0.4f, 0.005f, 1.8f + (i % 3) * 0.2f), new Vector3(0.6f, 0.01f, 0.4f), M.Get("u_sawdust", new Color(0.62f, 0.5f, 0.32f), 0.05f, 0f, M.NoiseTexture), new Vector3(0, i * 37, 0), false);
+            for (int i = 0; i < 5; i++) Box("Kalas", t, new Vector3(-4.4f, 0.1f + i * 0.1f, 2.0f), new Vector3(0.3f, 0.08f, 2.4f), Raw);
+            Leaning(t, new Vector3(-2.9f, 0, D / 2 - 0.2f), "Kazma", -10f);
+        }
+
+        static void Komur(Transform t)
+        {
+            // Kömür ocağı: kömür yığınları, çuvallar, el arabası, kürek; is kaplı loş oda
+            for (int i = 0; i < 3; i++)
+            {
+                var p = new Vector3(-3.3f + i * 1.6f, 0, 2.6f);
+                Sphere("KömürYığını", t, p + Vector3.up * 0.15f, new Vector3(1.4f, 0.7f, 1.2f), Coal);
+                for (int j = 0; j < 8; j++) Sphere("Parça", t, p + new Vector3(((j * 37) % 10 - 5) * 0.1f, 0.42f + (j % 3) * 0.05f, ((j * 53) % 10 - 5) * 0.08f), Vector3.one * 0.14f, Coal);
+            }
+            for (int i = 0; i < 5; i++) D_.Sack(t, new Vector3(3.4f + (i % 2) * 0.55f, 0, 2.0f + (i / 2) * 0.6f), 0.9f);
+            var cart = Group("ElArabası", t, new Vector3(1.4f, 0, 1.0f), 25f).transform;
+            Box("Kasa", cart, new Vector3(0, 0.45f, 0), new Vector3(0.6f, 0.3f, 0.9f), Iron);
+            Cyl("Teker", cart, new Vector3(0, 0.18f, 0.5f), new Vector3(0.36f, 0.04f, 0.36f), Iron, new Vector3(0, 0, 90), false);
+            Sphere("Yük", cart, new Vector3(0, 0.62f, 0), new Vector3(0.5f, 0.2f, 0.7f), Coal);
+            Leaning(t, new Vector3(-0.4f, 0, D / 2 - 0.2f), "Kürek", -12f);
+            Box("İs", t, new Vector3(0, H - 0.5f, D / 2 - 0.03f), new Vector3(W, 1.0f, 0.01f), M.Get("soot", new Color(0.03f, 0.025f, 0.02f)), collider: false);
+        }
+
+        static void Avci(Transform t)
+        {
+            D_.Fireplace(t, true, 2.0f);
+            Pelt(t, new Vector3(-1.6f, 2.4f, D / 2 - 0.05f), 0f, new Color(0.35f, 0.25f, 0.16f));
+            Pelt(t, new Vector3(1.6f, 2.4f, D / 2 - 0.05f), 0f, new Color(0.45f, 0.4f, 0.35f));
+            // Geyik boynuzu
+            var a = Group("Boynuz", t, new Vector3(0, 3.1f, D / 2 - 0.08f)).transform;
+            Box("Kalkan", a, Vector3.zero, new Vector3(0.3f, 0.4f, 0.04f), Dark, collider: false);
+            foreach (var s in new[] { -1, 1 })
+                for (int i = 0; i < 3; i++) Cyl("Çatal", a, new Vector3(s * (0.15f + i * 0.12f), 0.15f + i * 0.08f, -0.05f), new Vector3(0.025f, 0.18f, 0.025f), M.Get("u_antler", new Color(0.62f, 0.55f, 0.42f), 0.3f), new Vector3(0, 0, -s * (40 + i * 15)), false);
+            for (int i = 0; i < 2; i++) Leaning(t, new Vector3(-4.6f, 0, 0.6f + i * 0.4f), "Tüfek", 8f);
+            D_.Table(t, new Vector3(-3.4f, 0, 2.6f), new Vector2(1.2f, 0.8f));
+            D_.Chair(t, new Vector3(-3.4f, 0, 1.9f), 0f);
+            Lantern(t, new Vector3(-3.1f, 0.81f, 2.7f));
+            for (int i = 0; i < 3; i++) Cyl("Kapan", t, new Vector3(-3.8f + i * 0.4f, 0.83f, 2.4f), new Vector3(0.18f, 0.01f, 0.18f), Iron, collider: false);
+            Bed(t, new Vector3(-1.4f, 0, 3.0f), 90f, new Color(0.35f, 0.2f, 0.12f));
+        }
+
+        static void Sifaci(Transform t)
+        {
+            D_.HerbBunches(t, 3.2f, -4f, 4f, new Color(0.3f, 0.36f, 0.18f), "herb_dry");
+            D_.HerbBunches(t, 2.0f, -4f, -1f, new Color(0.45f, 0.3f, 0.2f), "herb_red");
+            D_.Table(t, new Vector3(-1.2f, 0, 2.0f), new Vector2(1.8f, 0.8f));
+            for (int i = 0; i < 6; i++)
+                Cyl("Kavanoz", t, new Vector3(-1.9f + i * 0.28f, 0.92f, 2.1f), new Vector3(0.12f, 0.1f, 0.12f), M.Get("jar_herb" + i, Color.HSVToRGB(0.1f + i * 0.09f, 0.45f, 0.4f), 0.85f), collider: false);
+            var h = Group("Havan", t, new Vector3(-0.5f, 0.81f, 1.8f)).transform;
+            Cyl("Gövde", h, new Vector3(0, 0.07f, 0), new Vector3(0.18f, 0.07f, 0.18f), Stone, collider: false);
+            Cyl("Tokmak", h, new Vector3(0.03f, 0.16f, 0), new Vector3(0.03f, 0.1f, 0.03f), Raw, new Vector3(0, 0, 20), false);
+            D_.Fireplace(t, true, 2.0f);
+            Cyl("Kazan", t, new Vector3(3.9f, 0.35f, 2.0f), new Vector3(0.5f, 0.3f, 0.5f), Iron);
+            Bed(t, new Vector3(-4.2f, 0, 2.7f), 0f, new Color(0.4f, 0.28f, 0.2f));
+            Lantern(t, new Vector3(-1.6f, 0.81f, 1.8f));
+        }
+
+        static void Ahir(Transform t)
+        {
+            // Ahır: bölmeler, saman, yemlik, koşum takımı
+            for (int i = 0; i < 3; i++)
+            {
+                float x = -3.2f + i * 3.2f;
+                Box("Bölme", t, new Vector3(x + 1.5f, 0.7f, 2.4f), new Vector3(0.08f, 1.4f, 3.0f), Raw);
+                Box("Yemlik", t, new Vector3(x, 0.6f, D / 2 - 0.3f), new Vector3(1.6f, 0.4f, 0.4f), Dark);
+                D_.HayBale(t, new Vector3(x, 0, 1.6f), (i * 40) % 90);
+            }
+            for (int i = 0; i < 8; i++) Box("Saman", t, new Vector3(-3.5f + i * 1.0f, 0.005f, 0.6f + (i % 3) * 0.6f), new Vector3(1.1f, 0.01f, 0.8f), M.Get("hay", new Color(0.36f, 0.3f, 0.16f), 0.05f, 0f, M.NoiseTexture), new Vector3(0, i * 29, 0), false);
+            var y = Group("Koşum", t, new Vector3(W / 2 - 0.05f, 2.0f, 1.0f), -90f).transform;
+            Capsule("Hamut", y, Vector3.zero, new Vector3(0.5f, 0.7f, 0.12f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
+            Lantern(t, new Vector3(0, 1.4f, D / 2 - 0.3f), 0.9f);
+        }
+    }
+}

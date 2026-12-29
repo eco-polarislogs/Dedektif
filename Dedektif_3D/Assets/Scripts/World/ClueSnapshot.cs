@@ -53,8 +53,6 @@ namespace Dedektif3D.World
                 float ext = Mathf.Max(bounds.extents.x, bounds.extents.z, bounds.extents.y * 0.8f, 0.01f);
                 float scale = Mathf.Clamp(0.22f / ext, 0.2f, 6f);
                 prop.transform.localScale = Vector3.one * scale;
-                if (c.HasBlood)
-                    Cyl("KanLekesi", r, new Vector3(0.18f, 0.001f, 0.16f), new Vector3(0.12f, 0.0015f, 0.09f), M.Get("blood_dry", new Color(0.3f, 0.03f, 0.03f), 0.4f), null, false);
                 InteriorGenerator.SetLayerRecursive(root, Layer);
 
                 var lightGo = new GameObject("TepeLambası");

@@ -183,13 +183,58 @@ namespace Dedektif3D.World
             }
             if (c.HasBlood && kind != Kind.Print && kind != Kind.Stain)
             {
-                // Kurumuş kan: modelin üst yüzeyinde iki düzensiz leke
-                var b = Bounds(g);
-                var p = t.InverseTransformPoint(b.center) + new Vector3(b.extents.x * 0.3f, b.extents.y * 0.98f, b.extents.z * 0.2f);
-                Cyl("KanLekesi", t, p, new Vector3(b.extents.x * 0.5f + 0.01f, 0.0012f, b.extents.z * 0.35f + 0.008f), Blood, new Vector3(0, seed * 41 % 180, 0), false);
-                Cyl("KanDamlası", t, p + new Vector3(-b.extents.x * 0.35f, 0, b.extents.z * 0.25f), new Vector3(0.012f, 0.0012f, 0.009f), Blood, null, false);
+                // Kurumuş kan: modelin GERÇEK yüzeyine (ışın atarak bulunan) yapışık sıçrama çıkartmaları; havada disk yok
+                SplatterOnSurface(t, g, seed);
             }
             return g;
+        }
+
+        static Color BloodTint => new Color(0.24f, 0.025f, 0.02f);
+
+        static GameObject SplatQuad(string name, Transform parent, Material mat)
+        {
+            var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            q.name = name;
+            Object.DestroyImmediate(q.GetComponent<Collider>());
+            q.transform.SetParent(parent, false);
+            var r = q.GetComponent<MeshRenderer>();
+            r.sharedMaterial = mat;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return q;
+        }
+
+        /// <summary>
+        /// Modelin kendi örgüsüne geçici çarpıştırıcılar ekleyip yukarıdan ışın atar; isabet noktalarına yüzey normaline
+        /// yaslanmış küçük sıçrama dörtgenleri koyar. Yalnız bu geçici çarpıştırıcılar sorgulanır (sahnedeki başka nesneye çarpmaz).
+        /// </summary>
+        static void SplatterOnSurface(Transform t, GameObject g, int seed)
+        {
+            var temp = new System.Collections.Generic.List<MeshCollider>();
+            foreach (var mf in g.GetComponentsInChildren<MeshFilter>())
+            {
+                if (mf.sharedMesh == null || mf.GetComponent<Collider>() != null) continue;
+                var mc = mf.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = mf.sharedMesh; temp.Add(mc);
+            }
+            var b = Bounds(g);
+            var rnd = new System.Random(seed);
+            float R() => (float)rnd.NextDouble();
+            float span = Mathf.Max(0.02f, Mathf.Min(b.extents.x, b.extents.z));
+            int placed = 0;
+            for (int i = 0; i < 12 && placed < 3; i++)
+            {
+                var o = b.center + new Vector3((R() - 0.5f) * b.extents.x * 1.2f, b.extents.y + 0.2f, (R() - 0.5f) * b.extents.z * 1.2f);
+                var ray = new Ray(o, Vector3.down);
+                RaycastHit best = default; float bd = float.MaxValue;
+                foreach (var mc in temp) if (mc.Raycast(ray, out var h, 3f) && h.distance < bd) { bd = h.distance; best = h; }
+                if (bd == float.MaxValue || Vector3.Dot(best.normal, Vector3.up) < 0.3f) continue;
+                float size = Mathf.Clamp(span * (placed == 0 ? 0.9f : 0.45f) * (0.8f + R() * 0.4f), 0.015f, 0.09f);
+                var q = SplatQuad(placed == 0 ? "KanLekesi" : "KanDamlası", t, M.Splatter(BloodTint, seed + placed, 0.5f));
+                q.transform.position = best.point + best.normal * 0.0012f;
+                q.transform.rotation = Quaternion.LookRotation(-best.normal) * Quaternion.Euler(0, 0, R() * 360f);
+                q.transform.localScale = Vector3.one * size / Mathf.Max(1e-4f, t.lossyScale.x);
+                placed++;
+            }
+            foreach (var mc in temp) Object.DestroyImmediate(mc);
         }
 
         public static Bounds Bounds(GameObject g)
@@ -756,15 +801,19 @@ namespace Dedektif3D.World
             var g = Group("Leke", t, new Vector3(0, 0.0012f, 0), seed * 41 % 360).transform;
             var rnd = new System.Random(seed);
             float R() => (float)rnd.NextDouble();
-            Cyl("Birikinti", g, Vector3.zero, new Vector3(0.16f + R() * 0.06f, 0.0012f, 0.11f + R() * 0.05f), mat, null, false);
-            for (int i = 0; i < 5; i++)
-                Cyl("Yayılma", g, new Vector3((R() - 0.5f) * 0.14f, 0.0002f, (R() - 0.5f) * 0.1f), new Vector3(0.05f + R() * 0.05f, 0.0012f, 0.04f + R() * 0.04f), mat, new Vector3(0, R() * 180f, 0), false);
-            for (int i = 0; i < 9; i++)
+            // Düz disk yerine zemine yatık, alfa kesimli sıçrama çıkartmaları: bir birikinti, iki yan sıçrama
+            var tint = blood ? BloodTint : new Color(0.04f, 0.05f, 0.09f);
+            void Splat(string nm, Vector3 p, float size, int v, Color c)
             {
-                float a = R() * Mathf.PI * 2f, d = 0.13f + R() * 0.12f, s = 0.006f + R() * 0.012f;
-                Cyl("Damla", g, new Vector3(Mathf.Cos(a) * d, 0.0001f, Mathf.Sin(a) * d), new Vector3(s, 0.0012f, s * (1.2f + R())), mat, new Vector3(0, a * Mathf.Rad2Deg, 0), false);
+                var q = SplatQuad(nm, g, M.Splatter(c, v, blood ? 0.55f : 0.7f));
+                q.transform.localPosition = p;
+                q.transform.localRotation = Quaternion.Euler(90, R() * 360f, 0);
+                q.transform.localScale = Vector3.one * size;
             }
-            if (ink) Cyl("Kan", g, new Vector3(0.06f, 0.0004f, 0.03f), new Vector3(0.07f, 0.0012f, 0.05f), Blood, null, false);
+            Splat("Birikinti", Vector3.zero, 0.42f + R() * 0.12f, seed, tint);
+            Splat("Sıçrama", new Vector3((R() - 0.5f) * 0.3f, 0.0004f, (R() - 0.5f) * 0.24f), 0.16f + R() * 0.08f, seed + 1, tint);
+            Splat("Sıçrama", new Vector3((R() - 0.5f) * 0.34f, 0.0006f, (R() - 0.5f) * 0.26f), 0.1f + R() * 0.06f, seed + 2, tint);
+            if (ink) Splat("Kan", new Vector3(0.06f, 0.0008f, 0.03f), 0.14f, seed + 3, BloodTint);
             if (n.Contains("ovulmuş") || n.Contains("silin")) Box("Ovma İzi", g, new Vector3(0, 0.0004f, 0), new Vector3(0.34f, 0.0012f, 0.06f), M.Get("stain_rubbed", new Color(0.32f, 0.12f, 0.1f), 0.2f), new Vector3(0, 25, 0), false);
         }
 

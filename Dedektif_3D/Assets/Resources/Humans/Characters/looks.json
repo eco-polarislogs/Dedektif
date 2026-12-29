@@ -34,18 +34,21 @@
 0.4
 ],
 "clothes": [
-"mindfront_f_dress_05",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 37
 },
@@ -81,18 +84,21 @@
 0.34
 ],
 "clothes": [
-"mindfront_f_dress_05",
+"toigo_female_suit",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
+"MHSuitsFem-diff",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
+"",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_braid_bun",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 48
 },
@@ -153,21 +159,21 @@
 0.18
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"elvs_charity_veil1",
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
-"veiltexture1",
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
-"",
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 31
 },
@@ -203,18 +209,21 @@
 0.18
 ],
 "clothes": [
-"mindfront_f_dress_05",
+"toigo_female_suit",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
+"MHSuitsFem-diff",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
+"",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_50s_updo",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 44
 },
@@ -225,18 +234,21 @@
 0.34
 ],
 "clothes": [
+"toigo_female_suit",
 "mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
+"MHSuitsFem-diff",
 "F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
+"",
 "F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 41
 },
@@ -356,18 +368,18 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"elvs_charity_veil1",
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
-"veiltexture1",
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
-"",
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_50s_updo",
@@ -406,21 +418,21 @@
 0.34
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"mindfront_cardigan_long_open_front",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
-"F_Cardigan_Long_Open_Front",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
-"F_Cardigan_Long_Open_Front_NRM",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_reverse_french_braid_bun",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 47
 },
@@ -487,21 +499,21 @@
 0.18
 ],
 "clothes": [
-"mindfront_f_dress_07",
-"janexx_old_female_sweater",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_07",
-"Worn_out_sweater_diffuse",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_07_NRM",
-"Worn_out_sweater_normal",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_braid_bun",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 42
 },
@@ -590,15 +602,18 @@
 0.28
 ],
 "clothes": [
-"mindfront_f_dress_05",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_braid_bun",
@@ -637,18 +652,18 @@
 0.34
 ],
 "clothes": [
-"punkduck_evening_gown",
-"mindfront_cardigan_long_open_front",
+"toigo_female_suit",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"eveninggown",
-"F_Cardigan_Long_Open_Front",
+"MHSuitsFem-diff",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"eveninggown_normals",
-"F_Cardigan_Long_Open_Front_NRM",
+"",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "rehmanpolanski_hair_bun_brown",
@@ -662,14 +677,17 @@
 0.4
 ],
 "clothes": [
+"toigo_female_suit",
 "mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
+"MHSuitsFem-diff",
 "F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
+"",
 "F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
@@ -740,21 +758,21 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_09",
-"elvs_charity_veil1",
+"mindfront_f_dress_05",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_09",
-"veiltexture1",
+"F_Dress_05",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
-"",
+"F_Dress_05_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "braid01",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 47
 },
@@ -765,21 +783,21 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_09",
-"elvs_charity_veil1",
+"mindfront_f_dress_05",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_09",
-"veiltexture1",
+"F_Dress_05",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
-"",
+"F_Dress_05_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_reverse_french_braid_bun",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 33
 },
@@ -790,18 +808,18 @@
 0.18
 ],
 "clothes": [
-"punkduck_evening_gown",
-"mindfront_cardigan_long_open_front",
+"toigo_female_suit",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"eveninggown",
-"F_Cardigan_Long_Open_Front",
+"MHSuitsFem-diff",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"eveninggown_normals",
-"F_Cardigan_Long_Open_Front_NRM",
+"",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_braid_bun",
@@ -815,18 +833,18 @@
 0.18
 ],
 "clothes": [
-"punkduck_medieval_dress",
-"elvs_charity_veil1",
+"mindfront_f_dress_07",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"medievaldress",
-"veiltexture1",
+"F_Dress_07",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"medievaldress_norm",
-"",
+"F_Dress_07_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_braid_bun",
@@ -893,18 +911,18 @@
 0.3
 ],
 "clothes": [
+"toigo_female_suit",
 "mindfront_f_dress_09",
-"elvs_charity_veil1",
 "toigo_ankle_boots_female"
 ],
 "tex": [
+"MHSuitsFem-diff",
 "F_Dress_09",
-"veiltexture1",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
 "",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "rehmanpolanski_hair_bun_brown",
@@ -918,15 +936,18 @@
 0.34
 ],
 "clothes": [
-"mindfront_f_dress_05",
+"toigo_female_suit",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
+"MHSuitsFem-diff",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
+"",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_braid_bun",
@@ -993,21 +1014,21 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_07",
-"janexx_old_female_sweater",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_07",
-"Worn_out_sweater_diffuse",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_07_NRM",
-"Worn_out_sweater_normal",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "braid01",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 43
 },
@@ -1043,21 +1064,21 @@
 0.28
 ],
 "clothes": [
-"mindfront_f_dress_09",
-"elvs_charity_veil1",
+"mindfront_f_dress_05",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_09",
-"veiltexture1",
+"F_Dress_05",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
-"",
+"F_Dress_05_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 49
 },
@@ -1093,21 +1114,21 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"elvs_charity_veil1",
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
-"veiltexture1",
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
-"",
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 47
 },
@@ -1168,18 +1189,21 @@
 0.3
 ],
 "clothes": [
-"mindfront_f_dress_09",
+"mindfront_f_dress_07",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_09",
+"F_Dress_07",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
+"F_Dress_07_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "braid01",
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 32
 },
@@ -1218,21 +1242,21 @@
 0.28
 ],
 "clothes": [
-"mindfront_f_dress_07",
-"janexx_old_female_sweater",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_07",
-"Worn_out_sweater_diffuse",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_07_NRM",
-"Worn_out_sweater_normal",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_50s_updo",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 32
 },
@@ -1271,21 +1295,21 @@
 0.28
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"elvs_charity_veil1",
+"mindfront_f_dress_07",
+"janexx_old_female_sweater",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_05",
-"veiltexture1",
+"F_Dress_07",
+"Worn_out_sweater_diffuse",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_05_NRM",
-"",
+"F_Dress_07_NRM",
+"Worn_out_sweater_normal",
 "BootsAnkle-norm"
 ],
-"hair": "braid01",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 48
 },
@@ -1296,18 +1320,18 @@
 0.4
 ],
 "clothes": [
-"mindfront_f_dress_09",
-"elvs_charity_veil1",
+"mindfront_f_dress_05",
+"mindfront_cardigan_long_open_front",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_09",
-"veiltexture1",
+"F_Dress_05",
+"F_Cardigan_Long_Open_Front",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_09_NRM",
-"",
+"F_Dress_05_NRM",
+"F_Cardigan_Long_Open_Front_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_braid_bun",
@@ -1530,21 +1554,21 @@
 0.18
 ],
 "clothes": [
-"mindfront_f_dress_07",
-"janexx_old_female_sweater",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"F_Dress_07",
-"Worn_out_sweater_diffuse",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"F_Dress_07_NRM",
-"Worn_out_sweater_normal",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_french_braid_variation",
+"hair": "elvs_braid_bun",
 "female": true,
 "years": 46
 },
@@ -1555,18 +1579,18 @@
 0.3
 ],
 "clothes": [
-"punkduck_evening_gown",
-"mindfront_cardigan_long_open_front",
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
 "toigo_ankle_boots_female"
 ],
 "tex": [
-"eveninggown",
-"F_Cardigan_Long_Open_Front",
+"lace_up_blouse",
+"F_Dress_09",
 "BootsAnkle"
 ],
 "nrm": [
-"eveninggown_normals",
-"F_Cardigan_Long_Open_Front_NRM",
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
 "BootsAnkle-norm"
 ],
 "hair": "elvs_50s_updo",
@@ -1580,31 +1604,6 @@
 0.34
 ],
 "clothes": [
-"mindfront_f_dress_05",
-"elvs_charity_veil1",
-"toigo_ankle_boots_female"
-],
-"tex": [
-"F_Dress_05",
-"veiltexture1",
-"BootsAnkle"
-],
-"nrm": [
-"F_Dress_05_NRM",
-"",
-"BootsAnkle-norm"
-],
-"hair": "elvs_braid_bun",
-"female": true,
-"years": 60
-},
-"kadin_kasabali_9": {
-"tint": [
-0.5,
-0.42,
-0.34
-],
-"clothes": [
 "mindfront_f_dress_07",
 "janexx_old_female_sweater",
 "toigo_ankle_boots_female"
@@ -1619,7 +1618,32 @@
 "Worn_out_sweater_normal",
 "BootsAnkle-norm"
 ],
-"hair": "elvs_reverse_french_braid_bun",
+"hair": "elvs_braid_bun",
+"female": true,
+"years": 60
+},
+"kadin_kasabali_9": {
+"tint": [
+0.5,
+0.42,
+0.34
+],
+"clothes": [
+"punkduck_lace_up_blouse",
+"mindfront_f_dress_09",
+"toigo_ankle_boots_female"
+],
+"tex": [
+"lace_up_blouse",
+"F_Dress_09",
+"BootsAnkle"
+],
+"nrm": [
+"lace_up_blouse_norm",
+"F_Dress_09_NRM",
+"BootsAnkle-norm"
+],
+"hair": "elvs_50s_updo",
 "female": true,
 "years": 36
 }

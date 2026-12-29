@@ -157,7 +157,7 @@ public static class DedektifShots
                             }
                     }
                     // İç mekân ve simülasyonun kendi delil fotoğrafı
-                    foreach (var inst in town.Interiors.Values.Take(2))
+                    foreach (var inst in town.Interiors.Values)
                         Render(cam, inst.Root.position + new Vector3(0, 1.7f, -3.6f), inst.Root.position + new Vector3(0, 1.2f, 2.5f), reg.Id + "_ic_" + inst.Def.Key);
                     foreach (var c in GameData.Clues.Where(x => x.Id % 10 <= 3 && x.Id < 4040 || x.Node != null).Take(8))
                     {

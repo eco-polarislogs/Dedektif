@@ -175,6 +175,60 @@ namespace Dedektif3D.World
             return s - Mathf.Floor(s);
         }
 
+        static readonly Texture2D[] _splat = new Texture2D[4];
+
+        /// <summary>
+        /// Kan / mürekkep sıçraması: gürültülü kenarlı ana birikinti, ondan uzanan kuyruklar ve uydu damlalar.
+        /// Alfa kesimli çıkartma olarak kullanılır; kenarlar koyu (kuruma halkası).
+        /// </summary>
+        public static Texture2D Splatter(int variant)
+        {
+            variant = ((variant % 4) + 4) % 4;
+            if (_splat[variant] != null) return _splat[variant];
+            const int S = 128;
+            var tex = new Texture2D(S, S, TextureFormat.RGBA32, true) { name = "Sicrama" + variant, wrapMode = TextureWrapMode.Clamp };
+            var a = new float[S * S];
+            int v = variant * 97 + 13;
+            void Blob(float cx, float cy, float r, float wob, int seed)
+            {
+                int reach = Mathf.CeilToInt(r * (1f + wob) + 2);
+                for (int y = Mathf.Max(0, (int)cy - reach); y <= Mathf.Min(S - 1, (int)cy + reach); y++)
+                    for (int x = Mathf.Max(0, (int)cx - reach); x <= Mathf.Min(S - 1, (int)cx + reach); x++)
+                    {
+                        float dx = x - cx, dy = y - cy, ang = Mathf.Atan2(dy, dx);
+                        float edge = r * (1f + wob * (0.55f * Mathf.Sin(ang * 3f + seed) + 0.3f * Mathf.Sin(ang * 7f + seed * 2.3f) + 0.15f * Mathf.Sin(ang * 13f + seed * 0.7f)));
+                        float d = Mathf.Sqrt(dx * dx + dy * dy);
+                        float k = Mathf.Clamp01((edge - d) / 1.5f);
+                        if (k > a[y * S + x]) a[y * S + x] = k;
+                    }
+            }
+            Blob(S * 0.5f, S * 0.5f, S * 0.2f, 0.35f, v);
+            for (int i = 0; i < 6; i++)
+            {
+                float ang = Hash(v, i * 3) * Mathf.PI * 2f, len = S * (0.18f + 0.18f * Hash(v, i * 3 + 1));
+                for (int j = 0; j < 7; j++)
+                {
+                    float f = S * 0.16f + len * j / 7f;
+                    Blob(S * 0.5f + Mathf.Cos(ang) * f, S * 0.5f + Mathf.Sin(ang) * f, S * 0.05f * (1f - j / 8f), 0.2f, v + i * 10 + j);
+                }
+            }
+            for (int i = 0; i < 14; i++)
+            {
+                float ang = Hash(v, 50 + i) * Mathf.PI * 2f, d = S * (0.28f + 0.17f * Hash(v, 80 + i));
+                Blob(S * 0.5f + Mathf.Cos(ang) * d, S * 0.5f + Mathf.Sin(ang) * d, S * (0.008f + 0.02f * Hash(v, 110 + i)), 0.15f, v + 200 + i);
+            }
+            var px = new Color[S * S];
+            for (int i = 0; i < px.Length; i++)
+            {
+                float n = 0.85f + 0.15f * Hash(i % S + v, i / S);
+                float shade = Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(a[i] * 1.4f - 0.2f)) * n;
+                px[i] = new Color(shade, shade, shade, a[i]);
+            }
+            tex.SetPixels(px);
+            tex.Apply(true, true);
+            return _splat[variant] = tex;
+        }
+
         /// <summary>Yaprak kartı: saydam zemin üzerinde üst üste binen tek tek yapraklar.</summary>
         public static Texture2D LeafCard
         {

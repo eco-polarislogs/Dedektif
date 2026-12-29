@@ -29,10 +29,12 @@ MALE_WORK = [["elvs_male_shirt_untucked_bd1", "toigo_wool_pants", "elvs_male_fla
              ["mindfront_knitted_sweater_01", "toigo_wool_pants", "elvs_male_flat_cap1"]]
 MALE_GENT = [["elvs_male_shirt_tie_tucked1", "toigo_wool_pants", "culturalibre_cl_bowler_hat"], ["toigo_male_suit_tie_and_jacket", "culturalibre_cl_bowler_hat"],
              ["toigo_male_double-breasted_suit", "fedora01"], ["toigo_suit_with_jacket_and_bowtie", "elvs_tophat1"], ["male_elegantsuit01"]]
-FEMALE_WORK = [["mindfront_f_dress_05", "mindfront_cardigan_long_open_front"], ["punkduck_medieval_dress", "elvs_charity_veil1"],
-               ["mindfront_f_dress_09", "elvs_charity_veil1"], ["mindfront_f_dress_07", "janexx_old_female_sweater"],
-               ["mindfront_f_dress_05", "elvs_charity_veil1"]]
-FEMALE_GENT = [["mindfront_f_dress_09"], ["mindfront_f_dress_05"], ["punkduck_evening_gown", "mindfront_cardigan_long_open_front"]]
+# Kadınlar: 1880'ler şehirli giyimi; başörtüsü/peçe yok, uzun etek, kollu üst (kısa etek, askılı, dekolte yok)
+FEMALE_WORK = [["punkduck_lace_up_blouse", "mindfront_f_dress_09"], ["mindfront_f_dress_07", "mindfront_cardigan_long_open_front"],
+               ["mindfront_f_dress_05", "mindfront_cardigan_long_open_front"], ["punkduck_lace_up_blouse", "mindfront_f_dress_09"],
+               ["mindfront_f_dress_07", "janexx_old_female_sweater"]]
+FEMALE_GENT = [["toigo_female_suit", "mindfront_f_dress_09"], ["punkduck_lace_up_blouse", "mindfront_f_dress_09"],
+               ["toigo_female_suit", "mindfront_f_dress_09"], ["mindfront_f_dress_07", "mindfront_cardigan_long_open_front"]]
 # Yünlü, toprak tonları: 1800'ler kasabası (doku üstüne çarpan)
 TINTS_WORK = [(0.42, 0.33, 0.24), (0.33, 0.3, 0.26), (0.38, 0.27, 0.2), (0.3, 0.33, 0.3), (0.45, 0.38, 0.3)]
 TINTS_GENT = [(0.2, 0.2, 0.22), (0.25, 0.2, 0.17), (0.18, 0.2, 0.24), (0.28, 0.26, 0.24)]
@@ -73,8 +75,9 @@ def spec(key, female, role, label):
         pool = FEMALE_GENT if gent else FEMALE_WORK
         clothes = list(pool[h(key + "c", len(pool))])
         if "dul" in r:
-            clothes = ["mindfront_f_dress_09", "elvs_charity_veil1"]
-        hair = ["elvs_braid_bun", "elvs_reverse_french_braid_bun", "elvs_50s_updo", "elvs_french_braid_variation", "braid01"][h(key + "r", 5)]             if years < 55 else ["rehmanpolanski_hair_bun_brown", "elvs_braid_bun"][h(key + "r", 2)]
+            clothes = ["toigo_female_suit", "mindfront_f_dress_09"]
+        # Dönem topuzları (mor perçemli / küt modern saçlar çıkarıldı)
+        hair = ["elvs_50s_updo", "elvs_braid_bun"][h(key + "r", 2)] if years < 55 else ["rehmanpolanski_hair_bun_brown", "elvs_braid_bun"][h(key + "r", 2)]
         tint = TINTS_FEM[h(key + "t", len(TINTS_FEM))]
     else:
         pool = MALE_GENT if (gent or uniform) else MALE_WORK
