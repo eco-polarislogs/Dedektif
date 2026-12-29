@@ -377,6 +377,23 @@ namespace Dedektif3D.Core
             return OneShot("şıpırtı", d);
         }
 
+        /// <summary>Test için: sentezlenen her sesin uzunluğu ve ortalama gücü (sessiz ses = 0).</summary>
+        public static string DebugClipStats()
+        {
+            var sb = new System.Text.StringBuilder();
+            void One(string name, AudioClip c)
+            {
+                var d = new float[c.samples]; c.GetData(d, 0);
+                double sum = 0; foreach (var x in d) sum += x * x;
+                sb.Append($"{name}: {c.length:0.0}s rms={System.Math.Sqrt(sum / Mathf.Max(1, d.Length)):0.000}; ");
+                Object.Destroy(c);
+            }
+            One("kadın", MakeBabble("t1", 9f, 205f, 11)); One("erkek", MakeBabble("t2", 9f, 112f, 7)); One("uğultu", MakeWalla(12f));
+            One("oda", MakeRoomTone(8f)); One("ocak", MakeFire(7f)); One("su", MakeWater(10f)); One("örs", MakeClank()); One("fincan", MakeClink());
+            One("köpek", MakeBark()); One("baykuş", MakeOwl()); One("dal", MakeTwig()); One("şıpırtı", MakeSplash());
+            return sb.ToString();
+        }
+
         static void Normalize(float[] d, float peak)
         {
             float m = 0.0001f;

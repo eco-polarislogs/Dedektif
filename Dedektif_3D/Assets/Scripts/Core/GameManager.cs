@@ -1196,7 +1196,13 @@ namespace Dedektif3D.Core
                 if (correct) MarkSolved(GameData.TownId);
                 SaveSystem.Delete(GameData.TownId);
                 Api.EndSession(correct ? "Won" : "Lost", npcId, Npcs.Sum(x => x.Asked), BagCount);
-                Delay(GameData.JailSeconds, () => SetPhase(GamePhase.Result));
+                Delay(GameData.JailSeconds, () =>
+                {
+                    // Çözülen davanın epilogu: kasabanın sabahı, kurbanın eşyasındaki mühür, "T." imzalı yeni zarf
+                    var cards = correct ? EpilogueCards(killer.Def) : null;
+                    if (cards != null && cards.Count > 0) UI.KaraormanTimeline.ShowCards(cards, () => SetPhase(GamePhase.Result));
+                    else SetPhase(GamePhase.Result);
+                });
             }
 
             if (Api.IsOnline && !_resumed)

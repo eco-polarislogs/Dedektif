@@ -319,6 +319,41 @@ namespace Dedektif3D.Core
             return cards;
         }
 
+        /// <summary>
+        /// Çözülen her davanın kapanışı (Karaorman hariç: onun kendi finali var). Beş kasabayı tek hikâyeye bağlar:
+        /// her kurbanın eşyasından "Karaorman Kereste Ortaklığı" mührü çıkar ve "T." imzalı zarf bir sonraki kasabayı gösterir.
+        /// </summary>
+        List<FinaleCard> EpilogueCards(NpcDef killer)
+        {
+            string k = killer != null ? killer.Name : "Katil";
+            var cards = new List<FinaleCard>();
+            void Add(string title, string body) => cards.Add(new FinaleCard { Title = title, Body = body });
+            switch (GameData.TownId)
+            {
+                case "gizemli":
+                    Add("ŞAFAK — GİZEMLİ KASABA", $"Yağmur sabaha karşı dindi. {k} karakolun nemli hücresinde, duvara bakıp tek kelime etmeden oturuyor.\n\nKasaba sabah pazarını yine kurdu; ama kimse Osman Bey'in kepenkleri inik dükkânının önünden geçerken başını kaldırmadı.\n\nÇetin şapkasındaki suyu silkeledi: \"İlk dosyamız amirim. Kapandı mı sizce, yoksa asıl şimdi mi açıldı?\"");
+                    Add("KASADAKİ MAKBUZ", "Osman Bey'in kasasının dibinde, mühürlü bir makbuz buldunuz:\n\n\"Karaorman Kereste Ortaklığı — hisse bedeli alınmıştır.\"\n\nAltında dört imza yeri var. Biri Osman Bey'in; üçü boş. Makbuzu dosyaya iliştirdiniz. İçinizin neden ürperdiğini bilmiyorsunuz.");
+                    Add("İMZASIZ ZARF", "Karakola döndüğünüzde masanızda bir zarf vardı. Pul yok, mühür yok. İçinde tek satır:\n\n\"Gölgeşehir'de Ekrem Bey'e bakın. Kasası Osman'ınkinden ağırdır. — T.\"\n\nÇetin zarfı lambaya tuttu: \"T. kim amirim? Bu adam cinayetten önce mi yazmış bunu?\"");
+                    break;
+                case "golge_sehir":
+                    Add("ŞAFAK — GÖLGEŞEHİR", $"Fenerler birer birer söndü. {k} zincire vurulup şehrin dışına götürülürken sokaklarda kimse ses etmedi.\n\nBekçi Rıfat son fenerini üfleyip size döndü: \"Kırk yıldır bu taşlarda adalet bekledim Amirim. Bu sabah ilk defa geldiğini gördüm.\"");
+                    Add("ÇELİK KASADAKİ SENET", "Ekrem Bey'in çelik kasasında bir senet: \"Karaorman Kereste Ortaklığı'ndaki payımın karşılığıdır.\"\n\nMührü Osman Bey'in makbuzuyla yan yana koydunuz. İki damga birbirinin aynısı. İki kasaba, iki ölü, tek mühür.");
+                    Add("İKİNCİ ZARF", "Han odanızın kapı aralığından içeri itilmiş:\n\n\"Sisören'e gidin. Halil Efendi madenden kömür indirdiğini söyler; ormandan kereste indirir. Sis çok şey saklar. — T.\"\n\nÇetin bu kez gülmedi: \"Amirim, biri bizi bir yere doğru yürütüyor.\"");
+                    break;
+                case "sisoren":
+                    Add("ŞAFAK — SİSÖREN", $"Sis bir saatliğine kalktı. Dağ ilk defa bütün çıplaklığıyla göründü. {k} jandarmalarla patikadan inerken kasabalılar pencerelerinden baktı.\n\nTüccar İlyas yanınızda durdu: \"Bu dağda sis kalkınca insanlar birbirinin yüzüne bakar Amirim. Bugün bakabiliyorlar.\"");
+                    Add("MADEN DEFTERİNDEKİ BORÇ", "Halil Efendi'nin maden defterinde, kömür hesaplarının arasına sıkıştırılmış tek satır:\n\n\"Karaorman'a kereste borcu — ödenmedi.\"\n\nAynı mühür. Üç kasaba, üç ölü, tek ortaklık. Dosyaları üst üste koyduğunuzda masa daralıyor.");
+                    Add("ÜÇÜNCÜ ZARF", "\"Yıkıkköy'de üç yıl önce bent yıkıldı, yirmi üç kişi öldü. Tamir parası Nazif'in cebine gitti. Kızıl Ay doğmadan yetişin. — T.\"\n\nÇetin zarfı katlayıp cebine koydu: \"Bu sefer cevabını ben bulacağım amirim. T. kim, öğreneceğim.\"");
+                    break;
+                case "yikikkoy":
+                    Add("ŞAFAK — YIKIKKÖY", $"Ay battı, göl duruldu. {k} kayıkla karşı kıyıdaki karakola götürüldü.\n\nHızır Reis küreği bıraktı: \"Göl altı çocuğu hiç geri vermedi beyler. Ama bu gece bir gerçeği verdi.\"\n\nKöylüler mezarlıkta, Kadir Bekçi'nin gizlice diktiği altı küçük taşın başında toplandı. İlk defa birlikte ağladılar.");
+                    Add("ISLAK SAYFA", "Nazif Bey'in borç defterinden gölün geri getirdiği son yaprak kurudu. Dağılmış mürekkebin altından bir mühür belirdi:\n\n\"Karaorman Kereste Ortaklığı.\"\n\nBendin tamir parası da ormana gitmiş. Dört kasaba, dört ölü. Hepsi aynı defterin sayfaları.");
+                    Add("SON ZARF", "\"Dedektif Bey,\n\nDört kasabayı tek tek aydınlattınız. Hiçbirinde zarfı kimin gönderdiğini sormadınız.\n\nKaraorman'a gelin. Kereste kafilesi Kara Çam yolunda konaklıyor. Aradığınız defter bende. Yarın gece Ulu Çam'ın dibinde size teslim edeceğim.\n\nGelmezsem beni sis aldı demektir. O zaman da gelin.\n\n— T.\"");
+                    break;
+            }
+            return cards;
+        }
+
         /// <summary>Final kartları bitince: hâkim tokmağı, hapis sahnesi ve sonuç ekranı (çözüldüyse dava kapanır).</summary>
         public void FinishKaraorman(int accusedId) => Accuse(accusedId);
     }

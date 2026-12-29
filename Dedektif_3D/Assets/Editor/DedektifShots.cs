@@ -114,6 +114,74 @@ public static class DedektifShots
                     gm.BackToSplash(); yield return new WaitForSeconds(2.5f);
                 }
             }
+            if (Mode.Contains("sound")) Log("sesler: " + AudioManager.DebugClipStats());
+            if (Mode.Contains("story"))
+            {
+                gm.UnlockAllForTesting = true;
+                // ---- Yıkıkköy: Kızıl Ay gecesi ----
+                var yr = GameData.Regions.Find(r => r.Id == "yikikkoy");
+                gm.StartFromSplash(); yield return new WaitForSeconds(2f);
+                gm.SelectRegion(yr); yield return new WaitForSeconds(3f);
+                gm.FinishStory(); yield return new WaitForSeconds(2f);
+                gm.SkipDescent(); yield return new WaitForSeconds(2.5f);
+                var shore = new[] { "iskele_ambari", "balikci_barakasi", "kayikhane", "su_degirmeni", "gol_feneri" };
+                var inland = GameData.Buildings.Where(b => b.Enterable && !shore.Contains(b.Key)).Take(12).ToList();
+                for (int i = 0; i < inland.Count; i++)
+                {
+                    gm.EnterBuilding(inland[i]); yield return new WaitForSeconds(1.6f);
+                    gm.ConfirmExitBuilding(); yield return new WaitForSeconds(1.8f);
+                    int v = gm.VisitedCount;
+                    if (v == 4)
+                    {
+                        bool ledger = gm.Town.OutdoorClues.TryGetValue(4999, out var lg) && lg.activeSelf;
+                        var killer = GameData.Npc(gm.GuiltyId);
+                        Log($"YIKIKKÖY 4 bina: göl defteri görünür={ledger}, metinde katil var={GameData.Clue(4999).Description.Contains(killer.Name)}");
+                    }
+                    if (v == 5 || v == 8 || v == 10)
+                    {
+                        var flooded = GameData.Buildings.Where(b => shore.Contains(b.Key) && gm.Town.Buildings.TryGetValue(b.NpcId, out var bi) && bi.StatusLabel != null && bi.StatusLabel.text == "SULAR ALTINDA").Select(b => b.Key);
+                        Log($"YIKIKKÖY {v} bina: sular altında [{string.Join(",", flooded)}], göl y={gm.Town.Lake.localPosition.y:0.00}");
+                    }
+                }
+                Log($"YIKIKKÖY 12 bina: durum='{gm.AutopsyStatus}'");
+                yield return new WaitForSeconds(5f);
+                Render(cam, gm.Player.transform.position + Vector3.up * 2f - gm.Player.transform.forward * 3f, gm.Player.transform.position + gm.Player.transform.forward * 6f, "hikaye_yikikkoy_aybatti");
+                RenderCurrent(cam, "hikaye_yikikkoy_suclama");
+                gm.BackToSplash(); yield return new WaitForSeconds(3f);
+
+                // ---- Karaorman: sis, Çetin, ceset, Gece Çizelgesi ----
+                var kr = GameData.Regions.Find(r => r.Id == "karaorman");
+                gm.StartFromSplash(); yield return new WaitForSeconds(2f);
+                gm.SelectRegion(kr); yield return new WaitForSeconds(3f);
+                gm.FinishStory(); yield return new WaitForSeconds(2f);
+                gm.SkipDescent(); yield return new WaitForSeconds(2.5f);
+                var route = new[] { "giris", "kesim", "dere", "kayin", "avci", "komur", "giris", "kesim", "hizar", "bataklik", "dere", "kayin", "sifaci", "ulu_cam", "kayin", "dere", "bataklik" };
+                foreach (var node in route)
+                {
+                    if (!gm.Town.NodePositions.TryGetValue(node, out var np)) { Log("KARAORMAN nokta yok: " + node); continue; }
+                    gm.Player.Teleport(np + new Vector3(0.5f, 0.3f, 0.5f), Quaternion.identity);
+                    yield return new WaitForSeconds(0.5f);
+                    if (gm.ForestSteps == 9) { yield return new WaitForSeconds(6f); Log($"KARAORMAN 9 adım: Çetin kayıp={gm.CetinGone}, sis={DayNightCycle.StoryFogBoost:0.00}"); }
+                    if (node == "bataklik" && !gm.BodyFound)
+                    {
+                        gm.InspectCorpse(gm.Town.CrimeScene); yield return new WaitForSeconds(1.5f);
+                        Log($"KARAORMAN ceset bulundu={gm.BodyFound}");
+                    }
+                }
+                Log($"KARAORMAN {gm.ForestSteps} adım: sis kapandı={gm.FogClosed}, görülen nokta={gm.VisitedNodes.Count}, durum='{gm.AutopsyStatus}'");
+                foreach (var n in GameData.Npcs) gm.Placements[n.Id] = n.Id == gm.GuiltyId ? GameData.Current.MurderNode : n.AlibiNode;
+                Log($"KARAORMAN doğrulama: {gm.CheckTimeline()}/{GameData.Npcs.Count} doğru, kalan hak={gm.ChecksLeft}");
+                gm.OpenAccuse(); yield return new WaitForSeconds(1f);
+                RenderCurrent(cam, "hikaye_karaorman_cizelge");
+                var cards = gm.SealTimeline(out bool solved, out int accused);
+                Log($"KARAORMAN çizelge çözüldü={solved}, suçlanan={accused}, katil={gm.GuiltyId}, kart={cards.Count} [{string.Join(" | ", cards.Select(c => c.Title))}]");
+                gm.UI.KaraormanTimeline.Close();
+                var wrongTree = GameData.Npcs.First(n => n.Id != gm.GuiltyId);
+                gm.Placements[wrongTree.Id] = GameData.Current.MurderNode;
+                gm.SealTimeline(out bool solved2, out _);
+                Log($"KARAORMAN masum da Ulu Çam'daysa çözüldü={solved2} (beklenen False)");
+                gm.BackToSplash(); yield return new WaitForSeconds(3f);
+            }
             if (Mode.Contains("materials")) Log("materials saved: " + DedektifBuild.SnapshotMaterials());
             Log("DONE");
             EditorApplication.Exit(0);

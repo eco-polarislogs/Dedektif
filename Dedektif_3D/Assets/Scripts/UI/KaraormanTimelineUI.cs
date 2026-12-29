@@ -23,6 +23,15 @@ namespace Dedektif3D.UI
         static readonly Color Violet = new Color(0.58f, 0.44f, 0.82f), Ink = new Color(0.9f, 0.87f, 0.95f), Panel = new Color(0.06f, 0.05f, 0.09f, 0.96f);
 
         public bool IsOpen => _open || _cards != null;
+        System.Action _onCardsDone;
+
+        /// <summary>Yalnızca kart dizisi (diğer kasabaların epilogu); son kartta <paramref name="done"/> çağrılır.</summary>
+        public void ShowCards(List<GameManager.FinaleCard> cards, System.Action done)
+        {
+            _gm = GameManager.Instance; _cards = cards; _card = 0; _open = false; _onCardsDone = done;
+            GameUI.ExternalModal = true;
+            AudioManager.Instance?.Sting(0.6f);
+        }
 
         public void Open(GameManager gm)
         {
@@ -134,14 +143,16 @@ namespace Dedektif3D.UI
             GUI.Label(new Rect(0, 0, box.width - 150, 2000), c.Body, _text);
             GUI.EndScrollView();
             GUI.Label(new Rect(box.x + 40, box.yMax - 92, 200, 30), $"{_card + 1} / {_cards.Count}", _small);
-            if (GUI.Button(new Rect(box.xMax - 360, box.yMax - 90, 320, 58), last ? "Dosyayı Mühürle" : "Devam  ▶", _btn))
+            if (GUI.Button(new Rect(box.xMax - 360, box.yMax - 90, 320, 58), last ? (_onCardsDone != null ? "Dosyayı Kapat" : "Dosyayı Mühürle") : "Devam  ▶", _btn))
             {
                 AudioManager.Instance?.TypeClick();
                 _scroll = Vector2.zero;
                 if (!last) { _card++; return; }
                 int accused = _accused;
+                var done = _onCardsDone;
+                _onCardsDone = null;
                 Close();
-                _gm.FinishKaraorman(accused);
+                if (done != null) done(); else _gm.FinishKaraorman(accused);
             }
         }
     }
