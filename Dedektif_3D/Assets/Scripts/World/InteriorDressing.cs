@@ -113,7 +113,7 @@ namespace Dedektif3D.World
             Cyl("Kapak", g, new Vector3(0, -0.72f, 0), new Vector3(0.36f, 0.04f, 0.36f), Brass, collider: false);
             Cyl("Fanus", g, new Vector3(0, -0.88f, 0), new Vector3(0.22f, 0.13f, 0.22f), M.Emissive("lantern_glass_in", new Color(1f, 0.72f, 0.4f), 2.4f), collider: false);
             Cyl("Hazne", g, new Vector3(0, -1.04f, 0), new Vector3(0.18f, 0.04f, 0.18f), Brass, collider: false);
-            var l = PointLight("GazLambası", g, new Vector3(0, -1.0f, 0), new Color(1f, 0.68f, 0.38f), intensity, 12f, shadows);
+            var l = PointLight("GazLambası", g, new Vector3(0, -1.0f, 0), new Color(1f, 0.68f, 0.38f), intensity, 9f, shadows);
             l.gameObject.AddComponent<LightFlicker>().Init(l, 0.08f);
         }
 

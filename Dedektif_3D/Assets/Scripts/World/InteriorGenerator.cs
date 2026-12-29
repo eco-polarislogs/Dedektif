@@ -88,6 +88,9 @@ namespace Dedektif3D.World
                 inst.ClueObjects[clue.Id] = go;
             }
 
+            // Boş kalan köşe ve duvarlara yaşanmışlık (sandık, çuval, süpürge, tablo, ayna, askı...); delil ve saklama yerlerinden sonra, onları kapatmadan
+            if (def.Style == BuildingStyle.Rural) InteriorClutter.Dress(root, def);
+
             var spawn = Group("Spawn", root, new Vector3(0, 0, -2.6f)).transform;
             inst.Spawn = spawn;
             inst.ExitPoint = root.TransformPoint(new Vector3(0, 1f, -3.5f));
@@ -205,8 +208,8 @@ namespace Dedektif3D.World
             Box("TrimR", t, new Vector3(W / 2 - 0.02f, 0.08f, 0), new Vector3(0.06f, 0.16f, D), trim, collider: false);
 
             // 1800'ler: tavandan zincirle sarkan pirinç gaz lambaları (titreşen sıcak alev)
-            InteriorDressing.HangingLantern(t, new Vector3(0, H, -1.2f), 9f, false);
-            InteriorDressing.HangingLantern(t, new Vector3(0, H, 2f), 10f, true);
+            InteriorDressing.HangingLantern(t, new Vector3(0, H, -1.2f), 7f, false);
+            InteriorDressing.HangingLantern(t, new Vector3(0, H, 2f), 8.5f, true);
             // Binanın tabela renginden çok hafif bir dolgu ışığı (tamamen kararmasın)
             PointLight("MoodLight", t, new Vector3(-4f, 2.5f, -3f), Color.Lerp(def.Neon, new Color(1f, 0.7f, 0.45f), 0.6f), 2.2f, 9f);
             // Ortak atmosfer: yağmurlu pencere, kirişler, duvar saati, gaz aplikleri, kilim, toz zerrecikleri
