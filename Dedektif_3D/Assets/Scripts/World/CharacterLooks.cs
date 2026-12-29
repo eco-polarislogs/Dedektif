@@ -46,7 +46,7 @@ namespace Dedektif3D.World
         public static Color Hex(string h) { ColorUtility.TryParseHtmlString(h, out var c); return c; }
     }
 
-    public static class CharacterLooks
+    public static partial class CharacterLooks
     {
         static Color H(string h) => CharLook.Hex(h);
         static readonly Color Grey = H("#9a958e"), White = H("#d9d6d0"), Black = H("#151311"), DarkBrown = H("#2e2219"), Brown = H("#4a3424"), Salt = H("#8a8680");
@@ -201,6 +201,7 @@ namespace Dedektif3D.World
             Add("npc_317", new CharLook { Female = true, Age = 9, Body = "ranger", Top = H("#9a8a74"), Shirt = H("#9a8a74"), Hair = "long", HairColor = H("#1a1410"), Skirt = true, SkirtColor = H("#3a2e2a"), Height = 1.3f });
             Add("npc_318", new CharLook { Age = 11, Body = "peasant", Top = H("#bfb29a"), Shirt = H("#2a2a2a"), Sleeves = H("#2a2a2a"), Pants = H("#262a30"), Feet = "ranger", Hair = "short", HairColor = H("#2a1e16"),
                 Hat = Headwear.Kind.Beanie, HatColor = H("#262626"), Prop = "crook", Height = 1.4f });
+            BuildStoryTowns();
         }
 
         // =================================================================
@@ -221,7 +222,7 @@ namespace Dedektif3D.World
             Color Theme(Color c)
             {
                 // Kasaba renk teması kıyafetlere hafifçe siner
-                var t = townId == "golge_sehir" ? H("#7a6430") : townId == "sisoren" ? H("#3e5a3a") : H("#34425a");
+                var t = townId == "golge_sehir" ? H("#7a6430") : townId == "sisoren" ? H("#3e5a3a") : townId == "yikikkoy" ? H("#5a3a30") : townId == "karaorman" ? H("#3e3552") : H("#34425a");
                 return Color.Lerp(c, t, 0.22f);
             }
             bool fem = female ?? R(100) < 42;

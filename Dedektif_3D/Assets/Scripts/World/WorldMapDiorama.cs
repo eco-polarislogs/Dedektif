@@ -162,14 +162,14 @@ namespace Dedektif3D.World
                         s.Weather = "Yoğun dağ sisi • aydınlık ama ürkütücü • rüzgâr ve uzak uluma";
                         break;
                     case "yikikkoy":
-                        s.Radius = 2.4f; s.Number = "#???";
-                        s.Teaser = "Yanmış evler, terk edilmiş sokaklar ve hâlâ tüten küller. Yol barikatla kapatılmış; bu dosya henüz mühürlü.";
-                        s.Weather = "Kül ve duman • kimse yaşamıyor";
+                        s.Radius = 2.4f; s.Number = "#401";
+                        s.Teaser = "Göl kıyısındaki yarı terk edilmiş köyde, Kızıl Ay gecesi Tahsildar Nazif Bey iskelenin ucunda ölü bulundu. Üç yıl önceki taşkının yası dinmedi; yirmi bir bina, yirmi bir şüpheli.";
+                        s.Weather = "Kızıl Ay • çökmek üzere evler • kabaran göl";
                         break;
                     default:
-                        s.Radius = 1.6f; s.Number = "#???";
-                        s.Teaser = "Kimsenin gece girmeye cesaret edemediği orman. Söylentiler çok, delil yok. Dosya mühürlü.";
-                        s.Weather = "Karanlık orman • kargalar";
+                        s.Radius = 1.6f; s.Number = "#501";
+                        s.Teaser = "Kereste kafilesi Kara Çam yolunda konaklıyordu. Dün gece mor sis indi; sabah kâtip Tevfik'in yatağı boştu. Zarfları gönderen 'T.' bu ormanda kayboldu.";
+                        s.Weather = "Mor sis • çam ormanı • kış gecesi";
                         break;
                 }
                 s.Theme = s.Data != null ? s.Data.ThemeColor : r.Id == "yikikkoy" ? new Color(0.85f, 0.42f, 0.28f) : new Color(0.55f, 0.5f, 0.7f);
@@ -890,7 +890,8 @@ namespace Dedektif3D.World
                 var size = new Vector3(R(0.5f, 0.8f), R(0.18f, 0.5f), R(0.45f, 0.65f));
                 House(root, p, R(0, 360), size, R() < 0.6f ? charred : ash, null, null, 0f, 0.3f, true, R(-9f, 9f));
             }
-            // Barikat: yol kapalı
+            // Barikat: dava açılana dek yol kapalı (Level 4 açılınca kaldırılır)
+            if (s.Data != null && GameManager.Instance != null && GameManager.Instance.IsTownUnlocked(s.Region)) { Smoke(root, c + new Vector3(0.3f, 0.3f, 0.2f), 0.5f, true); return; }
             var road = _roads[2];
             var bp = PolyPoint(road, 0.78f);
             var dir = (PolyPoint(road, 0.8f) - PolyPoint(road, 0.76f)).normalized;

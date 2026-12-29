@@ -161,7 +161,14 @@ namespace Dedektif3D.World
                 spec.Hat = !female && hash % 3 == 0 ? Headwear.Kind.FlatCap : Headwear.Kind.None; spec.HairColor = null;
                 return spec;
             }
-            if (spec == null) spec = CharacterLooks.Generic(hash, town, face != null ? face.Female : (bool?)null, name == "Kasabalı");
+            // Portresi henüz çizilmemiş şüpheli (Yıkıkköy, Karaorman): cinsiyeti ve yaşı hikâyeden
+            var story = spec == null && face == null && name.StartsWith("NPC_") && GameData.Current != null ? GameData.Current.Npcs.Find(n => "NPC_" + n.Name == name) : null;
+            if (spec == null) spec = CharacterLooks.Generic(hash, town, face != null ? face.Female : story != null ? story.Female : (bool?)null, name == "Kasabalı");
+            if (story != null && story.Age > 0 && !spec.Child)
+            {
+                spec.Age = story.Age;
+                if (story.Age >= 58) spec.HairColor = CharLook.Hex(story.Age >= 70 ? "#d8d6d0" : "#8a8580");
+            }
             if (name == "Arabacı" || name == "OlayYeriUzmanı" || name == "Müşteri")
             {
                 // Erkek rolleri: oturan arabacı / müşteri, diz çöken olay yeri uzmanı (etek ve el eşyası pozla çakışmasın)

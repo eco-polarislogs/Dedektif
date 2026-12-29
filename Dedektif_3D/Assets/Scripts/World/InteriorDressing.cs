@@ -284,8 +284,8 @@ namespace Dedektif3D.World
         // =================================================================
         public static void Furnish(Transform t, BuildingDef d)
         {
-            string key = d.Key ?? "";
-            if (key.StartsWith("kasabali_evi")) { Home(t, key); return; }
+            string key = RuralBuildings.Base(d.Key) ?? "";
+            if (key.StartsWith("kasabali_evi")) { Home(t, d.Key != null && d.Key.StartsWith("kasabali_evi") ? d.Key : key); return; }
             switch (key)
             {
                 case "telgrafhane":

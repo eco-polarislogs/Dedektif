@@ -1,0 +1,2486 @@
+{
+ "townId": "karaorman",
+ "townName": "Karaorman",
+ "victim": "Kâtip Tevfik",
+ "story": "KARAORMAN — 1887 kışı.\n\nKereste kafilesi Kara Çam yolunda konaklamıştı. Yedi kişi, dört araba, bir de defterini kimseye göstermeyen kâtip: Tevfik.\n\nDün gece sis indi. Mor, ağır, kemiklere işleyen bir sis. Sabah olduğunda Tevfik'in yatağı boştu.\n\nKimse bir ses duymadığını söylüyor. Kimse uyumadığını da söylemiyor.\n\nBu bir cinayet dosyası değil Dedektif Bey. Henüz değil. Bir adam kayıp. Ve orman, izleri sırayla gösterir: birini bulmadan ötekine giden yolu açmaz.\n\nSis her adımda biraz daha kalınlaşacak. Çetin yanınızda. Şimdilik.",
+ "map": "",
+ "reqBuildings": 4,
+ "reqLabs": 4,
+ "buildings": [
+  {
+   "key": "giris",
+   "npcId": 601,
+   "title": "Kafile Kampı",
+   "tag": "KAFILE KAMPI",
+   "details": "Dört kereste arabası halka olmuş. Ortada sönmeye yüz tutmuş bir ateş, ateşin yanında boş bir yatak.",
+   "left": 8,
+   "top": 76,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "komur",
+   "npcId": 602,
+   "title": "Kömür Ocağı",
+   "tag": "KÖMÜR OCAĞI",
+   "details": "Toprakla örtülü kömür yığını tüter. Ocağın dibinde bir kulübe, kapısında is.",
+   "left": 16,
+   "top": 36,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "avci",
+   "npcId": 603,
+   "title": "Avcı Kulübesi",
+   "tag": "AVCI KULÜBESI",
+   "details": "Duvarda kurt postları, kapının üstünde geyik boynuzu. İçeride söndürülmüş bir mangal.",
+   "left": 40,
+   "top": 26,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "sifaci",
+   "npcId": 604,
+   "title": "Şifacı Ninenin Kulübesi",
+   "tag": "ŞIFACI NINENIN KULÜBESI",
+   "details": "Saçaklarından kuru otlar sarkan alçak bir kulübe. İçeride bakır cezve, ocakta kül.",
+   "left": 78,
+   "top": 24,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "hizar",
+   "npcId": 605,
+   "title": "Terk Edilmiş Hızar",
+   "tag": "TERK EDILMIŞ HIZAR",
+   "details": "Su çarkıyla dönen eski kereste hızarı. Çatısı yarı çökük, kayışı hâlâ yerinde.",
+   "left": 68,
+   "top": 68,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "kesim",
+   "npcId": 606,
+   "title": "Kesim Alanı",
+   "tag": "KESIM ALANI",
+   "details": "Kütüklerin arasında devrilmiş dev çamlar. Toprak araba tekerlerinden yarılmış.",
+   "left": 26,
+   "top": 60,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  },
+  {
+   "key": "kayin",
+   "npcId": 607,
+   "title": "Harfli Kayın",
+   "tag": "HARFLI KAYIN",
+   "details": "Ormanın ortasında tek başına beyaz kabuklu bir kayın. Kabuğuna yıllar önce harfler oyulmuş.",
+   "left": 59,
+   "top": 38,
+   "width": 8,
+   "height": 8,
+   "interior": ""
+  }
+ ],
+ "npcs": [
+  {
+   "id": 601,
+   "name": "Kafile Reisi Rüstem Usta",
+   "building": "Kafile Kampı",
+   "role": "Kereste Kafilesinin Reisi",
+   "female": false,
+   "greeting": "Kafilenin reisi benim Dedektif Bey. Dört araba, yedi can. Biri eksik.",
+   "secret": "Ortaklığın kayıtlarında yüklerin yarısını eksik gösterip farkı kendi cebine koyuyordu. Tevfik bunu defterine yazmıştı.",
+   "murderStory": "Rüstem Usta, Tevfik'in defterine otuz yıllık hırsızlığını yazdığını biliyordu. Yastığın altındaki notu okudu, gece yarısı Selim'i nöbette bırakıp Ulu Çam'a gitti. Tevfik defteri vermeyince kereste kancasını ensesine indirdi. Cesedi kuru dereden bataklığa sürükledi, iç cebi yırtıp aradığını bulamadı. Defter çamın kovuğundaydı; Tevfik onu sizin için saklamıştı.",
+   "portrait": "images/towns/karaorman/npcler/npc_601.jpg",
+   "tip": "",
+   "age": 58,
+   "alibiNode": "giris",
+   "trace": "çivili kereste çizmesinin derin izleri",
+   "guiltyLine": "*Nasırlı ellerini açar* Otuz yıl... Otuz yıl o ormandan ekmek çıkardım. Bir kâtibin mürekkebi beni silecekti. Çamın dibinde konuşmak istedim, o defteri vermedi.",
+   "wound": "Ensede yarım ay biçiminde, derin bir demir kanca yarası."
+  },
+  {
+   "id": 602,
+   "name": "Kömürcü Hatice",
+   "building": "Kömür Ocağı",
+   "role": "Kömürcü",
+   "female": true,
+   "greeting": "Ellerime bakmayın, kömür çıkmaz. Yüzüme bakın, yalan da çıkmaz.",
+   "secret": "Kocasının ölümünden sonra ortaklık ocağın tapusunu borç karşılığı almıştı. Tevfik'in defterinden o sayfayı koparıp ocağında yakmaya çalıştı.",
+   "murderStory": "Kömürcü Hatice, ocağının tapusunun borç diye Tevfik'in defterine geçtiğini biliyordu. Avcı Yusuf ısınıp gittikten sonra gece yarısı Ulu Çam'a çıktı. Tevfik defteri vermeyince kömür küreğiyle şakağına vurdu. Defterden bir sayfa koparıp ocağında yaktı ama defterin kendisini bulamadı. Cesedi dereden bataklığa sürükledi; elleri o gece iki kez karardı.",
+   "portrait": "images/towns/karaorman/npcler/npc_602.jpg",
+   "tip": "",
+   "age": 44,
+   "alibiNode": "komur",
+   "trace": "is ve kömür tozu bulaşmış avuç izleri",
+   "guiltyLine": "*Kara ellerini dizlerine bastırır* O defter kocamın mezar taşıydı. Ocağımı borç diye yazmışlardı. Çamın dibinde istedim, vermedi. Kürekle vurdum... bir kere.",
+   "wound": "Şakakta geniş, yassı bir darbe; yarada kömür tozu ve is."
+  },
+  {
+   "id": 603,
+   "name": "Avcı Yusuf",
+   "building": "Avcı Kulübesi",
+   "role": "Avcı",
+   "female": false,
+   "greeting": "Ormanda her ayak izini okurum. Sizinkini de okudum, şehirden geliyorsunuz.",
+   "secret": "Ortaklığın koruluğunda izinsiz avlanıyordu; Tevfik bunu öğrenmiş ve susması için ondan para almıyor, iyilik istiyordu: Ulu Çam'a giden yolu ona göstermesini.",
+   "murderStory": "Avcı Yusuf, Tevfik'e Ulu Çam'ın yolunu gösteren kişiydi. Defterden adının silinmesini istiyordu. Hatice'nin ocağında ısındıktan sonra gece yarısı çama çıktı. Tevfik reddedince tüfeğinin dipçiğiyle alnına vurdu. Kan izini çam iğnelerine damlata damlata kulübesine döndü, cesedi ise dereden bataklığa taşıdı. Ormanı herkesten iyi tanıyordu; sisi tanımıyordu.",
+   "portrait": "images/towns/karaorman/npcler/npc_603.jpg",
+   "tip": "",
+   "age": 36,
+   "alibiNode": "komur",
+   "trace": "tek sıra, ayak ucuyla basılmış yumuşak çarık izleri ve bir saçma tanesi",
+   "guiltyLine": "*Tüfeğini duvara yaslar* Ulu Çam'ın yolunu ona ben gösterdim. Defteri bana verecekti, adımı silecekti. Vermedi. Dipçikle... sis her şeyi yuttu sandım.",
+   "wound": "Alında, ceviz dipçik biçiminde ezik ve kırık bir darbe."
+  },
+  {
+   "id": 604,
+   "name": "Şifacı Gülbahar Nine",
+   "building": "Şifacı Ninenin Kulübesi",
+   "role": "Şifacı",
+   "female": true,
+   "greeting": "Gel evladım, otur. Sis ciğere işler, sana ıhlamur kaynatayım.",
+   "secret": "Ortaklık Ulu Çam'ı ve çevresindeki koruyu kesmek için Tevfik'e imza bekliyordu. Nine, Tevfik'e kesim kararını yakmasını yalvarmıştı.",
+   "murderStory": "Şifacı Gülbahar Nine, ortaklığın Ulu Çam'ı kesmek için Tevfik'in imzasını beklediğini öğrenmişti. Melek'e uyku getiren bir ıhlamur içirdi, o dalınca gece yarısı bastonuyla çama yürüdü. Tevfik kesim kararını yakmayınca meşe bastonunu ensesine indirdi. Yaşına rağmen cesedi sürüklemeyi bildi; ormanda elli yıl odun taşımıştı. Melek uyandığında nine ocağın başındaydı.",
+   "portrait": "images/towns/karaorman/npcler/npc_604.jpg",
+   "tip": "",
+   "age": 71,
+   "alibiNode": "sifaci",
+   "trace": "dağılmış kuru adaçayı ve ardıç yaprakları, yanında bir baston ucu izi",
+   "guiltyLine": "*Bastonunu iki eliyle tutar* O çamı kesecekti. Benim ninemin ninesi dibinde yatar. Ona dokunma dedim, güldü. Baston elimdeydi. Ağaç gördü, ağaç susacak.",
+   "wound": "Ensede yuvarlak, ağır bir darbe; yarada meşe kabuğu kırıntıları."
+  },
+  {
+   "id": 605,
+   "name": "Hızarcı Ohannes Usta",
+   "building": "Terk Edilmiş Hızar",
+   "role": "Hızarcı",
+   "female": false,
+   "greeting": "Barev... yani merhaba Dedektif Bey. Hızar gürültülüdür, yüksek sesle konuşun.",
+   "secret": "Hızarı ortaklıktan kiralamış gibi görünüyordu ama aslında satın almıştı; Tevfik'in defterinde senet yoktu ve ortaklık hızara el koyacaktı. Ohannes, Tevfik'ten senedi defterine yazmasını istemişti.",
+   "murderStory": "Hızarcı Ohannes Usta, yirmi yıllık birikimiyle aldığı hızarın senedinin Tevfik'in defterinde olmadığını biliyordu. O gece çarkı durdurdu, kayışı gevşetti ve gece yarısı Ulu Çam'a çıktı. Tevfik senedi yazmayı reddedince hızar anahtarını şakağına indirdi. Cesedi bataklığa taşıyıp hızara döndü, çarkı yeniden çalıştırdı. Ama kayış soğumuştu; makine yalan söylemez.",
+   "portrait": "images/towns/karaorman/npcler/npc_605.jpg",
+   "tip": "",
+   "age": 50,
+   "alibiNode": "hizar",
+   "trace": "kalın talaş tozu ve hızar yağının kara lekeleri",
+   "guiltyLine": "*Yağlı ellerini önlüğüne siler* Yirmi yıllık birikimim o hızardaydı. 'Senedini yazmam' dedi. Çamın dibinde son kez istedim. Elimdeki demir... ben makineyle konuşurum, insanla değil.",
+   "wound": "Şakakta kenarı dişli, ağır demir bir darbe; yarada yağ ve talaş."
+  },
+  {
+   "id": 606,
+   "name": "Arabacı Selim",
+   "building": "Kesim Alanı",
+   "role": "Arabacı",
+   "female": false,
+   "greeting": "Atlarım huysuz bu gece Dedektif Bey. Sis kokusu onları korkutuyor.",
+   "secret": "Kafilenin yüklerinden kereste çalıp köylere satıyordu; Tevfik onu yakalamış ve 'son kez' diye uyarmıştı.",
+   "murderStory": "Arabacı Selim, Tevfik'in kereste hırsızlığını ortaklığa yazacağını biliyordu. Rüstem nöbette dalınca gece yarısı Ulu Çam'a koştu. Tevfik geri adım atmayınca kırbacını boynuna doladı; sadece korkutmak istemişti. Cesedi at sırtında dereye, oradan bataklığa sürükledi. Sabah Rüstem uyandığında Selim ateşin başındaydı ve atlar köpük içindeydi.",
+   "portrait": "images/towns/karaorman/npcler/npc_606.jpg",
+   "tip": "",
+   "age": 24,
+   "alibiNode": "giris",
+   "trace": "at nalı izleri ve kopmuş bir kırbaç ucu",
+   "guiltyLine": "*Kırbacını dizine dolar* Son kez dedi... Ortaklığa yazacaktı. Zindan demek, annem demek. Kırbacı boynuna doladım, sadece korkutacaktım. Çam... çam beni gördü.",
+   "wound": "Boyunda ince, derin bir boğulma izi; deride örgülü kayış deseni."
+  },
+  {
+   "id": 607,
+   "name": "Melek Hanım",
+   "building": "Harfli Kayın",
+   "role": "Tevfik'in Karısı",
+   "female": true,
+   "greeting": "Kocamı buldunuz mu? Söyleyin... Ne olursa olsun söyleyin.",
+   "secret": "Tevfik'in defteri yüzünden hayatlarının tehlikede olduğunu biliyordu ve ondan defteri yakmasını istemişti. Tevfik reddedince evden ayrılmakla tehdit etmişti.",
+   "murderStory": "Melek Hanım, defterin kocasını öldüreceğinden korkuyordu. Ninenin ıhlamurunu içmiş gibi yaptı, nine dalınca gece yarısı kayından geçip Ulu Çam'a çıktı. Tevfik defteri yakmayı son kez reddedince terzi makasını boynuna sapladı. Cesedi tek başına dereye, oradan bataklığa sürüklemek bütün gecesini aldı. Sabah ninenin kapısını çaldığında ağlıyordu; gözyaşları gerçekti.",
+   "portrait": "images/towns/karaorman/npcler/npc_607.jpg",
+   "tip": "",
+   "age": 30,
+   "alibiNode": "sifaci",
+   "trace": "küçük, keskin topuklu kadın ayakkabısı izleri ve yeşil bir yazma parçası",
+   "guiltyLine": "*Yazmasını avuçlarında sıkar* O defter bizi öldürecekti. Yak dedim, yakmadı. Çamın dibinde son kez yalvardım. Makasım elimdeydi... Ölüm ayırana dek dedik. Ayırdı.",
+   "wound": "Boynun yanında iki uçlu, derin bir delici yara."
+  }
+ ],
+ "clues": [
+  {
+   "id": 6011,
+   "npcId": 601,
+   "name": "Kereste Kancası",
+   "desc": "Arabanın yan tahtasına asılı, ucu yeni silinmiş demir kanca. Sapındaki deride koyu bir leke.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6012,
+   "npcId": 601,
+   "name": "Yük Defteri",
+   "desc": "Rüstem'in kendi tuttuğu yük defteri. Rakamlar Tevfik'in tuttuğu kayıtlarla tutmuyor; her yükte yarım araba eksik.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6013,
+   "npcId": 601,
+   "name": "Çamurlu Çizme",
+   "desc": "Arabanın altına itilmiş, çivili tabanlı çizme. Çamuru kampın kuru toprağına benzemiyor.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6901,
+   "npcId": 601,
+   "name": "Tevfik'in Boş Yatağı",
+   "desc": "Battaniye düzgünce katlanmış. Yastığın altında yarım bir not: 'Gece yarısı. Ulu Çam. Yalnız gel.' Kime yazıldığı belli değil.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6021,
+   "npcId": 602,
+   "name": "Kömür Küreği",
+   "desc": "Ocağın yanında, ağzı yeni yıkanmış kürek. Sapın ucunda ocağa benzemeyen koyu bir leke.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6022,
+   "npcId": 602,
+   "name": "Tapu Senedi",
+   "desc": "Kulübede saklanmış eski bir tapu: ocak, Hatice'nin kocası adına. Üstünde ortaklığın 'borca mahsuben' mührü.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6023,
+   "npcId": 602,
+   "name": "Islak Önlük",
+   "desc": "Kapı arkasında asılı, gece yıkanmış ve hâlâ ıslak deri önlük.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6921,
+   "npcId": 602,
+   "name": "Yarı Yanmış Sayfa",
+   "desc": "Külün içinden çekilmiş, kenarları kömürleşmiş bir defter yaprağı. Okunabilen satırlar: '...Osman Bey, 40 lira... Ekrem Bey, 65 lira... Halil...' Bu isimleri bir yerden hatırlıyorsunuz.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6031,
+   "npcId": 603,
+   "name": "Tüfek Dipçiği",
+   "desc": "Duvara yaslı eski çakmaklı tüfek. Ceviz dipçiğin köşesi çatlak, çatlağın içinde kurumuş kan.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6032,
+   "npcId": 603,
+   "name": "İzin Kâğıdı",
+   "desc": "Ortaklığın av izni. Süresi iki yıl önce dolmuş; üstüne Tevfik'in eliyle 'yenilenmedi' yazılmış.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6033,
+   "npcId": 603,
+   "name": "Saçma Kesesi",
+   "desc": "Deri kese. İçindeki saçma tanelerinden biri eksik, kesenin ağzı aceleyle bağlanmış.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6931,
+   "npcId": 603,
+   "name": "Çam İğnelerinde Kan",
+   "desc": "Kulübenin arkasında, çam iğnelerinin üstünde taze kan damlaları. Damlalar kuzeydoğuya, Harfli Kayın'a doğru gidiyor.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": true,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6041,
+   "npcId": 604,
+   "name": "Meşe Baston",
+   "desc": "Kapı yanında, ucu demir halkalı meşe baston. Halkanın içinde kurumuş kan ve bir tutam saç.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6042,
+   "npcId": 604,
+   "name": "Kesim Kararı Taslağı",
+   "desc": "Ninenin sandığında, ortaklığın Ulu Çam korusunu kesme kararı. Altında boş bir imza yeri: 'Kâtip T.'",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6043,
+   "npcId": 604,
+   "name": "Uyku Otu Kesesi",
+   "desc": "Rafta ağzı açık bir kese; haşhaş kabuğu ve kediotu. Yarısı yeni kullanılmış.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6971,
+   "npcId": 604,
+   "name": "Ocaktaki Fincanlar",
+   "desc": "",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6051,
+   "npcId": 605,
+   "name": "Hızar Anahtarı",
+   "desc": "Tezgâhın altına itilmiş, dişli ağzı olan ağır demir anahtar. Dişlerin arasında yağa karışmış kan.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6052,
+   "npcId": 605,
+   "name": "Satış Senedi",
+   "desc": "Ohannes'in yastığının altında, hızarın satışını gösteren ama ortaklık mührü taşımayan senet.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6053,
+   "npcId": 605,
+   "name": "Yağlı Bez",
+   "desc": "Çarkın yanında, kana benzer koyu lekeli, katlanmış yağlı bez.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": true,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6961,
+   "npcId": 605,
+   "name": "Hızar Kayışı",
+   "desc": "",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6061,
+   "npcId": 606,
+   "name": "Kırbaç",
+   "desc": "Arabanın oturağında, örgülü kayışı yer yer gerilip incelmiş kırbaç. Kayışta tek bir saç teli.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6062,
+   "npcId": 606,
+   "name": "Gizli Satış Pusulası",
+   "desc": "Selim'in heybesinde, köylere satılmış keresteyi gösteren karalama bir pusula.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6063,
+   "npcId": 606,
+   "name": "Köpüklü Eğer Örtüsü",
+   "desc": "Atlardan birinin örtüsü; gece dörtnala koşmuş gibi ter ve köpük içinde.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6911,
+   "npcId": 606,
+   "name": "Taze Araba İzi",
+   "desc": "Kampın tersine, doğuya giden taze tekerlek izleri. Gece bir araba yola çıkmış. İz, eski hızara doğru gidiyor.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6071,
+   "npcId": 607,
+   "name": "Terzi Makası",
+   "desc": "Melek'in bohçasında, yeni yıkanmış uzun terzi makası. Vida yuvasında kurumuş kan.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": true,
+   "bx": 0.42,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 18,
+   "top": 72
+  },
+  {
+   "id": 6072,
+   "npcId": 607,
+   "name": "Tevfik'in Mektubu",
+   "desc": "Melek'in koynunda saklanan mektup: 'Defteri yakamam Melek. Beş kasabanın hesabı bu. Bitince eve döneceğim.'",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.48,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 40,
+   "top": 82
+  },
+  {
+   "id": 6073,
+   "npcId": 607,
+   "name": "Yırtık Yeşil Yazma",
+   "desc": "Melek'in yazması; ucu yırtık, bir parçası eksik.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.58,
+   "by": 0.38,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 62,
+   "top": 72
+  },
+  {
+   "id": 6951,
+   "npcId": 607,
+   "name": "Oyulmuş Harfler",
+   "desc": "Kabukta eski bir 'T + M'. Altında taze oyulmuş bir ok ve tek kelime: 'ÇAM'. Ok, kuzeydeki Ulu Çam'ı gösteriyor.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 84,
+   "top": 82
+  },
+  {
+   "id": 6941,
+   "npcId": 0,
+   "node": "dere",
+   "name": "Sürüklenme İzi",
+   "desc": "Kuru dere yatağında iki paralel çizgi: biri bir ağırlığı topuklarından sürüklemiş. İz doğuya, bataklığa iniyor.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": true,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "id": 6981,
+   "npcId": 0,
+   "node": "bataklik",
+   "name": "Tevfik'in Cesedi",
+   "desc": "Kâtip Tevfik, yüzüstü çamurda. Ceketinin iç cebi yırtılmış; içinden bir şey alınmış. Bu artık bir kayıp dosyası değil.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": true,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "id": 6991,
+   "npcId": 0,
+   "node": "ulu_cam",
+   "name": "Kara Defter",
+   "desc": "Çamın kovuğuna sıkıştırılmış, muşamba sarılı bir defter. İçinde dört isim ve dört mühür: Osman Bey, Ekrem Bey, Halil Efendi, Nazif Bey. Hepsi 'Karaorman Kereste Ortaklığı' adına para toplamış. Son sayfada dört zarfın taslağı var; el yazısı Tevfik'in. Size o mektupları gönderen oydu.",
+   "img": "",
+   "hidden": false,
+   "blood": true,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "id": 6992,
+   "npcId": 0,
+   "node": "ulu_cam",
+   "name": "Çamın Dibindeki İz",
+   "desc": "",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": false,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "id": 6993,
+   "npcId": 0,
+   "node": "ulu_cam",
+   "name": "Kanlı Kabuk",
+   "desc": "Gövdenin beline yakın kabukta bir kafa yüksekliğinde kan ve saç. Tevfik burada öldürülmüş, sonra sürüklenmiş.",
+   "img": "",
+   "hidden": false,
+   "blood": false,
+   "print": true,
+   "bx": 0.5,
+   "by": 0.45,
+   "px": 0.6,
+   "py": 0.66,
+   "left": 0,
+   "top": 0
+  }
+ ],
+ "questions": [
+  {
+   "npcId": 601,
+   "q": "Kafilede kaç kişisiniz?",
+   "a": "Yedi kişiydik, Tevfik'le sekiz. Dört araba, sekiz at. Şimdi yediyiz.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Tevfik'i en son ne zaman gördün?",
+   "a": "Akşam yemeğinde. Az yedi, defterine bir şeyler yazdı. Sonra yatağına çekildi.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Tevfik nasıl biriydi?",
+   "a": "Sessiz adamdı. Kalemi kılıçtan keskindi. Kafilenin her kuruşunu o yazardı.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Sis ne zaman indi?",
+   "a": "Yatsıdan sonra. Önce yerden yükseldi, sonra mor oldu. Otuz yılda böylesini görmedim.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Kampın başında, arabaların arasında nöbetteydim. Selim de yanımdaydı.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Tevfik'in notunu gördün mü?",
+   "a": "Ne notu? Yastığın altına bakmak benim işim değil Dedektif Bey.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Ortaklık kimin?",
+   "a": "Ortaklık büyük beylerindir. Ben yük taşırım, hesabı Tevfik tutar... tutardı.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Kafilede düşmanı var mıydı?",
+   "a": "Kâtibi kimse sevmez. Herkesin borcunu yazar. Ama düşman... bilmem.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Selim gece yarısı yanında mıydı?",
+   "a": "Yanımdaydı. Ateşin başında oturduk, sabaha kadar gözümü ayırmadım.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    606
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Arabacı Selim gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 601,
+   "q": "Yük defterin neden Tevfik'inkini tutmuyor?",
+   "a": "Yolda kereste çürür, kırılır, çalınır. Tevfik masa başında yazardı, ben yolda taşırım.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Kancan neden yeni silinmiş?",
+   "a": "Kereste kancasını her akşam silerim. Pas tutar yoksa.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Çizmen neden çamurlu?",
+   "a": "Ormandayız Dedektif Bey. Çamursuz çizme mi olur?",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Defterde senin adın var mı?",
+   "a": "*Duraksar* Herkesin adı vardır o defterde. Kafilede kim yük taşıdıysa.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    601
+   ],
+   "gTexts": [
+    "*Duraksar* Herkesin adı vardır o defterde. Kafilede kim yük taşıdıysa. *Bir an duraksar* Kafilede herkesin bir yükü var Dedektif Bey. Benimki daha ağır, o kadar."
+   ]
+  },
+  {
+   "npcId": 601,
+   "q": "Gece kamptan ayrılan oldu mu?",
+   "a": "Bir araba izi var dediler. Ben duymadım. Sis sesi yutuyordu.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Tevfik'in ceketinden ne alındı?",
+   "a": "Bilmiyorum. Parası yoktu ki alınsın. Bir defteri vardı, bir de inadı.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Ortaklığa ne kadar borçlusun?",
+   "a": "Ben kimseye borçlu değilim. Ortaklık bana borçlu, otuz yıllık emeğimi.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Ulu Çam'a hiç gittin mi?",
+   "a": "O ağaca kimse gitmez. Eski kafileler oraya ölülerini gömerdi derler.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Kafilede biri yalan söylüyor. Kim?",
+   "a": "Herkes bir parça söylüyor. Ben de. Ama ben adam öldürmem.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Bulunursa... ortaklık kapanır. Herkes ekmeğinden olur. Bunu da düşünün.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 601,
+   "q": "Son sözün ne?",
+   "a": "Kafileyi buradan sağ çıkarmak istiyorum. Siz de katilinizi bulun. Sis kalkmadan.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    601
+   ],
+   "gTexts": [
+    "Kafileyi buradan sağ çıkarmak istiyorum. Siz de katilinizi bulun. Sis kalkmadan. *Bir an duraksar* Kafilede herkesin bir yükü var Dedektif Bey. Benimki daha ağır, o kadar."
+   ]
+  },
+  {
+   "npcId": 602,
+   "q": "Ne zamandır burada kömür yakıyorsun?",
+   "a": "On iki yıl. Kocamla başladık. Ocak çöktü, kocam altında kaldı. Ben devam ettim.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Tevfik buraya gelir miydi?",
+   "a": "Ayda bir gelir, kafilenin kömür hesabını yazardı. Az konuşurdu.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Kafileyle aran nasıl?",
+   "a": "Kömürümü alırlar, parasını geç verirler. Aramız bu kadar.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Sis gecesi bir şey duydun mu?",
+   "a": "Sis sesi yutar. Ama gece yarısından sonra dere tarafında bir ağırlık sürüklendi gibi geldi.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Ocağın başında. Kömür gece bekçisiz bırakılmaz. Yusuf da ısınmaya geldi.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Ocak kimin malı?",
+   "a": "Benim. Kâğıtta başkasının olabilir ama ocak benim.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Tevfik'in defterini bilir misin?",
+   "a": "Herkes bilir. Kafilede herkesin günahı o defterdeydi.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Külün içinde neden kâğıt var?",
+   "a": "Ocağa ne atarsan yanar. Çıra niyetine attığım kâğıtlardır.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Yusuf gece yarısı yanında mıydı?",
+   "a": "Yanımdaydı. Ellerini ocağa uzattı, bir şey konuşmadık. Sabaha karşı gitti.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    603
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Avcı Yusuf gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 602,
+   "q": "Tapu neden saklanmış?",
+   "a": "Kocamın adı yazıyor üstünde. Saklarım tabii. Başka neyim kaldı?",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Küreğin neden yeni yıkanmış?",
+   "a": "Kömürcü küreğini yıkar mı sanıyorsunuz? Yıkar. Is tutar yoksa.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Önlüğün neden ıslak?",
+   "a": "Gece yıkadım. Kafile kokusu sinmişti.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Yanmış sayfada kimlerin adı var?",
+   "a": "*Gözlerini kaçırır* Okuyamadım. Yazı bilmem ki Dedektif Bey.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    602
+   ],
+   "gTexts": [
+    "*Gözlerini kaçırır* Okuyamadım. Yazı bilmem ki Dedektif Bey. *Bir an duraksar* Kömür yanar Dedektif Bey, kâğıt da yanar. Ama bazı şeyler yanmaz."
+   ]
+  },
+  {
+   "npcId": 602,
+   "q": "Ortaklık senden ne aldı?",
+   "a": "Ocağı. Kocam öldü, borç dediler, ocağı yazdılar. Kocamın borcu yoktu.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Tevfik bunu biliyor muydu?",
+   "a": "Biliyordu. Yazan oydu. Ama bir gün bana 'Bu yanlış' dedi. Sonra bir daha konuşmadı.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Gece ocaktan ayrıldın mı?",
+   "a": "Bir kere. Su almaya. Kuyu iki yüz adım.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Ulu Çam'a gittin mi?",
+   "a": "O ağacın dibinde kocamın babası yatar. Gitmem. Gidemem.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Sence katil kim?",
+   "a": "Defterden en çok kim korkuyorsa o. Ben korkmam, kaybedecek bir şeyim kalmadı.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Defter bulunsa ne olur?",
+   "a": "Ocağım geri gelir belki. Ama kocam gelmez.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 602,
+   "q": "Son sözün ne?",
+   "a": "Ellerim kara ama vicdanım değil. Gerçek katilin elleri temizdir, bakın.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    602
+   ],
+   "gTexts": [
+    "Ellerim kara ama vicdanım değil. Gerçek katilin elleri temizdir, bakın. *Bir an duraksar* Kömür yanar Dedektif Bey, kâğıt da yanar. Ama bazı şeyler yanmaz."
+   ]
+  },
+  {
+   "npcId": 603,
+   "q": "Ne zamandır avcısın?",
+   "a": "Babamdan kaldı. Bu ormanda her ağacın gölgesini bilirim.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Tevfik'i tanır mıydın?",
+   "a": "Az. Yol sorardı. Bir kere Ulu Çam'ın yolunu sordu, gösterdim.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Kulübenin arkasındaki kan ne?",
+   "a": "Tavşan kesmişimdir. Avcının kapısında kan olur.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Sis gecesi ne gördün?",
+   "a": "Sis gecesi avcı bile kör olur. Ama mor sis... babam da anlatırdı, kötü haber getirir derdi.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Hatice'nin ocağında. Isınmaya gittim, sis kemiğe işliyordu.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Tevfik Ulu Çam'a neden gitmek istedi?",
+   "a": "Söylemedi. 'Birine bir şey teslim edeceğim' dedi.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "İznin neden yenilenmedi?",
+   "a": "Ortaklık para istedi. Avcının parası olmaz, eti olur.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Kafilede kime güvenirsin?",
+   "a": "Kimseye. Ormana güvenirim, o da her zaman değil.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Hatice gece yarısı ocakta mıydı?",
+   "a": "Ocağın başındaydı. Küreğiyle közü çeviriyordu. Ben kalkana kadar oradaydı.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    602
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Kömürcü Hatice gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 603,
+   "q": "Tüfeğinin dipçiği neden çatlak?",
+   "a": "Kayaya çarptı. Eski tüfektir, babamdan.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Saçma kesende neden bir tane eksik?",
+   "a": "Avcının saçması sayılmaz Dedektif Bey.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Kan izi neden kayına doğru gidiyor?",
+   "a": "*Susar* Yaralı bir hayvan oraya kaçmış olabilir.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Tevfik'in defterinde senin adın var mı?",
+   "a": "Herkesin var. Benimki avlarımla. Ormanın sahibi kim ki avımı yazsın?",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    603
+   ],
+   "gTexts": [
+    "Herkesin var. Benimki avlarımla. Ormanın sahibi kim ki avımı yazsın? *Bir an duraksar* Av kaçarsa iz kalır. Avcı kaçarsa... o da iz bırakır."
+   ]
+  },
+  {
+   "npcId": 603,
+   "q": "Ulu Çam'ın yolunu başka kim bilir?",
+   "a": "Nine bilir. Rüstem bilir. Ben bilirim. Gerisi kaybolur.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Ocaktan ne zaman ayrıldın?",
+   "a": "Sabaha karşı. Sis biraz açılınca.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Melek'i neden kayına götürdün?",
+   "a": "Kocasının izini sordu. Oraya giden iz vardı, götürdüm.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Sence Tevfik nerede öldü?",
+   "a": "Bataklıkta bulundu ama orada ölmedi. Topukları sürüklenmiş. Ben izi okurum.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Katil kim olabilir?",
+   "a": "Ormanı bilmeyen biri değil. Ama ormanı bilen herkes de katil değil.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Ormandan sürülürüm belki. Ama yaşarım. Tevfik yaşamıyor.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 603,
+   "q": "Son sözün ne?",
+   "a": "İz yalan söylemez Dedektif Bey. İnsan söyler. İzlere bakın.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    603
+   ],
+   "gTexts": [
+    "İz yalan söylemez Dedektif Bey. İnsan söyler. İzlere bakın. *Bir an duraksar* Av kaçarsa iz kalır. Avcı kaçarsa... o da iz bırakır."
+   ]
+  },
+  {
+   "npcId": 604,
+   "q": "Ne zamandır bu ormandasın?",
+   "a": "Elli yıl evladım. Kocamı burada gömdüm, kızımı burada büyüttüm.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Tevfik'i tanır mıydın?",
+   "a": "Tanırdım. Öksürüğüne şurup verirdim. İyi çocuktu, kötü insanlarla çalışırdı.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Ulu Çam senin için ne demek?",
+   "a": "Atalarımın mezarı. O çam benden yaşlı, ninemden yaşlı. O kesilirse orman ölür.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Mor sis ne demek?",
+   "a": "Ormanın yası. Biri haksız yere öldüğünde iner, derler.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Kulübemde. Melek kızım derman için geldi, sabaha kadar oturduk.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Melek ne için geldi?",
+   "a": "Kocası için korkuyordu. Uyuyamıyordu. Ihlamur kaynattım.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Ortaklık ormanda ne yapmak istiyordu?",
+   "a": "Kesmek. Her şeyi kesmek. Ulu Çam'ı da.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Tevfik bu kesimi biliyor muydu?",
+   "a": "Kararı o yazacaktı. Ona yalvardım. 'Bakarız nine' dedi.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Melek gece yarısı yanında mıydı?",
+   "a": "Yanımdaydı. Ocağın başında, iki fincan ıhlamur içtik.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    607
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Melek Hanım gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 604,
+   "q": "Kesim kararı sandığında ne arıyor?",
+   "a": "Tevfik bana gösterdi, okuyayım diye. Geri vermedim. Yakacaktım, yakamadım.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Bastonun neden kanlı?",
+   "a": "Yolda düştüm evladım, dizimi kanattım. Yaşlıyım.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Uyku otunu kime verdin?",
+   "a": "Uyuyamayanlara. Bu kafilede herkes uyuyamıyor.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Melek'e uyku otu verdin mi?",
+   "a": "*Duraksar* Ihlamura biraz kattım. Kız çok ağlıyordu. Dinlensin istedim.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    604
+   ],
+   "gTexts": [
+    "*Duraksar* Ihlamura biraz kattım. Kız çok ağlıyordu. Dinlensin istedim. *Bir an duraksar* Ağaçlar her şeyi görür evladım. Ama konuşmazlar. Ben de konuşmam."
+   ]
+  },
+  {
+   "npcId": 604,
+   "q": "Ulu Çam'ın yolunu kim bilir?",
+   "a": "Ben bilirim. Yusuf bilir. Bir de çamın kendisi bilir.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Tevfik o gece seni görmeye geldi mi?",
+   "a": "Gelmedi. Bekledim. Gelmedi.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Kesim olursa ne olur?",
+   "a": "Ben ölürüm evladım. Ağaçla beraber.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Sence katil kim?",
+   "a": "Ormanı sevmeyen biri. Ama ormanı fazla seven de korkunçtur.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Ortaklık biter. Çam yaşar. Ben de huzurla ölürüm.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Ulu Çam'ın dibinde ne var?",
+   "a": "Ölüler. Kökler. Bir de sırlar. Ama çam sır tutmaz, kovuğunda saklar.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 604,
+   "q": "Son sözün ne?",
+   "a": "Ağaçlar susar evladım. Ama sis konuşur. Dinle onu.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    604
+   ],
+   "gTexts": [
+    "Ağaçlar susar evladım. Ama sis konuşur. Dinle onu. *Bir an duraksar* Ağaçlar her şeyi görür evladım. Ama konuşmazlar. Ben de konuşmam."
+   ]
+  },
+  {
+   "npcId": 605,
+   "q": "Ne zamandır bu hızardasın?",
+   "a": "Yirmi yıl. Su çarkını ben onardım. Bu makine benim çocuğum gibi.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Tevfik'i tanır mıydın?",
+   "a": "Tanırdım. Biçtiğim her kalası sayardı. Hiç yanılmazdı.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Hızar kimin?",
+   "a": "Benim. Ya da... ortaklığın. Kâğıda göre değişir.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Sis gecesi ne yaptın?",
+   "a": "Son yükü biçtim. Çark sabaha kadar döndü.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Hızardaydım. Son yükü biçiyordum, çarkın başından ayrılmadım.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Seni gören oldu mu?",
+   "a": "Çark gördü. Başka kimse yoktu. Selim akşam yükü bıraktı, gitti.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Senedin neden mühürsüz?",
+   "a": "Ortaklık mühürlemedi. Tevfik 'yazarım' dedi, yazmadı.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Tevfik'le tartıştın mı?",
+   "a": "Tartışmadım. Rica ettim. Çok rica ettim.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Kayış neden soğuk?",
+   "a": "*Kayışa dokunur* Soğuk mu? Sabah çiyi düşer, ondandır.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Yağlı bezdeki leke ne?",
+   "a": "Hızar yağı. Kızıl renkli olur, kandan ayırt edemezsiniz.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Anahtar neden tezgâhın altında?",
+   "a": "Düşmüştür. Hızarda her şey düşer.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Selim yükü ne zaman getirdi?",
+   "a": "Yatsıdan sonra. Sonra kampa döndü.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Ortaklık hızarı alırsa ne olur?",
+   "a": "Yirmi yıl gider. Ben giderim. Başka hızar yok bu dağda.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    605
+   ],
+   "gTexts": [
+    "Yirmi yıl gider. Ben giderim. Başka hızar yok bu dağda. *Bir an duraksar* Çark durursa ben uyanırım. Ama o gece... uyuyakalmışım herhalde."
+   ]
+  },
+  {
+   "npcId": 605,
+   "q": "Tevfik senedi neden yazmadı?",
+   "a": "Bilmem. Belki korkuyordu. Belki benden başka birine borçluydu.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Ulu Çam'ı bilir misin?",
+   "a": "Bilirim. Kesilecekse ben biçecektim. Biçmezdim ama.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Kampa geldin mi o gece?",
+   "a": "Gelmedim. Hızar beni bırakmaz.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Sence katil kim?",
+   "a": "Defterden korkan biri. Bu kafilede korkmayan yok.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Senedim yazılmış mı, öğrenirim. Yazılmışsa ağlarım, yazılmamışsa da.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Makineler yalan söyler mi?",
+   "a": "Asla. Makine yalan söylemez Dedektif Bey. İnsan söyler.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 605,
+   "q": "Son sözün ne?",
+   "a": "Çarkın sesini dinleyin. O gece dönüp dönmediğini o söyler.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    605
+   ],
+   "gTexts": [
+    "Çarkın sesini dinleyin. O gece dönüp dönmediğini o söyler. *Bir an duraksar* Çark durursa ben uyanırım. Ama o gece... uyuyakalmışım herhalde."
+   ]
+  },
+  {
+   "npcId": 606,
+   "q": "Kafilede ne iş yaparsın?",
+   "a": "Arabacıyım. Atlar, tekerlekler, yükler. Rüstem Usta ne derse.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Tevfik'i en son ne zaman gördün?",
+   "a": "Akşam yemeğinde. Defterine eğilmişti. Bana baktı, bir şey demedi.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Kesim alanındaki araba izi ne?",
+   "a": "Akşam hızara son yükü götürdüm. İz ondandır.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Sis gecesi atlar ne yaptı?",
+   "a": "Ürktüler. Atlar sisten anlar. Bir şeyler oluyordu.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Kamptaydım, Rüstem Usta'yla nöbetteydik.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Hızara ne zaman gittin, ne zaman döndün?",
+   "a": "Yatsıdan sonra gittim, gece yarısından önce döndüm.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Tevfik seni uyarmış mıydı?",
+   "a": "Uyarmak mı? Neden uyarsın? Ben arabacıyım.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Melek'i neden kampa getirdin?",
+   "a": "Köyde kocasını sordu. Getirdim. Ne bileyim böyle olacağını.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Rüstem gece yarısı yanında mıydı?",
+   "a": "Yanımdaydı. Ateşin karşısında oturuyordu, gözünü dikmişti.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    601
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Rüstem Usta gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 606,
+   "q": "Heybendeki pusula ne?",
+   "a": "*Kızarır* O... eski bir hesap. Annem için birkaç kalas sattım. Bir kere.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Atın neden köpük içinde?",
+   "a": "Sis gecesi atlar terler. Korkudan.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Kırbacın neden gerilmiş?",
+   "a": "Kırbaç kullanılır Dedektif Bey. Gerilir.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Defterde senin adın var mı?",
+   "a": "Varsa da küçük bir şeydir. Rüstem Usta'nınki kadar değil.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    606
+   ],
+   "gTexts": [
+    "Varsa da küçük bir şeydir. Rüstem Usta'nınki kadar değil. *Bir an duraksar* Atlar ürküyor Dedektif Bey. Ben de biraz."
+   ]
+  },
+  {
+   "npcId": 606,
+   "q": "Rüstem'in yükleri neden eksik?",
+   "a": "Bunu bana değil ona sorun. Ben taşırım, saymam.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Gece kamptan ayrıldın mı?",
+   "a": "Hayır. Yani... atlara bakmak için bir kere arabaların arkasına gittim.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Ulu Çam'ı bilir misin?",
+   "a": "Duydum. Gitmedim. Orada ölüler yatarmış.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Sence katil kim?",
+   "a": "Ben kimseyi suçlamam. Rüstem Usta 'sus' dedi, susuyorum.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Neden sus dedi?",
+   "a": "Kafileyi koruyor. Herkesi koruyor. Kendini de.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Zindan olur birileri için. Belki benim için de. Annem ne yapar?",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 606,
+   "q": "Son sözün ne?",
+   "a": "Ben gencim Dedektif Bey. Hata yaptım, ama adam öldürmedim.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    606
+   ],
+   "gTexts": [
+    "Ben gencim Dedektif Bey. Hata yaptım, ama adam öldürmedim. *Bir an duraksar* Atlar ürküyor Dedektif Bey. Ben de biraz."
+   ]
+  },
+  {
+   "npcId": 607,
+   "q": "Tevfik'le ne zamandır evlisiniz?",
+   "a": "On yıl. Bu kayının altında söz verdik. Harfleri o oydu.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Buraya neden geldin?",
+   "a": "Ayda bir eve gelirdi. Bu ay gelmedi. Bir şey olduğunu biliyordum.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Tevfik'in düşmanı var mıydı?",
+   "a": "Defteri vardı. Defteri olanın düşmanı çok olur.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Kayına taze bir ok oyulmuş. Sen mi?",
+   "a": "Hayır. O Tevfik'in eli. Bana bir işaret bırakmış, Ulu Çam'ı göstermiş.",
+   "category": "tanisma",
+   "difficulty": 1,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Gece yarısı neredeydin?",
+   "a": "Gülbahar Nine'nin kulübesindeydim. Derman içtim, sabaha kadar oturduk.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Nine sana ne içirdi?",
+   "a": "Ihlamur. Biraz acıydı. Sonrasını pek hatırlamıyorum, uyuklamışım.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Tevfik'ten defteri yakmasını istedin mi?",
+   "a": "İstedim. Yalvardım. 'Beş kasabanın hesabı' dedi, yakmadı.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Beş kasaba ne demek?",
+   "a": "Bilmiyorum. Sadece bunu söyledi. Ve zarflardan bahsetti.",
+   "category": "derinlesme",
+   "difficulty": 2,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Nine gece yarısı kulübede miydi?",
+   "a": "Ocağın başındaydı. Fincanları doldurdu, karşımda oturdu.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    604
+   ],
+   "gTexts": [
+    "*Bir an susar, sonra sesini alçaltır* Doğrusunu söyleyeyim... Gülbahar Nine gece yarısına doğru kalktı. Bir saat kadar yoktu. Döndüğünde soluk soluğaydı."
+   ]
+  },
+  {
+   "npcId": 607,
+   "q": "Makasın neden bohçanda?",
+   "a": "Terziyim. Makassız nereye giderim?",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Yazman neden yırtık?",
+   "a": "Kayına çıkarken dala takıldı.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Mektupta 'bitince' ne demek?",
+   "a": "Bir şeyi bitirecekti. Zarfları gönderiyordu birine. Bir dedektife.",
+   "category": "yuzlestirme",
+   "difficulty": 3,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Zarfları kime gönderiyordu?",
+   "a": "*Size uzun uzun bakar* Size mi? Siz misiniz o dedektif?",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    607
+   ],
+   "gTexts": [
+    "*Size uzun uzun bakar* Size mi? Siz misiniz o dedektif? *Bir an duraksar* On yıl önce bu kayının altında söz verdik. Ölüm ayırana dek."
+   ]
+  },
+  {
+   "npcId": 607,
+   "q": "Tevfik neden bataklıkta bulundu?",
+   "a": "Bilmiyorum. Orası onun hiç gitmediği yer.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Ninenin kulübesinden ayrıldın mı?",
+   "a": "Hayır. Yani... uyuklamışım, bilmiyorum.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Defteri kim istiyordu?",
+   "a": "Herkes. Ama en çok o defterde adı olanlar.",
+   "category": "baski",
+   "difficulty": 4,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Sence katil kim?",
+   "a": "Defteri isteyen ama bulamayan. Hâlâ arıyor olmalı.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Defter bulunursa ne olur?",
+   "a": "Tevfik'in ölümü boşa gitmemiş olur. Belki.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Tevfik seni seviyor muydu?",
+   "a": "Beni defterinden çok sevdiğini söylerdi. Söylerdi.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [],
+   "gTexts": []
+  },
+  {
+   "npcId": 607,
+   "q": "Son sözün ne?",
+   "a": "Onu bulun. Katilini bulun. Sonra... sonra beni eve götürün.",
+   "category": "son",
+   "difficulty": 5,
+   "relatedClues": [],
+   "guilty": [],
+   "gIds": [
+    607
+   ],
+   "gTexts": [
+    "Onu bulun. Katilini bulun. Sonra... sonra beni eve götürün. *Bir an duraksar* On yıl önce bu kayının altında söz verdik. Ölüm ayırana dek."
+   ]
+  }
+ ],
+ "intro": [
+  {
+   "key": "Çetin",
+   "value": "Karaorman... Sis mor amirim, hiç böylesini görmedim. Kafile Kara Çam yolunda konaklamış; kâtip Tevfik dün geceden beri kayıp."
+  },
+  {
+   "key": "Çetin",
+   "value": "Yedi kişi, yedi konak yeri. Ormanın derinliklerine inen patikalar var; bataklık tarafında karga sürüsü dönüyor."
+  },
+  {
+   "key": "Çetin",
+   "value": "Zarfı gönderen 'T.' imzalı biriydi. Tevfik mi acaba? Önce kampları gezelim, sonra bataklığa bakalım."
+  }
+ ],
+ "nodes": [
+  {
+   "key": "giris",
+   "title": "Kafile Kampı",
+   "left": 12,
+   "top": 80,
+   "desc": "Dört kereste arabası halka olmuş. Ortada sönmeye yüz tutmuş bir ateş, ateşin yanında boş bir yatak."
+  },
+  {
+   "key": "kesim",
+   "title": "Kesim Alanı",
+   "left": 30,
+   "top": 64,
+   "desc": "Kütüklerin arasında devrilmiş dev çamlar. Toprak araba tekerlerinden yarılmış."
+  },
+  {
+   "key": "komur",
+   "title": "Kömür Ocağı",
+   "left": 20,
+   "top": 40,
+   "desc": "Toprakla örtülü kömür yığını tüter. Ocağın dibinde bir kulübe, kapısında is."
+  },
+  {
+   "key": "avci",
+   "title": "Avcı Kulübesi",
+   "left": 44,
+   "top": 30,
+   "desc": "Duvarda kurt postları, kapının üstünde geyik boynuzu. İçeride söndürülmüş bir mangal."
+  },
+  {
+   "key": "dere",
+   "title": "Kurumuş Dere",
+   "left": 50,
+   "top": 56,
+   "desc": "Taşlı, kuru bir yatak. Sisin en yoğun çöktüğü yer; burada ses yankılanmıyor."
+  },
+  {
+   "key": "kayin",
+   "title": "Harfli Kayın",
+   "left": 63,
+   "top": 42,
+   "desc": "Ormanın ortasında tek başına beyaz kabuklu bir kayın. Kabuğuna yıllar önce harfler oyulmuş."
+  },
+  {
+   "key": "hizar",
+   "title": "Terk Edilmiş Hızar",
+   "left": 72,
+   "top": 72,
+   "desc": "Su çarkıyla dönen eski kereste hızarı. Çatısı yarı çökük, kayışı hâlâ yerinde."
+  },
+  {
+   "key": "sifaci",
+   "title": "Şifacı Ninenin Kulübesi",
+   "left": 82,
+   "top": 28,
+   "desc": "Saçaklarından kuru otlar sarkan alçak bir kulübe. İçeride bakır cezve, ocakta kül."
+  },
+  {
+   "key": "bataklik",
+   "title": "Sis Bataklığı",
+   "left": 88,
+   "top": 58,
+   "desc": "Çamurun üstünde sis halı gibi duruyor. Sazların arasında bir el görünüyor."
+  },
+  {
+   "key": "ulu_cam",
+   "title": "Ulu Çam",
+   "left": 58,
+   "top": 12,
+   "desc": "Ormanın en yaşlı ağacı. Gövdesi beş kişinin kucaklayamayacağı kadar kalın. Dibinde ezilmiş otlar, kabukta kan."
+  }
+ ],
+ "bodyNode": "bataklik",
+ "murderNode": "ulu_cam",
+ "dynamic": [
+  {
+   "id": 6961,
+   "innocent": "Kayış gece boyu dönmüş; yağı hâlâ ılık, altında taze talaş birikmiş. Hızar gece yarısı çalışıyormuş.",
+   "ifGuilty": "Kayış soğuk, üstünde çiy var. Talaş akşamdan kalma, ıslak. Bu çark gece yarısı dönmüyordu.",
+   "guilty": [
+    605
+   ]
+  },
+  {
+   "id": 6971,
+   "innocent": "Ocakta iki fincan, ikisi de dibine kadar içilmiş. Gece yarısı burada iki kişi oturmuş.",
+   "ifGuilty": "Ocakta iki fincan var ama biri hiç içilmemiş, kaymağı donmuş. Gece yarısı burada bir kişi oturmuş, öteki gelmemiş.",
+   "guilty": [
+    604,
+    607
+   ]
+  }
+ ],
+ "keepsakes": [
+  "Osman Bey (Gizemli Kasaba): Osman Bey'in kasasındaki makbuz",
+  "Ekrem Bey (Gölgeşehir): Ekrem Bey'in çelik kasasındaki senet",
+  "Halil Efendi (Sisören): Halil Efendi'nin maden defterindeki kereste borcu",
+  "Nazif Bey (Yıkıkköy): Nazif Bey'in kayıp borç defterinin ıslak sayfası"
+ ]
+}

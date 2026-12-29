@@ -26,7 +26,7 @@ namespace Dedektif3D.Core
         public static readonly string[] QualityNames = { "DÜŞÜK", "ORTA", "YÜKSEK" };
 
         /// <summary>Kaliteye göre gölge mesafesi (3D harita açıkken geçici olarak kendi değerini kullanır).</summary>
-        public static float ShadowDistance => Quality == 0 ? 25f : Quality == 1 ? 38f : 50f;
+        public static float ShadowDistance => Quality == 0 ? 25f : Quality == 1 ? 42f : 65f;
 
         static bool _loaded;
 

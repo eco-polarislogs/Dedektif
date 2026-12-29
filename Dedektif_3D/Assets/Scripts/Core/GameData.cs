@@ -29,6 +29,11 @@ namespace Dedektif3D.Core
     {
         public int Id;
         public string Name, Role, Building, Secret, MurderStory, Portrait, Greeting;
+        /// <summary>Yerel rehberin bu şüpheli hakkındaki ipucu (Yıkıkköy: Hızır Reis).</summary>
+        public string Tip;
+        public int Age;
+        /// <summary>Karaorman: gece yarısı bulunduğunu söylediği yer, katilse bıraktığı iz, itiraf cümlesi, yarası.</summary>
+        public string AlibiNode, Trace, GuiltyLine, Wound;
         public bool Female;
         public Color Clothes, Accent;
     }
@@ -43,6 +48,8 @@ namespace Dedektif3D.Core
         public Vector2 BloodSpot, PrintSpot;
         public ClueShape Shape;
         public Vector3 RoomPos;
+        /// <summary>Açık havadaki delil (BuildingNpcId = 0): Karaorman orman noktası ya da Yıkıkköy iskelesi.</summary>
+        public string Node;
         public string Document => GameData.Documents.TryGetValue(Id, out var d) ? d : null;
     }
 
@@ -55,10 +62,13 @@ namespace Dedektif3D.Core
         public string[] Guilty;
         /// <summary>Gölgeşehir / Sisören: bu şüpheli katilse verdiği cevap (Resources/Web/dialogue.json).</summary>
         public string G;
+        /// <summary>Yıkıkköy / Karaorman: katil kimse cevap ona göre değişir (kendi gerginliği ya da tanıklık ettiği kişinin kaçamağı).</summary>
+        public Dictionary<int, string> GuiltyBy;
         public bool HasLocalAnswer => !string.IsNullOrEmpty(A);
         /// <summary>guiltyResponse: suçluya göre değişen cevap.</summary>
         public string AnswerFor(int guiltyId)
         {
+            if (GuiltyBy != null && GuiltyBy.TryGetValue(guiltyId, out var by) && !string.IsNullOrEmpty(by)) return by;
             if (!string.IsNullOrEmpty(G) && guiltyId == NpcId) return G;
             if (Guilty != null && guiltyId >= 1 && guiltyId <= Guilty.Length && !string.IsNullOrEmpty(Guilty[guiltyId - 1])) return Guilty[guiltyId - 1];
             return A;
@@ -72,6 +82,11 @@ namespace Dedektif3D.Core
         public int Level;     // 0 = oynanamaz (kilitli bölge)
     }
 
+    /// <summary>Karaorman: girilmeyen orman noktası (dere, bataklık, Ulu Çam...).</summary>
+    public class DynamicClue { public int Id; public string Innocent, IfGuilty; public int[] Guilty; }
+
+    public class ForestNode { public string Key, Title, Desc; public Vector2 MapPos; }
+
     /// <summary>Bir kasabanın tüm verisi + atmosferi (web haritası görsellerinden).</summary>
     public class TownData
     {
@@ -84,7 +99,17 @@ namespace Dedektif3D.Core
         public readonly Dictionary<string, string> HelperFallback = new Dictionary<string, string>();
         public readonly Dictionary<string, string> BuildingHelper = new Dictionary<string, string>();
         public readonly List<KeyValuePair<string, string>> Intro = new List<KeyValuePair<string, string>>(); // (konuşmacı, metin)
-        public string LocalHelperName, LocalHelperPortrait;
+        public string LocalHelperName, LocalHelperPortrait, LocalHelperFace;
+        public readonly List<ForestNode> Nodes = new List<ForestNode>();
+        public string BodyNode, MurderNode;
+        /// <summary>Karaorman: katile göre metni değişen deliller (hızar kayışı, şifacının fincanları).</summary>
+        public readonly List<DynamicClue> Dynamic = new List<DynamicClue>();
+        /// <summary>Karaorman finali: önceki dört kasabadan Kara Defter'e çıkan hatıralar.</summary>
+        public readonly List<string> Keepsakes = new List<string>();
+        /// <summary>Otopsi raporundaki ölüm saati.</summary>
+        public string DeathHour = "Gece 23:30 – 00:30 arası.";
+        /// <summary>Kara film anlatıcısının kasabaya ilk adımda söylediği.</summary>
+        public string Opening;
 
         // Atmosfer
         public Color SkyTint, Fog, AmbientSky, AmbientEquator, SunColor;
@@ -169,8 +194,8 @@ namespace Dedektif3D.Core
             new RegionDef { Id = "gizemli",     Name = "GİZEMLİ KASABA", MapRect = new Rect(36, 44, 25, 25), Level = 1 },
             new RegionDef { Id = "golge_sehir", Name = "GÖLGEŞEHİR",     MapRect = new Rect(10, 18, 20, 20), Level = 2 },
             new RegionDef { Id = "sisoren",     Name = "SİSÖREN",        MapRect = new Rect(42, 9, 20, 18),  Level = 3 },
-            new RegionDef { Id = "yikikkoy",    Name = "YIKIKKÖY",       MapRect = new Rect(70, 18, 22, 20), Level = 0 },
-            new RegionDef { Id = "karaorman",   Name = "KARAORMAN",      MapRect = new Rect(70, 68, 22, 23), Level = 0 },
+            new RegionDef { Id = "yikikkoy",    Name = "YIKIKKÖY",       MapRect = new Rect(70, 18, 22, 20), Level = 4 },
+            new RegionDef { Id = "karaorman",   Name = "KARAORMAN",      MapRect = new Rect(70, 68, 22, 23), Level = 5 },
         };
 
         [Serializable] class DocItem { public int id; public string text = null; }
@@ -228,14 +253,16 @@ namespace Dedektif3D.Core
         // ------------------------------------------------------------------
         //  YÜKLEME
         // ------------------------------------------------------------------
-        [Serializable] class JNpc { public int id; public string name, building, role, secret, murderStory, portrait, greeting; public bool female; }
-        [Serializable] class JClue { public int id, npcId; public string name, desc, img; public bool hidden, blood, print; public float bx, by, px, py, left, top; }
-        [Serializable] class JQuestion { public int npcId, difficulty; public string q, a, category; public int[] relatedClues; public string[] guilty; }
+        [Serializable] class JNpc { public int id, age; public string name, building, role, secret, murderStory, portrait, greeting, tip, alibiNode, trace, guiltyLine, wound; public bool female; }
+        [Serializable] class JDynamic { public int id; public string innocent, ifGuilty; public int[] guilty; }
+        [Serializable] class JClue { public int id, npcId; public string name, desc, img, node; public bool hidden, blood, print; public float bx, by, px, py, left, top; }
+        [Serializable] class JQuestion { public int npcId, difficulty; public string q, a, category; public int[] relatedClues; public string[] guilty; public int[] gIds; public string[] gTexts; }
+        [Serializable] class JNode { public string key, title, desc; public float left, top; }
         [Serializable] class JKV { public string key, value; }
         [Serializable] class JBuilding { public string key, title, tag, details, interior; public int npcId; public float left, top, width, height; }
         [Serializable] class JData
         {
-            public string story, townId, townName, victim, map; public int reqBuildings, reqLabs;
+            public string story, townId, townName, victim, map, bodyNode, murderNode; public int reqBuildings, reqLabs; public JNode[] nodes; public JDynamic[] dynamic; public string[] keepsakes;
             public JNpc[] npcs; public JClue[] clues; public JQuestion[] questions; public JKV[] helperFallback, buildingHelper, intro; public JBuilding[] buildings;
         }
 
@@ -244,6 +271,8 @@ namespace Dedektif3D.Core
             Towns.Add(BuildGizemli());
             Towns.Add(BuildRural("golge_sehir"));
             Towns.Add(BuildRural("sisoren"));
+            Towns.Add(BuildRural("yikikkoy"));
+            Towns.Add(BuildRural("karaorman"));
             Current = Towns[0];
         }
 
@@ -335,7 +364,7 @@ namespace Dedektif3D.Core
         static TownData BuildRural(string id)
         {
             bool golge = id == "golge_sehir";
-            var t = new TownData
+            var t = id == "yikikkoy" || id == "karaorman" ? StoryTownPreset(id) : new TownData
             {
                 Id = id, Level = golge ? 2 : 3, MaxBag = golge ? 5 : 8, Seed = golge ? 201 : 301,
                 Name = golge ? "Gölgeşehir" : "Sisören", Victim = golge ? "Tüccar Ekrem Bey" : "Kurban",
@@ -389,14 +418,15 @@ namespace Dedektif3D.Core
                 t.Npcs.Add(new NpcDef
                 {
                     Id = j.id, Name = j.name, Role = j.role, Building = j.building, Female = j.female, Secret = j.secret, MurderStory = j.murderStory,
-                    Portrait = j.portrait, Greeting = j.greeting, Clothes = palette[k % palette.Length], Accent = palette[(k + 3) % palette.Length] * 1.4f
+                    Portrait = j.portrait, Greeting = j.greeting, Tip = j.tip, Age = j.age, AlibiNode = j.alibiNode, Trace = j.trace, GuiltyLine = j.guiltyLine, Wound = j.wound, Clothes = palette[k % palette.Length], Accent = palette[(k + 3) % palette.Length] * 1.4f
                 });
                 k++;
             }
             foreach (var j in d.clues ?? new JClue[0])
             {
-                var c = new ClueDef { Id = j.id, BuildingNpcId = j.npcId, Shape = ClueShape.Card };
+                var c = new ClueDef { Id = j.id, BuildingNpcId = j.npcId, Shape = ClueShape.Card, Node = string.IsNullOrEmpty(j.node) ? null : j.node };
                 ApplyClue(c, j);
+                if (c.Node != null) { t.Clues.Add(c); continue; }
                 // Web'deki iç mekan görselinde (left%, top%) konum → oda yerel konumu (X -5..5, Z -4..4).
                 // Duvar dibindeki 1.4 m'lik şerit mobilyalara ayrılır; delil sehpaları odanın ortasında kalır.
                 float x = Mathf.Lerp(-3.4f, 3.4f, Mathf.Clamp01(j.left / 100f));
@@ -406,10 +436,28 @@ namespace Dedektif3D.Core
                 c.RoomPos = new Vector3(x, 0f, z);
                 t.Clues.Add(c);
             }
-            EnsureHiddenClues(t, id == "sisoren" ? 2 : 1);
+            if (id == "yikikkoy")
+                // Gölün geri getirdiği delil: 4. binadan sonra iskelede belirir, metni katile göre kurulur (GameManager.Story)
+                t.Clues.Add(new ClueDef { Id = 4999, BuildingNpcId = 0, Node = "iskele", Shape = ClueShape.Card, Name = "Islak Borç Defteri Sayfaları",
+                    Description = "Göl, kurbanın borç defterinin üç yaprağını iskeleye vurdu.", Image = "images/towns/yikikkoy/deliller/4999.jpg" });
+            foreach (var dc in d.dynamic ?? new JDynamic[0]) t.Dynamic.Add(new DynamicClue { Id = dc.id, Innocent = dc.innocent, IfGuilty = dc.ifGuilty, Guilty = dc.guilty ?? new int[0] });
+            if (d.keepsakes != null) t.Keepsakes.AddRange(d.keepsakes);
+            EnsureHiddenClues(t, id == "sisoren" || id == "yikikkoy" ? 2 : 1);
             foreach (var j in d.questions ?? new JQuestion[0])
                 if (!string.IsNullOrEmpty(j.q))
-                    t.Questions.Add(new WebQuestion { NpcId = j.npcId, Q = j.q, A = j.a, Category = j.category ?? "", Difficulty = Mathf.Max(1, j.difficulty), RelatedClues = j.relatedClues ?? new int[0] });
+                {
+                    var wq = new WebQuestion { NpcId = j.npcId, Q = j.q, A = j.a, Category = j.category ?? "", Difficulty = Mathf.Max(1, j.difficulty), RelatedClues = j.relatedClues ?? new int[0] };
+                    if (j.gIds != null && j.gTexts != null && j.gIds.Length > 0)
+                    {
+                        wq.GuiltyBy = new Dictionary<int, string>();
+                        for (int g = 0; g < j.gIds.Length && g < j.gTexts.Length; g++) wq.GuiltyBy[j.gIds[g]] = j.gTexts[g];
+                        if (wq.GuiltyBy.TryGetValue(j.npcId, out var self)) wq.G = self;
+                    }
+                    t.Questions.Add(wq);
+                }
+            foreach (var n in d.nodes ?? new JNode[0])
+                t.Nodes.Add(new ForestNode { Key = n.key, Title = n.title, Desc = n.desc, MapPos = new Vector2(n.left, n.top) });
+            t.BodyNode = d.bodyNode; t.MurderNode = d.murderNode;
             foreach (var n in t.Npcs)
                 for (int i = 0; i < GenericQuestions.Length; i++)
                     t.Questions.Add(new WebQuestion { NpcId = n.Id, Q = GenericQuestions[i], A = "", Category = "", Difficulty = 2 + i / 3 });
@@ -417,8 +465,56 @@ namespace Dedektif3D.Core
             foreach (var kv in d.intro ?? new JKV[0]) t.Intro.Add(new KeyValuePair<string, string>(kv.key, kv.value));
             t.HelperFallback["map_enter"] = $"İşte {t.Name} Amirim! {t.Buildings.Count} binayı gezip delilleri toplayın; en az {t.ReqBuildings} bina ve {t.ReqLabs} laboratuvar gönderimi otopsi raporunu başlatır.";
             t.HelperFallback["story_end"] = $"{t.Name}'de {t.Npcs.Count} şüpheli var Amirim. Katili bulduğunuzda 'BULDUM!' [F] ile suçlamanızı yapın!";
+            if (id == "karaorman")
+            {
+                t.HelperFallback["map_enter"] = $"Karaorman Amirim. Patikalar yedi konak yerine çıkıyor; en az {t.ReqBuildings} kampı gezip {t.ReqLabs} delili laboratuvara yollarsak otopsi raporu gelir. Ceset Sis Bataklığı'nda.";
+                t.HelperFallback["story_end"] = "Kafilede yedi kişi var Amirim. Tevfik'i Ulu Çam'ın dibinde kim beklediyse katil odur. Bulduğunuzda 'BULDUM!' [F].";
+            }
+            if (id == "yikikkoy")
+                t.HelperFallback["story_end"] = "Yirmi bir şüpheli var Amirim; Hızır Reis her birini tanır, binada onunla konuşun [E]. Katili bulduğunuzda 'BULDUM!' [F].";
             t.HelperFallback["building_enter"] = "Fareyi odada gezdirin Amirim; delilin üstüne gelince parlar. Saklanmış olanlar için çekmece, sandık, tablo arkası ve döşeme altlarının üstüne gelin ya da Dedektif Gözü'nü [Q] açın!";
             return t;
+        }
+
+        /// <summary>
+        /// Level 4 — Yıkıkköy: göl kıyısında yarı yıkık köy, Kızıl Ay (KIRMIZI tema, web: ember #e5482a).
+        /// Level 5 — Karaorman: çam ormanı, yerde sürünen mor sis (MOR tema).
+        /// </summary>
+        static TownData StoryTownPreset(string id)
+        {
+            bool y = id == "yikikkoy";
+            return new TownData
+            {
+                Id = id, Level = y ? 4 : 5, MaxBag = y ? 10 : 12, Seed = y ? 401 : 501,
+                Name = y ? "Yıkıkköy" : "Karaorman", Victim = y ? "Tahsildar Nazif Bey" : "Kâtip Tevfik",
+                CaseTitle = y ? "VAKA DOSYASI #401 — YIKIKKÖY" : "VAKA DOSYASI #501 — KARAORMAN",
+                SkyTint = y ? new Color(0.16f, 0.1f, 0.1f) : new Color(0.12f, 0.1f, 0.16f),
+                Fog = y ? new Color(0.09f, 0.06f, 0.06f) : new Color(0.1f, 0.08f, 0.14f),
+                FogDensity = y ? 0.022f : 0.036f,
+                AmbientSky = y ? new Color(0.36f, 0.27f, 0.26f) : new Color(0.3f, 0.27f, 0.38f),
+                AmbientEquator = y ? new Color(0.15f, 0.12f, 0.12f) : new Color(0.13f, 0.12f, 0.16f),
+                SunColor = y ? new Color(0.86f, 0.58f, 0.5f) : new Color(0.66f, 0.62f, 0.82f),
+                // Kızıl Ay: kullanıcının seçtiği harita (aday_1) — kan kırmızısı, kraterli ay
+                MoonColor = y ? new Color(0.82f, 0.44f, 0.38f) : new Color(0.66f, 0.6f, 0.86f), MoonScale = y ? 1.6f : 0.8f,
+                SunIntensity = y ? 0.5f : 0.38f, SunPitch = y ? 22f : 30f, SunYaw = y ? 45f : -20f, RainIntensity = y ? 0.6f : 0.4f,
+                LocalHelperName = y ? "Kayıkçı Hızır Reis" : null,
+                LocalHelperFace = y ? "kayikci_hizir_helper" : null,
+                LocalHelperPortrait = y ? "images/towns/yikikkoy/npcler/kayikci_hizir_helper.png" : null,
+                ThemeColor = y ? new Color(0.9f, 0.28f, 0.16f) : new Color(0.58f, 0.44f, 0.82f),
+                DayFog = y ? new Color(0.46f, 0.4f, 0.39f) : new Color(0.44f, 0.4f, 0.52f),
+                DayFogFactor = y ? 0.7f : 1.2f,
+                DayLight = y ? 0.6f : 0.5f,
+                RainMin = 0f, RainMax = y ? 0.35f : 0.15f, Thunder = false, Wind = y ? 0.3f : 0.45f,
+                GradeShadows = y ? new Vector4(1.02f, 0.9f, 0.92f, -0.06f) : new Vector4(0.96f, 0.9f, 1.12f, -0.05f),
+                GradeHighlights = y ? new Vector4(1.16f, 0.94f, 0.84f, 0.02f) : new Vector4(1.02f, 0.96f, 1.1f, 0.02f),
+                GradeFilter = y ? new Color(1f, 0.86f, 0.82f) : new Color(0.92f, 0.88f, 1f),
+                GradeSaturation = y ? -14f : -20f, GradeExposure = y ? 0.98f : 0.95f, GradeContrast = y ? 16f : 10f,
+                Mood = y ? "Kızıl Ay gecesi; göl kan gibi parlıyor, evler çökmek üzere" : "kış gecesi; mor sis çamların arasında sürünüyor",
+                DeathHour = y ? "Gece 00:00 – 01:00 arası (Kızıl Ay tepedeyken)." : "Gece yarısı, sisin indiği saat (23:30 – 00:30 arası).",
+                Opening = y
+                    ? "Yıkıkköy. Göl üç yıl önce yirmi üç can aldı; bu gece bir tane daha istedi. Nazif Bey'i göl öldürmedi. Bu köyde ondan alacağı olan çoktu."
+                    : "Karaorman. Burada ağaçlar insanlardan yaşlı, sis insanlardan sabırlı. Bana zarfları yollayan adam bu ormanda kayboldu. Defterini kim istediyse, onu da o aldı.",
+            };
         }
 
         /// <summary>
@@ -427,7 +523,7 @@ namespace Dedektif3D.Core
         /// </summary>
         static void EnsureHiddenClues(TownData t, int perBuilding)
         {
-            foreach (var g in t.Clues.GroupBy(c => c.BuildingNpcId))
+            foreach (var g in t.Clues.Where(c => c.BuildingNpcId > 0).GroupBy(c => c.BuildingNpcId))
             {
                 var list = g.OrderBy(c => c.Id).ToList();
                 int hidden = list.Count(c => c.Hidden);

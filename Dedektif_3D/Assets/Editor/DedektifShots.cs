@@ -76,7 +76,8 @@ public static class DedektifShots
             if (Mode.Contains("towns"))
             {
                 gm.UnlockAllForTesting = true;
-                foreach (var reg in GameData.Regions.Where(r => r.Level > 0))
+                string only = System.Environment.GetEnvironmentVariable("DEDEKTIF_TOWNS");
+                foreach (var reg in GameData.Regions.Where(r => r.Level > 0 && (string.IsNullOrEmpty(only) || only.Contains(r.Id))))
                 {
                     gm.StartFromSplash(); yield return new WaitForSeconds(2f);
                     gm.SelectRegion(reg); yield return new WaitForSeconds(3f);
@@ -100,6 +101,16 @@ public static class DedektifShots
                             bi++;
                         }
                     }
+                    // İç mekân ve simülasyonun kendi delil fotoğrafı
+                    foreach (var inst in town.Interiors.Values.Take(2))
+                        Render(cam, inst.Root.position + new Vector3(0, 1.7f, -3.6f), inst.Root.position + new Vector3(0, 1.2f, 2.5f), reg.Id + "_ic_" + inst.Def.Key);
+                    foreach (var c in GameData.Clues.Where(x => x.Id % 10 <= 3 && x.Id < 4040 || x.Node != null).Take(8))
+                    {
+                        var snap = Dedektif3D.World.ClueSnapshot.Get(c);
+                        if (snap != null) File.WriteAllBytes(Path.Combine(OutDir, reg.Id + "_delil_" + c.Id + ".png"), snap.EncodeToPNG());
+                        Log($"{reg.Id} delil {c.Id} {c.Name}: foto {(snap != null ? "var" : "YOK")}");
+                    }
+                    Log($"{reg.Id}: {town.Buildings.Count} bina, {town.Interiors.Count} oda, {GameData.Npcs.Count} şüpheli, {GameData.Clues.Count} delil");
                     gm.BackToSplash(); yield return new WaitForSeconds(2.5f);
                 }
             }
@@ -108,7 +119,15 @@ public static class DedektifShots
             EditorApplication.Exit(0);
         }
 
-        static void Log(string s) { Debug.Log("[SHOTS] " + s); File.AppendAllText(Path.Combine(OutDir, "log.txt"), s + "\n"); }
+        static void Log(string s)
+        {
+            Debug.Log("[SHOTS] " + s);
+            for (int i = 0; i < 5; i++)
+            {
+                try { File.AppendAllText(Path.Combine(OutDir, "log.txt"), s + "\n"); return; }
+                catch (IOException) { System.Threading.Thread.Sleep(200); }
+            }
+        }
 
         static void RenderCurrent(Camera cam, string name, int w = 1600, int h = 900)
         {

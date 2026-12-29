@@ -75,6 +75,8 @@ namespace Dedektif3D.API
         [Tooltip("Backend adresi; boşsa oyun çevrimdışı çalışır. Açılışta ResolveServerUrl ile belirlenir.")]
         public string baseUrl = "";
         public string townId = "gizemli";
+        /// <summary>Yıkıkköy / Karaorman: sunucuda yalnızca kendi reset, interrogate ve accuse uçları var; gerisi çevrimdışı.</summary>
+        bool StoryTown => townId == "yikikkoy" || townId == "karaorman";
         public int timeoutSeconds = 12;
         public bool verboseLogging = true;
 
@@ -149,15 +151,18 @@ namespace Dedektif3D.API
             });
 
         public void Interrogate(int npcId, string question, Action<InterrogateResponse> onSuccess, Action<string> onError = null)
-            => Post($"/api/v1/towns/{townId}/interrogate", new InterrogateRequest { npcId = npcId, question = question }, onSuccess, onError);
+            => Post(StoryTown ? $"/api/{townId}/interrogate" : $"/api/v1/towns/{townId}/interrogate", new InterrogateRequest { npcId = npcId, question = question }, onSuccess, onError);
 
         public void Accuse(int npcId, Action<AccuseResponse> onSuccess, Action<string> onError = null)
-            => Post($"/api/v1/towns/{townId}/accuse", new AccuseRequest { npcId = npcId }, onSuccess, onError);
+        {
+            if (townId == "karaorman") { onError?.Invoke("offline"); return; }
+            Post(townId == "yikikkoy" ? "/api/yikikkoy/accuse" : $"/api/v1/towns/{townId}/accuse", new AccuseRequest { npcId = npcId }, onSuccess, onError);
+        }
 
         public void ResetTown(Action<ResetResponse> onSuccess, Action<string> onError = null)
             // Not: birleşik /api/v1/towns/{id}/reset backend'de HTTP 500 veriyor; web istemcisi (app.js initGame,
             // GolgeSehirEngine, SisorenEngine) kasabaya özgü uç noktaları kullanıyor — aynısını kullanıyoruz.
-            => PostRaw(townId == "golge_sehir" ? "/api/golge-sehir/reset" : townId == "sisoren" ? "/api/sisoren/reset" : "/api/game/reset", "{}", onSuccess, onError);
+            => PostRaw(townId == "golge_sehir" ? "/api/golge-sehir/reset" : townId == "sisoren" ? "/api/sisoren/reset" : StoryTown ? $"/api/{townId}/reset" : "/api/game/reset", "{}", onSuccess, onError);
 
         // =================================================================
         //  Oyun (/api/game) uç noktaları
@@ -169,22 +174,29 @@ namespace Dedektif3D.API
         public void IgnoreClue(int clueId, Action<ClueActionResponse> cb = null) => SetClueStatus(clueId, "IgnoredAtScene", cb);
 
         public void GetDialogues(int npcId, string category, Action<DialoguesResponse> onSuccess, Action<string> onError = null)
-            => Get($"/api/game/dialogues?npcId={npcId}&category={UnityWebRequest.EscapeURL(category)}", (ok, body) =>
+        {
+            if (StoryTown) { onError?.Invoke("offline"); return; }   // 5 tur x 4 hazır soru zaten yerelde
+            Get($"/api/game/dialogues?npcId={npcId}&category={UnityWebRequest.EscapeURL(category)}", (ok, body) =>
             {
                 if (ok) onSuccess?.Invoke(Parse<DialoguesResponse>(body)); else onError?.Invoke(body);
             });
+        }
 
         public void GetAutopsy(Action<AutopsyResponse> onSuccess, Action<string> onError = null)
-            => Get($"/api/game/autopsy?town={UnityWebRequest.EscapeURL(townId == "gizemli" ? "gizemli_kasaba" : townId)}", (ok, body) =>
+        {
+            if (StoryTown) { onError?.Invoke("offline"); return; }   // yara tarifi katile göre yerelde yazılı
+            Get($"/api/game/autopsy?town={UnityWebRequest.EscapeURL(townId == "gizemli" ? "gizemli_kasaba" : townId)}", (ok, body) =>
             {
                 if (ok) onSuccess?.Invoke(Parse<AutopsyResponse>(body)); else onError?.Invoke(body);
             });
+        }
 
         public void SubmitForensic(int clueId, string clueName, string finding, Action<SimpleResponse> onSuccess = null, Action<string> onError = null)
             => Post("/api/game/forensic/submit", new ForensicSubmitRequest { clueId = clueId, clueName = clueName, findingText = finding }, onSuccess, onError);
 
         public void GetHelperTip(string context, string building, Action<HelperTipResponse> onSuccess, Action<string> onError = null)
         {
+            if (StoryTown) { onError?.Invoke("offline"); return; }
             string prefix = townId == "golge_sehir" ? "/api/golge-sehir" : townId == "sisoren" ? "/api/sisoren" : "/api/game";
             string url = $"{prefix}/helper/tip?context={UnityWebRequest.EscapeURL(context)}";
             if (!string.IsNullOrEmpty(building)) url += $"&building={UnityWebRequest.EscapeURL(building)}";
@@ -192,7 +204,10 @@ namespace Dedektif3D.API
         }
 
         public void AnalyzeClues(List<int> clueIds, Action<AnalyzeResponse> onSuccess, Action<string> onError = null)
-            => Post("/api/game/helper/analyze-clues", new AnalyzeRequest { clueIds = clueIds.ToArray() }, onSuccess, onError);
+        {
+            if (StoryTown) { onError?.Invoke("offline"); return; }
+            Post("/api/game/helper/analyze-clues", new AnalyzeRequest { clueIds = clueIds.ToArray() }, onSuccess, onError);
+        }
 
         public void StartSession(int guiltyNpcId, Action<SessionStartResponse> onSuccess = null, Action<string> onError = null)
             => Post<SessionStartRequest, SessionStartResponse>("/api/game/session/start", new SessionStartRequest { guiltyNpcId = guiltyNpcId }, r =>

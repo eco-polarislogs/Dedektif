@@ -19,6 +19,7 @@ namespace Dedektif3D.World
     {
         void PopulateLife(Transform town, TownData data)
         {
+            if (data.Id == "karaorman") return;   // ormanda köy hayatı yok: yalnızca kafile ve şüpheliler
             var life = Group("KasabaHayatı", town, Vector3.zero).transform;
             bool rural = data.Id != "gizemli";
             var pts = new List<Vector3>(WalkPoints);
@@ -98,7 +99,7 @@ namespace Dedektif3D.World
             }
 
             // ---- Daha fazla yürüyen kasabalı ----
-            int extra = data.Id == "golge_sehir" ? 8 : data.Id == "sisoren" ? 6 : 4;
+            int extra = data.Id == "golge_sehir" ? 8 : data.Id == "sisoren" ? 6 : data.Id == "yikikkoy" ? 2 : 4;
             var walkers = Group("EkKasabalılar", life, Vector3.zero).transform;
             for (int i = 0; i < extra; i++) Townsfolk.CreateWalker(walkers, pts, (i * 7 + 3) % pts.Count);
         }

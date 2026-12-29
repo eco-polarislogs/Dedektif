@@ -163,10 +163,11 @@ namespace Dedektif3D.Core
             if (Grade != null)
             {
                 Grade.colorFilter.Override(t.GradeFilter);
-                Grade.saturation.Override(t.GradeSaturation);
-                BaseExposure = t.GradeExposure;
+                // Daha doğal görüntü: renkler daha az soluk, pozlama biraz açık, kontrast yumuşak (karanlık tema korunur ama etraf okunur)
+                Grade.saturation.Override(t.GradeSaturation * 0.65f);
+                BaseExposure = t.GradeExposure + 0.22f;
                 Grade.postExposure.Override(BaseExposure + GameSettings.Brightness);
-                Grade.contrast.Override(t.GradeContrast);
+                Grade.contrast.Override(t.GradeContrast * 0.7f);
                 DetectiveVision.Instance?.RebaseGrade();
             }
             if (Smh != null) { Smh.shadows.Override(t.GradeShadows); Smh.highlights.Override(t.GradeHighlights); }
@@ -262,14 +263,14 @@ namespace Dedektif3D.Core
             volume.sharedProfile = profile;
 
             var bloom = profile.Add<Bloom>(true);
-            bloom.threshold.Override(1.0f);
-            bloom.intensity.Override(0.8f);
-            bloom.scatter.Override(0.6f);
+            bloom.threshold.Override(0.95f);
+            bloom.intensity.Override(0.6f);
+            bloom.scatter.Override(0.72f);   // geniş, yumuşak hale: fenerler ve pencereler sert değil
             bloom.highQualityFiltering.Override(true);
 
             var vignette = profile.Add<Vignette>(true);
-            vignette.intensity.Override(0.26f);
-            vignette.smoothness.Override(0.5f);
+            vignette.intensity.Override(0.17f);
+            vignette.smoothness.Override(0.6f);
             DetectiveVision.Vignette = vignette;
 
             // Sinematik alan derinliği: netlik CinematicDirector tarafından her karede hedefe ayarlanır
@@ -295,7 +296,7 @@ namespace Dedektif3D.Core
 
             var grain = profile.Add<FilmGrain>(true);
             grain.type.Override(FilmGrainLookup.Medium3);
-            grain.intensity.Override(0.12f);
+            grain.intensity.Override(0.06f);
             grain.response.Override(0.85f);
             Grain = grain;
 

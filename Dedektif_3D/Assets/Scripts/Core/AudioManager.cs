@@ -7,7 +7,7 @@ namespace Dedektif3D.Core
     /// index.html'deki ses öğelerinin (rain-sound, thunder-sound, typewriter-sound, door-creak, door-close, gavel-sound)
     /// Unity karşılığı. Tüm sesler kodla sentezlenir — hiçbir ses dosyası gerekmez.
     /// </summary>
-    public class AudioManager : MonoBehaviour
+    public partial class AudioManager : MonoBehaviour
     {
         public static AudioManager Instance { get; private set; }
         public bool Muted { get; private set; }
@@ -155,10 +155,12 @@ namespace Dedektif3D.Core
             _wind.volume = Muted ? 0f : _windVol * (_indoor ? 0.35f : 1f) * GameSettings.Ambience;
             if (_windVol > 0f && !_wind.isPlaying) _wind.Play(); else if (_windVol <= 0f) _wind.Stop();
             _nextHowl = Time.time + Random.Range(25f, 45f);
+            SetTownBed(t);
         }
 
         void Update()
         {
+            TickLife();
             if (_wind == null || _windVol < 0.3f || Muted) return;
             if (Time.time >= _nextHowl)
             {

@@ -45,6 +45,9 @@ namespace Dedektif3D.Core
             return null;
         }
 
+        /// <summary>Görsel bulunamadı ya da yüklenemedi (henüz çizilmemiş).</summary>
+        public static bool HasFailed(string path) => !string.IsNullOrEmpty(path) && (Failed.Contains(path) || (Cache.TryGetValue(path, out var t) && t == null));
+
         public static void Load(string path, Action<Texture2D> done)
         {
             if (string.IsNullOrEmpty(path)) { done?.Invoke(null); return; }

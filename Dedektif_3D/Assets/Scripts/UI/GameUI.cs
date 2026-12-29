@@ -41,6 +41,8 @@ namespace Dedektif3D.UI
                 {
                     if (cur.Id == "golge_sehir") return Hex("#ffb300");
                     if (cur.Id == "sisoren") return Hex("#2ea44f");
+                    if (cur.Id == "yikikkoy") return Hex("#e5482a");
+                    if (cur.Id == "karaorman") return Hex("#8a6cc9");
                     return Hex("#45f3ff");
                 }
                 return DefaultAccent;
@@ -56,6 +58,8 @@ namespace Dedektif3D.UI
                 {
                     if (cur.Id == "golge_sehir") return Hex("#ffcc00");
                     if (cur.Id == "sisoren") return Hex("#38c260");
+                    if (cur.Id == "yikikkoy") return Hex("#ff6a3d");
+                    if (cur.Id == "karaorman") return Hex("#a98ae6");
                     return Hex("#66fcf1");
                 }
                 return Hex("#66fcf1");
@@ -104,7 +108,11 @@ namespace Dedektif3D.UI
         float VH => Screen.height / _scale;
 
         bool FadeActive => Time.time - _fadeStart < FadeDuration;
-        public bool IsModalOpen => _modal != Modal.None || _boxes.Count > 0 || FadeActive || _paused || _settingsOpen || _boardOpen;
+        /// <summary>Kendi OnGUI'siyle çizilen pencere açık (Karaorman Gece Çizelgesi).</summary>
+        public static bool ExternalModal;
+        KaraormanTimelineUI _kt;
+        public KaraormanTimelineUI KaraormanTimeline => _kt != null ? _kt : (_kt = gameObject.AddComponent<KaraormanTimelineUI>());
+        public bool IsModalOpen => ExternalModal || _modal != Modal.None || _boxes.Count > 0 || FadeActive || _paused || _settingsOpen || _boardOpen;
 
         // =================================================================
         //  Görseller (Resources/Web)
@@ -114,6 +122,14 @@ namespace Dedektif3D.UI
         {
             if (string.IsNullOrEmpty(name)) return null;
             return WebTextures.Get(name);
+        }
+
+        /// <summary>Delil fotoğrafı: web görseli; yoksa (henüz çizilmemişse) simülasyonun 3D çekimi.</summary>
+        Texture2D ClueTex(ClueDef d)
+        {
+            if (d == null) return null;
+            if (string.IsNullOrEmpty(d.Image) || WebTextures.HasFailed(d.Image)) return Dedektif3D.World.ClueSnapshot.Get(d);
+            return T(d.Image);
         }
 
         // =================================================================
@@ -242,6 +258,12 @@ namespace Dedektif3D.UI
             {
                 if (ControlsVisible) _showControls = false;
                 else { _showControls = true; _ctlUntil = float.MaxValue; }
+            }
+            if (ExternalModal)
+            {
+                // Gece Çizelgesi açıkken: Esc çizelgeyi kapatır (final kartları kapanmaz), başka kısayol çalışmaz
+                if (kb.escapeKey.wasPressedThisFrame && _kt != null && _kt.IsOpen) _kt.CloseTimelineOnly();
+                return;
             }
             if (kb.escapeKey.wasPressedThisFrame)
             {
@@ -956,7 +978,7 @@ namespace Dedektif3D.UI
             Subtitle(_clue.Def.Name, _clue.Def.Description ?? "", new Color(0.86f, 0.7f, 0.4f));
 
             // Delilin yakın plan fotoğrafı: 3D eşyanın yanında dosyaya iliştirilmiş kart
-            var photo = T(_clue.Def.Image);
+            var photo = ClueTex(_clue.Def);
             if (photo != null)
             {
                 float s = Mathf.Min(470f, VH - Bar * 2f - 210f);
@@ -1012,7 +1034,7 @@ namespace Dedektif3D.UI
                 var thumb = GUILayoutUtility.GetRect(84, 84, GUILayout.Width(84), GUILayout.Height(84));
                 Fill(thumb, new Color(0.04f, 0.05f, 0.08f, 0.9f));
                 Border(thumb, new Color(themeAcc.r, themeAcc.g, themeAcc.b, 0.3f), 1);
-                var tx = T(c.Def.Image); if (tx != null) GUI.DrawTexture(Pad(thumb, 4), tx, ScaleMode.ScaleToFit);
+                var tx = ClueTex(c.Def); if (tx != null) GUI.DrawTexture(Pad(thumb, 4), tx, ScaleMode.ScaleToFit);
                 GUILayout.Space(12);
                 GUILayout.BeginVertical();
                 GUILayout.Label($"<b>{c.Def.Name}</b>  <color=#8b949e>— {GameData.BuildingOf(c.Def.BuildingNpcId)?.DisplayName}</color>", _body);
@@ -1088,7 +1110,7 @@ namespace Dedektif3D.UI
             if (bg != null) { var p = GUI.color; GUI.color = new Color(1, 1, 1, 0.10f); GUI.DrawTexture(vis, bg, ScaleMode.ScaleAndCrop); GUI.color = p; }
             float s = Mathf.Min(vis.width - 160, vis.height - 60);
             var img = new Rect(vis.x + (vis.width - 120 - s) / 2, vis.y + (vis.height - s) / 2, s, s);
-            var tex = T(c.Def.Image);
+            var tex = ClueTex(c.Def);
             if (tex != null) GUI.DrawTexture(img, tex, ScaleMode.ScaleToFit);
             if (_tool == Tool.UV) Fill(img, new Color(0.2f, 0.05f, 0.7f, 0.38f));
             // Bulunan izleri delilin üstüne çiz

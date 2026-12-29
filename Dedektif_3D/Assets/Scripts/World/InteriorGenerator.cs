@@ -105,7 +105,7 @@ namespace Dedektif3D.World
         /// Gölgeşehir / Sisören delilleri: web görseli yapıştırılmaz; delilin adından türetilen 3D obje
         /// (mektup, şişe, bıçak, anahtar, kese, kablo...) küçük bir delil sehpasının üstüne konur.
         /// </summary>
-        static GameObject ClueCard(Transform root, ClueDef clue)
+        public static GameObject ClueCard(Transform root, ClueDef clue)
         {
             var g = Group("Clue_" + clue.Id, root, clue.RoomPos);
             var t = g.transform;
@@ -117,22 +117,22 @@ namespace Dedektif3D.World
             return g;
         }
 
-        static ClueShape ShapeFor(string name)
+        public static ClueShape ShapeFor(string name)
         {
             string n = (name ?? "").ToLowerInvariant();
             bool Has(params string[] k) { foreach (var x in k) if (n.Contains(x)) return true; return false; }
             if (Has("şişe", "ilaç", "zehir", "şurup", "kavanoz", "flakon")) return ClueShape.Bottle;
-            if (Has("bıçak", "satır", "balta", "çekiç", "kama", "makas", "keski", "neşter")) return ClueShape.Cleaver;
+            if (Has("bıçak", "satır", "balta", "çekiç", "kama", "makas", "keski", "neşter", "kanca", "kazma", "kürek", "süngü", "sürgü", "kalemtıraş", "anahtarı", "dipçik", "kırbaç")) return ClueShape.Cleaver;
             if (Has("mektup", "zarf", "telgraf", "mesaj", "afiş", "bilet")) return ClueShape.Letter;
             if (Has("defter", "kitap", "ansiklopedi", "albüm", "kütük")) return ClueShape.Notebook;
-            if (Has("reçete", "senet", "tapu", "vasiyet", "liste", "fiş", "kayıt", "sayfa", "not", "kâğıt", "kağıt", "belge")) return ClueShape.Prescription;
+            if (Has("makbuz", "pusula", "harita", "çizelge", "reçete", "senet", "tapu", "vasiyet", "liste", "fiş", "kayıt", "sayfa", "not", "kâğıt", "kağıt", "belge")) return ClueShape.Prescription;
             if (Has("dosya", "evrak")) return ClueShape.FileFolder;
             if (Has("gözlük")) return ClueShape.Glasses;
             if (Has("kasa", "sandık", "kutu", "çekmece")) return ClueShape.Safe;
             if (Has("rozet", "madalya", "mühür", "yüzük", "kolye", "saat", "kese", "para", "altın", "anahtar")) return ClueShape.Badge;
             if (Has("düğme", "toka")) return ClueShape.Button;
             if (Has("iplik", "kablo", "tel", "ip", "halat")) return ClueShape.Spool;
-            if (Has("kumaş", "mendil", "eşarp", "astar", "önlük", "eldiven", "palto", "ceket", "atkı")) return ClueShape.Fabric;
+            if (Has("kumaş", "mendil", "eşarp", "astar", "önlük", "eldiven", "palto", "ceket", "atkı", "peştamal", "yün", "çuval", "battaniye", "çizme", "yatak", "örtü", "şal")) return ClueShape.Fabric;
             if (Has("yaprak", "bitki", "çiçek", "ot")) return ClueShape.Leaf;
             return ClueShape.FileFolder;
         }

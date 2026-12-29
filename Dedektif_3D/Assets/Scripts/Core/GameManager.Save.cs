@@ -157,6 +157,7 @@ namespace Dedektif3D.Core
             foreach (var key in s.helperContexts) _shownHelperContexts.Add(key);
             foreach (var id in s.visited)
                 if (GetNpc(id) != null) _visited.Add(id);
+            ResetStoryState();   // Yıkıkköy gecesi ziyaret sayısından yeniden kurulur; Karaorman sisi yeniden başlar
             foreach (var id in s.innocent)
                 if (GetNpc(id) != null) _innocent.Add(id);
 

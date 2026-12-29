@@ -13,6 +13,16 @@ namespace Dedektif3D.Core
     /// </summary>
     public class DayNightCycle : MonoBehaviour
     {
+        /// <summary>Karaorman: her adımda kalınlaşan mor sis (GameManager.Story).</summary>
+        public static float StoryFogBoost = 1f;
+
+        /// <summary>Rengin tonunu koruyarak parlaklığını en az <paramref name="minLum"/> yapar.</summary>
+        static Color Floor(Color c, float minLum)
+        {
+            float lum = c.r * 0.3f + c.g * 0.59f + c.b * 0.11f;
+            return lum >= minLum || lum <= 0.0001f ? c : c * (minLum / lum);
+        }
+
         /// <summary>Sokak seviyesine göre ayarlı sis yüksekten kasabayı yutar: kamera yükseldikçe sis yere iner (kasabaya iniş sahnesi).</summary>
         static float AltitudeFog()
         {
@@ -207,8 +217,9 @@ namespace Dedektif3D.Core
             var neutral = Color.Lerp(new Color(0.74f, 0.76f, 0.8f), town.DayFog * 1.1f, 0.45f) * Mathf.Lerp(0.75f, 1f, town.DayLight);
             var daySky = Color.Lerp(town.AmbientSky, neutral, 0.85f);
             var dayEq = Color.Lerp(town.AmbientEquator, neutral * 0.7f, 0.8f);
-            var nightSky = town.AmbientSky * 1.85f;    // gece de sokaklar okunur kalsın (ay + sis yansıması)
-            var nightEq = town.AmbientEquator * 1.8f;
+            // Gece de sokaklar okunur kalsın (ay + sis yansıması): kasabanın tonu korunur, ama hiçbir zaman zifiri karanlık olmaz
+            var nightSky = Floor(town.AmbientSky * 2.5f, 0.24f);
+            var nightEq = Floor(town.AmbientEquator * 2.4f, 0.16f);
             var sky = Color.Lerp(nightSky, daySky, dayK);
             sky = Color.Lerp(sky, new Color(0.62f, 0.45f, 0.38f), twilight * 0.22f);   // gün batımı kızıllığı
             RenderSettings.ambientSkyColor = sky;
@@ -221,7 +232,7 @@ namespace Dedektif3D.Core
             RenderSettings.fogColor = fog;
             var gm = GameManager.Instance;
             bool indoor = gm != null && gm.InsideBuilding;
-            if (!indoor) RenderSettings.fogDensity = town.FogDensity * Mathf.Lerp(0.7f, town.DayFogFactor, dayK) * AltitudeFog();
+            if (!indoor) RenderSettings.fogDensity = town.FogDensity * 0.78f * Mathf.Lerp(0.7f, town.DayFogFactor, dayK) * AltitudeFog() * StoryFogBoost;
             if (RenderSettings.skybox != null)
             {
                 var tint = Color.Lerp(town.SkyTint, Color.Lerp(new Color(0.5f, 0.55f, 0.62f), town.DayFog, 0.5f), dayK);

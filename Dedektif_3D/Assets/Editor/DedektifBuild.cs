@@ -246,9 +246,11 @@ public static class DedektifBuild
         var kept = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
         int copied = 0;
-        foreach (var town in new[] { "golge_sehir", "sisoren" })
+        foreach (var town in new[] { "golge_sehir", "sisoren", "yikikkoy", "karaorman" })
         {
             string src = Path.Combine(srcRoot, town);
+            // Yıkıkköy ve Karaorman görselleri hâlâ çiziliyor: klasör yoksa atlanır, oyun kendi kartlarıyla açılır
+            if (!Directory.Exists(src) && (town == "yikikkoy" || town == "karaorman")) continue;
             if (!Directory.Exists(src))
             {
                 Debug.LogError($"[BUILD] Görsel klasörü bulunamadı: {src}");

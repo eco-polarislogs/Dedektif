@@ -31,7 +31,27 @@ namespace Dedektif3D.World
             }
         }
 
-        static string Base(string key) => key != null && key.StartsWith("kasabali_evi") ? "kasabali_evi" : key;
+        /// <summary>
+        /// Yıkıkköy ve Karaorman binaları mevcut kırsal mimarilere bağlanır (duvar, boyut, raf malı, oda süsü, meslek aksesuarı).
+        /// </summary>
+        static readonly System.Collections.Generic.Dictionary<string, string> Archetype = new System.Collections.Generic.Dictionary<string, string>
+        {
+            // Yıkıkköy
+            { "mezarlik_bekcisi", "kasabali_evi" }, { "cami", "muhtarlik" }, { "aga_konagi", "muhtar" }, { "mektep", "sahaf" },
+            { "gol_feneri", "telgrafhane" }, { "iskele_ambari", "tupcu" }, { "kayikhane", "oduncu" }, { "balikci_barakasi", "hurdaci" },
+            { "su_degirmeni", "oduncu" }, { "han", "kahvehane" }, { "hamam", "hekim" }, { "jandarma_karakolu", "muhtarlik" },
+            { "postane", "telgrafhane" }, { "aktar", "tutuncu" }, { "firin", "bakkal" }, { "dokumahane", "sahaf" }, { "tabakhane", "ayakkabici" },
+            // Karaorman (orman kampları ve kulübeler)
+            { "giris", "oduncu" }, { "kesim", "oduncu" }, { "komur", "demirci" }, { "avci", "ayakkabici" }, { "sifaci", "tutuncu" },
+            { "hizar", "oduncu" }, { "kayin", "sahaf" },
+        };
+
+        public static string Base(string key)
+        {
+            if (key == null) return null;
+            if (key.StartsWith("kasabali_evi")) return "kasabali_evi";
+            return Archetype.TryGetValue(key, out var a) ? a : key;
+        }
 
         public static BuildingGenerator.BuildingInstance Build(BuildingDef def, Transform parent, Vector3 pos, float yaw, int variant = 0)
         {

@@ -965,6 +965,706 @@
      "g": "Halil'in kendisinden. İntihar etmiş işte, ağaca asmış kendini. Bunda şüpheli bir şey yok, herkes gördü."
     }
    ]
+  },
+  {
+   "id": 401,
+   "autopsy": "Ensede sivri demir bir uçla açılmış derin delici yara; yaranın içinde mezar toprağı.",
+   "alibi": [
+    "Gece boyunca fenerimle mezarlıkta dolaştım, ölülerimin başındaydım.",
+    "Gece boyunca fenerimle mezarlıkta dolaştım, ölülerimin başındaydım. *Gözlerini kaçırır* Toprak... toprak her şeyi örter evlat, değil mi?"
+   ],
+   "grudge": [
+    "Nazif Bey mezarlığın alt yamacını tarla diye tapuya geçirecekti; karımın mezarı pulluk altında kalacaktı.",
+    "*Kazmanın sapını sıkar, gözleri yaşarır* Pulluk ölülerin üstünden geçecekti evlat... Bir adam buna nasıl seyirci kalır? Ben... ben o gece mezarların başından hiç ayrılmadım."
+   ],
+   "suspect": [
+    "Lütfi Hoca ile taşkından sonra yirmi üç cenazeyi beraber kaldırdık. Ondan daha iyi adam tanımam.",
+    "Muhtar İsmet mezarlığın tapusunu Nazif'e verdi. Ölülerimizi sattı, ben onu affetmem."
+   ],
+   "heard": [
+    "Sabah mezar taşlarını silerim, öğlen otları yolarım, akşam fenerimi yakıp mezarların arasında dolaşırım. Bu yaşta başka iş öğrenemem.",
+    "Toprak... toprak her şeyi örter evlat, değil mi?"
+   ],
+   "secret": [
+    "Taşkında cesedi bulunamayan altı çocuk için gizlice boş mezarlar kazıp taş dikiyor.",
+    "*Sesi titrer* Taşkında cesedi bulunamayan altı çocuk için gizlice boş mezarlar kazıp taş dikiyor. Toprak... toprak her şeyi örter evlat, değil mi?"
+   ],
+   "qa": []
+  },
+  {
+   "id": 402,
+   "autopsy": "Şakakta düzensiz kenarlı bir taşla oluşmuş çökme kırığı; yarada kireç tozu.",
+   "alibi": [
+    "Yatsıdan sonra mihrabın önünde oğlum Yusuf için Kur'an okudum.",
+    "Yatsıdan sonra mihrabın önünde oğlum Yusuf için Kur'an okudum. *Gözlerini kaçırır* Allah affetsin... yani, Allah hepimizi affetsin evladım."
+   ],
+   "grudge": [
+    "Nazif Bey yetimlerin sandığına el koyacaktı; taşkında anasız babasız kalan çocukların ekmeği o paraydı.",
+    "*Tespihi elinden düşer* Yetimin hakkını yiyen bir adam... Allah'ım beni sınadı evladım. Ben... ben o gece minarenin dibinden hiç ayrılmadım, orası doğru."
+   ],
+   "suspect": [
+    "Kadir kardeşimdir. Taşkından sonra yirmi üç cenazeyi beraber yıkadık, beraber gömdük.",
+    "Nuriye Hanım yetimlerin defterini tutar, okul masrafını sandıktan veririz. Çok çalışkan bir kızdır."
+   ],
+   "heard": [
+    "Beş vakit ezan okurum, çocuklara Kur'an öğretirim, yetimlerin sandığına bakarım. Bir de kubbenin deliğinden giren yağmuru kovayla toplarım.",
+    "Allah affetsin... yani, Allah hepimizi affetsin evladım."
+   ],
+   "secret": [
+    "Caminin yetim sandığındaki parayı Nazif el koymasın diye minareye sakladı.",
+    "*Sesi titrer* Caminin yetim sandığındaki parayı Nazif el koymasın diye minareye sakladı. Allah affetsin... yani, Allah hepimizi affetsin evladım."
+   ],
+   "qa": []
+  },
+  {
+   "id": 403,
+   "autopsy": "Başın arkasında oval, metal kaideli bir cisimle oluşmuş darbe; yarada gümüş parlatıcısı.",
+   "alibi": [
+    "Konakta lambaları kendim söndürdüm, yattım. Hizmetçim yok ki şahitlik etsin.",
+    "Konakta lambaları kendim söndürdüm, yattım. Hizmetçim yok ki şahitlik etsin. *Gözlerini kaçırır* Halıdaki leke şaraptır, şarap!"
+   ],
+   "grudge": [
+    "Nazif Bey sahte senetlerle konağımı elimden alacaktı, beni kocamın borcuyla sokağa atacaktı.",
+    "*Mendilini parmaklarında büker* Kocamın evinde, kocamın halısının üstünde o adamın ayakkabıları... Neyse. Ben o gece hiç misafir kabul etmedim, söyledim size."
+   ],
+   "suspect": [
+    "Hacer bana ipek bir şal dokudu. O şalı geçen hafta kaybettim, hâlâ bulamadım.",
+    "Nadide mektuplarımı okur, bilirim. Köyde sır tutan tek kişi o değil ama en meraklısı o."
+   ],
+   "heard": [
+    "Konağın kalan odalarını ben temizlerim artık, hizmetçi kalmadı. Akşamları kocamın mektuplarını okurum. Bir de köyün dul kadınlarına kışlık yollarım, kimse bilmez.",
+    "Halıdaki leke şaraptır, şarap!"
+   ],
+   "secret": [
+    "Nazif'in elindeki borç senetlerini şömineye atıp yaktı; kocasının bent parasının nereye gittiğini yazdığı mektubu saklıyor.",
+    "*Sesi titrer* Nazif'in elindeki borç senetlerini şömineye atıp yaktı; kocasının bent parasının nereye gittiğini yazdığı mektubu saklıyor. Halıdaki leke şaraptır, şarap!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 404,
+   "autopsy": "Mide içeriğinde afyon; boğazda ince, keskin bir ağızla açılmış kesik; yarada mürekkep.",
+   "alibi": [
+    "Okulda geç saate kadar lamba ışığında çocukların defterlerini okudum, sonra eve gittim.",
+    "Okulda geç saate kadar lamba ışığında çocukların defterlerini okudum, sonra eve gittim. *Gözlerini kaçırır* Mürekkep... her yerde mürekkep var, okuldayız!"
+   ],
+   "grudge": [
+    "Nazif Bey diplomam olmadığını kasabaya yazıp okulu kapattıracak, bahçesini de satacaktı.",
+    "*Elleri titrer, defteri kapatır* Yedi çocuk... yedi çocuk sokakta kalacaktı. Lütfen başka bir şey sorun, ben o gece defter okuyordum, sadece defter."
+   ],
+   "suspect": [
+    "Şükrüye Teyze bana uykusuzluk için ıhlamur ve haşhaş verir. Taşkından beri uyuyamıyorum.",
+    "Lütfi Hoca yetimlerin okul masrafını sandıktan verir. O olmasa okul çoktan kapanırdı."
+   ],
+   "heard": [
+    "Sabah sekizde zili çalarım, yedi çocuğa harf, hesap, biraz da coğrafya öğretirim. Akşam defterleri okurum. Bazen yoklamada ölen çocukların adlarını da okurum, alışkanlık.",
+    "Mürekkep... her yerde mürekkep var, okuldayız!"
+   ],
+   "secret": [
+    "Öğretmenlik diploması yok; okumayı ve yazmayı babasından öğrendi. Nazif bunu bilip okulu kapattıracaktı.",
+    "*Sesi titrer* Öğretmenlik diploması yok; okumayı ve yazmayı babasından öğrendi. Nazif bunu bilip okulu kapattıracaktı. Mürekkep... her yerde mürekkep var, okuldayız!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 405,
+   "autopsy": "Boyunda kalın kenevir halata uyan yatay ip izi; deride kıl lifleri.",
+   "alibi": [
+    "Fenerin başındaydım, yirmi yıldır olduğu gibi.",
+    "Fenerin başındaydım, yirmi yıldır olduğu gibi. *Gözlerini kaçırır* Fener... fener yarım saat söndü, fitil bitti dedim ya!"
+   ],
+   "grudge": [
+    "Nazif Bey feneri masraf diye kapatacak, beni yirmi yıl sonra aç bırakacaktı.",
+    "*Şişeye uzanır, sonra elini geri çeker* Karanlık... karanlık her şeyi örtüyor amirim. Fitil bitti dedim. Bitti işte."
+   ],
+   "suspect": [
+    "Gülizar'ın kocası Selim, kardeşim Rıfat'la aynı gece öldü. İkimiz de aynı göle bakarız, konuşmayız.",
+    "Sabri'nin kahvehanesinde içerim. Bana veresiye rakı verir, bir tek o."
+   ],
+   "heard": [
+    "Akşam fitili değiştiririm, camları silerim, gece boyunca yağ eklerim. Gündüz uyurum. Bir de kardeşimin kayığını boyarım, kimse kullanmaz ama boyarım.",
+    "Fener... fener yarım saat söndü, fitil bitti dedim ya!"
+   ],
+   "secret": [
+    "O gece kapısına bırakılan bir kese para karşılığında feneri yarım saat söndürdü.",
+    "*Sesi titrer* O gece kapısına bırakılan bir kese para karşılığında feneri yarım saat söndürdü. Fener... fener yarım saat söndü, fitil bitti dedim ya!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 406,
+   "autopsy": "Göğüste kıvrık, sivri demir bir aletle açılmış delici yara; yarada buğday kabuğu.",
+   "alibi": [
+    "Ambarı kilitleyip eve gittim, sabah ezanında gelip cesedi ben buldum.",
+    "Ambarı kilitleyip eve gittim, sabah ezanında gelip cesedi ben buldum. *Gözlerini kaçırır* Çuvallar... otuz çuval, sadece otuz çuval!"
+   ],
+   "grudge": [
+    "Eksik otuz çuval yüzünden Nazif Bey beni hapse attıracaktı.",
+    "*Terini siler, sesi yükselir* Ben bulduğumu söyledim! Sabah ezanında! Bir adam bir cesedi iki kere bulamaz ya, değil mi amirim?"
+   ],
+   "suspect": [
+    "Ambarın öteki anahtarı Muhtar İsmet'te. Gece o anahtarla kim girdiyse kilidi kırmadan açtı.",
+    "Şaban'ın torunu aç kalmasın diye ona ayda bir çuval verdim. Kimseye söylemeyin."
+   ],
+   "heard": [
+    "Sabah ambarı açarım, çuvalları sayarım, fareleri kovalarım. Eskiden günde on mavna yüklerdik. Şimdi ayda bir araba gelirse şükrederim.",
+    "Çuvallar... otuz çuval, sadece otuz çuval!"
+   ],
+   "secret": [
+    "Ambardaki otuz çuval vergi buğdayını gizlice satıp parasını taşkından sonra aç kalan ailelere dağıttı.",
+    "*Sesi titrer* Ambardaki otuz çuval vergi buğdayını gizlice satıp parasını taşkından sonra aç kalan ailelere dağıttı. Çuvallar... otuz çuval, sadece otuz çuval!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 407,
+   "autopsy": "Ensede geniş, yassı bir cisimle oluşmuş darbe; akciğerlerde göl suyu.",
+   "alibi": [
+    "Kayıkhanede kayıkları kontrol ettim.",
+    "Kayıkhanede kayıkları kontrol ettim. *Gözlerini kaçırır* Göl... göl kocamı da böyle almıştı."
+   ],
+   "grudge": [
+    "Kocamın ölümünden sorumluydu, kayıklarımı da rehin diye elimden alacaktı.",
+    "*Küreği duvara dayar, sırtını döner* Göl alacağını alır amirim. Benim kocamı aldı. Bu sefer de... neyse. Sorunuzu sorun."
+   ],
+   "suspect": [
+    "Bahri'nin kardeşi Rıfat ile kocam aynı gece öldü. Bahri hâlâ kendini suçlar, ben de onu suçlamam.",
+    "Şaban kocamın çocukluk arkadaşıydı. Ağlarını ben yamarım, o bana balık bırakır."
+   ],
+   "heard": [
+    "Sabah kayıkların kalasını kontrol ederim, zift kaynatırım, delikleri yamarım. Akşamları göle açılıp ağ atarım. Kocamın öğrettiği her şeyi yapıyorum, bir tek ölmeyi öğretmedi.",
+    "Göl... göl kocamı da böyle almıştı."
+   ],
+   "secret": [
+    "Kocasının ölümünden Nazif'i sorumlu tutuyor; o gece küçük sandalı kendisi kullandı ama nedenini söylemiyor.",
+    "*Sesi titrer* Kocasının ölümünden Nazif'i sorumlu tutuyor; o gece küçük sandalı kendisi kullandı ama nedenini söylemiyor. Göl... göl kocamı da böyle almıştı."
+   ],
+   "qa": []
+  },
+  {
+   "id": 408,
+   "autopsy": "Karında uzun, tek ağızlı bir bıçakla açılmış derin yara; yarada balık pulu.",
+   "alibi": [
+    "Gece yarısına kadar gölde ağ attım, sonra barakada ağ yamadım.",
+    "Gece yarısına kadar gölde ağ attım, sonra barakada ağ yamadım. *Gözlerini kaçırır* Bıçağım... bıçağım kayboldu dedim ya evlat!"
+   ],
+   "grudge": [
+    "Nazif Bey göle vergi koydu; ödeyemezsem ağlarımı yakıp barakamı yıkacaktı. Torunum aç kalacaktı.",
+    "*Ağın ipini parmaklarına dolar* Torunum Ahmet ekmek diye ağladı o akşam... Ne yapsaydım evlat? Ben gece gölden hiç çıkmadım, söyledim size."
+   ],
+   "suspect": [
+    "Gülizar'ın kocası Selim benim çırağımdı. Ağlarımı Gülizar yamar, ben de ona balık bırakırım.",
+    "Hüsnü ayda bir torunuma bir çuval un bırakır. Bilmiyorum sanıyor, ama biliyorum. Allah razı olsun."
+   ],
+   "heard": [
+    "Gün doğmadan ağ atarım, öğlen ağ yamarım, akşam torunum Ahmet'e balık kızartırım. Gerisi göle bakıp susmak.",
+    "Bıçağım... bıçağım kayboldu dedim ya evlat!"
+   ],
+   "secret": [
+    "Gölden ağına takılan, taşkında ölenlere ait eşyaları gizlice sahiplerinin kapısına bırakıyor. O gece ağına takılan ipek şal parçasını da sakladı.",
+    "*Sesi titrer* Gölden ağına takılan, taşkında ölenlere ait eşyaları gizlice sahiplerinin kapısına bırakıyor. O gece ağına takılan ipek şal parçasını da sakladı. Bıçağım... bıçağım kayboldu dedim ya evlat!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 409,
+   "autopsy": "Gövdede çok sayıda ezik ve kaburga kırığı; akciğerlerde dere suyu ve un tozu.",
+   "alibi": [
+    "Değirmenin başındaydım. Gece yarısı çarkı durdurdum, oğlumun yanına yattım.",
+    "Değirmenin başındaydım. Gece yarısı çarkı durdurdum, oğlumun yanına yattım. *Gözlerini kaçırır* Çark kendi döndü! Bent kapağını biri açmış, ben değil!"
+   ],
+   "grudge": [
+    "Nazif Bey değirmenin su hakkını şehre satacaktı. Kocamı öldüren kilidin sahibi şimdi de bizi kurutacaktı.",
+    "*Un çuvalını yere bırakır, elleri titrer* O kilit... o kilidi kocamın tırnak izleriyle buldum ben. Bir adam bunu nasıl unutur? Ben o gece çarkı durdurdum, gerisini bilmiyorum."
+   ],
+   "suspect": [
+    "Hüsnü'nün getirdiği buğdayı öğütürüm. Ne kadar getirdiğini sormam, bilmek istemem.",
+    "Kevser'in fırınına un benden gider. İkimiz de dul kaldık, ikimiz de çocuk büyütüyoruz."
+   ],
+   "heard": [
+    "Sabah çarkı açarım, köylünün buğdayını öğütürüm, akşam taşı soğuturum. Oğlum Murat yanımda oturur, konuşmaz ama bana bakar.",
+    "Çark kendi döndü! Bent kapağını biri açmış, ben değil!"
+   ],
+   "secret": [
+    "Bent kapağının taşkın gecesi Nazif'in emriyle kilitli tutulduğunu biliyor; kapağın kırık kilidini üç yıldır un çuvallarının altında saklıyor.",
+    "*Sesi titrer* Bent kapağının taşkın gecesi Nazif'in emriyle kilitli tutulduğunu biliyor; kapağın kırık kilidini üç yıldır un çuvallarının altında saklıyor. Çark kendi döndü! Bent kapağını biri açmış, ben değil!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 410,
+   "autopsy": "Kafatasında uzun, silindirik demir bir cisimle oluşmuş çizgisel kırık; yarada pas.",
+   "alibi": [
+    "Handaydım, misafirlerimi bekledim, kapıyı gece yarısı sürgüledim.",
+    "Handaydım, misafirlerimi bekledim, kapıyı gece yarısı sürgüledim. *Gözlerini kaçırır* Defterin sayfası... fare kemirdi, fare!"
+   ],
+   "grudge": [
+    "Nazif Bey hanın tapusunu borcuma karşılık alacaktı. Arka odadaki aileler sokakta kalacaktı.",
+    "*Önlüğünü sıkar* Arka odada iki küçük çocuk uyuyordu efendim... Onları kar altına atacaktı. Ben... ben sürgüyü sadece kapıya taktım, hepsi bu."
+   ],
+   "suspect": [
+    "Sabri'yle her akşam kahvehanede tavla oynarız. O gece Nazif hepimizin borcunu bağırdı, Sabri'nin yüzü kireç gibi oldu.",
+    "Cafer'in çocukları taşkından sonra iki ay hanımda kaldı. Annesiz büyüyorlar."
+   ],
+   "heard": [
+    "Sabah avluyu süpürürüm, kuyudan su çekerim, akşam kapıyı sürgülerim. Yakup'la beraber tamir edecek bir şey ararız, her gün bir yer çöker.",
+    "Defterin sayfası... fare kemirdi, fare!"
+   ],
+   "secret": [
+    "Hanın arka odalarında evi yıkılan iki aileyi parasız barındırıyor. Nazif'in kira defterinde bu odalar «boş» yazıyor.",
+    "*Sesi titrer* Hanın arka odalarında evi yıkılan iki aileyi parasız barındırıyor. Nazif'in kira defterinde bu odalar «boş» yazıyor. Defterin sayfası... fare kemirdi, fare!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 411,
+   "autopsy": "Ağız ve burunda pamuklu kumaş lifleri; kanda yüksek kömür dumanı, sıcakta boğulma.",
+   "alibi": [
+    "Külhanı yakıp sabah için su ısıttım. Saliha yanımdaydı.",
+    "Külhanı yakıp sabah için su ısıttım. Saliha yanımdaydı. *Gözlerini kaçırır* Göbek taşındaki kırmızılık kına, kına! Kadınlar kına yaktı!"
+   ],
+   "grudge": [
+    "Nazif Bey hamamı alıp kadınlar gününü kaldıracaktı. Sakladığım kadınları da kocalarına teslim edecekti.",
+    "*Peştamalı parmaklarında büker* Kızımın cesedi bu kapının önüne vurdu... Burası benim mezarım da, kalem de. O adam buraya giremezdi! Ben külhandan hiç ayrılmadım."
+   ],
+   "suspect": [
+    "Şükrüye Bacı bana kına, sabun otu verir. Kadınların derdini o da bilir, ben de.",
+    "Hacer ikizlerini kaybetti, ben Zeynep'imi. İkimiz kızıl ay gecesi beraber ağlarız."
+   ],
+   "heard": [
+    "Sabah külhanı yakarım, kurnaları ovarım, öğlen kadınlar gelir. Akşam kızım Saliha'yla taşları yıkarız. Kadınlar günü bu köyün tek bayramıdır.",
+    "Göbek taşındaki kırmızılık kına, kına! Kadınlar kına yaktı!"
+   ],
+   "secret": [
+    "Kocasından dayak yiyen iki kadını geceleri hamamın soyunmalığında saklıyor. Nazif bunu öğrenip kocalarına söyleyecekti.",
+    "*Sesi titrer* Kocasından dayak yiyen iki kadını geceleri hamamın soyunmalığında saklıyor. Nazif bunu öğrenip kocalarına söyleyecekti. Göbek taşındaki kırmızılık kına, kına! Kadınlar kına yaktı!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 412,
+   "autopsy": "Göğüste üçgen kesitli, uzun bir süngüyle açılmış delici yara.",
+   "alibi": [
+    "Devriyeden dönüp rapor yazdım, uyudum.",
+    "Devriyeden dönüp rapor yazdım, uyudum. *Gözlerini kaçırır* Raporun saatini yanlış yazmışım, kazıdım o kadar!"
+   ],
+   "grudge": [
+    "Nazif Bey kumar senedimle beni kölesi yaptı. Rütbemi söktürüp hapse attıracaktı.",
+    "*Kalpağını çıkarır, saçını sıvazlar* O gece de karakoldaydım... Taşkın gecesi de karakoldaydım. Hep karakoldayım ben amirim. Emine boğulurken de, o adam ölürken de."
+   ],
+   "suspect": [
+    "Halim süngümü o akşam biledi. Her ay biler, olağan bir şey.",
+    "Sabri'nin kahvehanesinde oynarım. Nazif oyunu kurar, ben kaybederim. Sabri bilir."
+   ],
+   "heard": [
+    "Sabah bayrağı çekerim, köyü dolaşırım, akşam rapor yazarım. Geceleri kahvehanede kâğıt oynarım. Rapor yalan, kâğıt gerçek.",
+    "Raporun saatini yanlış yazmışım, kazıdım o kadar!"
+   ],
+   "secret": [
+    "Nazif'e büyük bir kumar borcu var; senet Nazif'teydi. Taşkın gecesi Nazif'in emriyle karakoldan çıkmadığını kimseye söylemedi.",
+    "*Sesi titrer* Nazif'e büyük bir kumar borcu var; senet Nazif'teydi. Taşkın gecesi Nazif'in emriyle karakoldan çıkmadığını kimseye söylemedi. Raporun saatini yanlış yazmışım, kazıdım o kadar!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 413,
+   "autopsy": "Mide içeriğinde yüksek doz arsenik; kahve telvesiyle karışık. Kusma ve kramp izleri.",
+   "alibi": [
+    "Kahvehaneyi gece yarısı kapattım, eve gidip Hatice'nin yanında oturdum.",
+    "Kahvehaneyi gece yarısı kapattım, eve gidip Hatice'nin yanında oturdum. *Gözlerini kaçırır* O zehir fareler içindi! Fareler!"
+   ],
+   "grudge": [
+    "Nazif Bey kahvehanemi vergi borcuna karşılık alacaktı, beni herkesin önünde rezil etti.",
+    "*Cezveyi ocaktan alır, eli yanar, fark etmez* Hatice'nin ilacını o kahvehaneden kazanıyordum amirim... Ben sadece kahve pişirdim. Her akşam pişirdiğim kahveyi."
+   ],
+   "suspect": [
+    "Mahmut'la her akşam tavla oynarız. Kaybeder ama hiç kızmaz. Köyün en sabırlı adamı.",
+    "Onbaşı burada kâğıt oynar, hep kaybeder. Nazif onu bir köpek gibi oynatırdı."
+   ],
+   "heard": [
+    "Sabah ocağı yakarım, öğlen Hatice'ye çorba götürürüm, akşam köyün erkeklerine kahve pişiririm. Gece Hatice'nin kapısını kilitlerim, göle yürümesin diye.",
+    "O zehir fareler içindi! Fareler!"
+   ],
+   "secret": [
+    "Ocağın arkasında fare zehri, arsenik saklıyor. Karısının göle yürüme ihtimalinden korktuğu geceler kendisi için de düşündüğü olmuş.",
+    "*Sesi titrer* Ocağın arkasında fare zehri, arsenik saklıyor. Karısının göle yürüme ihtimalinden korktuğu geceler kendisi için de düşündüğü olmuş. O zehir fareler içindi! Fareler!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 414,
+   "autopsy": "Şakakta köşeli, pirinç bir cisimle oluşmuş çökme kırığı; yarada pirinç talaşı.",
+   "alibi": [
+    "Postanede gece geç saate kadar gelen mektupları ayırdım.",
+    "Postanede gece geç saate kadar gelen mektupları ayırdım. *Gözlerini kaçırır* Mühür mumu... o mumu ben dökmedim!"
+   ],
+   "grudge": [
+    "Nazif Bey beni mektup açmakla suçlayıp görevden attıracak, yerime yeğenini koyacaktı.",
+    "*Mühür mumunu parmaklarında ezer* Annem o telgraf yüzünden öldü amirim. Benim çektiğim telgraf! Ben... ben o gece sadece mektup ayırdım, adresleri okudum."
+   ],
+   "suspect": [
+    "Saadet Hanım'ın kocasının yazdığı mektubun kopyası bende de var. Kimseye söylemedim, ona da.",
+    "Muhtar İsmet'in mektupları Nazif'inkilerle aynı mühürle gelir. Bu bir şey anlatır."
+   ],
+   "heard": [
+    "Sabah posta arabasını karşılarım, mektupları ayırırım, telgraf çekerim. Akşam mektupları okurum... yani, adresleri okurum.",
+    "Mühür mumu... o mumu ben dökmedim!"
+   ],
+   "secret": [
+    "Mektupları gizlice açıp okuyor. Taşkından önce çektiği telgrafın Nazif tarafından şehre hiç ulaştırılmadığını bir mektuptan öğrendi; kopyasını saklıyor.",
+    "*Sesi titrer* Mektupları gizlice açıp okuyor. Taşkından önce çektiği telgrafın Nazif tarafından şehre hiç ulaştırılmadığını bir mektuptan öğrendi; kopyasını saklıyor. Mühür mumu... o mumu ben dökmedim!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 415,
+   "autopsy": "Boyunda örgü desenli ince bir kayışla oluşmuş boğma izi; deride at kılı.",
+   "alibi": [
+    "Samanlıkta uyuyordum, atların yanında.",
+    "Samanlıkta uyuyordum, atların yanında. *Gözlerini kaçırır* Kırbaçtaki kan atın kanı, atın! Topal kısrak yaralandı!"
+   ],
+   "grudge": [
+    "Nazif Bey beni kırbaçladı, ücretimi vermedi. Atlarımı da satıp beni sokağa atacaktı.",
+    "*Sırtını duvara yaslar, kekelemesi artar* O... o adam beni atların önünde dövdü amirim. Ali'nin ahırında. Ben... ben samanlıkta uyuyordum, uyuyordum dedim."
+   ],
+   "suspect": [
+    "Halim Usta atların nalını parasız çakar. Bana «oğlum» der, benden başka kimse demez.",
+    "Saadet Hanım'ın arabacısı gitti, atları bana bıraktı. Para veremiyor ama ekmek veriyor."
+   ],
+   "heard": [
+    "Sabah atları sularım, tımar ederim, samanı çeviririm. Akşam Ali'nin oyuncak atını cebime koyar, ahırda uyurum. Evim yok, ahır evim.",
+    "Kırbaçtaki kan atın kanı, atın! Topal kısrak yaralandı!"
+   ],
+   "secret": [
+    "Nazif'in yıllardır vermediği ücretini almak için samanlığa gizlice para biriktiriyor; Nazif'in atlarından birini satıp köyden kaçmayı planlıyordu.",
+    "*Sesi titrer* Nazif'in yıllardır vermediği ücretini almak için samanlığa gizlice para biriktiriyor; Nazif'in atlarından birini satıp köyden kaçmayı planlıyordu. Kırbaçtaki kan atın kanı, atın! Topal kısrak yaralandı!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 416,
+   "autopsy": "Kanda yüksek miktarda banotu zehri; göz bebekleri aşırı büyümüş, kalp durması.",
+   "alibi": [
+    "Dükkânımda otları kuruttum, sonra yattım. Dükkânın arkasında yatarım.",
+    "Dükkânımda otları kuruttum, sonra yattım. Dükkânın arkasında yatarım. *Gözlerini kaçırır* Defterime bakın, kime ne sattıysam yazdım!"
+   ],
+   "grudge": [
+    "Nazif Bey beni cadılıkla suçlayıp dükkânımı yaktıracaktı. Salgında ölen çocukları bana yıkacaktı.",
+    "*Havanın tokmağını bırakır* Otlar şifadır evladım, ama her şifa bir zehirdir de. Ben ömrümde... ömrümde kimseye zarar vermedim. Defterime bakın."
+   ],
+   "suspect": [
+    "Nuriye öğretmen taşkından beri uyuyamıyor. Ona ıhlamurla biraz haşhaş veririm. Çok değil.",
+    "Sabri'nin karısı Hatice'ye de uyku ilacı veririm. Sabri parasını sonra öder, bazen ödemez."
+   ],
+   "heard": [
+    "Sabah dağa çıkıp ot toplarım, öğlen kuruturum, akşam derdi olan kapımı çalar. Kimine ıhlamur, kimine dua, kimine sus derim.",
+    "Defterime bakın, kime ne sattıysam yazdım!"
+   ],
+   "secret": [
+    "Satış defterine sonradan isim ekledi; kime zehirli ot verdiğini değiştirdi. Nuriye öğretmene ve Hatice'ye uyku için haşhaş veriyor.",
+    "*Sesi titrer* Satış defterine sonradan isim ekledi; kime zehirli ot verdiğini değiştirdi. Nuriye öğretmene ve Hatice'ye uyku için haşhaş veriyor. Defterime bakın, kime ne sattıysam yazdım!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 417,
+   "autopsy": "Kafatasında kare yüzlü ağır bir çekiçle oluşmuş çökme kırığı; yarada kömür isi.",
+   "alibi": [
+    "Ocağın başındaydım, Onbaşı'nın süngüsünü biledim, sonra yattım.",
+    "Ocağın başındaydım, Onbaşı'nın süngüsünü biledim, sonra yattım. *Gözlerini kaçırır* Pas da kırmızıdır amirim, pas!"
+   ],
+   "grudge": [
+    "Nazif Bey kömür borcum yüzünden örsümü ve ocağımı haczettirecekti. Beş çocuğum aç kalacaktı.",
+    "*Çekiç sapını avucunda sıkar* Musa'm o bendin başında öldü... Bendin parasını yiyen adam bana borç senedi uzattı. Ben... ben o gece demir dövdüm, sesimi bütün köy duydu."
+   ],
+   "suspect": [
+    "Onbaşı'nın süngüsünü o gece biledim. Her ay bilerim, deftere de yazarım.",
+    "Bilal'in atlarının nalını parasız çakarım. Musa'yla aynı yaşta olsaydı... neyse."
+   ],
+   "heard": [
+    "Gün doğarken ocağı yakarım, nal çakarım, saban demiri döverim. Akşam dört çocuğuma ekmek götürürüm. Musa'nın yerini kimse doldurmaz, ama işi bölüştük.",
+    "Pas da kırmızıdır amirim, pas!"
+   ],
+   "secret": [
+    "Taşkından sonra yıkık bendin demir parçalarını gizlice söküp eritti ve sattı. Devletin malıydı, Nazif biliyordu.",
+    "*Sesi titrer* Taşkından sonra yıkık bendin demir parçalarını gizlice söküp eritti ve sattı. Devletin malıydı, Nazif biliyordu. Pas da kırmızıdır amirim, pas!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 418,
+   "autopsy": "Başta geniş, yassı tahta bir cisimle oluşmuş çok sayıda darbe; yarada un ve odun külü.",
+   "alibi": [
+    "Gece ikide hamur yoğurmaya başladım, kızım Elif yanımdaydı.",
+    "Gece ikide hamur yoğurmaya başladım, kızım Elif yanımdaydı. *Gözlerini kaçırır* Kızımı karıştırmayın, o bir şey bilmiyor!"
+   ],
+   "grudge": [
+    "Nazif Bey on beş yaşındaki kızımı hizmetçi diye şehre götürecekti. Borcuma karşılık.",
+    "*Hamur teknesine tutunur* Kızımı götürecekti... Şehirde «hizmetçi» diye ne yaptıklarını biliyor musunuz amirim? Ben... ben hamur yoğurdum, her gece yoğurduğum gibi."
+   ],
+   "suspect": [
+    "Hüsnü bana yarı fiyatına un verir. Nereden geldiğini sormam. Çocuklar ekmek yiyor, o kadar.",
+    "Fadime'nin değirmeninde öğütülür unum. İkimiz de dulu, ikimiz de çocuk büyütüyoruz."
+   ],
+   "heard": [
+    "Gece ikide hamur yoğururum, sabah fırını yakarım, gün ağarırken köyün ekmeği çıkar. Elif bana yardım eder, küçük Zehra uyur.",
+    "Kızımı karıştırmayın, o bir şey bilmiyor!"
+   ],
+   "secret": [
+    "Hüsnü'nün ambardan gizlice sattığı vergi buğdayından un alıyor; yarı fiyatına. Ekmeği bu yüzden hâlâ ucuz.",
+    "*Sesi titrer* Hüsnü'nün ambardan gizlice sattığı vergi buğdayından un alıyor; yarı fiyatına. Ekmeği bu yüzden hâlâ ucuz. Kızımı karıştırmayın, o bir şey bilmiyor!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 419,
+   "autopsy": "Boyunda ince, kırmızı yün lifli boğma izi; tırnak altında kırmızı boya.",
+   "alibi": [
+    "Tezgâhta kırmızı kilimi dokudum, sonra mezarlığa gittim.",
+    "Tezgâhta kırmızı kilimi dokudum, sonra mezarlığa gittim. *Gözlerini kaçırır* İpliğimi biri aldı... ben de arıyorum!"
+   ],
+   "grudge": [
+    "Nazif Bey kilimlerimi kendi adına şehirde sattı, parasını yedi. Tezgâhlarıma da el koyacaktı.",
+    "*Mekiği tezgâha bırakır* Kızlarımın direğine... o adam o direğe yaslanmış gülüyordu amirim. Ben ipimi bağlamaya gittim sadece. Her kızıl ayda yaptığım gibi."
+   ],
+   "suspect": [
+    "Kadir Amca kızlarıma boş mezar kazdı. Taşlarına adlarını o kazıdı. Ona kilim dokudum.",
+    "Saadet Hanım'a ipek şal dokudum. Kaybolmuş diyor. Kimse kaybetmez benim şalımı."
+   ],
+   "heard": [
+    "Sabah tezgâha otururum, akşama kadar dokurum. Her kızıl ay gecesi kızlarımın boş mezarına kırmızı bir kilim sererim. Başka işim yok.",
+    "İpliğimi biri aldı... ben de arıyorum!"
+   ],
+   "secret": [
+    "Her kızıl ay gecesi iskeleye gidip kızlarının en son görüldüğü direğe kırmızı bir ip bağlıyor. O gece de iskeledeydi.",
+    "*Sesi titrer* Her kızıl ay gecesi iskeleye gidip kızlarının en son görüldüğü direğe kırmızı bir ip bağlıyor. O gece de iskeledeydi. İpliğimi biri aldı... ben de arıyorum!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 420,
+   "autopsy": "Göğüste kıvrık ağızlı bir bıçakla açılmış yara; yarada sönmüş kireç.",
+   "alibi": [
+    "Tabakhanede derileri kireçledim, gece yarısı kuyuların başındaydım.",
+    "Tabakhanede derileri kireçledim, gece yarısı kuyuların başındaydım. *Gözlerini kaçırır* Keçi kanıydı o, keçi!"
+   ],
+   "grudge": [
+    "Nazif Bey tabakhaneyi kapatıp kireç kuyularını mühürleyecekti. Çocuklarım aç kalacaktı.",
+    "*Bıçağını önlüğüne siler, bir daha siler* Yusuf benim çocuklarım için öldü amirim... O adam Yusuf'un ölümüne «iyi kurtuldu» dedi. Ben... ben gece derileri kireçledim, sadece."
+   ],
+   "suspect": [
+    "Lütfi Hoca'nın oğlu Yusuf benim çocuklarımı kurtardı, kendini kurtaramadı. Hocanın elini her gün öperim.",
+    "Mahmut taşkından sonra çocuklarıma iki ay hanında baktı. Bu köyde iyiliğin adı Mahmut'tur."
+   ],
+   "heard": [
+    "Sabah derileri kireçe yatırırım, öğlen yüzerim, akşam dereye çalkalarım. Çocuklarım Hoca'nın yanında Kur'an okur. Yusuf'un yerine onlara o bakıyor.",
+    "Keçi kanıydı o, keçi!"
+   ],
+   "secret": [
+    "Vergi kaçırmak için derileri gizlice gölün karşı kıyısına satıyor. Yusuf'un ölümünden sonra Lütfi Hoca'ya her ay adını vermeden para bırakıyor.",
+    "*Sesi titrer* Vergi kaçırmak için derileri gizlice gölün karşı kıyısına satıyor. Yusuf'un ölümünden sonra Lütfi Hoca'ya her ay adını vermeden para bırakıyor. Keçi kanıydı o, keçi!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 421,
+   "autopsy": "Şakakta küçük, yoğun bir pirinç cisimle oluşmuş çökme kırığı; yarada mühür mürekkebi.",
+   "alibi": [
+    "Muhtarlıkta defterleri düzenledim, gece yarısı eve gittim.",
+    "Muhtarlıkta defterleri düzenledim, gece yarısı eve gittim. *Gözlerini kaçırır* Tapu defteri... yerinde yoktu, bilmiyorum!"
+   ],
+   "grudge": [
+    "Nazif Bey ortaklığımızı bozup sahte makbuzları şehre gösterecekti. Bendin suçunu bana yıkacaktı.",
+    "*Mührü masaya bırakır, eli titrer* Sevda'm o bendin dibinde öldü amirim. Benim mührümle... benim mührüm. Ben o gece defter düzenledim, sadece defter."
+   ],
+   "suspect": [
+    "Kadir mezarlığın tapusu yüzünden benden nefret ediyor. Haklı. O kâğıda ben mühür bastım.",
+    "Saadet Hanım'ın kocası Rıza Ağa beni yetiştirdi. Onun konağına senet gönderen de ben oldum. Utanıyorum."
+   ],
+   "heard": [
+    "Sabah defterleri açarım, köylünün derdini yazarım, öğlen mühür basarım. Akşam Sevda'nın mezarına giderim. Taşı yok, ben de yapamadım.",
+    "Tapu defteri... yerinde yoktu, bilmiyorum!"
+   ],
+   "secret": [
+    "Bent tamir parasını Nazif'le paylaştı, sahte tamir makbuzlarını kendi mührüyle onayladı. Taşkından sonra boşalan evlerin tapusunu da Nazif'e o geçirdi.",
+    "*Sesi titrer* Bent tamir parasını Nazif'le paylaştı, sahte tamir makbuzlarını kendi mührüyle onayladı. Taşkından sonra boşalan evlerin tapusunu da Nazif'e o geçirdi. Tapu defteri... yerinde yoktu, bilmiyorum!"
+   ],
+   "qa": []
+  },
+  {
+   "id": 601,
+   "autopsy": "Ensede yarım ay biçiminde, derin bir demir kanca yarası.",
+   "alibi": [
+    "Gece yarısı kampın başındaydım. Arabaların arasında nöbet tuttum, Selim de yanımdaydı.",
+    "Gece yarısı kampın başındaydım. Arabaların arasında nöbet tuttum, Selim de yanımdaydı. *Gözlerini kaçırır* Kafilede herkesin bir yükü var Dedektif Bey. Benimki daha ağır, o kadar."
+   ],
+   "grudge": [
+    "Tevfik'in defteri onun otuz yıllık hırsızlığını belgeliyordu; ortaklık öğrenirse hem işi hem arabaları giderdi.",
+    "*Nasırlı ellerini açar* Otuz yıl... Otuz yıl o ormandan ekmek çıkardım. Bir kâtibin mürekkebi beni silecekti. Çamın dibinde konuşmak istedim, o defteri vermedi."
+   ],
+   "suspect": [
+    "Selim benim yanımda büyüdü. Gece yarısı nöbette yanımdaydı.",
+    "Melek Hanım kocasını aramaya kalktı. Ormanda kadın başına ne arar?"
+   ],
+   "heard": [
+    "Sabah arabaları yüklerim, öğlen yol açarım, akşam nöbetleri bölerim. Kafilede kimin ne yaptığını ben bilirim.",
+    "Kafilede herkesin bir yükü var Dedektif Bey. Benimki daha ağır, o kadar."
+   ],
+   "secret": [
+    "Ortaklığın kayıtlarında yüklerin yarısını eksik gösterip farkı kendi cebine koyuyordu. Tevfik bunu defterine yazmıştı.",
+    "*Sesi titrer* Ortaklığın kayıtlarında yüklerin yarısını eksik gösterip farkı kendi cebine koyuyordu. Tevfik bunu defterine yazmıştı. Kafilede herkesin bir yükü var Dedektif Bey. Benimki daha ağır, o kadar."
+   ],
+   "qa": []
+  },
+  {
+   "id": 602,
+   "autopsy": "Şakakta geniş, yassı bir darbe; yarada kömür tozu ve is.",
+   "alibi": [
+    "Gece yarısı ocağın başındaydım. Kömür gece bekçisiz bırakılmaz. Avcı Yusuf da ısınmaya geldi.",
+    "Gece yarısı ocağın başındaydım. Kömür gece bekçisiz bırakılmaz. Avcı Yusuf da ısınmaya geldi. *Gözlerini kaçırır* Kömür yanar Dedektif Bey, kâğıt da yanar. Ama bazı şeyler yanmaz."
+   ],
+   "grudge": [
+    "Ortaklık, ocağın tapusunu kocasının ölümünden sonra borç diye elinden almıştı; tek kanıt Tevfik'in defteriydi.",
+    "*Kara ellerini dizlerine bastırır* O defter kocamın mezar taşıydı. Ocağımı borç diye yazmışlardı. Çamın dibinde istedim, vermedi. Kürekle vurdum... bir kere."
+   ],
+   "suspect": [
+    "Yusuf gece yarısı ocağıma ısınmaya geldi. Sabaha karşı gitti.",
+    "Rüstem kafileyi korur, kendini daha çok korur."
+   ],
+   "heard": [
+    "Ocağı yakarım, yığını toprakla örterim, üç gün beklerim. Kömür sabır ister, ben de sabırlıyım.",
+    "Kömür yanar Dedektif Bey, kâğıt da yanar. Ama bazı şeyler yanmaz."
+   ],
+   "secret": [
+    "Kocasının ölümünden sonra ortaklık ocağın tapusunu borç karşılığı almıştı. Tevfik'in defterinden o sayfayı koparıp ocağında yakmaya çalıştı.",
+    "*Sesi titrer* Kocasının ölümünden sonra ortaklık ocağın tapusunu borç karşılığı almıştı. Tevfik'in defterinden o sayfayı koparıp ocağında yakmaya çalıştı. Kömür yanar Dedektif Bey, kâğıt da yanar. Ama bazı şeyler yanmaz."
+   ],
+   "qa": []
+  },
+  {
+   "id": 603,
+   "autopsy": "Alında, ceviz dipçik biçiminde ezik ve kırık bir darbe.",
+   "alibi": [
+    "Gece yarısı Hatice'nin ocağında ısınıyordum. Sis kemiklerime işlemişti.",
+    "Gece yarısı Hatice'nin ocağında ısınıyordum. Sis kemiklerime işlemişti. *Gözlerini kaçırır* Av kaçarsa iz kalır. Avcı kaçarsa... o da iz bırakır."
+   ],
+   "grudge": [
+    "Tevfik'in defterinde izinsiz avları yazılıydı; ortaklık bunu öğrenirse ormandan sürülürdü.",
+    "*Tüfeğini duvara yaslar* Ulu Çam'ın yolunu ona ben gösterdim. Defteri bana verecekti, adımı silecekti. Vermedi. Dipçikle... sis her şeyi yuttu sandım."
+   ],
+   "suspect": [
+    "Hatice'nin ocağında ısındım. Ateşi iyi yakar.",
+    "Melek Hanım'ı kayına kadar ben götürdüm. Ağlıyordu."
+   ],
+   "heard": [
+    "Şafakta tuzaklara bakarım, öğlen et kurutırım, akşam kafileye yol gösteririm.",
+    "Av kaçarsa iz kalır. Avcı kaçarsa... o da iz bırakır."
+   ],
+   "secret": [
+    "Ortaklığın koruluğunda izinsiz avlanıyordu; Tevfik bunu öğrenmiş ve susması için ondan para almıyor, iyilik istiyordu: Ulu Çam'a giden yolu ona göstermesini.",
+    "*Sesi titrer* Ortaklığın koruluğunda izinsiz avlanıyordu; Tevfik bunu öğrenmiş ve susması için ondan para almıyor, iyilik istiyordu: Ulu Çam'a giden yolu ona göstermesini. Av kaçarsa iz kalır. Avcı kaçarsa... o da iz bırakır."
+   ],
+   "qa": []
+  },
+  {
+   "id": 604,
+   "autopsy": "Ensede yuvarlak, ağır bir darbe; yarada meşe kabuğu kırıntıları.",
+   "alibi": [
+    "Gece yarısı kulübemdeydim. Melek kızım derman için geldi, sabaha kadar oturduk.",
+    "Gece yarısı kulübemdeydim. Melek kızım derman için geldi, sabaha kadar oturduk. *Gözlerini kaçırır* Ağaçlar her şeyi görür evladım. Ama konuşmazlar. Ben de konuşmam."
+   ],
+   "grudge": [
+    "Ortaklık Ulu Çam'ı kesecekti; kararın imzası Tevfik'in defterindeydi. Nine için o ağaç atalarının mezarıydı.",
+    "*Bastonunu iki eliyle tutar* O çamı kesecekti. Benim ninemin ninesi dibinde yatar. Ona dokunma dedim, güldü. Baston elimdeydi. Ağaç gördü, ağaç susacak."
+   ],
+   "suspect": [
+    "Melek kızım derman için geldi, sabaha kadar yanımdaydı.",
+    "Hatice'nin kocasının yarasını ben sardım, kurtaramadım."
+   ],
+   "heard": [
+    "Sabah ot toplarım, öğlen kuruturum, akşam derde deva ararım. Gece de ormanı dinlerim.",
+    "Ağaçlar her şeyi görür evladım. Ama konuşmazlar. Ben de konuşmam."
+   ],
+   "secret": [
+    "Ortaklık Ulu Çam'ı ve çevresindeki koruyu kesmek için Tevfik'e imza bekliyordu. Nine, Tevfik'e kesim kararını yakmasını yalvarmıştı.",
+    "*Sesi titrer* Ortaklık Ulu Çam'ı ve çevresindeki koruyu kesmek için Tevfik'e imza bekliyordu. Nine, Tevfik'e kesim kararını yakmasını yalvarmıştı. Ağaçlar her şeyi görür evladım. Ama konuşmazlar. Ben de konuşmam."
+   ],
+   "qa": []
+  },
+  {
+   "id": 605,
+   "autopsy": "Şakakta kenarı dişli, ağır demir bir darbe; yarada yağ ve talaş.",
+   "alibi": [
+    "Gece yarısı hızardaydım. Son yükü biçiyordum, çark sabaha kadar döndü.",
+    "Gece yarısı hızardaydım. Son yükü biçiyordum, çark sabaha kadar döndü. *Gözlerini kaçırır* Çark durursa ben uyanırım. Ama o gece... uyuyakalmışım herhalde."
+   ],
+   "grudge": [
+    "Ortaklık hızara el koyacaktı; Ohannes'in tek kanıtı Tevfik'in yazmadığı bir senetti.",
+    "*Yağlı ellerini önlüğüne siler* Yirmi yıllık birikimim o hızardaydı. 'Senedini yazmam' dedi. Çamın dibinde son kez istedim. Elimdeki demir... ben makineyle konuşurum, insanla değil."
+   ],
+   "suspect": [
+    "Rüstem Usta yükü getirir, ben biçerim. İyi ortağız, dışarıdan bakınca.",
+    "Selim akşam son yükü getirdi, sonra kampa döndü."
+   ],
+   "heard": [
+    "Sabah çarkı yağlarım, öğlen kütük biçerim, gece de çarkın sesini dinlerim. Durursa uyanırım.",
+    "Çark durursa ben uyanırım. Ama o gece... uyuyakalmışım herhalde."
+   ],
+   "secret": [
+    "Hızarı ortaklıktan kiralamış gibi görünüyordu ama aslında satın almıştı; Tevfik'in defterinde senet yoktu ve ortaklık hızara el koyacaktı. Ohannes, Tevfik'ten senedi defterine yazmasını istemişti.",
+    "*Sesi titrer* Hızarı ortaklıktan kiralamış gibi görünüyordu ama aslında satın almıştı; Tevfik'in defterinde senet yoktu ve ortaklık hızara el koyacaktı. Ohannes, Tevfik'ten senedi defterine yazmasını istemişti. Çark durursa ben uyanırım. Ama o gece... uyuyakalmışım herhalde."
+   ],
+   "qa": []
+  },
+  {
+   "id": 606,
+   "autopsy": "Boyunda ince, derin bir boğulma izi; deride örgülü kayış deseni.",
+   "alibi": [
+    "Gece yarısı kamptaydım, Rüstem Usta'yla nöbet tuttuk. Akşam hızara son yükü götürüp döndüm.",
+    "Gece yarısı kamptaydım, Rüstem Usta'yla nöbet tuttuk. Akşam hızara son yükü götürüp döndüm. *Gözlerini kaçırır* Atlar ürküyor Dedektif Bey. Ben de biraz."
+   ],
+   "grudge": [
+    "Tevfik onun kereste hırsızlığını defterine yazmış ve ortaklığa bildireceğini söylemişti.",
+    "*Kırbacını dizine dolar* Son kez dedi... Ortaklığa yazacaktı. Zindan demek, annem demek. Kırbacı boynuna doladım, sadece korkutacaktım. Çam... çam beni gördü."
+   ],
+   "suspect": [
+    "Rüstem Usta gece yarısı benimle nöbetteydi, ateşin başında.",
+    "Ohannes Usta'ya akşam son yükü götürdüm."
+   ],
+   "heard": [
+    "Atları sularım, arabaları yüklerim, gerekirse geceleri yük taşırım.",
+    "Atlar ürküyor Dedektif Bey. Ben de biraz."
+   ],
+   "secret": [
+    "Kafilenin yüklerinden kereste çalıp köylere satıyordu; Tevfik onu yakalamış ve 'son kez' diye uyarmıştı.",
+    "*Sesi titrer* Kafilenin yüklerinden kereste çalıp köylere satıyordu; Tevfik onu yakalamış ve 'son kez' diye uyarmıştı. Atlar ürküyor Dedektif Bey. Ben de biraz."
+   ],
+   "qa": []
+  },
+  {
+   "id": 607,
+   "autopsy": "Boynun yanında iki uçlu, derin bir delici yara.",
+   "alibi": [
+    "Gece yarısı Gülbahar Nine'nin kulübesindeydim. Derman içtim, sabaha kadar oturduk.",
+    "Gece yarısı Gülbahar Nine'nin kulübesindeydim. Derman içtim, sabaha kadar oturduk. *Gözlerini kaçırır* On yıl önce bu kayının altında söz verdik. Ölüm ayırana dek."
+   ],
+   "grudge": [
+    "Defter yüzünden hayatlarının mahvolacağından korkuyordu; Tevfik defteri yakmayı reddetmiş, yolu gözü kapalı ölüme yürümüştü.",
+    "*Yazmasını avuçlarında sıkar* O defter bizi öldürecekti. Yak dedim, yakmadı. Çamın dibinde son kez yalvardım. Makasım elimdeydi... Ölüm ayırana dek dedik. Ayırdı."
+   ],
+   "suspect": [
+    "Gülbahar Nine bana derman verdi, sabaha kadar yanındaydım.",
+    "Selim beni köyden getirdi. İyi çocuk ama yalan söyler."
+   ],
+   "heard": [
+    "Köyde dikiş dikerim. Tevfik ayda bir gelirdi. Bu sefer gelmedi, ben geldim.",
+    "On yıl önce bu kayının altında söz verdik. Ölüm ayırana dek."
+   ],
+   "secret": [
+    "Tevfik'in defteri yüzünden hayatlarının tehlikede olduğunu biliyordu ve ondan defteri yakmasını istemişti. Tevfik reddedince evden ayrılmakla tehdit etmişti.",
+    "*Sesi titrer* Tevfik'in defteri yüzünden hayatlarının tehlikede olduğunu biliyordu ve ondan defteri yakmasını istemişti. Tevfik reddedince evden ayrılmakla tehdit etmişti. On yıl önce bu kayının altında söz verdik. Ölüm ayırana dek."
+   ],
+   "qa": []
   }
  ]
 }

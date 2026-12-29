@@ -20,6 +20,12 @@ namespace Dedektif3D.World
         public readonly Dictionary<int, BuildingGenerator.BuildingInstance> Buildings = new Dictionary<int, BuildingGenerator.BuildingInstance>();
         public readonly List<BuildingGenerator.BuildingInstance> DecorBuildings = new List<BuildingGenerator.BuildingInstance>();
         public readonly Dictionary<int, InteriorGenerator.InteriorInstance> Interiors = new Dictionary<int, InteriorGenerator.InteriorInstance>();
+        /// <summary>Açık havadaki deliller (Karaorman orman noktaları, Yıkıkköy'de gölün vurduğu defter).</summary>
+        public readonly Dictionary<int, GameObject> OutdoorClues = new Dictionary<int, GameObject>();
+        /// <summary>Karaorman: orman noktalarının dünya konumu ve başlığı (sis adımı ve gece çizelgesi için).</summary>
+        public readonly Dictionary<string, Vector3> NodePositions = new Dictionary<string, Vector3>();
+        /// <summary>Yıkıkköy gölü: taşkın eşiklerinde yükselir.</summary>
+        public Transform Lake { get; private set; }
 
         public Vector3 PlayerSpawn { get; private set; }
         public Quaternion PlayerSpawnRotation { get; private set; }
@@ -52,7 +58,7 @@ namespace Dedektif3D.World
         {
             foreach (var go in _generated) if (go != null) Destroy(go);
             _generated.Clear();
-            Buildings.Clear(); DecorBuildings.Clear(); Interiors.Clear();
+            Buildings.Clear(); DecorBuildings.Clear(); Interiors.Clear(); OutdoorClues.Clear(); NodePositions.Clear(); Lake = null;
             IntroPath.Clear(); IntroLook.Clear(); WalkPoints.Clear(); _occupied.Clear();
             Terrain?.Release();
             Terrain = null;
@@ -68,7 +74,10 @@ namespace Dedektif3D.World
             Track(town.gameObject);
             if (data.Id != "gizemli")
             {
-                if (data.Id == "golge_sehir") BuildGolgeSehir(town, data); else BuildSisoren(town, data);
+                if (data.Id == "golge_sehir") BuildGolgeSehir(town, data);
+                else if (data.Id == "yikikkoy") BuildYikikkoy(town, data);
+                else if (data.Id == "karaorman") BuildKaraorman(town, data);
+                else BuildSisoren(town, data);
                 PopulateLife(town, data);
                 BuildInteriors(world, data);
                 return;

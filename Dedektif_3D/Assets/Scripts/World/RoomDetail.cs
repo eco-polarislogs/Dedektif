@@ -542,7 +542,7 @@ namespace Dedektif3D.World
         public static void Rural(Transform t, BuildingDef d)
         {
             var det = Group("Ayrıntı", t, Vector3.zero).transform;
-            string key = d.Key ?? "";
+            string key = RuralBuildings.Base(d.Key) ?? "";
             string goods = GoodsFor(key);
             Shelves(det, new Vector3(-2.85f, 0, D / 2 - 0.02f), 180f, 3.95f, 0.25f, 0.5f, 6, goods, DarkOak, d.NpcId * 5 + 1);
             Shelves(det, new Vector3(2.85f, 0, D / 2 - 0.02f), 180f, 3.95f, 0.25f, 0.5f, 6, goods, DarkOak, d.NpcId * 5 + 43);

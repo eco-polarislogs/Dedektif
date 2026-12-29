@@ -149,7 +149,7 @@ namespace Dedektif3D.Core
             {
                 if (AutopsyReady) return "✓ OTOPSİ RAPORU HAZIR! [R]";
                 if (AutopsyTimerStarted) { int s = Mathf.CeilToInt(AutopsyTimeLeft); return $"OTOPSİ: {s / 60:00}:{s % 60:00}"; }
-                return $"OTOPSİ: BİNA {VisitedCount}/{GameData.ReqBuildings} | LAB {LabCount}/{GameData.ReqLabs}";
+                return $"OTOPSİ: BİNA {VisitedCount}/{GameData.ReqBuildings} | LAB {LabCount}/{GameData.ReqLabs}{StoryStatus}";
             }
         }
 
@@ -247,6 +247,12 @@ namespace Dedektif3D.Core
                     _clues[kv.Key].View = ci;
                 }
             }
+            foreach (var kv in Town.OutdoorClues)
+            {
+                var ci = kv.Value.AddComponent<ClueInteractable>();
+                ci.Setup(kv.Key, false, false);
+                if (_clues.TryGetValue(kv.Key, out var rc)) rc.View = ci;
+            }
             // Ceset: dedektif şeridin içine girip inceleyebilir
             var corpse = new GameObject("Ceset");
             corpse.transform.SetParent(Town.transform, false);
@@ -256,14 +262,14 @@ namespace Dedektif3D.Core
 
             // Yol arkadaşları dedektifin iki yanında, omuz hizasının biraz önünde yürür: omuz üstü kamera (0.68 sağ, 2.7 geri) ile dedektifin arasına girmezler.
             // Çetin her kasabada solda; Rıfat (Gölgeşehir) ve İlyas (Sisören) kendi kasabalarında sağda
-            SpawnCompanion("Yardımcı Dedektif Çetin", "dedektif_helper", false, new Vector2(-1.3f, 0.25f));
+            _cetin = SpawnCompanion("Yardımcı Dedektif Çetin", "dedektif_helper", false, new Vector2(-1.3f, 0.25f));
             var guide = GameData.Current != null ? GameData.Current.LocalHelperName : null;
             if (!string.IsNullOrEmpty(guide))
-                SpawnCompanion(guide, GameData.Current.Id == "golge_sehir" ? "bekci_hasan_helper" : "tuccar_ilyas_helper", true, new Vector2(2.1f, 0.35f));
+                SpawnCompanion(guide, GameData.Current.LocalHelperFace ?? (GameData.Current.Id == "golge_sehir" ? "bekci_hasan_helper" : "tuccar_ilyas_helper"), true, new Vector2(2.1f, 0.35f));
         }
 
         /// <summary>Dedektifin yanından ayrılmayan bir yol arkadaşı kurar; bir kasabanın parçasıdır, kasaba değişince silinir.</summary>
-        void SpawnCompanion(string displayName, string faceKey, bool localGuide, Vector2 slot)
+        GameObject SpawnCompanion(string displayName, string faceKey, bool localGuide, Vector2 slot)
         {
             var rig = PropFactory.BuildPerson(displayName, Town.transform, Town.HelperPosition,
                 new Color(0.16f, 0.15f, 0.14f), new Color(0.7f, 0.66f, 0.58f), false, new Color(0.1f, 0.1f, 0.11f), faceKey);
@@ -276,6 +282,7 @@ namespace Dedektif3D.Core
             hi.rig = rig; hi.displayName = displayName; hi.localGuide = localGuide; hi.radius = 1.9f; hi.offset = Vector3.up;
             var companion = go.AddComponent<HelperCompanion>();
             companion.rig = rig; companion.slot = slot;
+            return go;
         }
 
         int _guideLine;
@@ -287,17 +294,31 @@ namespace Dedektif3D.Core
             if (InsideBuilding && CurrentBuilding != null)
             {
                 var npc = GameData.Npc(CurrentBuilding.NpcId);
+                if (!string.IsNullOrEmpty(npc.Tip))
+                {
+                    // Yıkıkköy: Hızır Reis köyün hafızasıdır; her şüpheli için kendi ipucunu söyler
+                    ShowHelper(npc.Tip, guide);
+                    return;
+                }
                 line = GameData.Current.Id == "golge_sehir"
                     ? $"{npc.Name}'i yıllardır bilirim Amirim. Burada gözünüzü dört açın; bu taşlar çok şey gördü, insanlar ise pek az şey söyler."
                     : $"{npc.Name} ile çok alışverişim oldu Amirim. Sisin içinde herkes birbirini tanır ama kimse kimseye tam güvenmez. Sorularınızı dikkatli seçin.";
             }
             else
             {
-                var lines = GameData.Current.Id == "golge_sehir" ? GuideLinesRifat : GuideLinesIlyas;
+                var lines = GameData.Current.Id == "golge_sehir" ? GuideLinesRifat : GameData.Current.Id == "yikikkoy" ? GuideLinesHizir : GuideLinesIlyas;
                 line = lines[_guideLine++ % lines.Length];
             }
             ShowHelper(line, guide);
         }
+
+        static readonly string[] GuideLinesHizir =
+        {
+            "Kırk yıldır bu gölde kürek çekerim beyler. Taşkın gecesi on dört kişiyi sudan çektim; çekemediklerimi saymam.",
+            "Bent bir gece yarısı yarıldı. Köylüler yıllarca tamir parası verdi, Nazif Bey topladı. Bent hiç tamir edilmedi.",
+            "Kıyıdaki binalara dikkat edin. Göl kabarıyor; iskele, kayıkhane, barakalar... Hepsi her yıl biraz daha suya gömülüyor.",
+            "Kızıl Ay doğunca köylü kapısını kapar. O gece dışarıda olan ya ölüye gidiyordur ya ölüm getiriyordur.",
+        };
 
         static readonly string[] GuideLinesRifat =
         {
@@ -386,7 +407,9 @@ namespace Dedektif3D.Core
                 Delay(4.2f, () =>
                 {
                     if (Phase != GamePhase.WorldMap) return;
-                    if (IsSolved("sisoren")) ShowHelper("Üç kasabanın da karanlığını aydınlattık Amirim. Dosyalar kapandı; yine de istersen birini yeniden açabiliriz, her soruşturmada katil değişiyor.");
+                    if (IsSolved("karaorman")) ShowHelper("Beş dosya da kapandı Amirim. Zarfları gönderen Tevfik'ti; Kara Defter'deki dört isim, aydınlattığımız dört cinayetin kurbanıydı. İstersen bir dosyayı yeniden açabiliriz, her soruşturmada katil değişiyor.");
+                    else if (IsSolved("yikikkoy")) ShowHelper("Yıkıkköy'ün sırrını gölden çıkardık Amirim. Ama bir zarf daha geldi: 'Karaorman'a gelin. — T.' Kereste kafilesi Kara Çam yolunda bekliyor.");
+                    else if (IsSolved("sisoren")) ShowHelper("Üç kasabanın karanlığını aydınlattık Amirim. Yeni bir dosya açıldı: göl kıyısındaki Yıkıkköy'de Kızıl Ay gecesi bir tahsildar öldürülmüş. Level 4 sizi bekliyor!");
                     else if (IsSolved("golge_sehir")) ShowHelper("Harika bir iş çıkardık Amirim! Gizemli Kasaba'yı da Gölgeşehir'i de aydınlattık. Sırada Sisören'in sisli dağları var!");
                     else if (IsSolved("gizemli")) ShowHelper("Tebrikler Amirim! Gizemli Kasaba davasını çözdük ve Gölgeşehir'in kilidini açtık. Hazır olduğunuzda Level 2'ye geçelim!");
                     else TriggerHelper("splash");
@@ -489,6 +512,7 @@ namespace Dedektif3D.Core
         /// <summary>Olay yerinde cesedin başına çömelme: sinematik yakın çekim + dedektifin iç sesi.</summary>
         public void InspectCorpse(Vector3 body)
         {
+            OnStoryCorpse();
             var me = Player.transform.position; var dir = body - me; dir.y = 0;
             if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
             dir.Normalize();
@@ -526,7 +550,7 @@ namespace Dedektif3D.Core
                 case "gizemli": opening = $"Yağmur, kasabanın bütün izlerini silmeye çalışıyor. Ama ben buradayım. {GameData.Current.Victim}'i kim öldürdüyse, şu an bu sokaklardan birinde nefes alıyor."; break;
                 case "golge_sehir": opening = $"Gölgeşehir... Fenerler yanıyor ama karanlık yine de kazanıyor. {GameData.Current.Victim}'in düşmanı çoktu; içlerinden biri bu gece cesaretini bulmuş."; break;
                 case "sisoren": opening = "Sisören'de sis hiç kalkmazmış. İnsanlar da öyle: yüzlerini göstermiyorlar. Bu kasabanın sırrını sisin içinden çekip çıkaracağım."; break;
-                default: opening = "Yeni bir kasaba, yeni bir ölü. Ve her zamanki gibi, herkes bir şey saklıyor."; break;
+                default: opening = GameData.Current.Opening ?? "Yeni bir kasaba, yeni bir ölü. Ve her zamanki gibi, herkes bir şey saklıyor."; break;
             }
             Delay(0.6f, () => UI.Monologue(opening, 9f));
             var intro = GameData.Current.Intro;
@@ -574,11 +598,17 @@ namespace Dedektif3D.Core
             ResetCaseState();
             var ids = GameData.Npcs.Select(x => x.Id).ToList();
             GuiltyId = ids.Count > 0 ? ids[UnityEngine.Random.Range(0, ids.Count)] : 1;
-            Api.ResetTown(r =>
+            int tries = 0;
+            void Reset() => Api.ResetTown(r =>
             {
+                // Yıkıkköy sunucusu rehber Hızır Reis'i (422) de katil seçebilir; 3D'de o yol arkadaşıdır, yeniden çekilir
+                if (r != null && r.guiltyNpcId > 0 && GetNpc(r.guiltyNpcId) == null && ++tries < 4) { Reset(); return; }
                 if (r != null && GetNpc(r.guiltyNpcId) != null) GuiltyId = r.guiltyNpcId;
+                ApplyStoryClueTexts();
                 Api.StartSession(GuiltyId);
             }, _ => { });
+            Reset();
+            ResetStoryState();
         }
 
         /// <summary>Davanın bütün çalışma zamanı durumunu temizler (yeni dava ve kayıttan devam ortak kullanır).</summary>
@@ -613,6 +643,7 @@ namespace Dedektif3D.Core
         public void OpenDoorEntry(BuildingDef def)
         {
             if (IsVisited(def.NpcId)) { UI.Toast($"{def.DisplayName}: İnceleme tamamlandı. Bu binaya tekrar giremezsiniz."); return; }
+            if (StoryBlocksEntry(def)) return;
             UI.ShowDoorEntry(def);
         }
 
@@ -626,6 +657,7 @@ namespace Dedektif3D.Core
                 CurrentBuilding = def;
                 Player.Teleport(inst.Spawn.position, inst.Spawn.rotation);
                 SetIndoor(true);
+                AudioManager.Instance?.SetRoom(def.Style == BuildingStyle.Rural ? Dedektif3D.World.RuralBuildings.Base(def.Key) : def.Style.ToString().ToLowerInvariant(), def.Key);
                 Search?.OnEnterRoom();
                 MarkDirty();
                 AudioManager.Instance?.DoorClose();
@@ -682,7 +714,9 @@ namespace Dedektif3D.Core
                 Search?.OnLeaveRoom();
                 Player.Teleport(b.DoorOutside.position, b.DoorOutside.rotation);
                 SetIndoor(false);
+                AudioManager.Instance?.SetRoom(null, null);
                 CheckAutopsyConditions();
+                ApplyNight(true);
                 MarkDirty();
             });
         }
@@ -838,6 +872,7 @@ namespace Dedektif3D.Core
                 AutopsyTimeLeft -= Time.deltaTime;
                 if (AutopsyTimeLeft <= 0f) { AutopsyTimeLeft = 0f; FinishAutopsy(); MarkDirty(); }
             }
+            TickForest();
             TickAutosave();
         }
 
@@ -866,7 +901,7 @@ namespace Dedektif3D.Core
                 default: cause = "Boğulma bulguları. Ceket astarında yırtılmış gizli cep, ince iplik lifleri."; break;
             }
             if (GameData.TownId != "gizemli") cause = GameData.AutopsyFinding(GuiltyId) ?? "Ağır darbe ve boğuşma izleri. Tırnak altında yabancı kumaş lifleri, giysilerde çamur ve çam iğneleri.";
-            string hour = GameData.TownId == "golge_sehir" ? "Gece 01:30 – 02:30 arası." : "Gece 23:30 – 00:30 arası.";
+            string hour = GameData.TownId == "golge_sehir" ? "Gece 01:30 – 02:30 arası." : GameData.Current.DeathHour;
             return $"ADLİ TIP OTOPSİ VAKA DOSYASI — Maktul: {GameData.Current.Victim}\n\n" +
                    $"Ölüm saati: {hour}\n\n" +
                    $"Bulgular: {cause}\n\n" +
@@ -975,6 +1010,7 @@ namespace Dedektif3D.Core
                 if (string.IsNullOrWhiteSpace(answer)) answer = "Söyleyecek bir şeyim yok amirim.";
                 var line = new DialogueLine { Speaker = n.Def.Name, Text = answer, StartTime = Time.time };
                 n.Log.Add(line);
+                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, answer.Length / DialogueLine.CharsPerSecond);
                 n.Waiting = false;
                 Delay(answer.Length / DialogueLine.CharsPerSecond + 0.2f, () =>
                 {
@@ -1005,6 +1041,7 @@ namespace Dedektif3D.Core
             {
                 if (string.IsNullOrWhiteSpace(ans)) ans = GameData.AnswerFree(n.Def, text, GuiltyId);
                 n.Log.Add(new DialogueLine { Speaker = n.Def.Name, Text = ans, StartTime = Time.time });
+                AudioManager.Instance?.Murmur(n.Def.Female, n.Def.Age, n.Id, ans.Length / DialogueLine.CharsPerSecond);
                 n.Waiting = false;
                 Delay(ans.Length / DialogueLine.CharsPerSecond + 0.2f, () =>
                 {
@@ -1116,6 +1153,7 @@ namespace Dedektif3D.Core
         public void OpenAccuse()
         {
             if (Phase != GamePhase.Playing) return;
+            if (StoryAccuseOverride()) return;
             UI.ShowFound();
             Delay(0.8f, () => TriggerHelper("accuse"));
             Api.LogAction("accuse_screen_open", 0, null);
