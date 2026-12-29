@@ -242,9 +242,35 @@ namespace Dedektif3D.World
                 Box("Zemin", lev, Vector3.zero, new Vector3(0.9f, 0.6f, 0.03f), M.Get("u_hat_zemin", new Color(0.08f, 0.12f, 0.1f), 0.4f), collider: false);
                 for (int i = 0; i < 3; i++) Box("Hat", lev, new Vector3(-0.1f + i * 0.12f, -0.05f + i * 0.08f, -0.02f), new Vector3(0.5f - i * 0.1f, 0.03f, 0.01f), Brass, new Vector3(0, 0, 12 - i * 9), false);
             }
-            // Asma kandiller
-            foreach (var p in new[] { new Vector3(-2.5f, H, -0.5f), new Vector3(2.5f, H, -0.5f) })
-                D_.HangingLantern(t, p, 6f, false);
+            // Kandilli halka avize: zincirle sarkan demir çember, üstünde yağ kandilleri
+            var av = Group("Avize", t, new Vector3(0, H - 1.4f, 0.2f)).transform;
+            foreach (var i in new[] { 0, 1, 2 }) Cyl("Zincir", av, new Vector3(Mathf.Cos(i * 2.094f) * 0.6f, 0.7f, Mathf.Sin(i * 2.094f) * 0.6f), new Vector3(0.012f, 0.7f, 0.012f), Iron, collider: false);
+            var glow = M.Emissive("u_kandil", new Color(1f, 0.7f, 0.35f), 3f);
+            for (int i = 0; i < 16; i++)
+            {
+                float a2 = i / 16f * Mathf.PI * 2f;
+                Cyl("Çember", av, new Vector3(Mathf.Cos(a2) * 1.2f, 0, Mathf.Sin(a2) * 1.2f), new Vector3(0.05f, 0.25f, 0.05f), Iron, new Vector3(90, -a2 * Mathf.Rad2Deg, 0), false);
+                if (i % 2 == 0)
+                {
+                    Cyl("Kandil", av, new Vector3(Mathf.Cos(a2) * 1.2f, 0.06f, Mathf.Sin(a2) * 1.2f), new Vector3(0.09f, 0.05f, 0.09f), M.Get("u_kandilglass", new Color(0.55f, 0.65f, 0.5f), 0.9f), collider: false);
+                    Sphere("Alev", av, new Vector3(Mathf.Cos(a2) * 1.2f, 0.11f, Mathf.Sin(a2) * 1.2f), new Vector3(0.025f, 0.05f, 0.025f), glow);
+                }
+            }
+            var al = PointLight("AvizeIşığı", av, new Vector3(0, 0.1f, 0), new Color(1f, 0.7f, 0.4f), 6f, 9f, true);
+            al.gameObject.AddComponent<LightFlicker>().Init(al, 0.1f);
+            // Renkli camlı kemerli pencereler (arka duvarın iki yanı)
+            foreach (var x in new[] { -3.9f, 3.2f })
+            {
+                var w = Group("KemerliPencere", t, new Vector3(x, 0, D / 2 - 0.06f)).transform;
+                var cs = new[] { new Color(0.15f, 0.3f, 0.6f), new Color(0.6f, 0.15f, 0.12f), new Color(0.2f, 0.5f, 0.25f), new Color(0.75f, 0.6f, 0.2f) };
+                for (int r = 0; r < 4; r++) for (int c = 0; c < 2; c++)
+                        Box("Cam", w, new Vector3(-0.17f + c * 0.34f, 2.0f + r * 0.32f, 0), new Vector3(0.32f, 0.3f, 0.02f), M.Emissive("u_stained" + ((r + c) % 4), cs[(r + c) % 4], 1.4f), collider: false);
+                for (int i = 0; i < 5; i++) Box("Kemer", w, new Vector3(0, 3.35f + i * 0.06f, 0), new Vector3(0.7f - i * 0.13f, 0.08f, 0.03f), M.Emissive("u_stained3", cs[3], 1.4f), collider: false);
+                Box("Çerçeve", w, new Vector3(0, 2.55f, 0.02f), new Vector3(0.8f, 1.9f, 0.02f), Iron, collider: false);
+                var wl = new GameObject("PencereIşığı").AddComponent<Light>(); wl.transform.SetParent(w, false);
+                wl.transform.localPosition = new Vector3(0, 2.6f, -0.2f); wl.transform.localRotation = Quaternion.Euler(150, 0, 0);
+                wl.type = LightType.Spot; wl.spotAngle = 60f; wl.range = 7f; wl.intensity = 2.5f; wl.color = new Color(0.8f, 0.75f, 1f);
+            }
         }
 
         static void Bekci(Transform t)
@@ -308,20 +334,62 @@ namespace Dedektif3D.World
             Box("Harita", t, new Vector3(W / 2 - 0.05f, 2.2f, 1.6f), new Vector3(0.02f, 1.0f, 1.4f), M.Get("u_harita", new Color(0.72f, 0.66f, 0.5f), 0.1f, 0f, M.NoiseTexture), collider: false);
         }
 
+        static Material MarbleV => M.Get("clue_marble_hamam", new Color(0.8f, 0.78f, 0.74f), 0.72f, 0f, M.NoiseTexture);
+        static Material Copper => M.Get("copper", new Color(0.62f, 0.32f, 0.18f), 0.7f, 0.8f);
+
+        static void LightShaft(Transform t, Vector3 top, float len, Color c, float width)
+        {
+            var mat = Effects.TransparentMaterial(new Color(c.r, c.g, c.b, 0.08f), true);
+            if (mat == null) return;
+            foreach (var yaw in new[] { 0f, 90f })
+            {
+                var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                Object.DestroyImmediate(q.GetComponent<Collider>());
+                q.name = "IşıkSütunu"; q.transform.SetParent(t, false);
+                q.transform.localPosition = top - Vector3.up * len / 2; q.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+                q.transform.localScale = new Vector3(width, len, 1f);
+                var r = q.GetComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+        }
+
         static void Hamam(Transform t)
         {
-            // Mermer göbek taşı, duvar dibinde kurnalar, peştamal ve tas
-            Cyl("GöbekTaşı", t, new Vector3(0, 0.25f, 0.4f), new Vector3(2.6f, 0.25f, 2.6f), Marble);
+            // Sekizgen mermer göbek taşı ve basamağı, kurnalar (bakır tas, pirinç musluk), nalınlar, asılı peştamallar;
+            // kubbedeki fil gözlerinden süzülen ışık sütunları ve buhar
+            var gb = Group("GöbekTaşı", t, new Vector3(0, 0, 0.4f)).transform;
+            Cyl("Basamak", gb, new Vector3(0, 0.08f, 0), new Vector3(3.1f, 0.08f, 3.1f), MarbleV);
+            for (int i = 0; i < 8; i++)
+                Box("Yüz", gb, new Vector3(0, 0.33f, 0), new Vector3(2.5f, 0.34f, 1.04f), MarbleV, new Vector3(0, i * 22.5f, 0), i == 0);
+            Box("Kenar", gb, new Vector3(0, 0.505f, 0), new Vector3(2.4f, 0.02f, 2.4f), M.Get("clue_marble_vein", new Color(0.62f, 0.6f, 0.58f), 0.75f), new Vector3(0, 22.5f, 0), false);
             for (int i = 0; i < 3; i++)
             {
                 var k = Group("Kurna", t, new Vector3(-3.2f + i * 3.2f, 0, D / 2 - 0.35f)).transform;
-                Box("Gövde", k, new Vector3(0, 0.45f, 0), new Vector3(0.7f, 0.5f, 0.45f), Marble);
-                Box("Musluk", k, new Vector3(0, 0.95f, 0.18f), new Vector3(0.06f, 0.06f, 0.15f), Brass, collider: false);
-                Cyl("Tas", k, new Vector3(0.2f, 0.72f, -0.05f), new Vector3(0.18f, 0.03f, 0.18f), Brass, collider: false);
+                Box("Gövde", k, new Vector3(0, 0.45f, 0), new Vector3(0.7f, 0.5f, 0.45f), MarbleV);
+                Cyl("Hazne", k, new Vector3(0, 0.71f, -0.02f), new Vector3(0.5f, 0.02f, 0.34f), M.Get("u_water", new Color(0.05f, 0.07f, 0.07f), 0.95f), collider: false);
+                Box("Ayna", k, new Vector3(0, 1.3f, 0.2f), new Vector3(0.9f, 1.1f, 0.05f), MarbleV, collider: false);
+                Box("Musluk", k, new Vector3(0, 0.95f, 0.14f), new Vector3(0.06f, 0.06f, 0.15f), Brass, collider: false);
+                Cyl("Tas", k, new Vector3(0.22f, 0.73f, -0.08f), new Vector3(0.2f, 0.035f, 0.2f), Copper, collider: false);
+                foreach (var s2 in new[] { -0.08f, 0.08f }) Box("Nalın", k, new Vector3(s2, 0.05f, -0.55f), new Vector3(0.1f, 0.1f, 0.26f), Raw, collider: false);
             }
             for (int i = 0; i < 3; i++) Box("Peştamal", t, new Vector3(-W / 2 + 0.06f, 1.6f, 1.0f + i * 0.7f), new Vector3(0.03f, 0.8f, 0.5f), Cloth("pestamal" + i, i % 2 == 0 ? new Color(0.55f, 0.18f, 0.16f) : new Color(0.2f, 0.3f, 0.45f)), collider: false);
-            // Buhar: soğuk ışık değil, ılık beyaz dolgu
-            PointLight("Buhar", t, new Vector3(0, 2.5f, 0.4f), new Color(1f, 0.92f, 0.82f), 1.2f, 7f);
+            var eye = M.Emissive("u_filgozu", new Color(0.95f, 0.95f, 0.9f), 2.5f);
+            foreach (var p in new[] { new Vector3(-1.2f, H, -0.4f), new Vector3(1.2f, H, -0.4f), new Vector3(0, H, 1.4f), new Vector3(-1.2f, H, 2.2f), new Vector3(1.2f, H, 2.2f) })
+            {
+                Cyl("FilGözü", t, p - Vector3.up * 0.005f, new Vector3(0.28f, 0.01f, 0.28f), eye, collider: false);
+                LightShaft(t, p, H - 0.1f, new Color(1f, 0.97f, 0.9f), 0.35f);
+            }
+            var sl = new GameObject("FilGözüIşığı").AddComponent<Light>();
+            sl.transform.SetParent(t, false); sl.transform.localPosition = new Vector3(0, H - 0.1f, 0.6f); sl.transform.localRotation = Quaternion.Euler(90, 0, 0);
+            sl.type = LightType.Spot; sl.spotAngle = 80f; sl.range = 7f; sl.intensity = 5f; sl.color = new Color(1f, 0.96f, 0.88f); sl.shadows = LightShadows.Soft;
+            var steam = new GameObject("Buhar"); steam.transform.SetParent(t, false); steam.transform.localPosition = new Vector3(0, 1.2f, 0.4f);
+            var ps = steam.AddComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main; main.loop = true; main.startLifetime = 7f; main.startSpeed = 0.15f; main.startSize = new ParticleSystem.MinMaxCurve(0.8f, 1.8f);
+            main.startColor = new Color(1f, 1f, 1f, 0.12f); main.maxParticles = 60; main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            var em = ps.emission; em.rateOverTime = 6f;
+            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(6f, 0.5f, 5f);
+            var pr = steam.GetComponent<ParticleSystemRenderer>(); pr.sharedMaterial = Effects.TransparentMaterial(new Color(1f, 1f, 1f, 0.25f), true);
+            ps.Play();
+            PointLight("Buhar", t, new Vector3(0, 2.5f, 0.4f), new Color(1f, 0.92f, 0.82f), 1.0f, 7f);
         }
 
         static void Jandarma(Transform t)

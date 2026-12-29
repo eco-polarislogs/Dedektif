@@ -158,7 +158,7 @@ public static class DedektifShots
                     }
                     // İç mekân ve simülasyonun kendi delil fotoğrafı
                     foreach (var inst in town.Interiors.Values)
-                        Render(cam, inst.Root.position + new Vector3(0, 1.7f, -3.6f), inst.Root.position + new Vector3(0, 1.2f, 2.5f), reg.Id + "_ic_" + inst.Def.Key);
+                        Render(cam, inst.Spawn.position + new Vector3(0, 1.7f, -1.0f), inst.Spawn.position + new Vector3(0, 1.2f, 5.0f), reg.Id + "_ic_" + inst.Def.Key);
                     foreach (var c in (System.Environment.GetEnvironmentVariable("DEDEKTIF_ALLCLUES") == "1" ? GameData.Clues : GameData.Clues.Where(x => x.Id % 10 <= 3 && x.Id < 4040 || x.Node != null).Take(8)))
                     {
                         var snap = Dedektif3D.World.ClueSnapshot.Get(c);

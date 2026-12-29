@@ -72,8 +72,41 @@ namespace Dedektif3D.World
             Box("PerdeSol", g, new Vector3(-1.05f, 1.95f, 0.12f), new Vector3(0.4f, 1.9f, 0.05f), curtain, collider: false);
             Box("PerdeSağ", g, new Vector3(1.05f, 1.95f, 0.12f), new Vector3(0.4f, 1.9f, 0.05f), curtain, collider: false);
             Cyl("Korniş", g, new Vector3(0, 2.95f, 0.14f), new Vector3(0.03f, 1.3f, 0.03f), Brass, new Vector3(0, 0, 90), false);
+            // Pencereden içeri düşen ışık: gölgeli spot ve toz zerrecikli görünür huzme (kasabanın ışık rengi: yağmur mavisi, kızıl ay...)
+            var wc = WindowLightColor();
+            var spot = new GameObject("PencereIşığı").AddComponent<Light>();
+            spot.transform.SetParent(g, false);
+            spot.transform.localPosition = new Vector3(0, 2.6f, -0.3f);
+            spot.transform.localRotation = Quaternion.Euler(38, 0, 0);
+            spot.type = LightType.Spot; spot.spotAngle = 70f; spot.innerSpotAngle = 35f; spot.range = 8f; spot.intensity = 4.5f;
+            spot.color = wc; spot.shadows = LightShadows.Soft; spot.shadowStrength = 0.85f;
+            var beam = Effects.TransparentMaterial(new Color(wc.r, wc.g, wc.b, 0.07f), true);
+            if (beam != null)
+                foreach (var (y, zz, w) in new[] { (1.55f, 1.25f, 1.3f), (1.45f, 1.45f, 1.0f) })
+                {
+                    var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                    Object.DestroyImmediate(q.GetComponent<Collider>());
+                    q.name = "IşıkHuzmesi";
+                    q.transform.SetParent(g, false);
+                    q.transform.localPosition = new Vector3(0, y, zz);
+                    q.transform.localRotation = Quaternion.Euler(52, 0, 0);
+                    q.transform.localScale = new Vector3(w, 3.2f, 1f);
+                    var qr = q.GetComponent<MeshRenderer>(); qr.sharedMaterial = beam; qr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
             // Pencere önünde gaz lambası ve kırmızı fincan (görsellerdeki pencere pervazı)
             OilLamp(t, t.InverseTransformPoint(g.TransformPoint(new Vector3(0.45f, 1.3f, 0.12f))), 0.9f);
+        }
+
+        static Color WindowLightColor()
+        {
+            switch (GameData.Current != null ? GameData.Current.Id : "")
+            {
+                case "golge_sehir": return new Color(0.62f, 0.72f, 0.95f);
+                case "sisoren": return new Color(0.82f, 0.95f, 0.85f);
+                case "yikikkoy": return new Color(1f, 0.5f, 0.38f);
+                case "karaorman": return new Color(0.66f, 0.66f, 0.95f);
+                default: return new Color(0.66f, 0.76f, 1f);
+            }
         }
 
         public static void WallClockProp(Transform t, Vector3 pos)
