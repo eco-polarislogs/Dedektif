@@ -43,6 +43,8 @@ namespace Dedektif3D.World
                 case BuildingStyle.Terzi: FurnishTerzi(root, def); break;
                 case BuildingStyle.Rural: FurnishRural(root, def); break;
             }
+            // Kasabanın havası ve hikâyesi: duvar üstü raflar, lambri, su lekesi/çatlak, çamur izi, pencere ışığı
+            if (def.Style == BuildingStyle.Rural) InteriorTown.Dress(root, def);
 
             // NPC (tezgahın arkasında, kapıya bakar)
             var npcDef = GameData.Npc(def.NpcId);
@@ -179,10 +181,10 @@ namespace Dedektif3D.World
                 default: wall = M.Plaster(new Color(0.34f, 0.29f, 0.24f)); break;
             }
             // Taş / sıva binalar (cami, hamam, konak, kömür ocağı) ahşap duvarlı görünmesin
-            if (def.Style == BuildingStyle.Rural) wall = InteriorUnique.WallFor(def.Key) ?? wall;
+            if (def.Style == BuildingStyle.Rural) wall = InteriorUnique.WallFor(def.Key) ?? InteriorTown.WallFor() ?? wall;
             // Kasap ve karakolun zemini fayans, diğerleri ahşap (web iç mekân görselleri)
             bool tiled = def.Style == BuildingStyle.Kasap || def.Style == BuildingStyle.Karakol || def.Key == "hamam";
-            var floorMat = !tiled ? M.Floorboards : InteriorUnique.FloorFor(def.Key) ?? RoomDetail.TileFloor(def.Style == BuildingStyle.Kasap ? new Color(0.42f, 0.4f, 0.36f) : new Color(0.3f, 0.35f, 0.37f));
+            var floorMat = !tiled ? (def.Style == BuildingStyle.Rural ? InteriorTown.FloorFor() ?? M.Floorboards : M.Floorboards) : InteriorUnique.FloorFor(def.Key) ?? RoomDetail.TileFloor(def.Style == BuildingStyle.Kasap ? new Color(0.42f, 0.4f, 0.36f) : new Color(0.3f, 0.35f, 0.37f));
             var floor = Box("Floor", t, new Vector3(0, -0.1f, 0), new Vector3(W, 0.2f, D), floorMat);
             SetTiling(floor.GetComponent<Renderer>(), tiled ? new Vector2(5, 4) : new Vector2(3, 2.5f));
             Box("Ceiling", t, new Vector3(0, H + 0.1f, 0), new Vector3(W, 0.2f, D), M.Plaster(new Color(0.5f, 0.48f, 0.45f)));

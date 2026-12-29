@@ -120,6 +120,8 @@ namespace Dedektif3D.World
             else if (!string.IsNullOrEmpty(def.DisplayName)) Sign(t, new Vector3(0, key == "ahir" ? 5.6f : 3.75f, fz - (key == "ahir" ? 0.1f : 0.2f)), def.DisplayName, s.x);
 
             Extras(t, key, s, def);
+            // Kasabanın havası ve hikâyesi cephede: oluk/ıslaklık, saksı/odun, çakılı pencere/taşkın izi, yosun/boynuz
+            ExteriorTown.Dress(t, def, s, key, variant);
 
             var inst = new BuildingGenerator.BuildingInstance { Def = def, Root = t };
             inst.DoorOutside = Group("DoorOutside", t, new Vector3(0, 0, fz - 2.6f), 180f).transform;

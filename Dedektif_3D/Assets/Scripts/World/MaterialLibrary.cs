@@ -189,6 +189,8 @@ namespace Dedektif3D.World
             if (key.StartsWith("stonewall") || key.StartsWith("karakol_stone") || key == "tower_stone" || key == "mosque_stone") return "ashlar";
             if (key == "cliff_rock") return "rockface";
             if (key.StartsWith("bark_")) return "bark";
+            if (key.StartsWith("whitewash_")) return "plaster";   // temiz badana (Sisören)
+            if (key.StartsWith("siding_")) return "siding";        // yatay koyu tahta (Gölgeşehir, Karaorman)
             if (key.StartsWith("plaster_")) return "plasterold";
             if (key.StartsWith("brick_")) return "brick";
             if (key.StartsWith("wood_")) return "wood";

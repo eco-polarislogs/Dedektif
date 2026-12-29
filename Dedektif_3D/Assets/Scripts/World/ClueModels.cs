@@ -378,12 +378,24 @@ namespace Dedektif3D.World
 
         static void BuildCup(Transform t)
         {
+            // Kahve fincanı: ince belli porselen, altın yaldız şerit, kenarda kuruyan telve izi, tabakta kaşık
             var g = Group("Fincan", t, Vector3.zero).transform;
-            var por = M.Get("porcelain", new Color(0.9f, 0.88f, 0.84f), 0.75f);
-            Cyl("Tabak", g, new Vector3(0.0f, 0.004f, 0), new Vector3(0.12f, 0.004f, 0.12f), por);
-            Cyl("Fincan", g, new Vector3(0, 0.03f, 0), new Vector3(0.06f, 0.024f, 0.06f), por);
-            Cyl("Telve", g, new Vector3(0, 0.053f, 0), new Vector3(0.05f, 0.001f, 0.05f), M.Get("coffee", new Color(0.12f, 0.07f, 0.04f), 0.6f), null, false);
-            Cyl("Kulp", g, new Vector3(0.036f, 0.03f, 0), new Vector3(0.026f, 0.003f, 0.026f), por, new Vector3(90, 0, 0), false);
+            var por = M.Get("clue_porcelain", new Color(0.86f, 0.83f, 0.76f), 0.8f);
+            var gilt = M.Get("clue_gilt", new Color(0.72f, 0.55f, 0.2f), 0.75f, 0.9f);
+            var cobalt = M.Get("clue_cobalt", new Color(0.12f, 0.2f, 0.45f), 0.7f);
+            Cyl("Tabak", g, new Vector3(0.0f, 0.003f, 0), new Vector3(0.12f, 0.003f, 0.12f), por);
+            Cyl("TabakKenar", g, new Vector3(0.0f, 0.0062f, 0), new Vector3(0.118f, 0.0004f, 0.118f), gilt, null, false);
+            Cyl("TabakGöbek", g, new Vector3(0.0f, 0.0064f, 0), new Vector3(0.07f, 0.0004f, 0.07f), por, null, false);
+            Cyl("Dip", g, new Vector3(0, 0.014f, 0), new Vector3(0.042f, 0.008f, 0.042f), por);
+            Cyl("Gövde", g, new Vector3(0, 0.036f, 0), new Vector3(0.056f, 0.016f, 0.056f), por, null, false);
+            Cyl("Desen", g, new Vector3(0, 0.036f, 0), new Vector3(0.0565f, 0.006f, 0.0565f), cobalt, null, false);
+            Cyl("Yaldız", g, new Vector3(0, 0.051f, 0), new Vector3(0.0575f, 0.0012f, 0.0575f), gilt, null, false);
+            Cyl("Telve", g, new Vector3(0, 0.049f, 0), new Vector3(0.05f, 0.0008f, 0.05f), M.Get("coffee", new Color(0.12f, 0.07f, 0.04f), 0.6f), null, false);
+            for (int i = 0; i < 5; i++)
+                Cyl("Kulp", g, new Vector3(0.033f + Mathf.Sin(i / 4f * Mathf.PI) * 0.014f, 0.024f + i * 0.0055f, 0), new Vector3(0.006f, 0.004f, 0.006f), por, new Vector3(90, 0, 0), false);
+            var sp = Group("Kaşık", g, new Vector3(-0.055f, 0.007f, 0.02f), 70f).transform;
+            Box("Sap", sp, new Vector3(0, 0, 0.02f), new Vector3(0.005f, 0.002f, 0.05f), gilt, null, false);
+            Sphere("Ağız", sp, new Vector3(0, 0.001f, -0.008f), new Vector3(0.012f, 0.003f, 0.016f), gilt);
         }
 
         // ------------------------------------------------------------------ kâğıt
@@ -499,12 +511,21 @@ namespace Dedektif3D.World
         // ------------------------------------------------------------------ küçük eşya
         static void BuildKey(Transform t)
         {
-            var g = Group("Anahtar", t, new Vector3(0, 0.004f, 0), 30f).transform;
-            Cyl("Halka", g, new Vector3(0, 0, -0.05f), new Vector3(0.045f, 0.004f, 0.045f), Iron);
-            Cyl("Delik", g, new Vector3(0, 0.0045f, -0.05f), new Vector3(0.022f, 0.001f, 0.022f), M.Get("snap_felt", new Color(0.07f, 0.07f, 0.075f), 0.05f), null, false);
-            Box("Gövde", g, new Vector3(0, 0, 0.02f), new Vector3(0.01f, 0.008f, 0.11f), Iron);
-            Box("Diş1", g, new Vector3(0.012f, 0, 0.065f), new Vector3(0.016f, 0.008f, 0.008f), Iron);
-            Box("Diş2", g, new Vector3(0.01f, 0, 0.05f), new Vector3(0.012f, 0.008f, 0.006f), Iron);
+            // 1880'ler çubuk anahtar: oymalı halka (gerçek delikli), boğum bilezikleri, yuvarlak gövde, basamaklı diş; eskimiş pirinç/demir
+            var g = Group("Anahtar", t, new Vector3(0, 0.006f, 0), 30f).transform;
+            var metal = M.Get("clue_keymetal", new Color(0.42f, 0.36f, 0.24f), 0.55f, 0.85f);
+            var dark = M.Get("clue_keydark", new Color(0.16f, 0.13f, 0.09f), 0.4f, 0.8f);
+            for (int i = 0; i < 14; i++)
+            {
+                float a = i / 14f * Mathf.PI * 2f, r = 0.026f;
+                Cyl("Halka", g, new Vector3(Mathf.Cos(a) * r, 0, -0.07f + Mathf.Sin(a) * r * 1.15f), new Vector3(0.012f, 0.0035f, 0.012f), metal, null, i == 0);
+            }
+            foreach (var z in new[] { -0.038f, -0.03f, 0.055f }) Cyl("Bilezik", g, new Vector3(0, 0, z), new Vector3(0.011f, 0.003f, 0.011f), metal, new Vector3(90, 0, 0), false);
+            Cyl("Gövde", g, new Vector3(0, 0, 0.012f), new Vector3(0.007f, 0.05f, 0.007f), metal, new Vector3(90, 0, 0));
+            Cyl("Uç", g, new Vector3(0, 0, 0.066f), new Vector3(0.006f, 0.01f, 0.006f), metal, new Vector3(90, 0, 0), false);
+            Box("Diş", g, new Vector3(0.013f, 0, 0.058f), new Vector3(0.018f, 0.004f, 0.022f), metal, null, false);
+            Box("Oyuk1", g, new Vector3(0.02f, 0.0005f, 0.054f), new Vector3(0.006f, 0.0046f, 0.004f), dark, null, false);
+            Box("Oyuk2", g, new Vector3(0.016f, 0.0005f, 0.063f), new Vector3(0.006f, 0.0046f, 0.004f), dark, null, false);
         }
 
         static void BuildPurse(Transform t)
