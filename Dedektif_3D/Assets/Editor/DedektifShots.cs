@@ -200,6 +200,51 @@ public static class DedektifShots
                                 Log($"{reg.Id} yer {inst.Def.Key} {kv.Key} {cd.Name}: tür={Dedektif3D.World.ClueModels.KindFor(cd.Name)} yerel=({local.x:0.0},{local.y:0.00},{local.z:0.0}) gizli={cd.Hidden}");
                             }
                     }
+                    if (Mode.Contains("vitrin"))
+                    {
+                        // README vitrini: geniş sinematik, dörtte üç kuşbakışı ve sokak seviyesi; sis kısılır, 1920x1080
+                        gm.Player.SetVisible(false);
+                        var center = Vector3.zero;
+                        var csW = town.CrimeScene;
+                        if (town.NodePositions.Count > 0) { center = Vector3.zero; foreach (var v in town.NodePositions.Values) center += v; center /= town.NodePositions.Count; }
+                        else foreach (var b in town.Buildings.Values) center += b.Root.position / Mathf.Max(1, town.Buildings.Count);
+                        foreach (var hour in new[] { 19.2f, 21.5f })
+                        {
+                            DayNightCycle.Instance.ResetDay(hour); yield return new WaitForSeconds(0.8f);
+                            float fog = RenderSettings.fogDensity; RenderSettings.fogDensity = fog * (reg.Id == "karaorman" ? 0.6f : 0.45f);
+                            var away = csW - center; away.y = 0; if (away.sqrMagnitude < 1f) away = Vector3.back; away.Normalize();
+                            string tag = $"{reg.Id}_vitrin_{(hour > 20 ? "gece" : "aksam")}";
+                            if (reg.Id == "karaorman")
+                            {
+                                var nodes = town.NodePositions.Values.ToList();
+                                for (int k = 0; k < Mathf.Min(3, nodes.Count); k++)
+                                {
+                                    var n0 = nodes[k]; var n1 = nodes[(k + 1) % nodes.Count];
+                                    var d = (n1 - n0); d.y = 0; d.Normalize();
+                                    var eye = n0 - d * 9f + Vector3.up * 2.4f;
+                                    if (Physics.Raycast(eye + Vector3.up * 50f, Vector3.down, out var hh, 100f)) eye.y = hh.point.y + 2.2f;
+                                    RenderTo(cam, eye, n0 + d * 6f + Vector3.up * 1.2f, Path.Combine(OutDir, $"{tag}_{k}.jpg"), 1920, 1080, 50f);
+                                }
+                            }
+                            else
+                            {
+                                var wideEye = csW + away * 24f + Vector3.up * 9f;
+                                RenderTo(cam, wideEye, Vector3.Lerp(csW, center, 0.55f) + Vector3.up * 2.5f, Path.Combine(OutDir, $"{tag}_genis.jpg"), 1920, 1080, 52f);
+                                var side = Vector3.Cross(Vector3.up, away);
+                                RenderTo(cam, center + side * 55f - away * 35f + Vector3.up * 42f, center + Vector3.up * 2f, Path.Combine(OutDir, $"{tag}_kus.jpg"), 1920, 1080, 42f);
+                                var sp = town.PlayerSpawn; var f = town.PlayerSpawnRotation * Vector3.forward;
+                                RenderTo(cam, sp - f * 2f + Vector3.up * 1.65f, sp + f * 14f + Vector3.up * 2.2f, Path.Combine(OutDir, $"{tag}_sokak.jpg"), 1920, 1080, 55f);
+                                if (town.Lake != null)
+                                {
+                                    var lp = town.Lake.position; lp.y = 0;
+                                    var toV = (center - lp); toV.y = 0; toV.Normalize();
+                                    var shore = center - toV * 38f;
+                                    RenderTo(cam, shore + Vector3.up * 6f, center + Vector3.up * 6f, Path.Combine(OutDir, $"{tag}_golden.jpg"), 1920, 1080, 55f);
+                                }
+                            }
+                            RenderSettings.fogDensity = fog;
+                        }
+                    }
                     if (Mode.Contains("canli"))
                     {
                         DayNightCycle.Instance.ResetDay(16f); yield return new WaitForSeconds(2.5f);

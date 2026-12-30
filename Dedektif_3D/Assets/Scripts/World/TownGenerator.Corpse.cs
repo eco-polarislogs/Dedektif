@@ -28,6 +28,7 @@ namespace Dedektif3D.World
             Box("Ayakkabı", root, new Vector3(0.32f, 0.06f, -1.42f), new Vector3(0.11f, 0.09f, 0.26f), M.Get("shoe", new Color(0.08f, 0.06f, 0.05f), 0.6f), new Vector3(0, 35, 80), false);
             var rev = root.gameObject.AddComponent<CorpseReveal>();
             rev.pivot = pivot;
+            rev.body = body.Root.gameObject;
             CorpseReveal.Current = rev;
         }
     }
@@ -50,6 +51,8 @@ namespace Dedektif3D.World
     {
         public static CorpseReveal Current;
         public Transform pivot;
+        /// <summary>Örtü kapalıyken gizli (baş ve eller kumaştan taşmasın); örtü kalkarken görünür.</summary>
+        public GameObject body;
         float _t, _target, _hold;
 
         public void Reveal(float holdSeconds = 7f) { _target = 1f; _hold = holdSeconds; }
@@ -60,6 +63,13 @@ namespace Dedektif3D.World
             if (_target > 0.5f && _t >= 0.999f) { _hold -= Time.deltaTime; if (_hold <= 0f) _target = 0f; }
             _t = Mathf.MoveTowards(_t, _target, Time.deltaTime / (_target > 0.5f ? 1.6f : 2.2f));
             float e = _t * _t * (3f - 2f * _t);
+            if (body != null)
+            {
+                var fp = body.GetComponent<FreezePose>();
+                bool frozen = fp == null || !fp.enabled;   // önce poz donsun, sonra gizlensin
+                bool show = _t > 0.04f || !frozen;
+                if (body.activeSelf != show) body.SetActive(show);
+            }
             // Baş ucundan tutulup ayaklara doğru katlanır (ayak ucundaki menteşe etrafında)
             pivot.localRotation = Quaternion.Euler(-e * 158f, 0f, 0f);
             pivot.localPosition = new Vector3(0, e * 0.05f, -1.15f);

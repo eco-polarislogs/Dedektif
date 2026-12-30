@@ -99,6 +99,16 @@ Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm ayn�
 
 <table>
   <tr>
+    <td width="20%"><img src="docs/screenshots/gizemli-kus.jpg" alt="Gizemli Kasaba gece kuşbakışı"><br><sub>🔵 <b>Gizemli Kasaba</b></sub></td>
+    <td width="20%"><img src="docs/screenshots/golgesehir-gece.jpg" alt="Gölgeşehir yağmurlu gece sokağı"><br><sub>🟡 <b>Gölgeşehir</b></sub></td>
+    <td width="20%"><img src="docs/screenshots/sisoren-kus.jpg" alt="Sisören sisli yamaç"><br><sub>🟢 <b>Sisören</b></sub></td>
+    <td width="20%"><img src="docs/screenshots/yikikkoy-kus.jpg" alt="Yıkıkköy kızıl ay altında göl kıyısı"><br><sub>🔴 <b>Yıkıkköy</b></sub></td>
+    <td width="20%"><img src="docs/screenshots/karaorman-kamp.jpg" alt="Karaorman kafile kampı ve ateş"><br><sub>🟣 <b>Karaorman</b></sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td width="50%"><img src="docs/screenshots/web/bolge-haritasi.jpg" alt="Web bölge haritası: beş kasaba, yollar, göl ve sisli dağlar"><br><sub>🌐 <b>Bölge haritası:</b> yollar, göl ve sisli dağlar.</sub></td>
     <td width="50%"><img src="docs/screenshots/vaka-haritasi.jpg" alt="3D vaka haritası: dedektifin masasındaki bölge maketi"><br><sub>🎮 <b>Vaka haritası:</b> dedektifin masasındaki 3D maket.</sub></td>
   </tr>
@@ -294,7 +304,7 @@ Bina yok, sokak yok: mor bir sisin içinde çam ormanı ve yolunu kaybetmiş bir
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/karaorman-patika.jpg" alt="3D Karaorman: sisli çam ormanında kereste arabası"><br><sub>🎮 Sis her adımda koyulaşır. Çetin dokuzuncu adımda kaybolur.</sub></td>
-    <td width="50%"><img src="docs/screenshots/karaorman-nokta.jpg" alt="Karaorman orman noktası: avcı kulübesi ve sönmek üzere bir ateş"><br><sub>🎮 Orman noktaları: kömür ocağı, harfli kayın, terk edilmiş hızar, sis bataklığı.</sub></td>
+    <td width="50%"><img src="docs/screenshots/karaorman-kamp.jpg" alt="Karaorman: kafile kampında sönmek üzere bir ateş"><br><sub>🎮 Kafile kampı: sönmeye yüz tutmuş ateş, kütükler, sisin içinde kulübeler.</sub></td>
   </tr>
 </table>
 
@@ -584,14 +594,14 @@ Eski tek seferlik bakım betikleri (fix_*.py, Fix_*.js) 2026-12-15 temizliğinde
 <details>
 <summary><b>Testler</b></summary>
 
-**Oynanış doğrulaması.** `DedektifVerify` oyunu batch modda oynatır: okunabilir delilleri, görsel yüklemeyi, kayıt sistemini, fareyle aramayı ve üç kasabanın baştan sona oynanışını sınar. Unity kapalıyken çalıştır, sonuç `verify.txt` dosyasına yazılır. Çıkış kodu `0` başarı, `1` başarısızlık, `2` zaman aşımıdır.
+**Oynanış doğrulaması.** `DedektifVerify` oyunu batch modda oynatır: okunabilir delilleri, görsel yüklemeyi, kayıt sistemini, fareyle aramayı ve kasabaların baştan sona oynanışını sınar. Unity kapalıyken çalıştır, sonuç `verify.txt` dosyasına yazılır. Çıkış kodu `0` başarı, `1` başarısızlık, `2` zaman aşımıdır.
 
 ```powershell
 $env:DEDEKTIF_SHOTS = "C:\dedektif-test"
 & "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe" -batchmode -projectPath Dedektif_3D -executeMethod DedektifVerify.Run
 ```
 
-**Paket turu.** Derlenmiş oyun `Dedektif.exe -dedektifShots <klasör>` ile başlatılırsa üç kasabayı kendisi gezer, ekran görüntüsü alır, sonuçları `log.txt` dosyasına yazar ve kapanır.
+**Paket turu.** Derlenmiş oyun `Dedektif.exe -dedektifShots <klasör>` ile başlatılırsa kasabaları kendisi gezer, ekran görüntüsü alır, sonuçları `log.txt` dosyasına yazar ve kapanır.
 
 **Web'de kasabaları test etmek.** Kasabalar sırayla açıldığı için geliştirme sırasında tarayıcı konsolunda kilitleri açabilirsin, sonra sayfayı yenile:
 
