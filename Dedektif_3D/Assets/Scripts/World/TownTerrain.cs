@@ -437,7 +437,7 @@ namespace Dedektif3D.World
                 return v.Count - 1;
             }
             var f2 = f;
-            for (int level = 0; level < 2; level++)
+            for (int level = 0; level < 3; level++)
             {
                 var next = new List<int>();
                 for (int i = 0; i < f2.Count; i += 3)
@@ -447,26 +447,40 @@ namespace Dedektif3D.World
                 }
                 f2 = next;
             }
+            // Kırılma düzlemleri: taşın birkaç yüzü yarılmış gibi düzleşir (kenarlar keskin, yüzler düz ama gölge yumuşak)
+            var planes = new List<(Vector3 n, float d)>();
+            for (int k = 0; k < 9; k++)
+            {
+                float az = (k * 1.9f + variant * 2.3f) % (Mathf.PI * 2f), el = Mathf.Lerp(-0.35f, 0.75f, Mathf.PerlinNoise(k * 0.7f + variant, 4.2f));
+                planes.Add((new Vector3(Mathf.Cos(az) * Mathf.Cos(el), Mathf.Sin(el), Mathf.Sin(az) * Mathf.Cos(el)).normalized,
+                            0.3f + 0.1f * Mathf.PerlinNoise(variant * 1.3f + k, 7.7f)));
+            }
             var positions = new Vector3[v.Count];
             for (int i = 0; i < v.Count; i++)
             {
                 var n = v[i].normalized;
-                float noise = Mathf.PerlinNoise(n.x * 1.7f + variant * 3.3f + 5f, n.z * 1.7f + n.y * 1.1f + variant * 1.7f);
-                float crack = Mathf.PerlinNoise(n.x * 5f + variant + 11f, n.z * 5f + n.y * 4f + 3f);
-                positions[i] = n * (0.3f + noise * 0.32f + crack * 0.1f);
-                positions[i].y *= 0.78f;
+                // çok katlı gürültü: iri kütle + orta yumru + ince pürüz
+                float big = Mathf.PerlinNoise(n.x * 1.5f + variant * 3.3f + 5f, n.z * 1.5f + n.y * 1.2f + variant * 1.7f);
+                float midN = Mathf.PerlinNoise(n.x * 4f + variant + 11f, n.z * 4f + n.y * 3.5f + 3f);
+                float fine = Mathf.PerlinNoise(n.x * 11f + 2f + variant, n.z * 11f + n.y * 9f + 17f);
+                var p = n * (0.34f + big * 0.26f + midN * 0.09f + fine * 0.025f);
+                foreach (var pl in planes)
+                {
+                    float over = Vector3.Dot(p, pl.n) - pl.d;
+                    if (over > 0f) p -= pl.n * over * 0.97f;
+                }
+                p.y *= 0.8f;
+                if (p.y < -0.16f) p.y = Mathf.Lerp(p.y, -0.16f, 0.8f);   // altı yassı: zemine oturur, havada durmaz
+                positions[i] = p;
             }
-            // Düz gölgeli: her üçgen kendi köşelerini kullanır
-            var verts = new Vector3[f2.Count];
-            var uv = new Vector2[f2.Count];
-            var tris = new int[f2.Count];
-            for (int i = 0; i < f2.Count; i++)
+            // Paylaşılan köşeler: yumuşak gölge (eskiden her üçgen düz renkliydi, kaya plastik ve köşeli duruyordu)
+            var uv = new Vector2[positions.Length];
+            for (int i = 0; i < positions.Length; i++)
             {
-                verts[i] = positions[f2[i]];
-                uv[i] = new Vector2(verts[i].x + verts[i].y, verts[i].z + verts[i].y) * 1.4f;
-                tris[i] = i;
+                var p = positions[i];
+                uv[i] = new Vector2(p.x * 1.3f + p.z * 0.9f, p.y * 1.5f + (p.x - p.z) * 0.4f) * 1.4f;
             }
-            var m = new Mesh { name = "Kaya_" + variant, vertices = verts, uv = uv, triangles = tris };
+            var m = new Mesh { name = "Kaya_" + variant, vertices = positions, uv = uv, triangles = f2.ToArray() };
             m.RecalculateNormals();
             m.RecalculateBounds();
             m.RecalculateTangents();

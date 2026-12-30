@@ -187,7 +187,7 @@ namespace Dedektif3D.World
             // Duvarlar: kaba taş ev ve köy yapılarında, kesme taş resmî yapılarda; sıvanın yarısı eskimiş.
             if (key == "stonewall_rural" || key == "stonewall_house") return "rubble";
             if (key.StartsWith("stonewall") || key.StartsWith("karakol_stone") || key == "tower_stone" || key == "mosque_stone") return "ashlar";
-            if (key == "cliff_rock") return "rockface";
+            if (key.StartsWith("cliff_rock") || key == "rock_kara" || key == "rock_creek") return "rockface";
             if (key.StartsWith("bark_")) return "bark";
             if (key.StartsWith("whitewash_")) return "plaster";   // temiz badana (Sisören)
             if (key.StartsWith("siding_")) return "siding";        // yatay koyu tahta (Gölgeşehir, Karaorman)

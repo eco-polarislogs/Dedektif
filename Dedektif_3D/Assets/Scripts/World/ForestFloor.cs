@@ -376,7 +376,7 @@ namespace Dedektif3D.World
         public static Material BogWaterMat => M.WaterSurface("bog_kara", new Color(0.012f, 0.012f, 0.016f), new Color(0.04f, 0.045f, 0.035f), new Color(0.16f, 0.12f, 0.2f), 0.2f)
                                               ?? M.Get("bog_kara", new Color(0.03f, 0.03f, 0.035f), 0.92f, 0.2f);
         public static Material CoalsMat => M.Emissive("campfire_coals", new Color(0.9f, 0.22f, 0.04f), 0.8f);
-        public static Material FlameMat => M.Emissive("campfire_flame", new Color(1f, 0.36f, 0.07f), 0.85f);
+        public static Material FlameMat => M.Emissive("campfire_flame", new Color(1f, 0.33f, 0.06f), 0.6f);
     }
 
     /// <summary>Kamp ateşi alevleri: yavaşça titreyip boy değiştirir (ölçek, ışık LightFlicker'da).</summary>

@@ -143,26 +143,51 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Çam iğneleri: U yönünde sık çizgiler (mesh'te tepeden uca doğru uzanır).</summary>
+        /// <summary>
+        /// Çam iğnesi dokusu (256²): koyu boşluklu zemin üzerine dal ekseni (v) boyunca yelpaze gibi açılan binlerce kısa iğne.
+        /// Eski doku sinüs şeritleriydi: dallarda çapraz çizgili, plastik bir desen bırakıyordu. Sarmalı: kenarlar dikişsiz.
+        /// </summary>
         public static Texture2D Needles
         {
             get
             {
                 if (_needles != null) return _needles;
-                const int S = 128;
-                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "CamIgneleri", wrapMode = TextureWrapMode.Repeat };
-                var px = new Color[S * S];
+                const int S = 256;
+                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "CamIgneleri", wrapMode = TextureWrapMode.Repeat, anisoLevel = 4 };
+                var val = new float[S * S];
                 for (int y = 0; y < S; y++)
-                {
                     for (int x = 0; x < S; x++)
+                        val[y * S + x] = 0.2f + 0.12f * Mathf.PerlinNoise(x * 0.04f + 3f, y * 0.04f + 9f);   // gölgedeki iç dallar
+                var rnd = new System.Random(1887);
+                for (int i = 0; i < 5200; i++)
+                {
+                    float cx = (float)rnd.NextDouble() * S, cy = (float)rnd.NextDouble() * S;
+                    // iğneler dal boyunca (v) uzanır, iki yana ±40° açılır
+                    float ang = Mathf.PI * 0.5f + ((float)rnd.NextDouble() - 0.5f) * 1.4f;
+                    float len = 7f + (float)rnd.NextDouble() * 10f;
+                    float bright = 0.55f + 0.45f * (float)rnd.NextDouble();
+                    float dx = Mathf.Cos(ang), dy = Mathf.Sin(ang);
+                    int steps = Mathf.CeilToInt(len * 1.5f);
+                    for (int k = 0; k <= steps; k++)
                     {
-                        float u = (float)x / S, n = (float)y / S;
-                        float streak = 0.5f + 0.5f * Mathf.Sin(u * Mathf.PI * 2f * 21f + Mathf.PerlinNoise(u * 9f, n * 3f) * 7f);
-                        float mottled = Mathf.PerlinNoise(u * 6f + 3f, n * 6f + 9f);
-                        float value = Mathf.Lerp(0.42f, 1f, streak * 0.62f + mottled * 0.38f);
-                        px[y * S + x] = new Color(value, value, value, 1f);
+                        float t = k / (float)steps;
+                        int px = ((int)(cx + dx * len * t) % S + S) % S, py = ((int)(cy + dy * len * t) % S + S) % S;
+                        float shade = bright * (0.75f + 0.25f * t);   // iğnenin ucu ışığa daha açık
+                        int idx = py * S + px;
+                        if (shade > val[idx]) val[idx] = shade;
+                        int qx = (px + 1) % S, qi = py * S + qx;       // 2 piksel kalınlık, yan piksel biraz koyu
+                        if (shade * 0.8f > val[qi]) val[qi] = shade * 0.8f;
                     }
                 }
-                tex.SetPixels(px);
+                var px2 = new Color[S * S];
+                for (int i = 0; i < px2.Length; i++)
+                {
+                    int x = i % S, y = i / S;
+                    float tint = Mathf.PerlinNoise(x * 0.02f + 40f, y * 0.02f + 1f);   // hafif sarı-yeşil oynama
+                    float v = val[i];
+                    px2[i] = new Color(v * (0.92f + tint * 0.12f), v, v * (0.9f + (1f - tint) * 0.08f), 1f);
+                }
+                tex.SetPixels(px2);
                 tex.Apply(true, true);
                 _needles = tex;
                 return tex;

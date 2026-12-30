@@ -424,7 +424,7 @@ namespace Dedektif3D.World
             PlayerSpawnRotation = Quaternion.LookRotation(look);
 
             // Kayalıklar: basamak yüzlerinde gerçek taş kütleleri
-            var rockMat = M.Get("cliff_rock_lit", new Color(0.29f, 0.3f, 0.27f), 0.14f, 0f, M.NoiseTexture);   // kapkara değil: yosunlu gri taş
+            var rockMat = M.Get("cliff_rock_lit", new Color(0.19f, 0.2f, 0.18f), 0.14f, 0f, M.NoiseTexture);   // kapkara değil: yosunlu gri taş
             var rocks = Group("Kayalar", town, Vector3.zero).transform;
             int placed = 0;
             for (int i = 0; i < 1400 && placed < 240; i++)
