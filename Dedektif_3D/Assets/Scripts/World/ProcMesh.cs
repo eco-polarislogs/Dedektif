@@ -103,10 +103,30 @@ namespace Dedektif3D.World
             {
                 var m = new Mesh();
                 if (V.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
-                m.SetVertices(V); m.SetUVs(0, UV); m.SetTriangles(T, 0);
-                m.RecalculateNormals(); m.RecalculateTangents(); m.RecalculateBounds();
+                // Sıfır alanlı üçgenleri at (yaprak ucu, kesit ucu): sıfır normal ışıkta NaN üretir, bloom ekranı beyaza boğar
+                var tris = new List<int>(T.Count);
+                for (int i = 0; i + 2 < T.Count; i += 3)
+                {
+                    var a = V[T[i]]; var b2 = V[T[i + 1]]; var c = V[T[i + 2]];
+                    if (Vector3.Cross(b2 - a, c - a).sqrMagnitude > 1e-12f) { tris.Add(T[i]); tris.Add(T[i + 1]); tris.Add(T[i + 2]); }
+                }
+                m.SetVertices(V); m.SetUVs(0, UV); m.SetTriangles(tris, 0);
+                m.RecalculateNormals(); SafeNormals(m); m.RecalculateTangents(); m.RecalculateBounds();
                 return m;
             }
+        }
+
+        /// <summary>Sıfır ya da geçersiz normalleri yukarı vektörle değiştirir (NaN ışık / bloom patlamasını önler).</summary>
+        public static void SafeNormals(Mesh m)
+        {
+            var n = m.normals;
+            bool bad = false;
+            for (int i = 0; i < n.Length; i++)
+            {
+                var v = n[i];
+                if (float.IsNaN(v.x) || float.IsNaN(v.y) || float.IsNaN(v.z) || v.sqrMagnitude < 1e-8f) { n[i] = Vector3.up; bad = true; }
+            }
+            if (bad) m.normals = n;
         }
 
         static float Hash(int a, int b) { float s = Mathf.Sin(a * 12.9898f + b * 78.233f) * 43758.547f; return s - Mathf.Floor(s); }
@@ -400,7 +420,7 @@ namespace Dedektif3D.World
         // =================================================================
         //  Hayvanlar
         // =================================================================
-        public enum Beast { Horse, Cow, Dog }
+        public enum Beast { Horse, Cow, Dog, Cat }
 
         /// <summary>Yuvarlatılmış dikdörtgen kesit (fıçı gövde), XY düzleminde: w genişlik, h yükseklik; p köşelilik (2 = elips).</summary>
         static Vector3[] Barrel(Vector3 c, float w, float h, int n, float p = 2.6f)
@@ -438,7 +458,7 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Dört ayaklı gövde: fıçı gövde, boyun, eklemli bacaklar ve toynak, kuyruk (inekte meme ve gerdan). Kafa ayrı: BeastHead, NeckTop noktasına.</summary>
-        public static Mesh BeastBody(Beast k) => Cached("beast_body_" + k, () =>
+        public static Mesh BeastBody(Beast k, bool legs = false) => Cached("beast_body_" + k + (legs ? "_L" : ""), () =>
         {
             var b = new Builder();
             // (z, merkez y, genişlik, yükseklik)
@@ -446,6 +466,8 @@ namespace Dedektif3D.World
                 ? new[] { new Vector4(-0.92f, 1.26f, 0.16f, 0.26f), new Vector4(-0.82f, 1.27f, 0.42f, 0.56f), new Vector4(-0.58f, 1.24f, 0.52f, 0.64f), new Vector4(-0.2f, 1.15f, 0.5f, 0.62f), new Vector4(0.2f, 1.15f, 0.5f, 0.64f), new Vector4(0.55f, 1.2f, 0.46f, 0.68f), new Vector4(0.8f, 1.3f, 0.34f, 0.52f), new Vector4(0.9f, 1.4f, 0.2f, 0.3f) }
                 : k == Beast.Cow
                 ? new[] { new Vector4(-0.95f, 1.2f, 0.2f, 0.32f), new Vector4(-0.85f, 1.2f, 0.56f, 0.66f), new Vector4(-0.5f, 1.12f, 0.66f, 0.78f), new Vector4(0f, 1.05f, 0.7f, 0.84f), new Vector4(0.45f, 1.08f, 0.62f, 0.78f), new Vector4(0.75f, 1.12f, 0.46f, 0.68f), new Vector4(0.9f, 1.16f, 0.26f, 0.42f) }
+                : k == Beast.Cat
+                ? new[] { new Vector4(-0.22f, 0.24f, 0.06f, 0.07f), new Vector4(-0.18f, 0.25f, 0.12f, 0.13f), new Vector4(-0.04f, 0.24f, 0.13f, 0.14f), new Vector4(0.1f, 0.25f, 0.12f, 0.14f), new Vector4(0.18f, 0.27f, 0.1f, 0.12f), new Vector4(0.22f, 0.29f, 0.06f, 0.07f) }
                 : new[] { new Vector4(-0.36f, 0.5f, 0.1f, 0.12f), new Vector4(-0.3f, 0.5f, 0.2f, 0.24f), new Vector4(-0.1f, 0.47f, 0.22f, 0.26f), new Vector4(0.12f, 0.49f, 0.24f, 0.32f), new Vector4(0.28f, 0.53f, 0.2f, 0.3f), new Vector4(0.35f, 0.57f, 0.12f, 0.18f) };
             var rings = new List<Vector3[]>();
             foreach (var p in prof) { var r = Barrel(new Vector3(0, p.y, p.x), p.z, p.w, 18); rings.Add(r); }
@@ -453,32 +475,65 @@ namespace Dedektif3D.World
             var nt = NeckTop(k);
             if (k == Beast.Horse) Tube(b, new[] { new Vector3(0, 1.3f, 0.72f), new Vector3(0, 1.55f, 0.88f), nt }, new[] { 0.22f, 0.17f, 0.12f }, 0.7f, 12, false);
             else if (k == Beast.Cow) Tube(b, new[] { new Vector3(0, 1.15f, 0.78f), new Vector3(0, 1.2f, 0.98f), nt }, new[] { 0.3f, 0.22f, 0.15f }, 0.75f, 12, false);
+            else if (k == Beast.Cat) Tube(b, new[] { new Vector3(0, 0.27f, 0.17f), new Vector3(0, 0.31f, 0.21f), nt }, new[] { 0.05f, 0.045f, 0.04f }, 0.9f, 10, false);
             else Tube(b, new[] { new Vector3(0, 0.55f, 0.28f), new Vector3(0, 0.66f, 0.36f), nt }, new[] { 0.1f, 0.08f, 0.06f }, 0.8f, 10, false);
             if (k == Beast.Cow) Tube(b, new[] { new Vector3(0, 0.95f, 0.85f), new Vector3(0, 0.82f, 0.95f), new Vector3(0, 0.88f, 1.05f) }, new[] { 0.05f, 0.08f, 0.04f }, 0.4f, 8);
-            float hip = k == Beast.Dog ? 0.42f : k == Beast.Cow ? 0.95f : 1.0f;
-            float sx = k == Beast.Dog ? 0.09f : k == Beast.Cow ? 0.21f : 0.17f;
-            float s = k == Beast.Dog ? 0.42f : 1f;
-            foreach (var x in new[] { -sx, sx })
+            if (!legs)
+            foreach (var x in new[] { -LegX(k), LegX(k) })
                 foreach (var front in new[] { true, false })
                 {
-                    float z = front ? (k == Beast.Dog ? 0.24f : 0.55f) : (k == Beast.Dog ? -0.26f : -0.6f);
-                    Vector3[] pts = front
-                        ? new[] { new Vector3(x, hip, z), new Vector3(x, hip * 0.55f, z + 0.02f * s), new Vector3(x, hip * 0.16f, z + 0.03f * s), new Vector3(x, 0.03f * s, z + 0.06f * s) }
-                        : new[] { new Vector3(x, hip + 0.05f, z), new Vector3(x, hip * 0.6f, z - 0.12f * s), new Vector3(x, hip * 0.42f, z - 0.16f * s), new Vector3(x, hip * 0.16f, z - 0.1f * s), new Vector3(x, 0.03f * s, z - 0.06f * s) };
-                    float[] rad = front ? new[] { 0.13f * s, 0.07f * s, 0.055f * s, 0.065f * s } : new[] { 0.17f * s, 0.1f * s, 0.07f * s, 0.055f * s, 0.065f * s };
-                    if (k == Beast.Cow) for (int i = 0; i < rad.Length; i++) rad[i] *= 1.15f;
-                    Tube(b, pts, rad, 0.85f, 10);
-                    if (k != Beast.Dog) b.Add(LatheB(new[] { new Vector2(0.075f, 0f), new Vector2(0.07f, 0.07f), new Vector2(0.055f, 0.1f), new Vector2(0f, 0.1f) }, 10), Matrix4x4.Translate(pts[pts.Length - 1] - new Vector3(0, 0.03f, 0)));
+                    var leg = LegB(k, front);
+                    b.Add(leg, Matrix4x4.Translate(HipPoint(k, front, x > 0)));
                 }
-            if (k == Beast.Horse) Tube(b, new[] { new Vector3(0, 1.32f, -0.9f), new Vector3(0, 1.12f, -1.02f), new Vector3(0, 0.7f, -1.06f), new Vector3(0, 0.45f, -1.02f) }, new[] { 0.05f, 0.08f, 0.09f, 0.05f }, 0.7f, 8);
-            else if (k == Beast.Cow) Tube(b, new[] { new Vector3(0, 1.3f, -0.95f), new Vector3(0, 0.9f, -1.0f), new Vector3(0, 0.5f, -0.98f), new Vector3(0, 0.4f, -0.97f) }, new[] { 0.03f, 0.02f, 0.02f, 0.05f }, 1f, 6);
-            else Tube(b, new[] { new Vector3(0, 0.55f, -0.34f), new Vector3(0, 0.66f, -0.46f), new Vector3(0, 0.74f, -0.52f) }, new[] { 0.035f, 0.03f, 0.015f }, 1f, 6);
+            if (!legs) b.Add(TailB(k), Matrix4x4.Translate(TailBase(k)));
             if (k == Beast.Cow) b.Add(LatheB(new[] { new Vector2(0f, 0.12f), new Vector2(0.12f, 0.1f), new Vector2(0.14f, 0f), new Vector2(0.08f, -0.08f), new Vector2(0f, -0.1f) }, 12), Matrix4x4.Translate(new Vector3(0, 0.66f, -0.45f)));
             return b.Build();
         });
 
+        static float Hip(Beast k) => k == Beast.Dog ? 0.42f : k == Beast.Cat ? 0.22f : k == Beast.Cow ? 0.95f : 1.0f;
+        static float LegScale(Beast k) => k == Beast.Dog ? 0.42f : k == Beast.Cat ? 0.22f : 1f;
+        public static float LegX(Beast k) => k == Beast.Dog ? 0.09f : k == Beast.Cat ? 0.05f : k == Beast.Cow ? 0.21f : 0.17f;
+        /// <summary>Kalça / omuz eklemi (bacak parçasının dönme noktası).</summary>
+        public static Vector3 HipPoint(Beast k, bool front, bool right)
+        {
+            float z = front ? (k == Beast.Dog ? 0.24f : k == Beast.Cat ? 0.13f : 0.55f) : (k == Beast.Dog ? -0.26f : k == Beast.Cat ? -0.15f : -0.6f);
+            return new Vector3(right ? LegX(k) : -LegX(k), Hip(k) + (front ? 0f : 0.05f * LegScale(k)), z);
+        }
+        /// <summary>Kuyruk kökü (kuyruk parçasının dönme noktası).</summary>
+        public static Vector3 TailBase(Beast k) => k == Beast.Horse ? new Vector3(0, 1.32f, -0.9f) : k == Beast.Cow ? new Vector3(0, 1.3f, -0.95f) : k == Beast.Cat ? new Vector3(0, 0.27f, -0.21f) : new Vector3(0, 0.55f, -0.34f);
+
+        /// <summary>Tek bacak (kalça noktası 0,0,0): diz / hock, bilek, toynak ya da pati.</summary>
+        public static Mesh BeastLeg(Beast k, bool front) => Cached($"beast_leg_{k}_{front}", () => LegB(k, front).Build());
+        public static Mesh BeastTail(Beast k) => Cached("beast_tail_" + k, () => TailB(k).Build());
+
+        static Builder LegB(Beast k, bool front)
+        {
+            var b = new Builder();
+            float hip = Hip(k), s = LegScale(k);
+            Vector3[] pts = front
+                ? new[] { Vector3.zero, new Vector3(0, -hip * 0.45f, 0.02f * s), new Vector3(0, -hip * 0.84f, 0.03f * s), new Vector3(0, -hip + 0.03f * s, 0.06f * s) }
+                : new[] { Vector3.zero, new Vector3(0, -hip * 0.45f, -0.12f * s), new Vector3(0, -hip * 0.62f, -0.16f * s), new Vector3(0, -hip * 0.88f, -0.1f * s), new Vector3(0, -hip - 0.05f * s + 0.03f * s, -0.06f * s) };
+            float[] rad = front ? new[] { 0.13f * s, 0.07f * s, 0.055f * s, 0.065f * s } : new[] { 0.17f * s, 0.1f * s, 0.07f * s, 0.055f * s, 0.065f * s };
+            if (k == Beast.Cow) for (int i = 0; i < rad.Length; i++) rad[i] *= 1.15f;
+            if (k == Beast.Cat) for (int i = 0; i < rad.Length; i++) rad[i] *= 0.8f;
+            Tube(b, pts, rad, 0.85f, 10);
+            if (k == Beast.Horse || k == Beast.Cow)
+                b.Add(LatheB(new[] { new Vector2(0.075f, 0f), new Vector2(0.07f, 0.07f), new Vector2(0.055f, 0.1f), new Vector2(0f, 0.1f) }, 10), Matrix4x4.Translate(pts[pts.Length - 1] - new Vector3(0, 0.03f, 0)));
+            return b;
+        }
+
+        static Builder TailB(Beast k)
+        {
+            var b = new Builder();
+            if (k == Beast.Horse) Tube(b, new[] { Vector3.zero, new Vector3(0, -0.2f, -0.12f), new Vector3(0, -0.62f, -0.16f), new Vector3(0, -0.87f, -0.12f) }, new[] { 0.05f, 0.08f, 0.09f, 0.05f }, 0.7f, 8);
+            else if (k == Beast.Cow) Tube(b, new[] { Vector3.zero, new Vector3(0, -0.4f, -0.05f), new Vector3(0, -0.8f, -0.03f), new Vector3(0, -0.9f, -0.02f) }, new[] { 0.03f, 0.02f, 0.02f, 0.05f }, 1f, 6);
+            else if (k == Beast.Cat) Tube(b, new[] { Vector3.zero, new Vector3(0, 0.08f, -0.1f), new Vector3(0, 0.2f, -0.14f), new Vector3(0, 0.3f, -0.1f), new Vector3(0, 0.33f, -0.07f) }, new[] { 0.02f, 0.018f, 0.017f, 0.015f, 0.01f }, 1f, 6);
+            else Tube(b, new[] { Vector3.zero, new Vector3(0, 0.11f, -0.12f), new Vector3(0, 0.19f, -0.18f) }, new[] { 0.035f, 0.03f, 0.015f }, 1f, 6);
+            return b;
+        }
+
         /// <summary>Boynun kafaya bağlandığı ense noktası (kafa grubu buraya konur).</summary>
-        public static Vector3 NeckTop(Beast k) => k == Beast.Horse ? new Vector3(0, 1.88f, 1.02f) : k == Beast.Cow ? new Vector3(0, 1.28f, 1.12f) : new Vector3(0, 0.76f, 0.42f);
+        public static Vector3 NeckTop(Beast k) => k == Beast.Horse ? new Vector3(0, 1.88f, 1.02f) : k == Beast.Cow ? new Vector3(0, 1.28f, 1.12f) : k == Beast.Cat ? new Vector3(0, 0.34f, 0.24f) : new Vector3(0, 0.76f, 0.42f);
 
         /// <summary>Kafa (enseden burna): at uzun ve aşağı eğik, inek geniş alınlı ve boynuzlu, köpek kısa namlulu; kulaklar dahil.</summary>
         public static Mesh BeastHead(Beast k) => Cached("beast_head_" + k, () =>
@@ -499,6 +554,13 @@ namespace Dedektif3D.World
                     Tube(b, new[] { new Vector3(sd * 0.12f, 0f, 0.06f), new Vector3(sd * 0.24f, -0.02f, 0.05f), new Vector3(sd * 0.28f, -0.03f, 0.05f) }, new[] { 0.04f, 0.04f, 0.01f }, 0.4f, 6);
                 }
             }
+            else if (k == Beast.Cat)
+            {
+                // yuvarlak kafa, kısa burun, üçgen kulaklar
+                Tube(b, new[] { new Vector3(0, 0f, -0.03f), new Vector3(0, 0.005f, 0.02f), new Vector3(0, -0.005f, 0.06f), new Vector3(0, -0.015f, 0.085f), new Vector3(0, -0.018f, 0.095f) }, new[] { 0.045f, 0.055f, 0.045f, 0.025f, 0.012f }, 1.05f, 10);
+                foreach (var x in new[] { -0.03f, 0.03f })
+                    Tube(b, new[] { new Vector3(x, 0.035f, 0.0f), new Vector3(x * 1.2f, 0.06f, -0.005f), new Vector3(x * 1.25f, 0.085f, -0.01f) }, new[] { 0.016f, 0.012f, 0.002f }, 0.45f, 6);
+            }
             else
             {
                 Tube(b, new[] { new Vector3(0, 0f, -0.02f), new Vector3(0, 0f, 0.08f), new Vector3(0, -0.03f, 0.16f), new Vector3(0, -0.05f, 0.24f), new Vector3(0, -0.05f, 0.27f) }, new[] { 0.09f, 0.1f, 0.06f, 0.045f, 0.03f }, 0.9f, 10);
@@ -507,6 +569,149 @@ namespace Dedektif3D.World
             }
             return b.Build();
         });
+
+
+        public enum BirdKind { Chicken, Rooster, Pigeon }
+
+        /// <summary>Kuş gövdesi (gövde, kafa, gaga, ibik, kuyruk, kanat kıvrımı); bacaklar ayrı (BirdLeg). Taban (0,0,0), ön +Z.</summary>
+        public static Mesh Bird(BirdKind k) => Cached("bird_" + k, () =>
+        {
+            var b = new Builder();
+            bool pig = k == BirdKind.Pigeon;
+            float s = pig ? 0.62f : 1f;
+            // gövde: öne eğik damla
+            var body = LatheB(new[] { new Vector2(0f, -0.13f), new Vector2(0.07f, -0.11f), new Vector2(0.11f, -0.04f), new Vector2(0.115f, 0.03f), new Vector2(0.09f, 0.09f), new Vector2(0.05f, 0.13f), new Vector2(0f, 0.15f) }, 14, 0.85f, 1f);
+            b.Add(body, Matrix4x4.TRS(new Vector3(0, 0.2f * s + 0.05f, 0), Quaternion.Euler(pig ? 72 : 62, 0, 0), Vector3.one * s));
+            // boyun ve kafa
+            Tube(b, new[] { new Vector3(0, 0.27f * s + 0.03f, 0.09f * s), new Vector3(0, 0.33f * s + 0.03f, 0.12f * s), new Vector3(0, 0.38f * s + 0.03f, 0.13f * s) }, new[] { 0.045f * s, 0.04f * s, 0.03f * s }, 0.9f, 8, false);
+            b.Add(LatheB(new[] { new Vector2(0f, -0.04f), new Vector2(0.03f, -0.03f), new Vector2(0.038f, 0f), new Vector2(0.03f, 0.03f), new Vector2(0f, 0.04f) }, 10), Matrix4x4.TRS(new Vector3(0, 0.4f * s + 0.03f, 0.14f * s), Quaternion.identity, Vector3.one * s));
+            // gaga
+            Tube(b, new[] { new Vector3(0, 0.395f * s + 0.03f, 0.17f * s), new Vector3(0, 0.385f * s + 0.03f, 0.2f * s) }, new[] { 0.012f * s, 0.002f * s }, 0.8f, 6);
+            if (!pig)
+            {
+                // ibik ve gerdan
+                for (int i = 0; i < 4; i++)
+                    b.Sheet(2, 2, (u, v) => new Vector3(0, 0.43f + 0.03f + v * (0.035f + (i % 2) * 0.015f), 0.11f + i * 0.015f + u * 0.014f), true);
+                b.Sheet(2, 2, (u, v) => new Vector3(0, 0.37f + 0.03f - v * 0.03f, 0.17f + u * 0.01f), true);
+                // kuyruk yelpazesi (horozda uzun, kıvrık)
+                float tl = k == BirdKind.Rooster ? 0.26f : 0.12f;
+                for (int f = -2; f <= 2; f++)
+                    b.Sheet(2, 4, (u, v) => new Vector3(f * 0.018f + (u - 0.5f) * 0.03f, 0.27f + v * tl * 0.8f + (k == BirdKind.Rooster ? -v * v * 0.08f : 0f), -0.1f - v * tl * (0.5f + Mathf.Abs(f) * 0.08f)), true);
+            }
+            else
+                b.Sheet(3, 3, (u, v) => new Vector3((u - 0.5f) * 0.05f, 0.14f + 0.03f - v * 0.015f, -0.08f - v * 0.07f), true);
+            // kanat kıvrımı: gövdenin iki yanında hafif kabarık levha
+            for (int sd = -1; sd <= 1; sd += 2)
+                b.Sheet(4, 3, (u, v) => new Vector3(sd * (0.075f + Mathf.Sin(v * Mathf.PI) * 0.012f) * s, (0.21f + (1f - u) * 0.07f - v * 0.03f) * s + 0.05f, (0.06f - u * 0.18f) * s), true);
+            return b.Build();
+        });
+
+        /// <summary>Kuş bacağı (kalça 0,0,0): ince inik, üç parmak.</summary>
+        public static Mesh BirdLeg(BirdKind k) => Cached("bird_leg_" + k, () =>
+        {
+            var b = new Builder();
+            float h = k == BirdKind.Pigeon ? 0.06f : 0.12f;
+            Tube(b, new[] { Vector3.zero, new Vector3(0, -h * 0.5f, -0.005f), new Vector3(0, -h, 0.005f) }, new[] { 0.009f, 0.006f, 0.005f }, 1f, 6);
+            for (int t = -1; t <= 1; t++)
+                Tube(b, new[] { new Vector3(0, -h, 0.005f), new Vector3(t * 0.012f, -h - 0.002f, 0.03f) }, new[] { 0.004f, 0.002f }, 1f, 4);
+            return b.Build();
+        });
+
+        /// <summary>
+        /// Cesedin üstüne serilmiş keten örtü: altındaki bedenin biçimini alır (baş, omuz, göğüs, kalça, bacaklar, yukarı bakan ayak uçları),
+        /// kenarları yere değer, kumaş kırışıklıkları ve yan sarkmaları vardır. Ölçü 1.3 x 2.3 m; baş +Z, ayak -Z, taban y=0.
+        /// Mesh'in dönme noktası ayak ucundadır (z = -1.15): örtü buradan katlanarak kaldırılır.
+        /// </summary>
+        public static Mesh DrapedSheet() => Cached("draped_sheet", () =>
+        {
+            var b = new Builder();
+            float Body(float x, float z)
+            {
+                // z: -1.15 (ayak) .. +1.15 (baş) ; beden yükseklik alanı (sırtüstü yatan adam)
+                float h = 0f;
+                h = Mathf.Max(h, Blob(x, z, 0f, 0.86f, 0.13f, 0.14f, 0.3f));        // baş
+                h = Mathf.Max(h, Blob(x, z, 0f, 0.42f, 0.3f, 0.34f, 0.34f));        // göğüs ve göğüste kavuşmuş kollar
+                h = Mathf.Max(h, Blob(x, z, 0f, 0.02f, 0.25f, 0.28f, 0.27f));       // karın, kalça
+                foreach (var sx in new[] { -0.1f, 0.1f })
+                {
+                    h = Mathf.Max(h, Blob(x, z, sx, -0.42f, 0.11f, 0.46f, 0.2f));   // bacaklar
+                    h = Mathf.Max(h, Blob(x, z, sx * 1.3f, -0.95f, 0.07f, 0.08f, 0.28f)); // ayak uçları
+                    h = Mathf.Max(h, Blob(x, z, sx * 2.6f, 0.3f, 0.09f, 0.32f, 0.22f)); // dirsekler
+                }
+                return h;
+            }
+            const int nx = 26, nz = 44;
+            float W = 1.5f, L = 2.3f;
+            float[,] hh = new float[nx + 1, nz + 1];
+            for (int j = 0; j <= nz; j++)
+                for (int i = 0; i <= nx; i++)
+                {
+                    float x = (i / (float)nx - 0.5f) * W, z = (j / (float)nz - 0.5f) * L;
+                    // örtü bedenin üstünde biraz gergin durur: komşu yükseklikleri yumuşat (kumaşın köprü kurması)
+                    float m = 0f;
+                    for (int dz = -2; dz <= 2; dz++) for (int dx = -2; dx <= 2; dx++) m = Mathf.Max(m, Body(x + dx * 0.035f, z + dz * 0.035f) - (Mathf.Abs(dx) + Mathf.Abs(dz)) * 0.012f);
+                    float fold = Mathf.Sin(x * 23f + z * 3f) * 0.006f + Mathf.Sin(z * 17f - x * 6f) * 0.005f;
+                    float edge = Mathf.Min(Mathf.Min(i, nx - i), Mathf.Min(j, nz - j)) / 3f;
+                    hh[i, j] = Mathf.Max(0.008f, m + fold) * Mathf.Clamp01(edge) + 0.008f;
+                }
+            for (int layer = 0; layer < 2; layer++)
+                b.Sheet(nx, nz, (u, v) =>
+                {
+                    int i = Mathf.RoundToInt(u * nx), j = Mathf.RoundToInt(v * nz);
+                    float x = (u - 0.5f) * W, z = (v - 0.5f) * L;
+                    return new Vector3(x, hh[i, j] - layer * 0.004f, z + 1.15f);   // dönme noktası ayak ucunda: z ötelenir
+                }, false);
+            return b.Build();
+        });
+
+        static float Blob(float x, float z, float cx, float cz, float rx, float rz, float h)
+        {
+            float dx = (x - cx) / rx, dz = (z - cz) / rz;
+            float d = dx * dx + dz * dz;
+            return d >= 1f ? 0f : h * Mathf.Sqrt(1f - d);
+        }
+
+        // =================================================================
+        //  Raf ürünleri
+        // =================================================================
+        /// <summary>Eczane / aktar şişesi (taban 0,0,0, boy 1): 0 yuvarlak gövdeli, 1 dört köşe omuzlu, 2 uzun boyunlu, 3 basık merhem kabı.</summary>
+        public static Mesh Bottle(int v) => Cached("bottle_" + (v & 3), () =>
+        {
+            Vector2[] p;
+            switch (v & 3)
+            {
+                case 0: p = new[] { new Vector2(0f, 0f), new Vector2(0.3f, 0f), new Vector2(0.42f, 0.12f), new Vector2(0.45f, 0.35f), new Vector2(0.36f, 0.55f), new Vector2(0.14f, 0.66f), new Vector2(0.12f, 0.86f), new Vector2(0.16f, 0.9f), new Vector2(0.15f, 0.95f), new Vector2(0f, 0.95f) }; break;
+                case 1: p = new[] { new Vector2(0f, 0f), new Vector2(0.38f, 0f), new Vector2(0.4f, 0.04f), new Vector2(0.4f, 0.62f), new Vector2(0.3f, 0.72f), new Vector2(0.12f, 0.76f), new Vector2(0.12f, 0.9f), new Vector2(0.15f, 0.93f), new Vector2(0f, 0.95f) }; break;
+                case 2: p = new[] { new Vector2(0f, 0f), new Vector2(0.3f, 0f), new Vector2(0.33f, 0.08f), new Vector2(0.33f, 0.45f), new Vector2(0.22f, 0.55f), new Vector2(0.09f, 0.62f), new Vector2(0.08f, 0.94f), new Vector2(0.11f, 0.97f), new Vector2(0f, 1f) }; break;
+                default: p = new[] { new Vector2(0f, 0f), new Vector2(0.48f, 0f), new Vector2(0.5f, 0.05f), new Vector2(0.5f, 0.42f), new Vector2(0.52f, 0.45f), new Vector2(0.52f, 0.55f), new Vector2(0f, 0.57f) }; break;
+            }
+            return LatheB(p, (v & 3) == 1 ? 4 : 14, (v & 3) == 1 ? 1.25f : 1f, (v & 3) == 1 ? 1.25f : 1f).Build();
+        });
+
+        /// <summary>Kavanoz: omuzlu cam gövde, geniş ağız (taban 0,0,0, boy 1).</summary>
+        public static Mesh Jar(int v) => Cached("jar_" + (v & 1), () =>
+            LatheB((v & 1) == 0
+                ? new[] { new Vector2(0f, 0f), new Vector2(0.42f, 0f), new Vector2(0.46f, 0.06f), new Vector2(0.46f, 0.72f), new Vector2(0.38f, 0.82f), new Vector2(0.34f, 0.86f), new Vector2(0.36f, 0.9f), new Vector2(0f, 0.9f) }
+                : new[] { new Vector2(0f, 0f), new Vector2(0.36f, 0f), new Vector2(0.48f, 0.3f), new Vector2(0.46f, 0.62f), new Vector2(0.3f, 0.82f), new Vector2(0.32f, 0.9f), new Vector2(0f, 0.9f) }, 16).Build());
+
+        /// <summary>Çizme (sol / sağ aynı): konç, topuk, burun. Taban (0,0,0), burun +Z, boy ~0.3.</summary>
+        public static Mesh Boot() => Cached("boot", () =>
+        {
+            var b = new Builder();
+            Tube(b, new[] { new Vector3(0, 0.3f, -0.02f), new Vector3(0, 0.2f, -0.025f), new Vector3(0, 0.08f, -0.02f), new Vector3(0, 0.045f, 0.03f), new Vector3(0, 0.04f, 0.12f), new Vector3(0, 0.035f, 0.17f) },
+                new[] { 0.048f, 0.044f, 0.046f, 0.045f, 0.04f, 0.028f }, 0.85f, 12);
+            b.Add(LatheB(new[] { new Vector2(0f, 0f), new Vector2(0.035f, 0f), new Vector2(0.035f, 0.03f), new Vector2(0f, 0.03f) }, 8), Matrix4x4.Translate(new Vector3(0, 0, -0.03f)));
+            return b.Build();
+        });
+
+        /// <summary>Ağzı açık, kenarı dışa kıvrılmış çuval (taban 0,0,0, boy ~0.62); içerik ayrı mesh (SackFill).</summary>
+        public static Mesh OpenSack(int v) => Cached("opensack_" + (v & 3), () =>
+            LatheB(new[] { new Vector2(0f, 0f), new Vector2(0.26f, 0.01f), new Vector2(0.31f, 0.08f), new Vector2(0.3f, 0.32f), new Vector2(0.27f, 0.5f), new Vector2(0.3f, 0.56f), new Vector2(0.34f, 0.58f), new Vector2(0.33f, 0.52f), new Vector2(0.3f, 0.5f) }, 18, 1f, 0.9f,
+                (k, i) => (Hash(k + v * 5, i) - 0.5f) * 0.1f).Build());
+
+        /// <summary>Çuvalın ağzındaki tümsek içerik (bulgur, fasulye, kahve, un): üstü hafif kubbeli, taneli.</summary>
+        public static Mesh SackFill() => Cached("sackfill", () =>
+            LatheB(new[] { new Vector2(0.29f, 0.47f), new Vector2(0.24f, 0.52f), new Vector2(0.14f, 0.555f), new Vector2(0f, 0.565f) }, 18, 1f, 0.9f, (k, i) => (Hash(k, i * 3) - 0.5f) * 0.06f).Build());
 
         // =================================================================
         //  Koşum ve şapka
@@ -601,7 +806,7 @@ namespace Dedektif3D.World
             var m = b.Build();
             var tris = m.triangles; var t2 = new int[tris.Length * 2]; tris.CopyTo(t2, 0);
             for (int i = 0; i < tris.Length; i += 3) { t2[tris.Length + i] = tris[i]; t2[tris.Length + i + 1] = tris[i + 2]; t2[tris.Length + i + 2] = tris[i + 1]; }
-            m.triangles = t2; m.RecalculateNormals();
+            m.triangles = t2; m.RecalculateNormals(); SafeNormals(m); m.RecalculateTangents();
             return m;
         });
 

@@ -81,6 +81,8 @@ namespace Dedektif3D.World
                 else BuildSisoren(town, data);
                 if (data.Id == "golge_sehir" || data.Id == "sisoren") BuildCemetery(town, data);
                 PopulateLife(town, data);
+                Animals.Populate(town, WalkPoints, data.Id);
+                AmbientEvents.Attach(town, data.Id);
                 BuildInteriors(world, data);
                 return;
             }
@@ -96,6 +98,8 @@ namespace Dedektif3D.World
             SpawnWalkers(town);
             BuildCemetery(town, data);
             PopulateLife(town, data);
+            Animals.Populate(town, WalkPoints, data.Id);
+            AmbientEvents.Attach(town, data.Id);
             Effects.GroundFog(town, new Vector3(0, 1.1f, -2f), new Vector3(52, 0.5f, 42), 80, 0.26f);
             Effects.GroundFog(town, new Vector3(0, 1.1f, 6f), new Vector3(120, 0.5f, 110), 60, 0.16f);
 
@@ -108,6 +112,7 @@ namespace Dedektif3D.World
 
         void BuildInteriors(Transform world, TownData data)
         {
+            InteriorPatrons.ResetTown();
             var interiors = Group("İçMekanlar", world, InteriorOrigin).transform;
             Track(interiors.gameObject);
             int i = 0;
@@ -318,12 +323,8 @@ namespace Dedektif3D.World
             _occupied.Add(CrimeScene);
             var chalk = M.Unlit("chalk", new Color(0.92f, 0.92f, 0.9f));
             // Kurbanın üzerindeki gri örtü
-            var sheet = M.Get("sheet", new Color(0.28f, 0.3f, 0.32f), 0.45f);
-            Box("CesetÖrtüsü", cs, new Vector3(0, 0.12f, 0), new Vector3(0.75f, 0.24f, 1.85f), sheet, collider: false);
-            Sphere("ÖrtüBaş", cs, new Vector3(0, 0.16f, 0.95f), new Vector3(0.38f, 0.26f, 0.36f), sheet);
-            Sphere("ÖrtüAyak", cs, new Vector3(0, 0.12f, -0.95f), new Vector3(0.55f, 0.2f, 0.3f), sheet);
-            Box("ÖrtüKenar", cs, new Vector3(0, 0.02f, 0), new Vector3(1.15f, 0.03f, 2.3f), sheet, collider: false);
-            Box("Ayakkabı", cs, new Vector3(0.18f, 0.08f, -1.25f), new Vector3(0.12f, 0.1f, 0.26f), M.Get("shoe", new Color(0.08f, 0.06f, 0.05f), 0.6f), collider: false);
+            // Örtülü ceset: altında gerçek beden, biçimini alan keten örtü (incelemede kalkar)
+            BuildShroud(cs);
             Box("KanLekesi", cs, new Vector3(0.45f, 0.005f, 0.6f), new Vector3(0.9f, 0.006f, 0.6f), M.Get("blood_wet", new Color(0.35f, 0.02f, 0.03f), 0.9f), new Vector3(0, 30, 0), false);
             // Tebeşir çerçeve
             var outline = new[] { new Vector3(-0.7f, 0, -1.4f), new Vector3(0.7f, 0, -1.4f), new Vector3(0.75f, 0, 1.3f), new Vector3(-0.75f, 0, 1.3f), new Vector3(-0.7f, 0, -1.4f) };

@@ -1646,8 +1646,8 @@
   "age": 0.631,
   "years": 42,
   "muscle": 0.72,
-  "weight": 0.55,
-  "height": 0.51,
+  "weight": 0.78,
+  "height": 0.82,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1675,8 +1675,8 @@
   "age": 0.577,
   "years": 35,
   "muscle": 0.72,
-  "weight": 0.47,
-  "height": 0.53,
+  "weight": 0.5,
+  "height": 0.54,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1705,8 +1705,8 @@
   "age": 0.608,
   "years": 39,
   "muscle": 0.5,
-  "weight": 0.5,
-  "height": 0.71,
+  "weight": 0.39,
+  "height": 0.82,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1735,8 +1735,8 @@
   "age": 0.777,
   "years": 61,
   "muscle": 0.72,
-  "weight": 0.52,
-  "height": 0.55,
+  "weight": 0.71,
+  "height": 0.66,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1765,8 +1765,8 @@
   "age": 0.623,
   "years": 41,
   "muscle": 0.5,
-  "weight": 0.71,
-  "height": 0.42,
+  "weight": 0.59,
+  "height": 0.83,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1794,8 +1794,8 @@
   "age": 0.662,
   "years": 46,
   "muscle": 0.5,
-  "weight": 0.67,
-  "height": 0.51,
+  "weight": 0.38,
+  "height": 0.67,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1823,8 +1823,8 @@
   "age": 0.615,
   "years": 40,
   "muscle": 0.5,
-  "weight": 0.57,
-  "height": 0.68,
+  "weight": 0.36,
+  "height": 0.34,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1852,8 +1852,8 @@
   "age": 0.769,
   "years": 60,
   "muscle": 0.5,
-  "weight": 0.56,
-  "height": 0.55,
+  "weight": 0.44,
+  "height": 0.65,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1881,8 +1881,8 @@
   "age": 0.585,
   "years": 36,
   "muscle": 0.5,
-  "weight": 0.46,
-  "height": 0.71,
+  "weight": 0.42,
+  "height": 0.43,
   "race": {
    "caucasian": 0.75,
    "asian": 0.15,
@@ -1900,6 +1900,442 @@
    0.5,
    0.42,
    0.34
+  ]
+ },
+ {
+  "key": "erkek_kasabali_10",
+  "label": "Kasabalı",
+  "role": "genç çırak",
+  "female": false,
+  "age": 0.5,
+  "years": 25,
+  "muscle": 0.5,
+  "weight": 0.42,
+  "height": 0.49,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male",
+  "eyebrows": "eyebrow006",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_02",
+   "toigo_wool_pants",
+   "shoes01"
+  ],
+  "tint": [
+   0.3,
+   0.33,
+   0.3
+  ]
+ },
+ {
+  "key": "erkek_kasabali_11",
+  "label": "Kasabalı",
+  "role": "yaşlı dede emekli",
+  "female": false,
+  "age": 0.854,
+  "years": 71,
+  "muscle": 0.5,
+  "weight": 0.83,
+  "height": 0.34,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_old_eurasian_male",
+  "eyebrows": "eyebrow007",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_01",
+   "toigo_wool_pants",
+   "elvs_male_flat_cap1",
+   "shoes01"
+  ],
+  "tint": [
+   0.42,
+   0.33,
+   0.24
+  ]
+ },
+ {
+  "key": "erkek_kasabali_12",
+  "label": "Kasabalı",
+  "role": "demirci",
+  "female": false,
+  "age": 0.577,
+  "years": 35,
+  "muscle": 0.72,
+  "weight": 0.77,
+  "height": 0.61,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow010",
+  "hair": "short04",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.45,
+   0.38,
+   0.3
+  ]
+ },
+ {
+  "key": "erkek_kasabali_13",
+  "label": "Kasabalı",
+  "role": "hekim",
+  "female": false,
+  "age": 0.562,
+  "years": 33,
+  "muscle": 0.5,
+  "weight": 0.32,
+  "height": 0.57,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "jartur69_middleage_slavic_male_with_genitals_and_beard",
+  "eyebrows": "eyebrow012",
+  "hair": "short04",
+  "clothes": [
+   "toigo_suit_with_jacket_and_bowtie",
+   "elvs_tophat1",
+   "shoes01"
+  ],
+  "tint": [
+   0.18,
+   0.2,
+   0.24
+  ]
+ },
+ {
+  "key": "erkek_kasabali_14",
+  "label": "Kasabalı",
+  "role": "arabacı",
+  "female": false,
+  "age": 0.6,
+  "years": 38,
+  "muscle": 0.72,
+  "weight": 0.57,
+  "height": 0.3,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow003",
+  "hair": "short04",
+  "clothes": [
+   "mindfront_knitted_sweater_02",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.38,
+   0.27,
+   0.2
+  ]
+ },
+ {
+  "key": "erkek_kasabali_15",
+  "label": "Kasabalı",
+  "role": "kahveci",
+  "female": false,
+  "age": 0.654,
+  "years": 45,
+  "muscle": 0.72,
+  "weight": 0.42,
+  "height": 0.31,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow002",
+  "hair": "short03",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.38,
+   0.27,
+   0.2
+  ]
+ },
+ {
+  "key": "erkek_kasabali_16",
+  "label": "Kasabalı",
+  "role": "seyis",
+  "female": false,
+  "age": 0.538,
+  "years": 30,
+  "muscle": 0.72,
+  "weight": 0.66,
+  "height": 0.66,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_male",
+  "eyebrows": "eyebrow010",
+  "hair": "short04",
+  "clothes": [
+   "elvs_male_shirt_untucked_bd1",
+   "toigo_wool_pants",
+   "culturalibre_male_boots"
+  ],
+  "tint": [
+   0.42,
+   0.33,
+   0.24
+  ]
+ },
+ {
+  "key": "erkek_kasabali_17",
+  "label": "Kasabalı",
+  "role": "telgraf memuru",
+  "female": false,
+  "age": 0.615,
+  "years": 40,
+  "muscle": 0.5,
+  "weight": 0.35,
+  "height": 0.83,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow008",
+  "hair": "short01",
+  "clothes": [
+   "toigo_male_double-breasted_suit",
+   "fedora01",
+   "toigo_ankle_boots_male"
+  ],
+  "tint": [
+   0.25,
+   0.2,
+   0.17
+  ]
+ },
+ {
+  "key": "erkek_kasabali_18",
+  "label": "Kasabalı",
+  "role": "sahaf yaşlı",
+  "female": false,
+  "age": 0.808,
+  "years": 65,
+  "muscle": 0.5,
+  "weight": 0.4,
+  "height": 0.79,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_old_eurasian_male",
+  "eyebrows": "eyebrow008",
+  "hair": "short01",
+  "clothes": [
+   "toigo_male_double-breasted_suit",
+   "fedora01",
+   "shoes01"
+  ],
+  "tint": [
+   0.28,
+   0.26,
+   0.24
+  ]
+ },
+ {
+  "key": "kadin_kasabali_19",
+  "label": "Kasabalı",
+  "role": "genç kızı",
+  "female": true,
+  "age": 0.5,
+  "years": 25,
+  "muscle": 0.5,
+  "weight": 0.32,
+  "height": 0.31,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "young_caucasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.4,
+   0.36,
+   0.28
+  ]
+ },
+ {
+  "key": "kadin_kasabali_20",
+  "label": "Kasabalı",
+  "role": "dul",
+  "female": true,
+  "age": 0.792,
+  "years": 63,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "height": 0.76,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "old_caucasian_female",
+  "eyebrows": "eyebrow002",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "clothes": [
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.35,
+   0.22,
+   0.3
+  ]
+ },
+ {
+  "key": "kadin_kasabali_21",
+  "label": "Kasabalı",
+  "role": "fırıncı",
+  "female": true,
+  "age": 0.685,
+  "years": 49,
+  "muscle": 0.5,
+  "weight": 0.51,
+  "height": 0.8,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow002",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.3,
+   0.32,
+   0.4
+  ]
+ },
+ {
+  "key": "kadin_kasabali_22",
+  "label": "Kasabalı",
+  "role": "öğretmen",
+  "female": true,
+  "age": 0.685,
+  "years": 49,
+  "muscle": 0.5,
+  "weight": 0.66,
+  "height": 0.46,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_50s_updo",
+  "clothes": [
+   "toigo_female_suit",
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "kadin_kasabali_23",
+  "label": "Kasabalı",
+  "role": "yaşlı nine dede",
+  "female": true,
+  "age": 0.754,
+  "years": 58,
+  "muscle": 0.5,
+  "weight": 0.84,
+  "height": 0.43,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_old_eurasian_female",
+  "eyebrows": "eyebrow007",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "mindfront_f_dress_07",
+   "janexx_old_female_sweater",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.28,
+   0.36,
+   0.3
+  ]
+ },
+ {
+  "key": "kadin_kasabali_24",
+  "label": "Kasabalı",
+  "role": "çamaşırcı",
+  "female": true,
+  "age": 0.677,
+  "years": 48,
+  "muscle": 0.5,
+  "weight": 0.45,
+  "height": 0.59,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "onlytheghosts_middle_aged_eurasian_female",
+  "eyebrows": "eyebrow010",
+  "hair": "elvs_braid_bun",
+  "clothes": [
+   "punkduck_lace_up_blouse",
+   "mindfront_f_dress_09",
+   "toigo_ankle_boots_female"
+  ],
+  "tint": [
+   0.3,
+   0.32,
+   0.4
   ]
  }
 ]

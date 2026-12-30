@@ -484,6 +484,14 @@ namespace Dedektif3D.Core
             _baseSky = RenderSettings.ambientSkyColor;
         }
 
+        /// <summary>Birden çakan yakın yıldırım: güçlü parlama ve hemen ardından çok yüksek gök gürültüsü (sürpriz an).</summary>
+        public void Strike()
+        {
+            _flashEnd = Time.time + 0.6f;
+            _next = Time.time + Random.Range(25f, 40f);
+            if (AudioManager.Instance != null) AudioManager.Instance.Thunder(0.12f, true, true);
+        }
+
         // Gün/gece döngüsü ışığı her karede Update'te yazar; şimşek LateUpdate'te üstüne parlama ekler.
         void LateUpdate()
         {

@@ -93,6 +93,8 @@ namespace Dedektif3D.World
 
             // Oda ölçüsü binaya ve hikâyeye göre (kulübe küçük, dükkân orta, cami/han/konak geniş): duvarlar çekilir, eşyalar duvarıyla taşınır
             var fit = InteriorFit.Apply(root, def);
+            // Odada yalnız şüpheli olmasın: binaya göre oturan / ayakta duran, konuşulabilen yan karakterler
+            InteriorPatrons.Populate(root, def, fit);
             float frontZ = -D * fit.y / 2f;
             var spawn = Group("Spawn", root, new Vector3(0, 0, frontZ + 1.4f)).transform;
             inst.Spawn = spawn;

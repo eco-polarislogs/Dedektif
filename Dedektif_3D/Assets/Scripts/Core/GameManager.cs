@@ -523,7 +523,12 @@ namespace Dedektif3D.Core
             if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
             dir.Normalize();
             var side = Vector3.Cross(Vector3.up, dir);
-            Director?.FocusShot(body - dir * 1.1f + side * 0.5f + Vector3.up * 0.75f, body + Vector3.up * 0.1f, 1.4f);
+            // Sinema: kamera yandan alçakta, dedektif ve ceset aynı kadrajda; dedektif eğilir, örtü baş ucundan kalkar
+            var mid = Vector3.Lerp(me, body, 0.55f);
+            Director?.FocusShot(mid + side * 2.4f - dir * 0.4f + Vector3.up * 1.05f, mid + Vector3.up * 0.45f, 1.2f);
+            Player.Rig?.Human?.Gesture("pickup");
+            Delay(0.7f, () => World.CorpseReveal.Current?.Reveal(7.5f));
+            Delay(2.6f, () => Director?.FocusShot(body - dir * 0.9f + side * 0.45f + Vector3.up * 0.85f, body + Vector3.up * 0.15f + Quaternion.LookRotation(dir) * Vector3.forward * 0.6f, 2.2f));
             var t = GameData.Current;
             string[] lines =
             {
@@ -1185,11 +1190,34 @@ namespace Dedektif3D.Core
         }
 
         /// <summary>window.accuseNpc — hakim tokmağı, hapis sahnesi (3 sn), ardından sonuç.</summary>
+        /// <summary>
+        /// Karar anı sineması: pano kapanır, kamera dedektifin yüzüne alçaktan ağır ağır yaklaşır (web açılış videosundaki gibi),
+        /// fırtınalı kasabada yakında bir yıldırım çakar, iç ses ismi söyler; sonra hüküm.
+        /// </summary>
         public void Accuse(int npcId)
         {
             var accused = GetNpc(npcId);
-            if (accused == null) return;
+            if (accused == null || _caseClosed) return;
             _caseClosed = true;
+            var pt = Player != null ? Player.transform : null;
+            if (pt != null && Director != null)
+            {
+                var f = pt.forward; f.y = 0; f.Normalize();
+                var side = Vector3.Cross(Vector3.up, f);
+                var face = pt.position + Vector3.up * 1.62f;
+                Director.FocusShot(face + f * 3.2f + side * 0.9f - Vector3.up * 0.55f, face, 0.6f);
+                Delay(0.7f, () => Director?.FocusShot(face + f * 1.15f + side * 0.3f - Vector3.up * 0.12f, face, 3.0f));
+            }
+            if (GameData.Current != null && GameData.Current.Thunder) Delay(1.4f, () => FindObjectOfType<LightningController>()?.Strike());
+            AudioManager.Instance?.Heartbeat();
+            UI.Monologue($"Bütün izler aynı yere çıkıyor. Yağmur siler, sis örter, ama gerçek bir yerde bekler... {accused.Def.Name}.", 3.6f);
+            Delay(3.8f, () => { Director?.Stop(); AccuseNow(npcId); });
+        }
+
+        void AccuseNow(int npcId)
+        {
+            var accused = GetNpc(npcId);
+            if (accused == null) return;
             AudioManager.Instance?.GavelTriple();
             UI.ShowJail(accused);
             int token = _caseToken;

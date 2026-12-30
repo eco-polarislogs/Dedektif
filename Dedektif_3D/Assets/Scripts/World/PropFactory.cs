@@ -56,6 +56,12 @@ namespace Dedektif3D.World
                     Hair = face != null ? face.Hair : (Color?)null,
                     Spec = spec,
                 };
+                // Adsız kasabalılar birbirine benzemesin: tohumdan boy (±%7) ve beden genişliği (±%10) farkı
+                if (!named)
+                {
+                    float bh = 0.93f + (hash % 15) * 0.01f, bw = 0.9f + ((hash / 15) % 21) * 0.01f;
+                    bodyG.localScale = new Vector3(bw, bh, Mathf.Lerp(1f, bw, 0.7f));
+                }
                 var ha = HumanLibrary.Spawn(bodyG, key, spec.Female, spec.Child, pose, look);
                 if (ha != null)
                 {

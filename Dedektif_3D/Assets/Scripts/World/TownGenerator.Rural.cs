@@ -46,10 +46,8 @@ namespace Dedektif3D.World
         {
             CrimeScene = center;
             var cs = Group("OlayYeri", t, center, yaw).transform;
-            var sheet = M.Get("sheet", new Color(0.28f, 0.3f, 0.32f), 0.45f);
-            Box("CesetÖrtüsü", cs, new Vector3(0, 0.12f, 0), new Vector3(0.75f, 0.24f, 1.85f), sheet, collider: false);
-            Sphere("ÖrtüBaş", cs, new Vector3(0, 0.16f, 0.95f), new Vector3(0.38f, 0.26f, 0.36f), sheet);
-            Box("ÖrtüKenar", cs, new Vector3(0, 0.02f, 0), new Vector3(1.15f, 0.03f, 2.3f), sheet, collider: false);
+            // Örtülü ceset: altında gerçek beden, biçimini alan keten örtü (incelemede kalkar)
+            BuildShroud(cs);
             Box("KanLekesi", cs, new Vector3(0.45f, 0.005f, 0.6f), new Vector3(0.9f, 0.006f, 0.6f), M.Get("blood_wet", new Color(0.35f, 0.02f, 0.03f), 0.9f), new Vector3(0, 30, 0), false);
             var cards = new[] { new Vector3(-0.9f, 0, 0.4f), new Vector3(1.0f, 0, -0.3f), new Vector3(0.3f, 0, 1.6f) };
             for (int i = 0; i < 3; i++)

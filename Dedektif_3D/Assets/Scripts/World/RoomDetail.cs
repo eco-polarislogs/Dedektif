@@ -135,11 +135,8 @@ namespace Dedektif3D.World
                     {
                         var leather = M.Get("detail_boot_" + (int)(a * 3f), Color.Lerp(new Color(0.09f, 0.06f, 0.05f), new Color(0.27f, 0.15f, 0.07f), (int)(a * 3f) / 2f), 0.55f);
                         if (!skip)
-                            foreach (var side in new[] { -0.06f, 0.06f })
-                            {
-                                B(g, new Vector3(x + side, y + 0.02f + Mathf.Min(room, 0.22f) / 2f, 0.16f), new Vector3(0.085f, Mathf.Min(room, 0.22f), 0.1f), leather);
-                                B(g, new Vector3(x + side, y + 0.055f, 0.24f), new Vector3(0.085f, 0.07f, 0.2f), leather);
-                            }
+                            foreach (var side in new[] { -0.055f, 0.055f })
+                                ProcMesh.Place("Çizme", g, new Vector3(x + side, y + 0.02f, 0.14f), new Vector3(0, side * 60f, 0), Vector3.one * Mathf.Min(1f, room / 0.32f), ProcMesh.Boot(), leather);
                         advance = 0.36f;
                         break;
                     }
@@ -180,9 +177,14 @@ namespace Dedektif3D.World
                         float z = 0.16f + c * 0.1f;
                         if (!skip)
                         {
-                            C(g, new Vector3(x, y + 0.02f + h / 2f, z), new Vector3(r, h / 2f, r), Tint("detail_jar", JarColors, (int)(c * 6f) + n, 0.85f));
-                            C(g, new Vector3(x, y + 0.03f + h, z), new Vector3(r * 0.72f, 0.014f, r * 0.72f), Cork);
-                            if (a < 0.45f) B(g, new Vector3(x, y + 0.02f + h * 0.5f, z + r * 0.5f + 0.002f), new Vector3(r * 0.62f, h * 0.4f, 0.004f), Paper);
+                            // Gerçek biçimli şişe / kavanoz (yuvarlak gövdeli, dört köşe, uzun boyunlu, merhem kabı), mantar tıpa, kâğıt etiket
+                            int kind = (int)(c * 6f + n) % 6;
+                            var glass = Tint("detail_jar", JarColors, (int)(c * 6f) + n, 0.85f);
+                            var mesh = kind < 4 ? ProcMesh.Bottle(kind) : ProcMesh.Jar(kind);
+                            float bh = kind == 3 ? h * 0.45f : h;
+                            ProcMesh.Place("Şişe", g, new Vector3(x, y + 0.02f, z), new Vector3(0, n * 37f, 0), new Vector3(r * 2f, bh, r * 2f), mesh, glass);
+                            if (kind != 3) C(g, new Vector3(x, y + 0.02f + bh * 0.95f, z), new Vector3(r * (kind < 4 ? 0.28f : 0.7f), 0.012f, r * (kind < 4 ? 0.28f : 0.7f)), Cork);
+                            if (a < 0.55f) B(g, new Vector3(x, y + 0.02f + bh * 0.4f, z - r * 0.88f - 0.002f), new Vector3(r * 0.9f, bh * 0.28f, 0.003f), Paper);
                         }
                         advance = r + 0.035f;
                         break;

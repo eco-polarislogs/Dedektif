@@ -245,6 +245,7 @@ namespace Dedektif3D.Core
             if (data != null)
             {
                 data.renderPostProcessing = true;
+                data.stopNaN = true;   // geçersiz piksel (NaN) bloom ile ekranı beyaza boğmasın
                 data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
                 data.antialiasingQuality = AntialiasingQuality.High;
                 data.renderShadows = true;

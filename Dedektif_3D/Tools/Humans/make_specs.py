@@ -125,8 +125,17 @@ cetin = spec("dedektif_helper", False, "komiser yardımcısı", "Yardımcı Dede
 cetin.update(clothes=["toigo_male_suit_tie_and_jacket", "culturalibre_cl_bowler_hat", "shoes01"], tint=(0.24, 0.19, 0.14), age=age_val(32), muscle=0.55, height=0.55, hair="short01")
 specs.append(cetin)
 # Kasabalılar için genel havuz (adlandırılmamış kişiler; dosya adı cinsiyet/çocuk bilgisini taşır)
-for i, (fem, role) in enumerate([(False, "çiftçi"), (False, "hamal"), (False, "bakkal"), (False, "yaşlı oduncu"), (False, "tütüncü"),
-                                 (True, "dokumacı"), (True, "ev hanımı ağa"), (True, "yaşlı nine"), (True, "manav")]):
-    specs.append(spec(("kadin_kasabali_%d" if fem else "erkek_kasabali_%d") % (i + 1), fem, role, "Kasabalı"))
+pool = [(False, "çiftçi"), (False, "hamal"), (False, "bakkal"), (False, "yaşlı oduncu"), (False, "tütüncü"),
+        (True, "dokumacı"), (True, "ev hanımı ağa"), (True, "yaşlı nine"), (True, "manav"),
+        # 2026-12-30: herkes birbirine benzemesin — yaş, beden ve iş çeşidi
+        (False, "genç çırak"), (False, "yaşlı dede emekli"), (False, "demirci"), (False, "hekim"), (False, "arabacı"), (False, "kahveci"),
+        (False, "seyis"), (False, "telgraf memuru"), (False, "sahaf yaşlı"),
+        (True, "genç kızı"), (True, "dul"), (True, "fırıncı"), (True, "öğretmen"), (True, "yaşlı nine dede"), (True, "çamaşırcı")]
+for i, (fem, role) in enumerate(pool):
+    sp = spec(("kadin_kasabali_%d" if fem else "erkek_kasabali_%d") % (i + 1), fem, role, "Kasabalı")
+    # beden çeşitliliği: kilo ve boy uçlara da yayılsın
+    sp["weight"] = round(0.3 + (h(sp["key"] + "W", 100) / 100) * 0.55, 2)
+    sp["height"] = round(0.3 + (h(sp["key"] + "H", 100) / 100) * 0.55, 2)
+    specs.append(sp)
 json.dump(specs, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(specs), "karakter")

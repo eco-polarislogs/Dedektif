@@ -310,7 +310,7 @@ namespace Dedektif3D.UI
         }
 
         void OpenBag() { _modal = Modal.Bag; GM.TriggerHelper("bag_open"); }
-        void CloseModal() { if (_modal == Modal.Lab) { Dedektif3D.World.ClueInspector.Instance?.Close(); AudioManager.Instance?.ToolSound(0); } _modal = Modal.None; GUIUtility.keyboardControl = 0; GM?.EndCinematicShot(); }
+        void CloseModal() { if (_modal == Modal.BuildingClue) Dedektif3D.World.ClueInspector.Instance?.Close(); if (_modal == Modal.Lab) { Dedektif3D.World.ClueInspector.Instance?.Close(); AudioManager.Instance?.ToolSound(0); } _modal = Modal.None; GUIUtility.keyboardControl = 0; GM?.EndCinematicShot(); }
         void CloseBox(bool yes)
         {
             if (_boxes.Count == 0) return;
@@ -999,7 +999,18 @@ namespace Dedektif3D.UI
                 Fill(card, new Color(0.9f, 0.86f, 0.74f));
                 var pic = new Rect(card.x + 14, card.y + 14, s, s);
                 Fill(pic, new Color(0.05f, 0.05f, 0.05f));
-                GUI.DrawTexture(pic, photo, ScaleMode.ScaleToFit);
+                // Canlı 3D: delil ışıklı inceleme masasında kendi ekseninde yavaşça döner (düz fotoğraf değil); web fotoğrafı köşede küçük
+                var live = Dedektif3D.World.ClueInspector.Ensure();
+                if (!live.IsOpen || live.Def != _clue.Def) live.Open(_clue.Def);
+                live.Orbit(new Vector2(Time.unscaledDeltaTime * 22f, 0f));
+                if (live.Texture != null) GUI.DrawTexture(pic, live.Texture, ScaleMode.ScaleToFit, false);
+                else GUI.DrawTexture(pic, photo, ScaleMode.ScaleToFit);
+                if (live.Texture != null && !string.IsNullOrEmpty(_clue.Def.Image) && !WebTextures.HasFailed(_clue.Def.Image))
+                {
+                    var mini = new Rect(pic.xMax - s * 0.3f - 8, pic.yMax - s * 0.3f - 8, s * 0.3f, s * 0.3f);
+                    Fill(new Rect(mini.x - 4, mini.y - 4, mini.width + 8, mini.height + 8), new Color(0.9f, 0.86f, 0.74f));
+                    GUI.DrawTexture(mini, photo, ScaleMode.ScaleAndCrop);
+                }
                 GUI.Label(new Rect(card.x + 14, pic.yMax + 6, s, 30), "Delil No. " + _clue.Def.Id, Styled(_centerSmallBold, Ink));
                 GUI.matrix = m;
             }

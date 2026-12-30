@@ -200,6 +200,25 @@ public static class DedektifShots
                                 Log($"{reg.Id} yer {inst.Def.Key} {kv.Key} {cd.Name}: tür={Dedektif3D.World.ClueModels.KindFor(cd.Name)} yerel=({local.x:0.0},{local.y:0.00},{local.z:0.0}) gizli={cd.Hidden}");
                             }
                     }
+                    if (Mode.Contains("canli"))
+                    {
+                        DayNightCycle.Instance.ResetDay(16f); yield return new WaitForSeconds(2.5f);
+                        // Hayvanlar: her türden birer yakın çekim
+                        var seen = new System.Collections.Generic.HashSet<Dedektif3D.World.AnimalLife.Kind>();
+                        foreach (var an in Object.FindObjectsByType<Dedektif3D.World.AnimalLife>(FindObjectsSortMode.None))
+                        {
+                            if (!seen.Add(an.kind)) continue;
+                            var at = an.transform; float size = an.kind == Dedektif3D.World.AnimalLife.Kind.Horse || an.kind == Dedektif3D.World.AnimalLife.Kind.Cow ? 3.6f : an.kind == Dedektif3D.World.AnimalLife.Kind.Dog ? 1.6f : 0.9f;
+                            Render(cam, at.position + at.right * size + at.forward * size * 0.6f + Vector3.up * size * 0.45f, at.position + Vector3.up * size * 0.2f, $"{reg.Id}_hayvan_{an.kind}", 960, 640);
+                        }
+                        Log($"canli {reg.Id}: hayvan türleri={string.Join(",", seen)} yan karakter={Object.FindObjectsByType<Dedektif3D.Gameplay.PatronInteractable>(FindObjectsSortMode.None).Length}");
+                        // Ceset: örtülü ve örtü kalkmış
+                        var cs2 = town.CrimeScene;
+                        Render(cam, cs2 + new Vector3(2.2f, 1.4f, -1.6f), cs2 + Vector3.up * 0.15f, $"{reg.Id}_ceset_ortulu", 1280, 800);
+                        Dedektif3D.World.CorpseReveal.Current?.Reveal(30f);
+                        yield return new WaitForSeconds(2.2f);
+                        Render(cam, cs2 + new Vector3(1.6f, 1.2f, -1.2f), cs2 + Vector3.up * 0.15f, $"{reg.Id}_ceset_acik", 1280, 800);
+                    }
                     if (Mode.Contains("kadro"))
                     {
                         // Dedektif ve Çetin: önden boy, yandan siluet (rütbe farkı okunuyor mu?)

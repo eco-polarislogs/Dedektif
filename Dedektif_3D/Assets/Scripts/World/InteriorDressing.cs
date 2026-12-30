@@ -272,7 +272,18 @@ namespace Dedektif3D.World
         internal static void Sack(Transform t, Vector3 pos, float s = 1f)
         {
             int v = Mathf.Abs(Mathf.RoundToInt(pos.x * 7f + pos.z * 13f)) % 4;
-            var sack = ProcMesh.Place("Çuval", t, pos, new Vector3(0, v * 67f, 0), Vector3.one * s * 0.95f, ProcMesh.Sack(v), M.Get("burlap", new Color(0.55f, 0.45f, 0.3f), 0.05f, 0f, M.NoiseTexture));
+            var burlap = M.Get("burlap", new Color(0.55f, 0.45f, 0.3f), 0.05f, 0f, M.NoiseTexture);
+            GameObject sack;
+            if (v % 2 == 0)
+            {
+                // Ağzı açık, içi dolu (bulgur, fasulye, kahve çekirdeği, un), içinde teneke kepçe
+                Color[] fill = { new Color(0.62f, 0.48f, 0.25f), new Color(0.55f, 0.36f, 0.24f), new Color(0.22f, 0.13f, 0.08f), new Color(0.85f, 0.83f, 0.78f) };
+                sack = ProcMesh.Place("Çuval", t, pos, new Vector3(0, v * 67f, 0), Vector3.one * s * 0.95f, ProcMesh.OpenSack(v), burlap);
+                int fi = Mathf.Abs(Mathf.RoundToInt(pos.x * 11f + pos.z * 3f)) % fill.Length;
+                ProcMesh.Place("İçerik", sack.transform, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.SackFill(), M.Get("sackfill_" + fi, fill[fi], 0.15f, 0f, M.NoiseTexture));
+                ProcMesh.Place("Kepçe", sack.transform, new Vector3(0.05f, 0.56f, 0.02f), new Vector3(30, 20, 0), Vector3.one * 0.14f, ProcMesh.Bottle(3), M.Get("tin_scoop", new Color(0.5f, 0.5f, 0.48f), 0.6f, 0.7f));
+            }
+            else sack = ProcMesh.Place("Çuval", t, pos, new Vector3(0, v * 67f, 0), Vector3.one * s * 0.95f, ProcMesh.Sack(v), burlap);
             var bc = sack.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.36f, 0); bc.size = new Vector3(0.6f, 0.72f, 0.5f);
         }
 

@@ -435,45 +435,11 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Basit dört ayaklı hayvan (at / inek).</summary>
+        /// <summary>At / inek: eklemli ve canlı (Animals + AnimalLife): otlar, kuyruk sallar, kişner / böğürür.</summary>
         public static void Animal(Transform parent, Vector3 pos, float yaw, Color color, bool horse)
         {
-            var g = Group(horse ? "At" : "İnek", parent, pos, yaw).transform;
-            var mat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.3f, 0f, M.NoiseTexture);
-            if (horse) { BuildHorse(g, mat); return; }
-            // İnek: geniş fıçı gövde, meme, gerdan, eklemli bacaklar ve toynak; boynuzlu kafa ayrı (başını sallar)
-            var body = ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastBody(ProcMesh.Beast.Cow), mat);
-            var col = body.AddComponent<BoxCollider>(); col.center = new Vector3(0, 1.05f, 0); col.size = new Vector3(0.75f, 0.9f, 1.9f);
-            var head = Group("Baş", g, ProcMesh.NeckTop(ProcMesh.Beast.Cow), 0).transform;
-            ProcMesh.Place("Kafa", head, Vector3.zero, new Vector3(30, 0, 0), Vector3.one, ProcMesh.BeastHead(ProcMesh.Beast.Cow), mat);
-            g.gameObject.AddComponent<AnimalIdle>().head = head;
-        }
-
-        /// <summary>At: anatomik gövde (göğüs, karın, sağrı tek parça), eklemli bacaklar ve toynak, uzun eğik kafa, yele, kuyruk, koşum ve gem.</summary>
-        static void BuildHorse(Transform g, Material coat)
-        {
-            var hair = M.Get("mane", new Color(0.05f, 0.04f, 0.03f), 0.25f);
-            var leather = M.Get("harness", new Color(0.08f, 0.05f, 0.03f), 0.55f);
-            var body = ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastBody(ProcMesh.Beast.Horse), coat);
-            var col = body.AddComponent<BoxCollider>(); col.center = new Vector3(0, 1.15f, 0); col.size = new Vector3(0.6f, 0.75f, 1.9f);
-            // yele: boyun sırtında ince, dalgalı şerit
-            for (int i = 0; i < 7; i++)
-            {
-                float t = i / 6f;
-                var p = Vector3.Lerp(new Vector3(0, 1.5f, 0.74f), ProcMesh.NeckTop(ProcMesh.Beast.Horse) + new Vector3(0, 0.05f, -0.06f), t);
-                Box("Yele", g, p + new Vector3((i % 2 == 0 ? 0.015f : -0.015f), 0.06f, -0.02f), new Vector3(0.04f, 0.16f, 0.13f), hair, new Vector3(36 - t * 20f, 0, i % 2 == 0 ? 6 : -6), false);
-            }
-            var head = Group("Baş", g, ProcMesh.NeckTop(ProcMesh.Beast.Horse), 0).transform;
-            ProcMesh.Place("Kafa", head, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastHead(ProcMesh.Beast.Horse), coat);
-            Box("Perçem", head, new Vector3(0, 0.08f, 0.06f), new Vector3(0.05f, 0.1f, 0.12f), hair, new Vector3(30, 0, 0), false);
-            // yular / gem: burun kayışı ve yanak kayışı
-            Box("BurunKayışı", head, new Vector3(0, -0.33f, 0.47f), new Vector3(0.16f, 0.025f, 0.15f), leather, new Vector3(40, 0, 0), false);
-            foreach (var x in new[] { -0.085f, 0.085f })
-                Box("YanakKayışı", head, new Vector3(x, -0.16f, 0.24f), new Vector3(0.012f, 0.03f, 0.38f), leather, new Vector3(40, 0, 0), false);
-            // kuyruk kılı
-            ProcMesh.Place("Kuyruk", g, new Vector3(0, 1.28f, -0.92f), new Vector3(0, 0, 180), new Vector3(1.4f, 1.9f, 1.4f), ProcMesh.HerbBundle(2), hair);
-            // koşum: göğüs kayışı ve sırt kolanı
-            ProcMesh.Place("Kolan", g, new Vector3(0, 1.15f, 0.25f), new Vector3(90, 0, 0), new Vector3(1f, 1f, 1f), ProcMesh.Torus(0.33f, 0.02f, 1.02f), leather);
-            g.gameObject.AddComponent<AnimalIdle>().head = head;
+            if (horse) Animals.Horse(parent, pos, yaw, color, true);
+            else Animals.Cow(parent, pos, yaw, color);
         }
 
         static void Sparks(Transform parent, Vector3 pos)
