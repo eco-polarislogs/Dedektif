@@ -95,7 +95,7 @@ public static class YikikkoyAiEngine
         // Sohbet niyeti (ortak katman): hal hatır, teşekkür/övgü, özür, veda, hava, hakaret, "sence katil kim?"
         var talkKind = ConversationIntents.Detect(ascii);
         var talk = me != null && talkKind != ConversationIntents.Kind.Greeting
-            ? ConversationIntents.Answer(talkKind, me.Name, me.Role, npcId == guiltyId, stress, "yikikkoy", history) : null;
+            ? ConversationIntents.Answer(talkKind, me.Name, me.Role, npcId == guiltyId, stress, "yikikkoy", history, me.Secret, me.Personality, me.Age) : null;
         if (talk != null)
             reply = new Reply(talk.Value.Text, talk.Value.Emotion, talk.Value.Stress);
         else if (me != null && talkKind == ConversationIntents.Kind.AskSuspicion)

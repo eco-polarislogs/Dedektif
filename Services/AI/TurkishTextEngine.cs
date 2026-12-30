@@ -59,10 +59,82 @@ public static class TurkishTextEngine
                 default:
                     if (char.IsLetterOrDigit(c) || char.IsWhiteSpace(c))
                         sb.Append(c);
+                    else if (c == '\'' || c == '’') { }
+                    else sb.Append(' ');
                     break;
             }
         }
-        return sb.ToString();
+        return FixChat(sb.ToString());
+    }
+
+    // Sohbet ağzı ve sık yazım hataları -> düzgün yazım (aksansız). Yalnızca yanlış yazımlar anahtar olur; doğru bir sözcük asla değiştirilmez.
+    private static readonly Dictionary<string, string> ChatFix = new()
+    {
+        ["nerdeydin"] = "neredeydin", ["nrdeydin"] = "neredeydin", ["nerdeydn"] = "neredeydin", ["nerdeydiniz"] = "neredeydiniz", ["nerdeydi"] = "neredeydi",
+        ["nerde"] = "nerede", ["nrde"] = "nerede", ["nerden"] = "nereden", ["nreden"] = "nereden", ["nereye"] = "nereye", ["nerdesin"] = "neredesin",
+        ["napiyon"] = "ne yapiyorsun", ["napiyosun"] = "ne yapiyorsun", ["napiyorsun"] = "ne yapiyorsun", ["naptin"] = "ne yaptin", ["napmistin"] = "ne yapmistin",
+        ["napiyordun"] = "ne yapiyordun", ["napiyodun"] = "ne yapiyordun", ["naptiniz"] = "ne yaptiniz", ["napcan"] = "ne yapacaksin", ["nediyon"] = "ne diyorsun",
+        ["noldu"] = "ne oldu", ["nooldu"] = "ne oldu", ["nolur"] = "ne olur", ["nasi"] = "nasil", ["nasl"] = "nasil", ["nsl"] = "nasil", ["nzmn"] = "ne zaman",
+        ["nezaman"] = "ne zaman", ["nezmn"] = "ne zaman", ["zmn"] = "zaman", ["bisey"] = "bir sey", ["bisi"] = "bir sey", ["bsy"] = "bir sey", ["birsey"] = "bir sey",
+        ["hersey"] = "her sey", ["hicbisey"] = "hic bir sey", ["hicbirsey"] = "hic bir sey", ["hicbisi"] = "hic bir sey", ["bi"] = "bir", ["bide"] = "bir de",
+        ["yanliz"] = "yalniz", ["yalnz"] = "yalniz", ["herkez"] = "herkes", ["kimle"] = "kiminle", ["kimnen"] = "kiminle", ["kimlen"] = "kiminle",
+        ["tmm"] = "tamam", ["tamm"] = "tamam", ["tmam"] = "tamam", ["tsk"] = "tesekkurler", ["tskler"] = "tesekkurler", ["tsklr"] = "tesekkurler", ["tesekurler"] = "tesekkurler",
+        ["tesekur"] = "tesekkur", ["tesekkurler"] = "tesekkurler", ["sagol"] = "sag ol", ["sagolun"] = "sag olun", ["eyw"] = "eyvallah", ["eyv"] = "eyvallah",
+        ["slm"] = "selam", ["mrb"] = "merhaba", ["mrbler"] = "merhaba", ["nbr"] = "naber", ["kib"] = "kendine iyi bak", ["bb"] = "hosca kal", ["gorusuz"] = "gorusuruz",
+        ["dimi"] = "degil mi", ["dmi"] = "degil mi", ["diil"] = "degil", ["deil"] = "degil", ["degl"] = "degil", ["olmaz"] = "olmaz", ["cnm"] = "canim",
+        ["sen mi"] = "sen mi", ["kimi"] = "kimi", ["yapmadn"] = "yapmadin", ["gordn"] = "gordun", ["bilmiyon"] = "bilmiyorsun", ["bilmiom"] = "bilmiyorum",
+        ["bilmiyom"] = "bilmiyorum", ["biliyom"] = "biliyorum", ["sanrm"] = "sanirim", ["galiba"] = "galiba", ["valla"] = "vallahi", ["vallaha"] = "vallahi",
+        ["katl"] = "katil", ["olduren"] = "olduren", ["oldurdn"] = "oldurdun", ["cinayt"] = "cinayet", ["delll"] = "delil", ["kanitn"] = "kanitin", ["yalanc"] = "yalanci",
+        ["neyaptin"] = "ne yaptin", ["neyapiyordun"] = "ne yapiyordun", ["neoldu"] = "ne oldu", ["nedemek"] = "ne demek", ["birdaha"] = "bir daha", ["birsey"] = "bir sey",
+        ["ozr"] = "ozur", ["ozur dilerim"] = "ozur dilerim", ["afedersin"] = "affedersin", ["afedersiniz"] = "affedersiniz", ["gunaydn"] = "gunaydin",
+    };
+
+    /// <summary>Sohbet ağzını ve yazım hatalarını düzeltir: tekrarlanan harfler ("nabeeer"), kısaltmalar ("nrdeydin", "tşk"),
+    /// "-yon/-yosun" ağzı ("biliyon" → "biliyorsun"), "-iyo" ("geliyo" → "geliyor"), bitişik soru eki ("gördünmü" → "gördün mü").</summary>
+    public static string FixChat(string ascii)
+    {
+        if (string.IsNullOrWhiteSpace(ascii)) return ascii ?? "";
+        var toks = ascii.Split(new[] { ' ', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+        var outp = new List<string>(toks.Length + 2);
+        foreach (var raw in toks)
+        {
+            string t = raw;
+            // 3+ aynı harf -> 1 ("naberrrr" -> "naber", "yaaa" -> "ya")
+            if (t.Length >= 3)
+            {
+                var b = new StringBuilder(t.Length);
+                for (int i = 0; i < t.Length; i++)
+                {
+                    if (i >= 2 && t[i] == t[i - 1] && t[i] == t[i - 2]) continue;
+                    b.Append(t[i]);
+                }
+                t = b.ToString();
+                // sondaki çift harfi kısalt: "naberr" -> "naber", "yaa" -> "ya" ("saat", "dikkat" ortadaki çift olduğu için kalır)
+                if (t.Length > 3 && t[t.Length - 1] == t[t.Length - 2] && !char.IsDigit(t[t.Length - 1])) t = t.Substring(0, t.Length - 1);
+            }
+            if (ChatFix.TryGetValue(t, out var fixedT)) { outp.Add(fixedT); continue; }
+            if (t.Length >= 7 && (t.EndsWith("iyosun") || t.EndsWith("uyosun"))) t = t.Substring(0, t.Length - 5) + "yorsun";
+            else if (t.Length >= 6 && (t.EndsWith("iyon") || t.EndsWith("uyon"))) t = t.Substring(0, t.Length - 3) + "yorsun";
+            else if (t.Length >= 6 && (t.EndsWith("iyom") || t.EndsWith("uyom"))) t = t.Substring(0, t.Length - 3) + "yorum";
+            else if (t.Length >= 6 && (t.EndsWith("iyodun") || t.EndsWith("uyodun"))) t = t.Substring(0, t.Length - 5) + "yordun";
+            else if (t.Length >= 5 && (t.EndsWith("iyo") || t.EndsWith("uyo"))) t = t + "r";
+            // bitişik soru eki: "gordunmu", "biliyormusun", "varmi", "tanirmisin"
+            string[] qs = { "misiniz", "musunuz", "miydin", "muydun", "misin", "musun", "mi", "mu" };
+            foreach (var q in qs)
+            {
+                if (!t.EndsWith(q) || t.Length - q.Length < 3) continue;
+                string stem = t.Substring(0, t.Length - q.Length);
+                if (stem.Length >= 4 && (stem.EndsWith("iyo") || stem.EndsWith("uyo"))) stem += "r";
+                bool ok = stem == "var" || stem == "yok" || stem == "sen" || stem == "o" ||
+                          stem.EndsWith("dun") || stem.EndsWith("din") || stem.EndsWith("tun") || stem.EndsWith("tin") || stem.EndsWith("yor") ||
+                          stem.EndsWith("dum") || stem.EndsWith("dim") || stem.EndsWith("cek") || stem.EndsWith("cak") || stem.EndsWith("mis") || stem.EndsWith("mus") ||
+                          (q.Length >= 4 && stem.EndsWith("r"));
+                if (ok) { outp.Add(stem); outp.Add(q); t = ""; }
+                break;
+            }
+            if (t.Length > 0) outp.Add(t);
+        }
+        return string.Join(" ", outp);
     }
 
     public static string PreprocessSentence(string text)

@@ -77,7 +77,7 @@ public static class KaraormanAiEngine
 
         // Sohbet niyeti (ortak katman): selam, hal hatır, teşekkür/övgü, özür, veda, hava, hakaret, "sence katil kim?"
         var talkKind = ConversationIntents.Detect(ascii);
-        var talk = ConversationIntents.Answer(talkKind, me.Name, me.Role, guilty, stress, "karaorman", history);
+        var talk = ConversationIntents.Answer(talkKind, me.Name, me.Role, guilty, stress, "karaorman", history, me.Secret, me.Personality, me.Age);
         if (talk != null) return new(talk.Value.Text, talk.Value.Emotion, talk.Value.Stress);
         if (talkKind == ConversationIntents.Kind.AskSuspicion) return YikikkoyAiEngine.Suspicion(Story, me, guiltyId, history.Count);
 

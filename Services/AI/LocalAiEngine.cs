@@ -101,13 +101,13 @@ public class LocalAiEngine : IAIService
         if (talkKind != ConversationIntents.Kind.None && !engineHandlesTalk)
         {
             var talk = ConversationIntents.Answer(talkKind, npc.Name, string.IsNullOrWhiteSpace(npc.Role) ? npc.Name : npc.Role, isGuilty, npc.StressLevel,
-                PlayerSession.TownOfNpc(npc.NPCId), history);
+                PlayerSession.TownOfNpc(npc.NPCId), history, string.IsNullOrWhiteSpace(npc.SecondarySecret) ? npc.SecretInfo : npc.SecondarySecret);
             if (talk != null)
                 return new AIInteractionResponse
                 {
                     Dialogue = talk.Value.Text,
                     Emotion = talk.Value.Emotion,
-                    TrustChange = talkKind == ConversationIntents.Kind.Thanks ? 2 : talkKind == ConversationIntents.Kind.Insult ? -3 : 0,
+                    TrustChange = ConversationIntents.TrustDelta(talkKind),
                     StressIncrease = talk.Value.Stress
                 };
         }
