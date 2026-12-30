@@ -453,6 +453,8 @@ public static class DedektifVerify
             // Saklama yerleri: üstüne gelip tıklayınca açılır, içindeki delil görünür olur
             // Odalar yan yana durur: yalnızca bu odanın içindekiler (komşu odanınkiler duvarın ardında kalır)
             bool InThisRoom(Vector3 p) { var l = inst.Root.InverseTransformPoint(p); return Mathf.Abs(l.x) < 5.6f && Mathf.Abs(l.z) < 4.6f && Mathf.Abs(l.y) < 6f; }
+            // Hikâye olaylarının açtığı mesaj kutusu (otopsi hazır, göl olayı...) oyuncu gibi kapatılır
+            if (gm.UI.IsModalOpen) { Log($"  AYRINTI: {room}: odada açık pencere kapatıldı ({gm.UI.DebugCloseAll()})"); yield return null; }
             var spots = HidingSpotInteractable.All.Where(s => s != null && s.def != null && InThisRoom(s.transform.position)).ToList();
             foreach (var s in spots)
             {

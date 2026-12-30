@@ -445,6 +445,13 @@ namespace Dedektif3D.UI
 
         /// <summary>Otomatik test / ekran görüntüsü: delil kartını ve açık pencereleri kapatır.</summary>
         public void DebugCloseModal() => CloseModal();
+        /// <summary>Test: açık olan her şeyi (mesaj kutuları dahil) kapatır; neyin açık olduğunu döndürür.</summary>
+        public string DebugCloseAll()
+        {
+            string open = $"modal={_modal} kutu={_boxes.Count} dış={ExternalModal} pano={_boardOpen} geçiş={FadeActive}";
+            _boxes.Clear(); if (_modal != Modal.None) CloseModal(); _boardOpen = false;
+            return open;
+        }
         public void DebugOpenBag() => _modal = Modal.Bag;
         public void DebugOpenLab(ClueRuntime c) => ShowLab(c);
         public void DebugOpenAutopsy() => _modal = Modal.Autopsy;

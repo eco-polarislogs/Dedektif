@@ -158,8 +158,17 @@ namespace Dedektif3D.Core
             if (stage == MoonSetAt && !_moonHandled)
             {
                 _moonHandled = true;
-                Delay(4f, () => { if (IsYikik && Phase == GamePhase.Playing && !_caseClosed) OpenAccuse(); });
+                // Son girilen bina da incelenebilsin: pano, dedektif binadan çıktıktan sonra açılır
+                StartCoroutine(MoonSetBoard());
             }
+        }
+
+        System.Collections.IEnumerator MoonSetBoard()
+        {
+            yield return new WaitForSeconds(4f);
+            while (IsYikik && InsideBuilding && Phase == GamePhase.Playing && !_caseClosed) yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(1.5f);
+            if (IsYikik && Phase == GamePhase.Playing && !_caseClosed) OpenAccuse();
         }
 
         bool StoryBlocksEntry(BuildingDef def)
