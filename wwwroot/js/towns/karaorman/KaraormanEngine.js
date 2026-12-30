@@ -95,6 +95,9 @@ window.KaraormanEngine = {
         document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme');
         document.body.classList.add('karaorman-theme');
         this.st = this.fresh();
+        // Orman haritası (öbür kasabalar gibi resimli harita): görsel + noktaların görüntüdeki yerleri. Yoksa eski şema kalır.
+        if (!this.mapPos && (!window.imageExists || window.imageExists(`${this.IMG}/karaorman_map.jpg`)))
+            fetch(`${this.IMG}/karaorman_map.json`).then(r => r.ok ? r.json() : null).then(j => { if (j) { this.mapPos = j; if (this.st) this.render(); } }).catch(() => {});
         fetch('/api/karaorman/reset', { method: 'POST' }).then(r => r.json()).then(d => {
             if (d && d.guiltyNpcId) {
                 window.guiltyNpcId = d.guiltyNpcId;
@@ -172,16 +175,21 @@ window.KaraormanEngine = {
         const st = this.st, S = this.S(), known = this.known(), reach = new Set(this.neighbours(st.current));
         const map = document.getElementById('kr-map');
         // Alt %22'lik şerit konuşma kutusunun altında kalır: kroki üst bölgeye sıkıştırılır
+        const P = this.mapPos;
         const Y = y => (12 + y * 0.66).toFixed(1);
+        const NX = n => P && P[n.id] ? P[n.id][0] : n.x;
+        const NY = n => P && P[n.id] ? P[n.id][1] : Y(n.y);
+        map.classList.toggle('kr-has-map', !!P);
+        map.style.backgroundImage = P ? `linear-gradient(rgba(12, 6, 22, 0.25), rgba(12, 6, 22, 0.45)), url('${this.IMG}/karaorman_map.jpg')` : '';
         const lines = S.edges.filter(e => this.edgeOpen(e) && known.has(e[0]) && known.has(e[1])).map(([a, b]) => {
             const A = this.node(a), B = this.node(b);
             const walked = st.visited.has(a) && st.visited.has(b);
-            return `<line x1="${A.x}" y1="${Y(A.y)}" x2="${B.x}" y2="${Y(B.y)}" class="kr-path ${walked ? 'walked' : ''}"/>`;
+            return `<line x1="${NX(A)}" y1="${NY(A)}" x2="${NX(B)}" y2="${NY(B)}" class="kr-path ${walked ? 'walked' : ''}"/>`;
         }).join('');
         map.innerHTML = `<svg class="kr-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>` +
             S.nodes.filter(n => known.has(n.id)).map(n => {
                 const cls = n.id === st.current ? 'current' : st.visited.has(n.id) ? 'visited' : reach.has(n.id) ? 'reachable' : 'far';
-                return `<button class="kr-node ${cls}" style="left:${n.x}%;top:${Y(n.y)}%" data-node="${n.id}" title="${n.title}">
+                return `<button class="kr-node ${cls}" style="left:${NX(n)}%;top:${NY(n)}%" data-node="${n.id}" title="${n.title}">
                     <i class="${n.icon}"></i><span>${st.visited.has(n.id) ? n.title : '???'}</span></button>`;
             }).join('');
         map.querySelectorAll('.kr-node').forEach(b => b.onclick = () => this.moveTo(b.dataset.node));

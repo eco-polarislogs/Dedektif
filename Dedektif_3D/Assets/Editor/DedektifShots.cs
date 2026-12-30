@@ -200,6 +200,62 @@ public static class DedektifShots
                                 Log($"{reg.Id} yer {inst.Def.Key} {kv.Key} {cd.Name}: tür={Dedektif3D.World.ClueModels.KindFor(cd.Name)} yerel=({local.x:0.0},{local.y:0.00},{local.z:0.0}) gizli={cd.Hidden}");
                             }
                     }
+                    if (Mode.Contains("karaharita") && reg.Id == "karaorman")
+                    {
+                        // Web Karaorman haritası: öbür kasabalar gibi dörtte üç açılı orman görüntüsü + noktaların görüntüdeki yerleri (JSON)
+                        gm.Player.SetVisible(false);
+                        var hiddenComp = Dedektif3D.Gameplay.HelperCompanion.All.Where(h => h != null).Select(h => h.gameObject).ToList();
+                        foreach (var h in hiddenComp) h.SetActive(false);
+                        DayNightCycle.Instance.ResetDay(18.6f); yield return new WaitForSeconds(1f);
+                        float fogWas = RenderSettings.fogDensity; RenderSettings.fogDensity = fogWas * 0.22f;
+                        var nodes = town.NodePositions;
+                        var c = Vector3.zero; foreach (var v in nodes.Values) c += v; c /= nodes.Count;
+                        const int W = 1600, H = 1450;   // web harita alanının en-boy oranı (%62 genişlik, tam yükseklik)
+                        float oldFov = cam.fieldOfView, oldAspect = cam.aspect, oldFar = cam.farClipPlane;
+                        cam.fieldOfView = 38f; cam.aspect = W / (float)H; cam.farClipPlane = 2500f;
+                        var tpc = cam.GetComponent<ThirdPersonCamera>(); var dir = cam.GetComponent<CinematicDirector>(); var fx = cam.GetComponent<CameraFx>();
+                        if (tpc) tpc.enabled = false; if (dir) dir.enabled = false; if (fx) fx.enabled = false;
+                        var look = Quaternion.Euler(58f, 0f, 0f);
+                        float dist = 80f;
+                        for (; dist < 600f; dist += 4f)
+                        {
+                            cam.transform.SetPositionAndRotation(c - look * Vector3.forward * dist, look);
+                            bool ok = true;
+                            foreach (var v in nodes.Values)
+                            {
+                                var vp = cam.WorldToViewportPoint(v + Vector3.up * 1.5f);
+                                // noktalar web'in kullandığı bölgeye sığsın: yatayda %6-94, dikeyde üstten %12-76 (alt şerit konuşma kutusu)
+                                if (vp.x < 0.06f || vp.x > 0.94f || vp.y < 0.24f || vp.y > 0.88f) { ok = false; break; }
+                            }
+                            if (ok) break;
+                        }
+                        // ortala: noktaların görüntüdeki kutusunu dikey bölgenin ortasına kaydır
+                        var json = new System.Text.StringBuilder("{");
+                        bool first = true;
+                        foreach (var kv in nodes)
+                        {
+                            var vp = cam.WorldToViewportPoint(kv.Value + Vector3.up * 1.5f);
+                            var inv = System.Globalization.CultureInfo.InvariantCulture;
+                            json.Append(first ? "" : ",").Append("\"").Append(kv.Key).Append("\":[")
+                                .Append((vp.x * 100f).ToString("0.0", inv)).Append(",").Append(((1f - vp.y) * 100f).ToString("0.0", inv)).Append("]");
+                            first = false;
+                        }
+                        json.Append("}");
+                        string dirOut = Path.GetFullPath(Path.Combine("..", "wwwroot", "images", "towns", "karaorman"));
+                        Directory.CreateDirectory(dirOut);
+                        var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32);
+                        cam.targetTexture = rt; cam.Render(); RenderTexture.active = rt;
+                        var tex = new Texture2D(W, H, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply();
+                        File.WriteAllBytes(Path.Combine(dirOut, "karaorman_map.jpg"), tex.EncodeToJPG(90));
+                        File.WriteAllBytes(Path.Combine(OutDir, "karaorman_map.jpg"), tex.EncodeToJPG(90));
+                        RenderTexture.active = null; cam.targetTexture = null; rt.Release();
+                        File.WriteAllText(Path.Combine(dirOut, "karaorman_map.json"), json.ToString());
+                        Log($"karaharita: uzaklık={dist} {json}");
+                        cam.fieldOfView = oldFov; cam.aspect = oldAspect; cam.farClipPlane = oldFar; cam.ResetAspect();
+                        if (tpc) tpc.enabled = true; if (dir) dir.enabled = true; if (fx) fx.enabled = true;
+                        RenderSettings.fogDensity = fogWas;
+                        foreach (var h in hiddenComp) h.SetActive(true);
+                    }
                     if (Mode.Contains("vitrin"))
                     {
                         // README vitrini: geniş sinematik, dörtte üç kuşbakışı ve sokak seviyesi; sis kısılır, 1920x1080
