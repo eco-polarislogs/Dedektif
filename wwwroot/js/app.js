@@ -2873,6 +2873,13 @@ function setupForensicTools() {
 
     let currentRotationIndex = 0;
     const angles = ['', '_right', '_back', '_left'];
+    // Çizimi olan açılar (görsel listesi: js/image_manifest.js); olmayan dosya istenmez (404 yok)
+    const availableAngles = (imgPath) => {
+        if (!imgPath || imgPath.startsWith('data:')) return [''];
+        const ext = imgPath.toLowerCase().endsWith('.jpg') ? '.jpg' : '.png';
+        const base = imgPath.substring(0, imgPath.length - ext.length);
+        return angles.filter(s => s === '' || !window.imageExists || window.imageExists(`${base}${s}${ext}`));
+    };
 
     const syncCanvasSize = () => {
         const w = wrapper.offsetWidth || 400;
@@ -2913,9 +2920,10 @@ function setupForensicTools() {
         const imgPath = currentPendingObject.img;
         const ext = imgPath.toLowerCase().endsWith('.jpg') ? '.jpg' : '.png';
         const baseSrc = imgPath.substring(0, imgPath.length - ext.length);
-        const suffix = angles[currentRotationIndex];
+        const avail = availableAngles(imgPath);
+        const suffix = avail[currentRotationIndex % avail.length];
 
-        imgEl.src = `${baseSrc}${suffix}${ext}`;
+        imgEl.src = imgPath.startsWith('data:') ? imgPath : `${baseSrc}${suffix}${ext}`;
 
         syncCanvasSize();
         uvCanvas.getContext('2d').clearRect(0, 0, uvCanvas.width, uvCanvas.height);
@@ -2937,7 +2945,9 @@ function setupForensicTools() {
         const ext = imgPath.toLowerCase().endsWith('.jpg') ? '.jpg' : '.png';
         const baseSrc = imgPath.substring(0, imgPath.length - ext.length);
 
-        angles.forEach((suffix, index) => {
+        const avail = availableAngles(imgPath);
+        if (avail.length < 2) { thumbsContainer.classList.add('hidden'); return; }   // tek açı: küçük resim şeridi gereksiz
+        avail.forEach((suffix, index) => {
             const thumbImg = document.createElement('img');
             thumbImg.src = `${baseSrc}${suffix}${ext}`;
             thumbImg.className = 'clue-thumbnail';

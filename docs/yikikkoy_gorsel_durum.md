@@ -1,15 +1,15 @@
 # Yıkıkköy Görsel Üretim Durum Takibi
 
 **Toplam Görsel:** 175 (1 yardımcı + 21 bina içi + 21 şüpheli portresi + 6 ek NPC portresi + 126 delil)  
-**Tamamlanan:** 55 / 175  
-**Kalan:** 120 / 175 (`generate_image` servisi kota sınırına ulaştı: `HTTP 429 RESOURCE_EXHAUSTED`, kota ~168 saat sonra sıfırlanacak)
+**Tamamlanan:** 61 / 175  
+**Kalan:** 114 / 175 (`generate_image` servisi kota sınırına ulaştı: `HTTP 429 RESOURCE_EXHAUSTED`, kota ~166 saat 35 dakika sonra sıfırlanacak)
 
 ---
 
 ## 1. Yardımcı Karakter (1 / 1)
 - [x] `wwwroot/images/towns/yikikkoy/npcler/kayikci_hizir_helper.png` — Kayıkçı Hızır
 
-## 2. Bina İç Mekanları (14 / 21)
+## 2. Bina İç Mekanları (20 / 21)
 > Oyun iç mekânı `interiors/<bina_id>_interior.jpg` adıyla arar (numarayla değil).
 - [x] `mezarlik_bekcisi_interior.jpg` — Mezarlık Bekçisi Kulübesi
 - [x] `cami_interior.jpg` — Yıkık Cami
@@ -17,20 +17,20 @@
 - [x] `mektep_interior.jpg` — Mektep
 - [x] `gol_feneri_interior.jpg` — Göl Feneri
 - [x] `iskele_ambari_interior.jpg` — İskele Ambarı
-- [ ] `kayikhane_interior.jpg` — Kayıkhane
-- [ ] `balikci_barakasi_interior.jpg` — Balıkçı Barakası
-- [ ] `su_degirmeni_interior.jpg` — Su Değirmeni
+- [x] `kayikhane_interior.jpg` — Kayıkhane
+- [x] `balikci_barakasi_interior.jpg` — Balıkçı Barakası
+- [x] `su_degirmeni_interior.jpg` — Su Değirmeni
 - [ ] `han_interior.jpg` — Yıkık Han
 - [x] `hamam_interior.jpg` — Hamam
 - [x] `jandarma_karakolu_interior.jpg` — Jandarma Karakolu
-- [ ] `kahvehane_interior.jpg` — Kahvehane
+- [x] `kahvehane_interior.jpg` — Kahvehane
 - [x] `postane_interior.jpg` — Postane / Telgrafhane
-- [ ] `ahir_interior.jpg` — Ahır
+- [x] `ahir_interior.jpg` — Ahır
 - [x] `aktar_interior.jpg` — Aktar
 - [x] `demirci_interior.jpg` — Demirci Ocağı
 - [x] `firin_interior.jpg` — Fırın
 - [x] `dokumahane_interior.jpg` — Dokumahane
-- [ ] `tabakhane_interior.jpg` — Tabakhane
+- [x] `tabakhane_interior.jpg` — Tabakhane
 - [x] `muhtarlik_interior.jpg` — Muhtarlık
 
 ## 3. Şüpheli Portreleri (0 / 21)

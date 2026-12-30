@@ -491,6 +491,8 @@ window.YikikkoyEngine = {
             .then(data => {
                 if (data && data.guiltyNpcId) {
                     window.guiltyNpcId = data.guiltyNpcId;
+                    const k = ((window.YIKIKKOY_STORY && window.YIKIKKOY_STORY.suspects) || []).find(n => n.npcId === data.guiltyNpcId);
+                    console.log('🎲 Yıkıkköy Rastgele Yeni Katil Belirlendi:', data.guiltyNpcId, k ? k.name : '');
                     // app.js'in kendi (let) değişkeni de güncellenmeli; yoksa önceki kasabanın katil numarası kalır
                     if (typeof guiltyNpcId !== 'undefined') guiltyNpcId = data.guiltyNpcId;
                     if (window.townStates && window.townStates.yikikkoy) window.townStates.yikikkoy.guiltyNpcId = data.guiltyNpcId;
@@ -938,7 +940,7 @@ window.YikikkoyEngine = {
             id: this.NIGHT.ledgerClueId,
             name: 'Islak Borç Defteri Sayfaları',
             desc: `Göl, kurbanın cebinden eksik çıkan borç defterinin üç yaprağını iskeleye vurdu. Mürekkep dağılmış; okunabilen tek satır: "Kızıl Ay gecesi tahsil edilecek: ${n.join(', ')}." Üç isimden biri o gece borcunu kanla kapattı.`,
-            img: `images/towns/yikikkoy/deliller/${this.NIGHT.ledgerClueId}.jpg`,
+            img: window.resolveImg ? window.resolveImg(`images/towns/yikikkoy/deliller/${this.NIGHT.ledgerClueId}.jpg`, 'clue') : `images/towns/yikikkoy/deliller/${this.NIGHT.ledgerClueId}.jpg`,
             relatedNPCId: 0,
             town: 'yikikkoy',
             fingerprintSpot: null,
