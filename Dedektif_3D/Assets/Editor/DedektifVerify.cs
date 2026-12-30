@@ -44,7 +44,12 @@ public static class DedektifVerify
         static void Log(string s)
         {
             Debug.Log("[VERIFY] " + s);
-            File.AppendAllText(Path.Combine(OutDir, "verify.txt"), s + "\n");
+            // Dosya o an başka bir süreçte (virüs tarayıcı, eşitleme) kilitliyse birkaç kez dene; test yarıda kalmasın
+            for (int i = 0; i < 8; i++)
+            {
+                try { File.AppendAllText(Path.Combine(OutDir, "verify.txt"), s + "\n"); return; }
+                catch (IOException) { System.Threading.Thread.Sleep(60); }
+            }
         }
 
         void Check(string name, bool ok)
@@ -281,7 +286,7 @@ public static class DedektifVerify
 
             // Suçlama kaydı siler ve sonuç ekranından sonra kayıt geri oluşmaz
             gm.ResumeCase(Town); yield return Wait(2.5f);
-            gm.Accuse(gm.GuiltyId); yield return Wait(GameData.JailSeconds + 2f);
+            gm.Accuse(gm.GuiltyId); yield return Wait(GameManager.VerdictSeconds + GameData.JailSeconds + 2f); gm.UI.KaraormanTimeline.SkipCards(); yield return Wait(1f);
             Check("doğru suçlama kazandırdı", gm.Phase == GamePhase.Result && gm.ResultWin);
             Check("dava bitince kayıt silindi", !SaveSystem.Exists(Town));
             Check("ana menü artık kayıt görmüyor", SaveSystem.LatestTown() == null);
@@ -425,7 +430,7 @@ public static class DedektifVerify
             gm.UI.DebugCloseModal();
             gm.OpenAccuse(); yield return Wait(1f);
             int wrong = gm.Npcs.First(n => n.Id != gm.GuiltyId).Id;
-            gm.Accuse(gm.GuiltyId); yield return Wait(GameData.JailSeconds + 2f);
+            gm.Accuse(gm.GuiltyId); yield return Wait(GameManager.VerdictSeconds + GameData.JailSeconds + 2f); gm.UI.KaraormanTimeline.SkipCards(); yield return Wait(1f);
             Check($"{region.Name}: doğru suçlama kazandırdı", gm.Phase == GamePhase.Result && gm.ResultWin);
             Check($"{region.Name}: finalde cinayetin hikâyesi var", !string.IsNullOrWhiteSpace(gm.ResultStory));
             Check($"{region.Name}: kasaba çözüldü kaydı", gm.IsSolved(region.Id));
@@ -454,8 +459,15 @@ public static class DedektifVerify
                 if (s.Opened) continue;
                 bool seen = LookFromAnyVantage(gm, inst, s);
                 if (!seen) { Check($"{room}: saklama yeri görülemiyor: {s.def.Label}", false); }
+                // Oyuncu gibi yanına yürü (büyük salonlarda kapıdan uzanılamaz), sonra fareyle tıkla
+                var back = gm.Player.transform.position;
+                var near = s.transform.position + (inst.Spawn.position - s.transform.position).normalized * 1.4f; near.y = back.y;
+                var backRot = gm.Player.transform.rotation;
+                gm.Player.Teleport(near, backRot); Physics.SyncTransforms(); yield return null;
                 gm.Search.DebugForceHover(s); yield return null; yield return null;
                 if (gm.Search.Hovered == s) gm.Search.ClickHovered();
+                gm.Player.Teleport(back, backRot); Physics.SyncTransforms();
+                if (!s.Opened) Log($"  AYRINTI: saklama yeri açılmadı: {s.def.Label} uzaklık={(s.transform.position - near).magnitude:0.0} seçilebilir={s.CanInteract} imleçte={gm.Search.Hovered == s}");
                 gm.Search.DebugForceHover(null);
                 yield return Wait(1.1f);
             }

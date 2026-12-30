@@ -117,7 +117,7 @@ namespace Dedektif3D.Gameplay
         float _lingerTime;
 
         public override string Prompt => Sensed ? $"Ara: {def.Label}" : $"Kurcala: {def.Label}";
-        public override bool CanInteract => !Opened && (Sensed || PlayerClose(1.6f));
+        public override bool CanInteract => !Opened && (Sensed || PlayerClose(2.4f));   // eşyanın arkasında kalan yer de uzanınca açılır
 
         // Fareyle arama: saklama yeri uzaktan da parlar ve açılır; delilin kendisi ancak açılınca görünür
         public override bool Searchable => !Opened;

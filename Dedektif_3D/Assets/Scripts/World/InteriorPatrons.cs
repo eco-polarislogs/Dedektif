@@ -23,9 +23,21 @@ namespace Dedektif3D.World
         static int _count;
         public static void ResetTown() => _count = 0;
 
-        public static void Populate(Transform root, BuildingDef def, Vector2 fit)
+        static List<Vector3> _avoid = new List<Vector3>();
+
+        const string SeeThrough = "GörüşŞeffafEngel";
+
+        /// <summary>Oda katmanı atandıktan sonra çağrılır: yan karakter ve masa engelleri katman 2'ye (Ignore Raycast) alınır.</summary>
+        public static void FixLayers(Transform root)
         {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true)) if (t.name == SeeThrough) t.gameObject.layer = 2;
+        }
+
+        public static void Populate(Transform root, BuildingDef def, Vector2 fit, List<Vector3> avoid = null)
+        {
+            _avoid = avoid ?? new List<Vector3>();
             if (def == null || _count >= MaxPerTown) return;
+            if (System.Environment.GetEnvironmentVariable("DEDEKTIF_NOPATRONS") == "1") return;   // test: yan karakterler kapalı
             string key = RuralBuildings.Base(def.Key ?? "");
             string town = GameData.Current != null ? GameData.Current.Id : "";
             if (town == "karaorman") return;   // ormanda kafile dışında kimse yok
@@ -64,7 +76,7 @@ namespace Dedektif3D.World
                     {
                         var p = new Vector3(-1.8f + (i % 2) * 3.6f, 0, -0.8f + (i / 2) * 1.3f);
                         if (Blocked(root, p, 0.5f)) continue;
-                        Box("Sıra", root, p + new Vector3(0, 0.36f, 0.42f), new Vector3(0.8f, 0.05f, 0.4f), M.Wood(new Color(0.35f, 0.24f, 0.14f)));
+                        Box("Sıra", root, p + new Vector3(0, 0.36f, 0.42f), new Vector3(0.8f, 0.05f, 0.4f), M.Wood(new Color(0.35f, 0.24f, 0.14f)), null, false);
                         var kid = Patron(root, def, p, 0f, "sit", (i % 2) == 1, seed + i, true, child: true);
                     }
                     break;
@@ -74,6 +86,8 @@ namespace Dedektif3D.World
                     break;
                 case "muhtar": case "muhtarlik": case "karakol": case "jandarma_karakolu": case "postane": case "telgrafhane": case "hekim":
                 {
+                    // Gizemli'nin şehir binalarında (dar oda, masaya dizili deliller) bank sahnesi delillerin seçimini bozuyordu
+                    if (def.Style != BuildingStyle.Rural) break;
                     // Duvar dibinde bank, sırasını bekleyen kasabalılar
                     var b = new Vector3(-(hw - 0.55f), 0, -0.4f);
                     if (!Blocked(root, b, 0.6f))
@@ -116,17 +130,24 @@ namespace Dedektif3D.World
         static bool Blocked(Transform root, Vector3 local, float r)
         {
             var w = root.TransformPoint(local);
+            foreach (var a in _avoid)
+            {
+                var d = new Vector2(a.x - w.x, a.z - w.z);
+                if (d.sqrMagnitude < (r + 1.0f) * (r + 1.0f)) return true;   // delil / saklama yeri / şüpheli: en az 1 m boşluk
+            }
             return Physics.CheckCapsule(w + Vector3.up * (r + 0.05f), w + Vector3.up * 1.4f, r);
         }
 
         static void Table(Transform root, Vector3 c, bool tavla)
         {
             var wood = M.Wood(new Color(0.3f, 0.2f, 0.12f));
-            Cyl("Masa", root, c + Vector3.up * 0.72f, new Vector3(0.75f, 0.025f, 0.75f), wood);
+            Cyl("Masa", root, c + Vector3.up * 0.72f, new Vector3(0.75f, 0.025f, 0.75f), wood, null, false);
+            var eng = new GameObject(SeeThrough); eng.transform.SetParent(root, false); eng.transform.localPosition = c + Vector3.up * 0.4f;
+            eng.AddComponent<BoxCollider>().size = new Vector3(1.9f, 0.8f, 0.8f);
             Cyl("MasaAyağı", root, c + Vector3.up * 0.36f, new Vector3(0.08f, 0.36f, 0.08f), wood, null, false);
             for (int s = -1; s <= 1; s += 2)
             {
-                Box("Tabure", root, c + new Vector3(s * 0.62f, 0.44f, 0), new Vector3(0.36f, 0.04f, 0.36f), wood);
+                Box("Tabure", root, c + new Vector3(s * 0.62f, 0.44f, 0), new Vector3(0.36f, 0.04f, 0.36f), wood, null, false);
                 foreach (var dx in new[] { -0.14f, 0.14f })
                     foreach (var dz in new[] { -0.14f, 0.14f })
                         Box("TabureAyağı", root, c + new Vector3(s * 0.62f + dx, 0.21f, dz), new Vector3(0.035f, 0.42f, 0.035f), wood, null, false);
@@ -184,7 +205,9 @@ namespace Dedektif3D.World
             talk.child = child;
             talk.offset = Vector3.up * (seated ? 1.1f : 1.4f);
             talk.radius = 2.1f;
-            var col = rig.Root.gameObject.AddComponent<CapsuleCollider>();
+            // Engel: dedektif içinden geçmesin, ama fareyle arama ve kamera ışınları geçsin (katman 2, FixLayers)
+            var eng = new GameObject(SeeThrough); eng.transform.SetParent(rig.Root, false);
+            var col = eng.AddComponent<CapsuleCollider>();
             col.center = new Vector3(0, seated ? 0.7f : 0.9f, 0); col.height = seated ? 1.3f : 1.8f; col.radius = 0.28f;
             return rig;
         }

@@ -46,6 +46,15 @@ namespace Dedektif3D.UI
             GameUI.ExternalModal = false;
         }
 
+        /// <summary>Test / atla: kart dizisini sonuna kadar geçer ve kapanışı çağırır.</summary>
+        public void SkipCards()
+        {
+            if (_cards == null) return;
+            var done = _onCardsDone; _onCardsDone = null;
+            Close();
+            done?.Invoke();
+        }
+
         /// <summary>Esc: çizelgeyi kapatır; final kartları gösteriliyorsa dokunmaz.</summary>
         public void CloseTimelineOnly() { if (_cards == null) Close(); }
 

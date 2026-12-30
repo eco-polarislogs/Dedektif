@@ -1194,6 +1194,9 @@ namespace Dedektif3D.Core
         /// Karar anı sineması: pano kapanır, kamera dedektifin yüzüne alçaktan ağır ağır yaklaşır (web açılış videosundaki gibi),
         /// fırtınalı kasabada yakında bir yıldırım çakar, iç ses ismi söyler; sonra hüküm.
         /// </summary>
+        /// <summary>Karar sinemasının süresi (hüküm bundan sonra açılır).</summary>
+        public const float VerdictSeconds = 3.8f;
+
         public void Accuse(int npcId)
         {
             var accused = GetNpc(npcId);
@@ -1211,7 +1214,7 @@ namespace Dedektif3D.Core
             if (GameData.Current != null && GameData.Current.Thunder) Delay(1.4f, () => FindObjectOfType<LightningController>()?.Strike());
             AudioManager.Instance?.Heartbeat();
             UI.Monologue($"Bütün izler aynı yere çıkıyor. Yağmur siler, sis örter, ama gerçek bir yerde bekler... {accused.Def.Name}.", 3.6f);
-            Delay(3.8f, () => { Director?.Stop(); AccuseNow(npcId); });
+            Delay(VerdictSeconds, () => { Director?.Stop(); AccuseNow(npcId); });
         }
 
         void AccuseNow(int npcId)

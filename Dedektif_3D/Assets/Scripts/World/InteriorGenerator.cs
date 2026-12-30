@@ -94,13 +94,19 @@ namespace Dedektif3D.World
             // Oda ölçüsü binaya ve hikâyeye göre (kulübe küçük, dükkân orta, cami/han/konak geniş): duvarlar çekilir, eşyalar duvarıyla taşınır
             var fit = InteriorFit.Apply(root, def);
             // Odada yalnız şüpheli olmasın: binaya göre oturan / ayakta duran, konuşulabilen yan karakterler
-            InteriorPatrons.Populate(root, def, fit);
+            // Kaçınılacak yerler: deliller, saklama yerleri, şüpheli (yan karakter ve masaları onların önünü kapatmasın)
+            var avoid = new List<Vector3>();
+            foreach (var go in inst.ClueObjects.Values) if (go != null) avoid.Add(go.transform.position);
+            foreach (var h in inst.Spots) if (h != null && h.Root != null) avoid.Add(h.Root.transform.position);
+            if (inst.Npc != null && inst.Npc.Root != null) avoid.Add(inst.Npc.Root.position);
+            InteriorPatrons.Populate(root, def, fit, avoid);
             float frontZ = -D * fit.y / 2f;
             var spawn = Group("Spawn", root, new Vector3(0, 0, frontZ + 1.4f)).transform;
             inst.Spawn = spawn;
             inst.ExitPoint = root.TransformPoint(new Vector3(0, 1f, frontZ + 0.5f));
 
             SetLayerRecursive(root.gameObject, InteriorLayer);
+            InteriorPatrons.FixLayers(root);
             return inst;
         }
 
