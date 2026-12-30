@@ -1,32 +1,28 @@
 /**
  * KARAORMAN MOTORU — Kasaba #5, son dosya (1887, mor sisli çam ormanı)
  *
- * Diğer kasabalardan farkı:
- *  - Bina yok: orman bir patika ağıdır (kroki). Bir noktadaki iz bulununca yeni patika açılır.
+ * Görünüm ve akış öbür kasabalarla ORTAK: mühürlü görev zarfı, daktilo hikâye girişi (story-intro-screen),
+ * resimli kasaba haritası (town-map-screen) üzerinde bina etiketi gibi duran orman noktaları, ortak iç mekân ekranı
+ * (interior-screen) ile delil arama ve "Konuş", ortak sorgu, çanta ve laboratuvar. Tema: css/towns/karaorman/karaorman_town.css.
+ *
+ * Karaorman'ın kendi kuralları korunur:
+ *  - Orman bir patika ağıdır: bir noktadaki iz bulununca yeni patika (ve yeni nokta) haritada belirir.
  *  - Kurban yok, kayıp var: Kâtip Tevfik'in cesedi ancak Sis Bataklığı'nda bulunur; dava o zaman cinayete döner.
- *  - Her yürüyüş sisi kalınlaştırır. 9. adımda Çetin sise girer ve kaybolur; 16. adımda sis kapanır.
- *  - Suçlama panosu yok: dava "Gece Çizelgesi" ile kapanır. Herkes gece yarısı bulunduğu yere yerleştirilir;
- *    katil Ulu Çam'a konan kişidir. Çizelge iki kez doğrulanabilir (kaç kişinin doğru yerde olduğu söylenir).
- *  - Final: Kara Defter, dört eski davanın aynı ortaklığa bağlandığını ve zarfları Tevfik'in yazdığını gösterir.
+ *  - Her yeni noktaya yürüyüş sisi kalınlaştırır. 9. adımda Çetin sise girer ve kaybolur; 16. adımda sis kapanır.
+ *  - BULDUM yerine "Gece Çizelgesi": herkes gece yarısı bulunduğu yere yerleştirilir; katil Ulu Çam'a konan kişidir.
+ *    Çizelge iki kez doğrulanabilir. Final: Kara Defter, dört eski davanın aynı ortaklığa bağlandığını gösterir.
  *
  * Veri: KaraormanStoryData.js (scratch/build_karaorman_story.py). Sunucu: /api/karaorman/*.
- * Görseller: docs/karaorman_gorsel_listesi.md; yoksa motor mor sisli yedek sahneler çizer.
+ * Harita: images/towns/karaorman/karaorman_map.jpg + karaorman_map.json (noktaların görüntüdeki yerleri, 3D oyundan çekildi).
  */
 (function installKaraormanImageFallback() {
-    const card = (label) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="40%" r="70%">` +
-        `<stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#07040c"/></radialGradient></defs>` +
-        `<rect width="400" height="400" fill="url(#g)"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="10 6"/>` +
-        `<path d="M200 70 L250 170 L225 170 L270 250 L240 250 L285 320 L115 320 L160 250 L130 250 L175 170 L150 170 Z" fill="#3b2163"/>` +
-        `<text x="200" y="365" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="4" fill="#d8c8f5">${label}</text></svg>`);
     document.addEventListener('error', (e) => {
         const t = e.target;
         if (!t || t.tagName !== 'IMG') return;
         const src = t.getAttribute('src') || '';
         if (!src.includes('towns/karaorman/')) return;
-        if (t.classList.contains('clue-thumbnail') || t.classList.contains('kr-bg-img')) { t.style.display = 'none'; return; }
-        const m = src.match(/deliller\/(\d+)/);
-        t.src = card(m ? 'DELİL #' + m[1] : 'KARAORMAN');
+        if (t.classList.contains('clue-thumbnail')) { t.style.display = 'none'; return; }
+        if (window.fallbackImg) t.src = window.fallbackImg(src, src.includes('/npcler/') ? 'portrait' : src.includes('/noktalar/') ? 'scene' : 'clue');
     }, true);
 })();
 
@@ -34,17 +30,25 @@ window.KaraormanEngine = {
     IMG: 'images/towns/karaorman',
     FOG_LIMIT: 16,
     CETIN_GONE_AT: 9,
+    PLACE_ID_BASE: 690,          // şüphelisi olmayan orman noktalarının "bina" numarası (690 + sıra)
     st: null,
+    mapPos: null,
 
     S: function () { return window.KARAORMAN_STORY; },
     node: function (id) { return this.S().nodes.find(n => n.id === id); },
     suspectAt: function (nodeId) { return this.S().suspects.filter(s => s.id === nodeId); },
     guilty: function () { return Number(window.guiltyNpcId) || 0; },
+    img: function (rel, kind) { const p = `${this.IMG}/${rel}`; return window.resolveImg ? window.resolveImg(p, kind) : p; },
+    /** Noktanın ortak ekranlardaki numarası: şüphelisi varsa onun numarası, yoksa 690 + sıra. */
+    placeId: function (nodeId) {
+        const s = this.suspectAt(nodeId)[0];
+        return s ? s.npcId : this.PLACE_ID_BASE + this.S().nodes.findIndex(n => n.id === nodeId);
+    },
 
     fresh: function () {
         const start = this.S().nodes.find(n => n.start).id;
         return { current: start, visited: new Set([start]), moves: 0, picked: new Set(), bodyFound: false, bodyText: '',
-                 cetinGone: false, fogClosed: false, checksLeft: 2, placements: {}, finished: false };
+                 cetinGone: false, fogClosed: false, checksLeft: 2, placements: {}, finished: false, introDone: false };
     },
 
     init: function () {
@@ -54,9 +58,10 @@ window.KaraormanEngine = {
         this.buildDom();
     },
 
-    // ---------------------------------------------------------------- veri kaydı (konuşma ekranı NPC_DATA'yı okur)
+    // ---------------------------------------------------------------- veri kaydı (sorgu ekranı NPC_DATA'yı, çıkış uyarısı SCENE_OBJECTS'i okur)
     registerData: function () {
         window.NPC_DATA = window.NPC_DATA || {};
+        window.SCENE_OBJECTS = window.SCENE_OBJECTS || {};
         const CATS = ['tanisma', 'derinlesme', 'yuzlestirme', 'baski', 'son'];
         this.questions = {};
         this.S().suspects.forEach(s => {
@@ -71,13 +76,14 @@ window.KaraormanEngine = {
             const q4 = qs.find(q => q.round === 3);
             if (q4) q4.guiltyResponse = Object.assign(q4.guiltyResponse || {}, { [s.npcId]: `${q4.a} *Bir an duraksar* ${s.nervous}` });
             this.questions[s.npcId] = qs;
-            const portrait = window.resolveImg ? window.resolveImg(`${this.IMG}/npcler/npc_${s.npcId}.jpg`, 'portrait') : `${this.IMG}/npcler/npc_${s.npcId}.jpg`;
+            const portrait = this.img(`npcler/npc_${s.npcId}.jpg`, 'portrait');
             window.NPC_DATA[s.npcId] = {
                 id: s.npcId, name: s.name, gender: s.gender, age: s.age, role: s.role, building: s.title,
-                portrait, img: portrait, bg: window.resolveImg ? window.resolveImg(`${this.IMG}/noktalar/${s.id}.jpg`, 'scene') : `${this.IMG}/noktalar/${s.id}.jpg`, talkBg: portrait,
+                portrait, img: portrait, bg: this.img(`noktalar/${s.id}.jpg`, 'scene'), talkBg: portrait,
                 greeting: s.greeting, secret: s.secret, questions: qs.slice(0, 4), murderStory: s.murderStory
             };
         });
+        this.S().nodes.forEach(n => { window.SCENE_OBJECTS[this.placeId(n.id)] = this.cluesAt(n.id); });
     },
 
     getQuestions: function (npcId, askedCount) {
@@ -88,159 +94,291 @@ window.KaraormanEngine = {
         return list.slice(0, 4);
     },
 
-    // ---------------------------------------------------------------- giriş: zarf + daktilo
+    // ---------------------------------------------------------------- 1. giriş: mühürlü zarf (öbür kasabalardaki gibi)
     open: function () {
         window.currentActiveTown = 'karaorman';
         if (typeof window.startFreshTownCase === 'function') window.startFreshTownCase('karaorman');
-        document.body.classList.remove('golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme');
+        document.body.classList.remove('theme-golge', 'theme-gizemli', 'golge-sehir-theme', 'sisoren-theme', 'yikikkoy-theme');
         document.body.classList.add('karaorman-theme');
         this.st = this.fresh();
-        // Orman haritası (öbür kasabalar gibi resimli harita): görsel + noktaların görüntüdeki yerleri. Yoksa eski şema kalır.
-        if (!this.mapPos && (!window.imageExists || window.imageExists(`${this.IMG}/karaorman_map.jpg`)))
-            fetch(`${this.IMG}/karaorman_map.json`).then(r => r.ok ? r.json() : null).then(j => { if (j) { this.mapPos = j; if (this.st) this.render(); } }).catch(() => {});
+        this.registerData();
+        if (!this.mapPos) fetch(`${this.IMG}/karaorman_map.json`).then(r => r.ok ? r.json() : null).then(j => { if (j) { this.mapPos = j; if (this.isOnMap()) this.applyState(); } }).catch(() => {});
         fetch('/api/karaorman/reset', { method: 'POST' }).then(r => r.json()).then(d => {
             if (d && d.guiltyNpcId) {
                 window.guiltyNpcId = d.guiltyNpcId;
-                const k = ((window.KARAORMAN_STORY && window.KARAORMAN_STORY.suspects) || []).find(n => n.npcId === d.guiltyNpcId);
+                const k = (this.S().suspects || []).find(n => n.npcId === d.guiltyNpcId);
                 console.log('🎲 Karaorman Rastgele Yeni Katil Belirlendi:', d.guiltyNpcId, k ? k.name : '');
                 if (typeof guiltyNpcId !== 'undefined') guiltyNpcId = d.guiltyNpcId; // app.js'in kendi değişkeni
                 if (window.townStates && window.townStates.karaorman) window.townStates.karaorman.guiltyNpcId = d.guiltyNpcId;
             }
         }).catch(e => console.error('Karaorman sıfırlama hatası:', e));
         document.getElementById('world-map-screen')?.classList.add('hidden');
-        this.showIntro();
+        this.showEnvelope();
     },
 
-    showIntro: function () {
+    createEnvelopeModal: function () {
+        document.getElementById('karaorman-success-modal')?.remove();
         const S = this.S();
-        const el = document.getElementById('kr-intro');
-        el.classList.remove('hidden');
-        el.innerHTML = `
-            <div class="kr-envelope">
-                <div class="kr-env-stamp">T.</div>
-                <div class="kr-env-label">BEŞİNCİ ZARF</div>
-                <pre class="kr-env-text">${S.envelopeText}</pre>
-                <div class="kr-keepsakes">${S.keepsakes.map(k => `<div class="kr-keep"><i class="fa-solid fa-stamp"></i><b>${k.town}</b><span>${k.item}</span><em>Mühür: ${k.stamp}</em></div>`).join('')}</div>
-                <button class="btn kr-btn" id="kr-env-next"><i class="fa-solid fa-book-open"></i> Dosyayı Aç</button>
+        const modal = document.createElement('div');
+        modal.id = 'karaorman-success-modal';
+        modal.className = 'envelope-modal-backdrop hidden';
+        modal.innerHTML = `
+            <div class="envelope-scene karaorman-envelope-scene">
+                <div class="envelope-wrapper" id="karaorman-envelope-wrapper">
+                    <div class="envelope-base">
+                        <div class="envelope-top-flap" id="karaorman-envelope-top-flap"></div>
+                        <div class="envelope-pocket"></div>
+                        <div class="envelope-letter-card karaorman-letter-card" id="karaorman-envelope-letter-card">
+                            <div class="envelope-stamp-badge"><i class="fa-solid fa-ribbon"></i> BEŞİNCİ ZARF — GÖNDEREN: "T."</div>
+                            <h2 class="letter-title">DÖRT DOSYA KAPANDI</h2>
+                            <div class="letter-subtitle">VAKA #601 — KARAORMAN — SON DOSYA</div>
+                            <div class="letter-divider"></div>
+                            <p class="letter-body" style="white-space:pre-line">${S.envelopeText}</p>
+                            <div class="kr-keepsakes">${(S.keepsakes || []).map(k => `<div class="kr-keep"><i class="fa-solid fa-stamp"></i><b>${k.town}</b><span>${k.item}</span></div>`).join('')}</div>
+                            <button id="karaorman-envelope-accept-btn" class="letter-accept-btn karaorman-accept-btn">
+                                ZARFI CEBİNE KOY VE KARAORMAN'A GİT <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="wax-seal karaorman-wax-seal" id="karaorman-envelope-wax-seal" title="Mührü Kır ve Zarfı Aç">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>AÇ</span>
+                    </div>
+                </div>
+                <div class="envelope-prompt-text" id="karaorman-envelope-prompt-text">
+                    <i class="fa-solid fa-hand-pointer"></i> Mor mührün üzerine tıklayarak zarfı açın!
+                </div>
             </div>`;
-        document.getElementById('kr-env-next').onclick = () => this.typeStory();
+        document.body.appendChild(modal);
+        const seal = document.getElementById('karaorman-envelope-wax-seal');
+        const flap = document.getElementById('karaorman-envelope-top-flap');
+        const card = document.getElementById('karaorman-envelope-letter-card');
+        const prompt = document.getElementById('karaorman-envelope-prompt-text');
+        const openEnvelope = () => {
+            seal?.classList.add('broken'); flap?.classList.add('opened');
+            if (prompt) prompt.style.display = 'none';
+            const creak = document.getElementById('door-creak'); if (typeof window.playSound === 'function' && creak) window.playSound(creak, 0.4);
+            setTimeout(() => card?.classList.add('slid-out'), 600);
+        };
+        seal?.addEventListener('click', openEnvelope);
+        document.getElementById('karaorman-envelope-wrapper')?.addEventListener('click', () => { if (!flap?.classList.contains('opened')) openEnvelope(); });
+        document.getElementById('karaorman-envelope-accept-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modal.classList.add('hidden');
+            this.showStoryIntro();
+        });
     },
 
-    typeStory: function () {
-        const el = document.getElementById('kr-intro');
-        el.innerHTML = `<div class="kr-story"><div class="kr-story-badge"><i class="fa-solid fa-tree"></i> VAKA DOSYASI #601 — KARAORMAN — SON DOSYA</div>
-            <div class="kr-story-text" id="kr-story-text"></div>
-            <button class="btn kr-btn hidden" id="kr-story-go"><i class="fa-solid fa-person-hiking"></i> Sise Gir</button>
-            <button class="btn btn-outline kr-skip" id="kr-story-skip">Atla</button></div>`;
-        const text = this.S().storyIntroText, out = document.getElementById('kr-story-text');
+    showEnvelope: function () {
+        this.createEnvelopeModal();
+        const modal = document.getElementById('karaorman-success-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => { const s = document.getElementById('karaorman-envelope-wax-seal'); if (s && !s.classList.contains('broken')) s.click(); }, 1000);
+    },
+
+    // ---------------------------------------------------------------- 2. daktilo hikâye girişi (ortak ekran)
+    showStoryIntro: function () {
+        window.currentActiveTown = 'karaorman';
+        document.body.classList.add('karaorman-theme');
+        const world = document.getElementById('world-map-screen');
+        const story = document.getElementById('story-intro-screen');
+        const textEl = document.getElementById('typewriter-text');
+        const continueBtn = document.getElementById('story-continue-btn');
+        const skipBtn = document.getElementById('skip-story-btn');
+        const cursor = document.querySelector('.story-cursor');
+        const badge = document.querySelector('.story-badge');
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-tree"></i> VAKA DOSYASI #601 — KARAORMAN — SON DOSYA';
+        if (!story || !textEl) { this.loadMap(); return; }
+        world?.classList.add('hidden');
+        story.classList.remove('hidden');
+        document.getElementById('cinematic-helper-box')?.classList.add('hidden');
+        textEl.textContent = '';
+        if (cursor) cursor.style.display = 'inline-block';
+        skipBtn?.classList.remove('hidden');
+        continueBtn?.classList.add('hidden');
+        const fullText = this.S().storyIntroText;
         let i = 0;
-        const done = () => { clearInterval(this._tw); out.textContent = text; document.getElementById('kr-story-go').classList.remove('hidden'); };
-        this._tw = setInterval(() => { out.textContent = text.slice(0, ++i); if (i >= text.length) done(); }, 22);
-        document.getElementById('kr-story-skip').onclick = done;
-        document.getElementById('kr-story-go').onclick = () => { el.classList.add('hidden'); this.enterForest(); };
+        if (window.karaormanTypewriterTimer) clearTimeout(window.karaormanTypewriterTimer);
+        const tw = document.getElementById('typewriter-sound'); if (typeof window.playLoopSound === 'function' && tw) window.playLoopSound(tw, 0.4);
+        const finish = () => {
+            if (window.karaormanTypewriterTimer) clearTimeout(window.karaormanTypewriterTimer);
+            const tws = document.getElementById('typewriter-sound'); if (typeof window.stopSound === 'function' && tws) window.stopSound(tws);
+            textEl.textContent = fullText;
+            if (cursor) cursor.style.display = 'none';
+            skipBtn?.classList.add('hidden');
+            if (continueBtn) { continueBtn.classList.remove('hidden'); continueBtn.innerHTML = '<i class="fa-solid fa-person-hiking"></i> SİSE GİR'; }
+        };
+        this.finishTypewriter = finish;
+        const typeChar = () => {
+            if (i < fullText.length) { textEl.textContent += fullText.charAt(i++); window.karaormanTypewriterTimer = setTimeout(typeChar, 28); }
+            else finish();
+        };
+        typeChar();
     },
 
-    enterForest: function () {
-        document.getElementById('kr-screen').classList.remove('hidden');
-        this.render();
-        this.openScene(this.st.current);
-        setTimeout(() => this.say('cetin', 'Amirim, kampa vardık. Tevfik\'in yatağı şurada, boş. Orman bizi izlerle götürecek: bir iz bulmadan yeni patika görünmüyor. Sis de her adımda kalınlaşıyor, dikkatli yürüyelim.'), 600);
+    // ---------------------------------------------------------------- 3. orman haritası (ortak kasaba haritası)
+    loadMap: function () {
+        window.currentActiveTown = 'karaorman';
+        document.body.classList.add('karaorman-theme');
+        this.registerData();
+        window.isAutopsyReady = false; window.isAutopsyTimerStarted = false;
+        const screen = document.getElementById('town-map-screen');
+        if (!screen) return;
+        ['world-map-screen', 'story-intro-screen'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        screen.classList.remove('hidden');
+        this.applyState();
+        if (typeof window.playLoopSound === 'function') {
+            const music = document.getElementById('bg-music'); if (music) window.playLoopSound(music, 0.3);
+        }
+        if (!this.st.introDone) {
+            this.st.introDone = true;
+            setTimeout(() => this.say('cetin', 'Amirim, Kara Çam yoluna vardık; kafile kampı şurada. Tevfik\'in yatağı boş. Orman bizi izlerle götürecek: bir iz bulmadan yeni patika görünmüyor. Sis de her adımda kalınlaşıyor, dikkatli yürüyelim.', 'kr_intro'), 600);
+        }
     },
 
-    // ---------------------------------------------------------------- konuşmacılar
-    say: function (who, text, key) {
-        if (typeof window.showCinematicHelper !== 'function') return;
-        // Gecikmeli mesajlar ormandan çıkıldıktan sonra başka kasabada görünmesin (dönüş mesajı hariç)
-        if (window.currentActiveTown !== 'karaorman' && key !== 'world_map_karaorman_solved') return;
-        const st = this.st;
-        if (who === 'cetin' && st.cetinGone) who = 'ic';
-        const info = who === 'ic'
-            ? { speaker: 'ic', speakerName: 'İÇ SES — DEDEKTİF', avatar: 'images/dedektif_helper.png', theme: 'karaorman-inner' }
-            : { speaker: 'cetin', speakerName: 'YARDIMCI DEDEKTİF ÇETİN', avatar: 'images/dedektif_helper.png', theme: 'cetin-speaking' };
-        window.showCinematicHelper(text, false, key || ('kr_' + Date.now()), false, info);
+    isOnMap: function () {
+        const s = document.getElementById('town-map-screen');
+        return window.currentActiveTown === 'karaorman' && s && !s.classList.contains('hidden');
     },
 
-    // ---------------------------------------------------------------- kroki
     edgeOpen: function ([, , key]) { return key === null || this.st.picked.has(key); },
     neighbours: function (id) {
         return this.S().edges.filter(e => (e[0] === id || e[1] === id) && this.edgeOpen(e)).map(e => e[0] === id ? e[1] : e[0]);
     },
+    /** Haritada görünen noktalar: yürünenler ve onlardan açık bir patikayla ulaşılanlar. */
     known: function () {
         const k = new Set(this.st.visited);
         this.st.visited.forEach(v => this.neighbours(v).forEach(n => k.add(n)));
         return k;
     },
-
-    render: function () {
-        const st = this.st, S = this.S(), known = this.known(), reach = new Set(this.neighbours(st.current));
-        const map = document.getElementById('kr-map');
-        // Alt %22'lik şerit konuşma kutusunun altında kalır: kroki üst bölgeye sıkıştırılır
+    pos: function (n) {
         const P = this.mapPos;
-        const Y = y => (12 + y * 0.66).toFixed(1);
-        const NX = n => P && P[n.id] ? P[n.id][0] : n.x;
-        const NY = n => P && P[n.id] ? P[n.id][1] : Y(n.y);
-        map.classList.toggle('kr-has-map', !!P);
-        map.style.backgroundImage = P ? `linear-gradient(rgba(12, 6, 22, 0.25), rgba(12, 6, 22, 0.45)), url('${this.IMG}/karaorman_map.jpg')` : '';
-        const lines = S.edges.filter(e => this.edgeOpen(e) && known.has(e[0]) && known.has(e[1])).map(([a, b]) => {
-            const A = this.node(a), B = this.node(b);
-            const walked = st.visited.has(a) && st.visited.has(b);
-            return `<line x1="${NX(A)}" y1="${NY(A)}" x2="${NX(B)}" y2="${NY(B)}" class="kr-path ${walked ? 'walked' : ''}"/>`;
-        }).join('');
-        map.innerHTML = `<svg class="kr-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>` +
-            S.nodes.filter(n => known.has(n.id)).map(n => {
-                const cls = n.id === st.current ? 'current' : st.visited.has(n.id) ? 'visited' : reach.has(n.id) ? 'reachable' : 'far';
-                return `<button class="kr-node ${cls}" style="left:${NX(n)}%;top:${NY(n)}%" data-node="${n.id}" title="${n.title}">
-                    <i class="${n.icon}"></i><span>${st.visited.has(n.id) ? n.title : '???'}</span></button>`;
-            }).join('');
-        map.querySelectorAll('.kr-node').forEach(b => b.onclick = () => this.moveTo(b.dataset.node));
-
-        const fog = Math.min(1, st.moves / this.FOG_LIMIT);
-        document.getElementById('kr-fog').style.opacity = (0.15 + fog * 0.75).toFixed(2);
-        const left = Math.max(0, this.FOG_LIMIT - st.moves);
-        document.getElementById('kr-hud').innerHTML = `
-            <div class="kr-hud-item"><i class="fa-solid fa-smog"></i> <b>${st.fogClosed ? 'SİS KAPANDI' : 'SİS'}</b><small>${st.fogClosed ? 'Çizelgeyi doldurun' : `Kapanmasına ${left} adım`}</small></div>
-            <div class="kr-hud-item ${st.cetinGone ? 'kr-lost' : ''}"><i class="fa-solid fa-user"></i> <b>ÇETİN</b><small>${st.cetinGone ? 'Sisin içinde kayboldu' : 'Yanınızda'}</small></div>
-            <div class="kr-hud-item"><i class="fa-solid fa-skull"></i> <b>TEVFİK</b><small>${st.bodyFound ? 'Ölü bulundu' : 'Kayıp'}</small></div>`;
-        const tl = document.getElementById('kr-timeline-btn');
-        tl.disabled = !st.bodyFound;
-        tl.title = st.bodyFound ? 'Gece yarısı kim neredeydi?' : 'Önce Tevfik bulunmalı';
+        return P && P[n.id] ? { x: P[n.id][0], y: P[n.id][1] } : { x: n.x, y: 12 + n.y * 0.66 };
     },
 
-    moveTo: function (id) {
+    applyState: function () {
+        if (window.currentActiveTown !== 'karaorman') return;
+        if (typeof window.syncAudioState === 'function') window.syncAudioState();
+        const screen = document.getElementById('town-map-screen');
+        const stage = document.getElementById('town-map-stage');
+        if (!screen || !stage) return;
+        screen.classList.remove('golge-sehir-active', 'sisoren-active', 'yikikkoy-active');
+        stage.classList.remove('golge-sehir-active', 'sisoren-active', 'yikikkoy-active');
+        screen.classList.add('karaorman-active');
+        stage.classList.add('karaorman-active');
+        stage.querySelectorAll('[class*="building-golge-"], [class*="building-sisoren-"], [class*="building-yikikkoy-"]').forEach(el => el.remove());
+        document.querySelectorAll('.sisoren-street-npc, .yikikkoy-street-npc, .yk-night-hud, .yk-ledger-spot').forEach(el => el.remove());
+        stage.querySelectorAll('.map-building:not([class*="building-karaorman-"])').forEach(el => { el.style.display = 'none'; });
+        ['bekci-quick-tip-btn', 'tuccar-quick-tip-btn', 'hizir-quick-tip-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+        document.getElementById('autopsy-timer-container')?.classList.add('hidden');
+
+        // BULDUM yerine Gece Çizelgesi (aynı görünüm, aynı yer)
+        const foundBtn = document.getElementById('found-btn');
+        if (foundBtn) foundBtn.style.display = 'none';
+        let tl = document.getElementById('kr-timeline-map-btn');
+        if (!tl && foundBtn) {
+            tl = foundBtn.cloneNode(false);
+            tl.id = 'kr-timeline-map-btn';
+            tl.removeAttribute('onclick');
+            foundBtn.parentNode.insertBefore(tl, foundBtn.nextSibling);
+            tl.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); this.openTimeline(); });
+        }
+        if (tl) {
+            tl.style.display = 'flex'; tl.style.visibility = 'visible'; tl.style.pointerEvents = 'auto';
+            tl.classList.remove('hidden');
+            tl.classList.toggle('kr-locked', !this.st.bodyFound);
+            tl.innerHTML = `<i class="fa-solid fa-clock"></i> GECE ÇİZELGESİ`;
+            tl.title = this.st.bodyFound ? 'Gece yarısı kim neredeydi?' : 'Önce Tevfik bulunmalı';
+        }
+
+        // Noktalar: bina etiketi gibi; görünmeyen noktalar haritada yok
+        stage.querySelectorAll('[class*="building-karaorman-"], .kr-trails').forEach(el => el.remove());
+        const st = this.st, known = this.known();
+        const reach = new Set();
+        st.visited.forEach(v => this.neighbours(v).forEach(n => reach.add(n)));
+        const S = this.S();
+        // Patikalar (yürünen dolu, açık ama yürünmemiş kesik)
+        const trails = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        trails.setAttribute('class', 'kr-trails');
+        trails.setAttribute('viewBox', '0 0 100 100');
+        trails.setAttribute('preserveAspectRatio', 'none');
+        trails.innerHTML = S.edges.filter(e => this.edgeOpen(e) && known.has(e[0]) && known.has(e[1])).map(([a, b]) => {
+            const A = this.pos(this.node(a)), B = this.pos(this.node(b));
+            return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="kr-trail ${st.visited.has(a) && st.visited.has(b) ? 'walked' : ''}"/>`;
+        }).join('');
+        stage.appendChild(trails);
+        S.nodes.filter(n => known.has(n.id)).forEach(n => {
+            const p = this.pos(n), w = 9, h = 12;
+            const div = document.createElement('div');
+            div.className = `map-building building-karaorman-${n.id}`;
+            div.setAttribute('data-npc-id', this.placeId(n.id));
+            div.setAttribute('data-building-id', n.id);
+            Object.assign(div.style, { left: `${p.x - w / 2}%`, top: `${p.y - h / 2}%`, width: `${w}%`, height: `${h}%` });
+            const seen = st.visited.has(n.id);
+            if (seen) div.classList.add('visited');
+            if (n.id === st.current) div.classList.add('kr-current');
+            const tag = document.createElement('div');
+            tag.className = 'building-hover-tag';
+            tag.innerHTML = seen ? `<i class="${n.icon}"></i> ${n.title.toLocaleUpperCase('tr-TR')}${n.id === st.current ? ' — BURADASINIZ' : ''}`
+                                 : `<i class="fa-solid fa-person-hiking"></i> ??? — PATİKA AÇIK`;
+            div.appendChild(tag);
+            const pin = document.createElement('div');
+            pin.className = 'kr-pin';
+            pin.innerHTML = `<i class="${seen ? n.icon : 'fa-solid fa-question'}"></i>`;
+            div.appendChild(pin);
+            div.title = seen ? n.title : 'Bilinmeyen nokta';
+            div.onclick = (e) => { e.preventDefault(); e.stopPropagation(); this.enterNode(n.id); };
+            stage.appendChild(div);
+        });
+
+        // Sis göstergesi (Yıkıkköy'ün ay göstergesiyle aynı yer ve biçim)
+        let hud = document.querySelector('.krt-night-hud');
+        if (!hud) { hud = document.createElement('div'); hud.className = 'krt-night-hud'; stage.appendChild(hud); }
+        const left = Math.max(0, this.FOG_LIMIT - st.moves);
+        const pct = Math.min(100, Math.round(st.moves / this.FOG_LIMIT * 100));
+        hud.classList.toggle('krt-moon-down', st.fogClosed);
+        hud.innerHTML = `
+            <div class="krt-moon" style="--krt-moon-drop:${pct}%"><span></span></div>
+            <div class="krt-night-text">
+                <strong>${st.fogClosed ? 'SİS KAPANDI' : 'MOR SİS'}</strong>
+                <small>${st.fogClosed ? 'Gece Çizelgesini doldurun' : `Kapanmasına ${left} adım`} · Çetin ${st.cetinGone ? 'kayıp' : 'yanınızda'} · Tevfik ${st.bodyFound ? 'ölü bulundu' : 'kayıp'}</small>
+            </div>`;
+        hud.title = 'Yeni bir noktaya her yürüyüş sisi kalınlaştırır. Sis kapanınca yeni yere gidilemez.';
+        let fog = stage.querySelector('.kr-stage-fog');
+        if (!fog) { fog = document.createElement('div'); fog.className = 'kr-stage-fog'; stage.appendChild(fog); }
+        fog.style.opacity = (0.08 + Math.min(1, st.moves / this.FOG_LIMIT) * 0.6).toFixed(2);
+    },
+
+    // ---------------------------------------------------------------- 4. noktaya yürü ve gir (ortak iç mekân ekranı)
+    enterNode: function (id) {
         const st = this.st;
         if (st.finished) return;
-        if (id === st.current) { this.openScene(id); return; }
-        if (st.fogClosed) { this.say('ic', 'Sis kapandı. Bir adım daha atarsam ben de kaybolurum. Elimdekilerle çizelgeyi doldurmalıyım.'); this.openTimeline(); return; }
-        if (!this.neighbours(st.current).includes(id)) {
-            this.say('cetin', 'Oraya buradan patika yok amirim. Önce bulunduğumuz yerin yakınlarına bakalım.', 'kr_noway');
-            return;
-        }
-        st.moves++; st.current = id; st.visited.add(id);
-        this.render();
-        this.openScene(id);
+        const known = this.known();
+        if (!known.has(id)) { this.say('cetin', 'Oraya giden bir patika görmüyorum amirim. Önce bir iz bulmalıyız.', 'kr_noway'); return; }
+        const isNew = !st.visited.has(id);
+        if (isNew && st.fogClosed) { this.say('ic', 'Sis kapandı. Bir adım daha atarsam ben de kaybolurum. Elimdekilerle çizelgeyi doldurmalıyım.', 'kr_fogclosed'); this.openTimeline(); return; }
+        if (id !== st.current) st.moves++;
+        st.current = id; st.visited.add(id);
+        this.openInterior(id);
         this.afterMove();
     },
 
     afterMove: function () {
         const st = this.st;
         if (st.moves === this.CETIN_GONE_AT && !st.cetinGone) {
-            this.say('cetin', 'Amirim, derenin öbür yakasında bir fener ışığı gördüm. Ben bakıp geliyorum, siz izi bırakmayın! ...Amirim?');
-            setTimeout(() => { st.cetinGone = true; this.render(); this.say('ic', 'Çetin sise girdi ve dönmedi. Sesimi duymuyor. Bundan sonra yalnızım. Ya katili bulacağım ya da bu orman ikimizi de yutacak.'); }, 5200);
+            setTimeout(() => this.say('cetin', 'Amirim, derenin öbür yakasında bir fener ışığı gördüm. Ben bakıp geliyorum, siz izi bırakmayın! ...Amirim?', 'kr_cetin_go'), 2600);
+            setTimeout(() => { st.cetinGone = true; this.say('ic', 'Çetin sise girdi ve dönmedi. Sesimi duymuyor. Bundan sonra yalnızım. Ya katili bulacağım ya da bu orman ikimizi de yutacak.', 'kr_cetin_gone'); }, 7800);
         }
         if (st.moves >= this.FOG_LIMIT && !st.fogClosed) {
-            st.fogClosed = true; this.render();
-            setTimeout(() => {
-                this.say('ic', 'Sis kapandı. Ağaçları bile göremiyorum. Elimdekilerle gece yarısını yeniden kurmalıyım.');
-                if (st.bodyFound) this.openTimeline();
-            }, 900);
+            st.fogClosed = true;
+            setTimeout(() => this.say('ic', 'Sis kapandı. Ağaçları bile göremiyorum. Elimdekilerle gece yarısını yeniden kurmalıyım.', 'kr_fog_close'), 2600);
         } else if (st.moves === this.FOG_LIMIT - 3) {
-            setTimeout(() => this.say('ic', 'Sis dizlerime çıktı. Üç adım daha atabilirim, sonra yol kaybolur.'), 700);
+            setTimeout(() => this.say('ic', 'Sis dizlerime çıktı. Üç adım daha atabilirim, sonra yol kaybolur.', 'kr_fog_warn'), 2600);
         }
     },
 
-    // ---------------------------------------------------------------- sahne (orman noktası)
     clueText: function (c) {
-        const [id, name, desc] = c;
+        const [id, , desc] = c;
         const S = this.S(), g = this.guilty();
         const dyn = S.dynamicClues[String(id)];
         if (dyn) {
@@ -254,82 +392,149 @@ window.KaraormanEngine = {
         return desc;
     },
 
-    clueObj: function (id, name, desc, owner) {
-        return { id, name, desc, img: window.resolveImg ? window.resolveImg(`${this.IMG}/deliller/${id}.jpg`, 'clue') : `${this.IMG}/deliller/${id}.jpg`, relatedNPCId: owner || 0, town: 'karaorman', fingerprintSpot: null, bloodSpot: null };
+    // 6 delil yuvası (iç mekân görseli üzerinde %; alt %22'lik şerit konuşma kutusunda kalır)
+    SLOTS: [{ top: '62%', left: '20%' }, { top: '70%', left: '46%' }, { top: '60%', left: '74%' }, { top: '40%', left: '34%' }, { top: '44%', left: '84%' }, { top: '30%', left: '58%' }, { top: '52%', left: '10%' }, { top: '34%', left: '12%' }],
+
+    cluesAt: function (nodeId) {
+        const n = this.node(nodeId);
+        const obj = (id, name, desc, owner) => ({ id, name, desc, img: this.img(`deliller/${id}.jpg`, 'clue'), relatedNPCId: owner || 0, town: 'karaorman', fingerprintSpot: null, bloodSpot: null });
+        const list = [
+            ...n.clues.map(c => obj(c[0], c[1], this.st ? this.clueText(c) : c[2], 0)),
+            ...this.suspectAt(nodeId).flatMap(s => s.clues.map((c, i) => obj(s.npcId * 10 + i + 1, c[0], c[1], s.npcId)))
+        ];
+        return list.map((c, i) => Object.assign(c, this.SLOTS[i % this.SLOTS.length]));
     },
 
-    openScene: function (id) {
-        const n = this.node(id), st = this.st;
-        const people = this.suspectAt(id);
-        const clues = [
-            ...n.clues.map(c => this.clueObj(c[0], c[1], this.clueText(c), 0)),
-            ...people.flatMap(s => s.clues.map((c, i) => this.clueObj(s.npcId * 10 + i + 1, c[0], c[1], s.npcId)))
-        ];
-        const el = document.getElementById('kr-scene');
-        el.innerHTML = `
-            <div class="kr-scene-bg"><img class="kr-bg-img" src="${window.resolveImg ? window.resolveImg(`${this.IMG}/noktalar/${id}.jpg`, 'scene') : `${this.IMG}/noktalar/${id}.jpg`}" alt=""></div>
-            <div class="kr-scene-body">
-                <div class="kr-scene-title"><i class="${n.icon}"></i> ${n.title}</div>
-                <p class="kr-scene-desc">${n.desc}</p>
-                ${people.map(s => `
-                    <div class="kr-person">
-                        <img src="${window.resolveImg ? window.resolveImg(`${this.IMG}/npcler/npc_${s.npcId}.jpg`, 'portrait') : `${this.IMG}/npcler/npc_${s.npcId}.jpg`}" alt="" onerror="this.outerHTML='<div class=&quot;kr-face&quot;><i class=&quot;fa-solid fa-user-secret&quot;></i></div>'">
-                        <div><b>${s.name}</b><small>${s.role}</small><em>"${s.greeting}"</em></div>
-                        <button class="btn kr-btn" data-talk="${s.npcId}"><i class="fa-solid fa-comments"></i> Konuş</button>
-                    </div>`).join('')}
-                <div class="kr-clues">${clues.map(c => `
-                    <button class="kr-clue ${st.picked.has(c.id) ? 'seen' : ''}" data-clue="${c.id}">
-                        <i class="fa-solid ${st.picked.has(c.id) ? 'fa-check' : 'fa-magnifying-glass'}"></i> ${st.picked.has(c.id) ? c.name : 'İncelenmemiş iz'}
-                    </button>`).join('')}</div>
-            </div>`;
-        el.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => window.openNpcTalk && window.openNpcTalk(Number(b.dataset.talk)));
-        el.querySelectorAll('[data-clue]').forEach(b => b.onclick = () => {
-            const c = clues.find(x => x.id === Number(b.dataset.clue));
-            this.inspect(c);
+    openInterior: function (nodeId) {
+        const n = this.node(nodeId);
+        const people = this.suspectAt(nodeId);
+        const pid = this.placeId(nodeId);
+        const mapScreen = document.getElementById('town-map-screen');
+        const interior = document.getElementById('interior-screen');
+        const canvas = document.getElementById('interior-stage-canvas');
+        const talkBtn = document.getElementById('talk-npc-btn');
+        const talkName = document.getElementById('talk-npc-name');
+        const hotspots = document.getElementById('hotspots-container');
+        if (!interior) return;
+        const go = () => {
+            mapScreen?.classList.add('hidden');
+            interior.classList.remove('hidden');
+            interior.setAttribute('data-npc-id', pid);
+            window.activeNpcId = people[0] ? people[0].npcId : pid;
+            this.clearInteriorMarkers();
+            interior.style.backgroundImage = 'none';
+            interior.style.backgroundColor = '#07040c';
+            document.getElementById('interior-side-left')?.style.setProperty('display', 'none');
+            document.getElementById('interior-side-right')?.style.setProperty('display', 'none');
+            if (canvas) {
+                canvas.style.backgroundImage = `url('${this.img(`noktalar/${nodeId}.jpg`, 'scene')}')`;
+                canvas.style.setProperty('background-size', 'cover', 'important');
+                canvas.style.backgroundPosition = 'center center';
+                canvas.style.backgroundRepeat = 'no-repeat';
+                canvas.style.backgroundColor = '#07040c';
+            }
+            if (talkBtn) {
+                talkBtn.style.display = people.length ? '' : 'none';
+                if (people.length) {
+                    if (talkName) talkName.innerText = `${people[0].name} ile Konuş`;
+                    talkBtn.style.opacity = '1'; talkBtn.style.cursor = 'pointer';
+                    talkBtn.onclick = () => { window.activeNpcId = people[0].npcId; if (typeof window.openNpcTalk === 'function') window.openNpcTalk(people[0].npcId); };
+                }
+            }
+            if (hotspots) hotspots.innerHTML = '';
+            // Aynı noktadaki ikinci kişi: iç mekân konuşma balonu
+            people.slice(1).forEach((s, i) => {
+                const m = document.createElement('div');
+                m.className = 'karaorman-interior-npc-marker';
+                m.style.top = `${56 + i * 6}%`; m.style.left = `${30 + i * 18}%`;
+                m.title = `${s.name} ile Konuş`;
+                m.innerHTML = `<span class="karaorman-npc-bubble"><i class="fa-solid fa-comment-dots"></i></span><span class="karaorman-npc-tag">${s.name}</span>`;
+                m.onclick = (e) => { e.stopPropagation(); window.activeNpcId = s.npcId; window.openNpcTalk && window.openNpcTalk(s.npcId); };
+                canvas?.appendChild(m);
+            });
+            this.renderClueHotspots(nodeId);
+            const creak = document.getElementById('door-creak'); if (typeof window.playSound === 'function' && creak) window.playSound(creak, 0.4);
+            setTimeout(() => {
+                const who = people.length ? ` ${people.map(p => p.name).join(' ve ')} burada.` : '';
+                this.say('cetin', `${n.title}. ${n.desc}${who}`, `kr_enter_${nodeId}`);
+            }, 900);
+        };
+        if (typeof window.triggerTransition === 'function') window.triggerTransition(go); else go();
+    },
+
+    clearInteriorMarkers: function () {
+        document.querySelectorAll('.karaorman-interior-npc-marker, .karaorman-clue-hotspot').forEach(el => el.remove());
+        const talkBtn = document.getElementById('talk-npc-btn'); if (talkBtn) talkBtn.style.display = '';
+    },
+
+    renderClueHotspots: function (nodeId) {
+        const canvas = document.getElementById('interior-stage-canvas');
+        if (!canvas) return;
+        canvas.querySelectorAll('.clue-hotspot').forEach(el => el.remove());
+        const inBag = new Set((window.currentBag || []).map(b => b.id));
+        this.cluesAt(nodeId).forEach(clue => {
+            if (inBag.has(clue.id)) return;
+            const spot = document.createElement('div');
+            spot.className = 'karaorman-clue-hotspot clue-hotspot hidden-clue';
+            spot.title = clue.name;
+            spot.style.top = clue.top; spot.style.left = clue.left;
+            const img = document.createElement('img');
+            img.src = clue.img; img.alt = clue.name; img.className = 'karaorman-clue-img';
+            const label = document.createElement('span');
+            label.className = 'karaorman-clue-label';
+            label.textContent = this.st.picked.has(clue.id) ? clue.name : 'İncelenmemiş iz';
+            spot.appendChild(img); spot.appendChild(label);
+            spot.addEventListener('click', (e) => { e.stopPropagation(); this.inspect(clue); label.textContent = clue.name; });
+            canvas.appendChild(spot);
         });
     },
 
     inspect: function (c) {
         const st = this.st, first = !st.picked.has(c.id);
         st.picked.add(c.id);
-        if (typeof window.openBuildingClueModal === 'function') window.openBuildingClueModal(c, c.relatedNPCId);
-        this.openScene(st.current);
-        this.render();
+        if (typeof window.openBuildingClueModal === 'function') window.openBuildingClueModal(c, c.relatedNPCId || this.placeId(st.current));
         if (!first) return;
-        const opened = this.S().edges.filter(e => e[2] === c.id);
-        if (opened.length) {
-            const to = opened.map(e => this.node(e[0] === st.current ? e[1] : e[0]));
-            setTimeout(() => this.say('cetin', `Amirim, bu iz bir yere gidiyor! Krokide yeni bir patika belirdi.`, 'kr_path_' + c.id), 900);
-        }
+        if (this.S().edges.some(e => e[2] === c.id))
+            setTimeout(() => this.say('cetin', 'Amirim, bu iz bir yere gidiyor! Haritada yeni bir patika belirdi.', 'kr_path_' + c.id), 900);
         if (c.id === 6981) this.findBody();
-        if (c.id === 6921) setTimeout(() => this.say('cetin', 'Osman Bey... Ekrem Bey... Halil... Amirim, bunlar bizim kurbanlarımız! Bu sayfa nasıl bir kömür ocağına düştü?'), 900);
-        if (c.id === 6991) setTimeout(() => this.say('ic', 'Zarfları o yazmış. Dört kasabaya beni gönderen Tevfik\'miş. Ve beşinci zarfı, ölmeden önce yazmış... Beni buraya kendi katilini bulmam için çağırmış.'), 900);
+        if (c.id === 6921) setTimeout(() => this.say('cetin', 'Osman Bey... Ekrem Bey... Halil... Amirim, bunlar bizim kurbanlarımız! Bu sayfa nasıl bir kömür ocağına düştü?', 'kr_6921'), 900);
+        if (c.id === 6991) setTimeout(() => this.say('ic', 'Zarfları o yazmış. Dört kasabaya beni gönderen Tevfik\'miş. Ve beşinci zarfı, ölmeden önce yazmış... Beni buraya kendi katilini bulmam için çağırmış.', 'kr_6991'), 900);
     },
 
     findBody: function () {
         const st = this.st;
         st.bodyFound = true;
-        this.render();
         fetch('/api/karaorman/body').then(r => r.json()).then(d => {
             st.bodyText = d.text || '';
-            setTimeout(() => this.say('cetin', `Bu artık bir kayıp dosyası değil amirim. ${st.bodyText}`), 1200);
+            setTimeout(() => this.say('cetin', `Bu artık bir kayıp dosyası değil amirim. ${st.bodyText}`, 'kr_body'), 1200);
         }).catch(() => {});
-        setTimeout(() => this.say('ic', 'Gece Çizelgesi açıldı. Kim gece yarısı neredeydi? Biri yalan söylüyor ve o yalan Ulu Çam\'da bitiyor.'), 9000);
+        setTimeout(() => this.say('ic', 'Gece Çizelgesi açıldı. Kim gece yarısı neredeydi? Biri yalan söylüyor ve o yalan Ulu Çam\'da bitiyor.', 'kr_tl_open'), 9000);
     },
 
-    // ---------------------------------------------------------------- gece çizelgesi
+    // ---------------------------------------------------------------- konuşmacılar
+    say: function (who, text, key) {
+        if (typeof window.showCinematicHelper !== 'function') return;
+        if (window.currentActiveTown !== 'karaorman' && key !== 'world_map_karaorman_solved') return;
+        if (who === 'cetin' && this.st && this.st.cetinGone) who = 'ic';
+        const info = who === 'ic'
+            ? { speaker: 'ic', speakerName: 'İÇ SES — DEDEKTİF', avatar: 'images/dedektif_helper.png', theme: 'karaorman-inner' }
+            : { speaker: 'cetin', speakerName: 'YARDIMCI DEDEKTİF ÇETİN', avatar: 'images/dedektif_helper.png', theme: 'cetin-speaking' };
+        window.showCinematicHelper(text, false, key || ('kr_' + Date.now()), false, info);
+    },
+
+    // ---------------------------------------------------------------- 5. gece çizelgesi (BULDUM yerine)
     openTimeline: function () {
         const st = this.st, S = this.S();
-        if (!st.bodyFound) { this.say('cetin', 'Önce Tevfik\'i bulmalıyız amirim. Ceset olmadan cinayet olmaz.'); return; }
+        if (!st.bodyFound) { this.say('cetin', 'Önce Tevfik\'i bulmalıyız amirim. Ceset olmadan cinayet olmaz. Bataklık tarafında kargalar dönüyor.', 'kr_tl_locked'); return; }
         const places = S.nodes.filter(n => st.visited.has(n.id));
-        document.getElementById('cinematic-helper-box')?.classList.add('hidden'); // konuşma kutusu çizelgenin önüne geçmesin
+        document.getElementById('cinematic-helper-box')?.classList.add('hidden');
         const el = document.getElementById('kr-timeline');
         el.classList.remove('hidden');
         el.innerHTML = `
             <div class="kr-tl-box">
                 <button class="kr-tl-close" id="kr-tl-close"><i class="fa-solid fa-xmark"></i></button>
                 <h2><i class="fa-solid fa-clock"></i> GECE ÇİZELGESİ — GECE YARISI</h2>
-                <p class="kr-tl-sub">Herkesi gece yarısı bulunduğu yere yerleştirin. Tevfik ${this.node(S.murderNode) && st.visited.has(S.murderNode) ? 'Ulu Çam\'da' : 'bir yerde'} öldürüldü. Oraya kimi koyarsanız, onu suçlamış olursunuz.</p>
+                <p class="kr-tl-sub">Herkesi gece yarısı bulunduğu yere yerleştirin. Tevfik ${st.visited.has(S.murderNode) ? 'Ulu Çam\'da' : 'bir yerde'} öldürüldü. Oraya kimi koyarsanız, onu suçlamış olursunuz.</p>
                 ${st.bodyText ? `<div class="kr-tl-autopsy"><i class="fa-solid fa-file-medical"></i> ${st.bodyText}</div>` : ''}
                 <div class="kr-tl-rows">${S.suspects.map(s => `
                     <label class="kr-tl-row"><span><b>${s.name}</b><small>${s.role}</small></span>
@@ -371,7 +576,7 @@ window.KaraormanEngine = {
         }).catch(() => { document.getElementById('kr-tl-result').textContent = 'Sunucuya ulaşılamadı.'; });
     },
 
-    // ---------------------------------------------------------------- final
+    // ---------------------------------------------------------------- 6. final
     finale: function (d) {
         const st = this.st, S = this.S();
         st.finished = true;
@@ -405,14 +610,27 @@ window.KaraormanEngine = {
                     : '<button class="btn kr-btn" id="kr-final-next">Devam <i class="fa-solid fa-arrow-right"></i></button>'}</div></div>`;
             document.getElementById('kr-final-next')?.addEventListener('click', () => { i++; show(); });
             document.getElementById('kr-final-exit')?.addEventListener('click', () => this.exit());
-            document.getElementById('kr-final-retry')?.addEventListener('click', () => { el.classList.add('hidden'); this.open(); document.getElementById('kr-screen').classList.add('hidden'); });
+            document.getElementById('kr-final-retry')?.addEventListener('click', () => { el.classList.add('hidden'); this.clearMap(); this.open(); });
         };
         show();
         if (ok && typeof window.markTownSolved === 'function') window.markTownSolved('karaorman');
     },
 
+    clearMap: function () {
+        const screen = document.getElementById('town-map-screen');
+        const stage = document.getElementById('town-map-stage');
+        this.clearInteriorMarkers();
+        document.querySelectorAll('.krt-night-hud, .kr-trails, .kr-stage-fog').forEach(el => el.remove());
+        screen?.classList.remove('karaorman-active');
+        if (stage) { stage.classList.remove('karaorman-active'); stage.querySelectorAll('[class*="building-karaorman-"]').forEach(el => el.remove()); }
+        document.getElementById('kr-timeline-map-btn')?.remove();
+        const fb = document.getElementById('found-btn'); if (fb) fb.style.display = '';
+    },
+
     exit: function () {
-        ['kr-screen', 'kr-finale', 'kr-timeline', 'kr-intro'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        ['kr-finale', 'kr-timeline'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        ['town-map-screen', 'interior-screen'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        this.clearMap();
         document.body.classList.remove('karaorman-theme');
         window.currentActiveTown = 'gizemli';
         document.getElementById('world-map-screen')?.classList.remove('hidden');
@@ -420,31 +638,12 @@ window.KaraormanEngine = {
         if (window.karaormanSolved) setTimeout(() => this.say('cetin', 'Beş dosya da kapandı amirim. Artık gerçekten eve dönebiliriz.', 'world_map_karaorman_solved'), 800);
     },
 
-    // ---------------------------------------------------------------- DOM
+    // ---------------------------------------------------------------- DOM: yalnızca çizelge ve final pencereleri (gerisi ortak ekranlar)
     buildDom: function () {
-        if (document.getElementById('kr-screen')) return;
+        if (document.getElementById('kr-timeline')) return;
         const wrap = document.createElement('div');
-        wrap.innerHTML = `
-            <div id="kr-intro" class="kr-overlay hidden"></div>
-            <div id="kr-screen" class="kr-screen hidden">
-                <div id="kr-map" class="kr-map"></div>
-                <div id="kr-fog" class="kr-fog"></div>
-                <div id="kr-hud" class="kr-hud"></div>
-                <div id="kr-scene" class="kr-scene"></div>
-                <div class="kr-toolbar">
-                    <button class="btn kr-btn" id="kr-timeline-btn" disabled><i class="fa-solid fa-clock"></i> Gece Çizelgesi</button>
-                    <button class="btn btn-outline" id="kr-bag-btn"><i class="fa-solid fa-briefcase"></i> Çanta</button>
-                    <button class="btn btn-outline" id="kr-exit-btn"><i class="fa-solid fa-map"></i> Bölge Haritası</button>
-                </div>
-            </div>
-            <div id="kr-timeline" class="kr-overlay hidden"></div>
-            <div id="kr-finale" class="kr-overlay hidden"></div>`;
+        wrap.innerHTML = `<div id="kr-timeline" class="kr-overlay hidden"></div><div id="kr-finale" class="kr-overlay hidden"></div>`;
         while (wrap.firstElementChild) document.body.appendChild(wrap.firstElementChild);
-        document.getElementById('kr-timeline-btn').onclick = () => this.openTimeline();
-        document.getElementById('kr-bag-btn').onclick = () => document.getElementById('open-bag-btn')?.click();
-        document.getElementById('kr-exit-btn').onclick = () => {
-            if (confirm('Ormandan çıkarsanız bu soruşturma kapanır; döndüğünüzde yeni bir gece başlar. Çıkılsın mı?')) this.exit();
-        };
     }
 };
 

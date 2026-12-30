@@ -210,9 +210,9 @@ public static class DedektifShots
                         float fogWas = RenderSettings.fogDensity; RenderSettings.fogDensity = fogWas * 0.22f;
                         var nodes = town.NodePositions;
                         var c = Vector3.zero; foreach (var v in nodes.Values) c += v; c /= nodes.Count;
-                        const int W = 1600, H = 1450;   // web harita alanının en-boy oranı (%62 genişlik, tam yükseklik)
+                        const int W = 1920, H = 1080;   // web ortak kasaba haritası: tam ekran 16:9
                         float oldFov = cam.fieldOfView, oldAspect = cam.aspect, oldFar = cam.farClipPlane;
-                        cam.fieldOfView = 38f; cam.aspect = W / (float)H; cam.farClipPlane = 2500f;
+                        cam.fieldOfView = 36f; cam.aspect = W / (float)H; cam.farClipPlane = 2500f;
                         var tpc = cam.GetComponent<ThirdPersonCamera>(); var dir = cam.GetComponent<CinematicDirector>(); var fx = cam.GetComponent<CameraFx>();
                         if (tpc) tpc.enabled = false; if (dir) dir.enabled = false; if (fx) fx.enabled = false;
                         var look = Quaternion.Euler(58f, 0f, 0f);
@@ -225,7 +225,7 @@ public static class DedektifShots
                             {
                                 var vp = cam.WorldToViewportPoint(v + Vector3.up * 1.5f);
                                 // noktalar web'in kullandığı bölgeye sığsın: yatayda %6-94, dikeyde üstten %12-76 (alt şerit konuşma kutusu)
-                                if (vp.x < 0.06f || vp.x > 0.94f || vp.y < 0.24f || vp.y > 0.88f) { ok = false; break; }
+                                if (vp.x < 0.08f || vp.x > 0.92f || vp.y < 0.27f || vp.y > 0.9f) { ok = false; break; }
                             }
                             if (ok) break;
                         }

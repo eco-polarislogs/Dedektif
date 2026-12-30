@@ -1572,6 +1572,7 @@ window.markTownSolved = markTownSolved;
 // Aksi halde yanlış suçlamadan sonra dönüldüğünde eski çanta, girilmiş binalar, lab bulguları ve
 // hazır otopsi raporu yeni katille birlikte geri yüklenir.
 function startFreshTownCase(townId) {
+    if (townId !== 'karaorman' && window.KaraormanEngine && typeof window.KaraormanEngine.clearMap === 'function') window.KaraormanEngine.clearMap();
     if (!townId) return;
     window.townStates[townId] = createFreshTownState();
     if (window.currentActiveTown !== townId) return;
@@ -1778,6 +1779,10 @@ document.getElementById('skip-story-btn')?.addEventListener('click', () => {
         if (window.YikikkoyEngine && typeof window.YikikkoyEngine.finishTypewriter === 'function') {
             window.YikikkoyEngine.finishTypewriter();
         }
+    } else if (window.currentActiveTown === 'karaorman') {
+        if (window.KaraormanEngine && typeof window.KaraormanEngine.finishTypewriter === 'function') {
+            window.KaraormanEngine.finishTypewriter();
+        }
     } else if (window.currentActiveTown === 'sisoren') {
         // Sisören için daktilo atla
         const el = document.getElementById('typewriter-text');
@@ -1817,6 +1822,15 @@ document.getElementById('story-continue-btn').addEventListener('click', () => {
             if (window.SisorenEngine) {
                 window.SisorenEngine.loadSisorenMap();
             }
+        });
+        return;
+    }
+
+    if (window.currentActiveTown === 'karaorman') {
+        triggerTransition(() => {
+            storyIntroScreen.classList.add('hidden');
+            townMapScreen.classList.remove('hidden');
+            if (window.KaraormanEngine) window.KaraormanEngine.loadMap();
         });
         return;
     }
@@ -3267,6 +3281,11 @@ document.getElementById('exit-confirm-btn').addEventListener('click', () => {
             if (mapScreen) mapScreen.classList.remove('hidden');
             window.GolgeSehirEngine.applyGolgeSehirState();
             checkAutopsyConditions();
+        } else if (window.currentActiveTown === 'karaorman' && window.KaraormanEngine) {
+            window.KaraormanEngine.clearInteriorMarkers();
+            const mapScreen = document.getElementById('town-map-screen');
+            if (mapScreen) mapScreen.classList.remove('hidden');
+            window.KaraormanEngine.applyState();
         } else if (window.currentActiveTown === 'yikikkoy' && window.YikikkoyEngine) {
             window.YikikkoyEngine.clearInteriorMarkers();
             const mapScreen = document.getElementById('town-map-screen');

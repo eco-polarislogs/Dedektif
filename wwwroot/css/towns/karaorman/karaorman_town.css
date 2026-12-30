@@ -1,0 +1,1388 @@
+/* OTOMATİK ÜRETİLDİ: python scratch/make_karaorman_town_css.py (kaynak: css/towns/yikikkoy/yikikkoy.css). Elle düzenleme. */
+/* ==========================================================================
+   YIKIKKÖY — KOR KIZILI / KIZIL AY NOİR TEMASI (v1.0)
+   Bu dosyanın ilk bölümü sisoren.css'ten türetildi (scratch: make_css.py),
+   ikinci bölüm Karaorman'e özel çanta, buton, inceleme ve hikâye kurallarıdır.
+   ========================================================================== */
+
+/* ==========================================================================
+   YIKIKKÖY KASABASI - DERİN KOR KIZILI & AŞIRI YOĞUN SİS NOİR TEMA (v3.0)
+   Gölge Şehir ve Gizemli Kasaba Estetiğinde Otantik Tabelalar & Yoğun Sis
+   Buldum Ekranı, NPC Grid, Found-Btn Kızıl Tema Dahil
+   ========================================================================== */
+
+/* Aktif Karaorman Harita Sahnesi - 16:9 Geniş Ekran Doğal Uyum */
+#town-map-screen.karaorman-active {
+    background-color: #050308 !important;
+}
+
+#town-map-screen.karaorman-active,
+#town-map-stage.karaorman-active {
+    background-image: url('/images/towns/karaorman/karaorman_map.jpg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    overflow: hidden;
+}
+
+/* Karaorman Özel Kasvetli Kor Kızılı & Dağ Sisi Noir Paleti */
+body.karaorman-theme {
+    --accent: #430992;
+    --accent-glow: rgba(67, 9, 146, 0.45);
+    --gold: #7838cf;
+    --primary: #2c095c;
+}
+
+/* Dağ Yamacı Üzerinde Süzülen Yoğun Sis & Kasvet Efekti */
+#town-map-stage.karaorman-active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    background: radial-gradient(circle at 40% 40%, rgba(37, 8, 76, 0.08) 0%, rgba(20, 3, 43, 0.3) 65%, rgba(0, 0, 0, 0.6) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(67, 9, 146, 0.03) 50%, rgba(0, 0, 0, 0.45) 100%);
+    mix-blend-mode: screen;
+    animation: karaormanFogPulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes karaormanFogPulse {
+    0% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+}
+
+/* Karaorman Haritasındaki Tıklanabilir Bina Hotspotları — varsayılan görünmez, sadece hover'da kızıl */
+.map-building[class*="building-karaorman-"],
+body.karaorman-theme .map-building[class*="building-karaorman-"],
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"],
+#town-map-stage .map-building[class*="building-karaorman-"] {
+    position: absolute !important;
+    cursor: pointer !important;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 50 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.map-building[class*="building-karaorman-"]:hover,
+body.karaorman-theme .map-building[class*="building-karaorman-"]:hover,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"]:hover,
+#town-map-stage .map-building[class*="building-karaorman-"]:hover {
+    border: 2px solid #5815b4 !important;
+    background: rgba(67, 9, 146, 0.35) !important;
+    box-shadow: 0 0 28px rgba(88, 21, 180, 0.75), inset 0 0 18px rgba(120, 56, 207, 0.45) !important;
+    transform: scale(1.02) !important;
+    z-index: 80 !important;
+}
+
+/* Ziyaret Edilmiş Bina — normalde görünmez, hover'da hafif gri */
+.map-building[class*="building-karaorman-"].visited,
+body.karaorman-theme .map-building[class*="building-karaorman-"].visited,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"].visited {
+    border-color: transparent !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.map-building[class*="building-karaorman-"].visited:hover,
+body.karaorman-theme .map-building[class*="building-karaorman-"].visited:hover,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"].visited:hover {
+    border: 2px dashed rgba(120, 120, 120, 0.55) !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.map-building[class*="building-karaorman-"].visited .building-hover-tag,
+body.karaorman-theme .map-building[class*="building-karaorman-"].visited .building-hover-tag,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"].visited .building-hover-tag {
+    background: linear-gradient(135deg, rgba(14, 10, 20, 0.95) 0%, rgba(7, 5, 10, 0.98) 100%) !important;
+    border-color: rgba(88, 21, 180, 0.3) !important;
+    color: #9ca3af !important;
+    opacity: 0.85 !important;
+}
+
+/* Türkçe Tabelalar — tamamen gizli, yalnızca hover'da görünür */
+.map-building[class*="building-karaorman-"] .building-hover-tag,
+body.karaorman-theme .map-building[class*="building-karaorman-"] .building-hover-tag,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"] .building-hover-tag {
+    position: absolute !important;
+    top: -38px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: linear-gradient(135deg, rgba(17, 6, 32, 0.96) 0%, rgba(9, 3, 17, 0.98) 100%) !important;
+    border: 1.5px solid #5815b4 !important;
+    color: #a971e4 !important;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 12px rgba(88, 21, 180, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-shadow: 0 0 8px rgba(88, 21, 180, 0.8) !important;
+    z-index: 90 !important;
+}
+
+.map-building[class*="building-karaorman-"] .building-hover-tag i,
+body.karaorman-theme .map-building[class*="building-karaorman-"] .building-hover-tag i,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"] .building-hover-tag i {
+    color: #7838cf !important;
+    font-size: 0.92rem !important;
+    filter: drop-shadow(0 0 4px #5815b4) !important;
+}
+
+/* Mouse gelince tabela belirir */
+.map-building[class*="building-karaorman-"]:hover .building-hover-tag,
+body.karaorman-theme .map-building[class*="building-karaorman-"]:hover .building-hover-tag,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"]:hover .building-hover-tag,
+#town-map-stage .map-building[class*="building-karaorman-"]:hover .building-hover-tag {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+    transform: translateX(-50%) translateY(-6px) scale(1.04) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.95), 0 0 30px rgba(120, 56, 207, 0.95) !important;
+    border-color: #7838cf !important;
+    background: linear-gradient(135deg, rgba(37, 8, 76, 0.98) 0%, rgba(22, 5, 44, 0.99) 100%) !important;
+}
+
+.map-building[class*="building-karaorman-"].visited:hover .building-hover-tag,
+body.karaorman-theme .map-building[class*="building-karaorman-"].visited:hover .building-hover-tag,
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"].visited:hover .building-hover-tag {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* AHIR İÇİN ÖZEL RUSTİK TAHTA TABELA */
+.map-building.building-karaorman-ahir .building-hover-tag,
+body.karaorman-theme .map-building.building-karaorman-ahir .building-hover-tag {
+    background: linear-gradient(135deg, #251436 0%, #130a1b 100%) !important;
+    border: 1.5px solid #7c11ce !important;
+    color: #eacafb !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.95), 0 0 16px rgba(124, 17, 206, 0.6) !important;
+    text-shadow: 0 0 8px rgba(149, 23, 233, 0.8) !important;
+}
+
+.map-building.building-karaorman-ahir .building-hover-tag i,
+body.karaorman-theme .map-building.building-karaorman-ahir .building-hover-tag i {
+    color: #a92ff0 !important;
+    filter: drop-shadow(0 0 4px #7c11ce) !important;
+}
+
+/* TABELASIZ KASABALI EVLERİ */
+.map-building.building-karaorman-kasabali_evi_1 .building-hover-tag,
+.map-building.building-karaorman-kasabali_evi_2 .building-hover-tag,
+.map-building.building-karaorman-kasabali_evi_3 .building-hover-tag,
+body.karaorman-theme .map-building.building-karaorman-kasabali_evi_1 .building-hover-tag,
+body.karaorman-theme .map-building.building-karaorman-kasabali_evi_2 .building-hover-tag,
+body.karaorman-theme .map-building.building-karaorman-kasabali_evi_3 .building-hover-tag {
+    background: linear-gradient(135deg, rgba(24, 20, 29, 0.96) 0%, rgba(13, 10, 18, 0.98) 100%) !important;
+    border: 1px dashed rgba(169, 113, 228, 0.6) !important;
+    color: #e0ccd4 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Bölge Haritasındaki Kızıl Karaorman Butonu
+   Kasabanın tema rengi: Kızıl Ay / kor kızılı (#7d33dc). Gölgeşehir sarı, Sisören yeşil
+   parladığı gibi Karaorman de üzerine gelindiğinde yalnızca bu renkte parlar (eski camgöbeği neon yok). */
+.region-town.town-karaorman-btn.town-active {
+    border: 2px solid transparent !important;
+    box-shadow: none !important;
+}
+
+.region-town.town-karaorman-btn.town-active:hover,
+.region-town.town-karaorman-active:hover {
+    background: rgba(125, 51, 220, 0.16) !important;
+    border-color: #7d33dc !important;
+    box-shadow: 0 0 35px rgba(125, 51, 220, 0.75), inset 0 0 20px rgba(162, 91, 246, 0.28) !important;
+    transform: scale(1.05) !important;
+}
+
+.region-town-tag.tag-active.tag-karaorman {
+    border-color: #7d33dc !important;
+    box-shadow: 0 0 15px rgba(125, 51, 220, 0.45) !important;
+    animation: pulse-glow-karaorman 2.5s infinite alternate !important;
+}
+
+.region-town.town-karaorman-btn:hover .region-town-tag.tag-active.tag-karaorman {
+    box-shadow: 0 0 24px rgba(125, 51, 220, 0.8) !important;
+}
+
+@keyframes pulse-glow-karaorman {
+    0% { box-shadow: 0 0 10px rgba(125, 51, 220, 0.3); }
+    100% { box-shadow: 0 0 25px rgba(125, 51, 220, 0.7); }
+}
+
+/* ==========================================================================
+   BULDUM (FOUND) EKRANI — KIZIL TEMA (YIKIKKÖY AKTİFKEN)
+   ========================================================================== */
+
+/* Karaorman aktifken found-btn kızıl neon tema (Alt-Orta Konumlandırma) */
+body.karaorman-theme #found-btn,
+body.karaorman-theme .found-btn,
+#town-map-stage.karaorman-active #found-btn,
+#town-map-screen.karaorman-active #found-btn {
+    position: fixed !important;
+    bottom: 30px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    top: auto !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #430992 0%, #360775 50%, #2c095c 100%) !important;
+    border: 2px solid #5815b4 !important;
+    box-shadow: 0 0 25px rgba(88, 21, 180, 0.7), 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+    color: #f4edfc !important;
+    padding: 14px 36px !important;
+    border-radius: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.5px !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    animation: karaormanFoundPulse 2s infinite !important;
+}
+
+/* ==========================================================================
+   AYAKTA DURAN KAYIKÇI HIZIR REİS YARDIMCI WIDGET'I (BEKÇİ RIFAT STİLİ - KOR KIZILI TEMA)
+   ========================================================================== */
+#hizir-quick-tip-btn.karaorman-hizir-widget {
+    display: none;
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 25px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 120 !important;
+    width: 170px !important;
+    height: 220px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.karaorman-theme #hizir-quick-tip-btn.karaorman-hizir-widget {
+    display: flex !important;
+}
+
+body:not(.karaorman-theme) #hizir-quick-tip-btn {
+    display: none !important;
+}
+
+#hizir-quick-tip-btn.karaorman-hizir-widget:hover {
+    transform: scale(1.12) translateY(-8px) !important;
+}
+
+#hizir-quick-tip-btn.karaorman-hizir-widget .helper-detective-img {
+    width: 155px;
+    height: 190px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(88, 21, 180, 0.65));
+}
+
+#hizir-quick-tip-btn.karaorman-hizir-widget .helper-detective-badge {
+    background: rgba(15, 4, 30, 0.98);
+    color: #a971e4;
+    border: 2px solid #5815b4;
+    padding: 5px 14px;
+    border-radius: 14px;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-top: -15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9), 0 0 15px rgba(88, 21, 180, 0.5);
+    z-index: 2;
+}
+
+/* İç Mekan "NPC İle Konuş" Butonu — Karaorman'de Kayıkçı Hızır Reis'ın Üstünde Konumlanır */
+body.karaorman-theme #talk-npc-btn,
+body.karaorman-theme .talk-npc-btn {
+    position: fixed !important;
+    bottom: 210px !important;
+    right: 25px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 130 !important;
+    background: linear-gradient(135deg, #430992, #360775) !important;
+    border: 2px solid #5815b4 !important;
+    color: #ffffff !important;
+    padding: 13px 26px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-family: 'Cinzel', serif !important;
+    font-size: 1.05rem !important;
+    box-shadow: 0 0 25px rgba(88, 21, 180, 0.75) !important;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.karaorman-theme #talk-npc-btn:hover,
+body.karaorman-theme .talk-npc-btn:hover {
+    background: linear-gradient(135deg, #5815b4, #430992) !important;
+    box-shadow: 0 0 35px rgba(88, 21, 180, 0.95) !important;
+    transform: scale(1.06) !important;
+}
+
+@keyframes karaormanFoundPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(88, 21, 180, 0.6), 0 4px 15px rgba(0, 0, 0, 0.6);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(120, 56, 207, 0.95), 0 6px 22px rgba(0, 0, 0, 0.8);
+        transform: translateX(-50%) scale(1.04);
+    }
+}
+
+body.karaorman-theme #found-btn:hover,
+body.karaorman-theme .found-btn:hover,
+#town-map-stage.karaorman-active #found-btn:hover,
+#town-map-screen.karaorman-active #found-btn:hover {
+    background: linear-gradient(135deg, #5815b4 0%, #430992 50%, #360775 100%) !important;
+    box-shadow: 0 0 45px rgba(88, 21, 180, 0.98), 0 6px 20px rgba(0, 0, 0, 0.7) !important;
+    transform: translateX(-50%) scale(1.08) !important;
+}
+
+/* Karaorman Buldum Ekranı Video Overlay Kızıl Ton */
+body.karaorman-theme .found-video-overlay {
+    background: linear-gradient(180deg, rgba(44, 9, 92, 0.15) 0%, rgba(0, 0, 0, 0.85) 100%) !important;
+}
+
+/* Karaorman Buldum Ekranı Başlık Kızıl */
+body.karaorman-theme .found-header h2 {
+    color: #7838cf !important;
+    text-shadow: 0 0 20px rgba(88, 21, 180, 0.6) !important;
+}
+
+body.karaorman-theme .found-header p {
+    color: #a971e4 !important;
+}
+
+/* Karaorman NPC Grid — 13 Kart (Responsive Grid Düzeni) */
+.karaorman-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+    max-width: 1000px !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    max-height: 68vh !important;
+    overflow-y: auto !important;
+}
+
+
+
+/* Karaorman Otopsi Badge Kızıl Tema */
+body.karaorman-theme .autopsy-timer-container.pending {
+    border-color: rgba(88, 21, 180, 0.4) !important;
+    color: #7838cf !important;
+}
+
+body.karaorman-theme .autopsy-timer-container.ready {
+    border-color: #5815b4 !important;
+    background: rgba(88, 21, 180, 0.15) !important;
+    color: #a971e4 !important;
+    box-shadow: 0 0 20px rgba(88, 21, 180, 0.5) !important;
+}
+
+body.karaorman-theme .autopsy-timer-container.active-timer {
+    border-color: #5815b4 !important;
+    color: #7838cf !important;
+}
+
+/* Karaorman Forensic Badge Kızıl */
+body.karaorman-theme .forensic-status-badge {
+    border-color: rgba(88, 21, 180, 0.4) !important;
+    color: #7838cf !important;
+}
+
+/* Karaorman Close Button Kızıl */
+body.karaorman-theme .cinematic-close {
+    border-color: rgba(88, 21, 180, 0.5) !important;
+    color: #7838cf !important;
+}
+
+body.karaorman-theme .cinematic-close:hover {
+    background: rgba(88, 21, 180, 0.2) !important;
+    box-shadow: 0 0 15px rgba(88, 21, 180, 0.4) !important;
+}
+
+/* ==========================================================================
+   LAPTOP, MASAÜSTÜ & GENİŞ EKRAN TAM DUYARLILIK (RESPONSIVE) UYARLAMASI
+   Görselin oranını bozmadan tüm ekran boyutlarına tam uyum
+   ========================================================================== */
+
+/* Laptop ve Orta Boyutlu Bilgisayar Ekranları (1366x768, 1440x900, 1600x900 vb.) */
+@media screen and (max-width: 1440px) {
+    .map-building[class*="building-karaorman-"] .building-hover-tag {
+        font-size: 0.75rem !important;
+        padding: 4px 10px !important;
+        top: -34px !important;
+    }
+
+    .karaorman-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+/* Küçük Laptop Ekranları (1280px ve altı) */
+@media screen and (max-width: 1280px) {
+    .map-building[class*="building-karaorman-"] .building-hover-tag {
+        font-size: 0.7rem !important;
+        padding: 3px 8px !important;
+        top: -30px !important;
+        letter-spacing: 0.8px !important;
+    }
+
+    .karaorman-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+/* Düşük Dikey Yükseklikli Laptop Ekranları (h <= 800px) */
+@media screen and (max-height: 800px) {
+    .map-building[class*="building-karaorman-"] .building-hover-tag {
+        font-size: 0.72rem !important;
+        padding: 3px 8px !important;
+        top: -30px !important;
+    }
+
+    .karaorman-grid {
+        max-height: 55vh !important;
+    }
+}
+
+/* Ultra Geniş Ekranlar ve 2K / 4K Monitörler */
+@media screen and (min-width: 1920px) {
+    .map-building[class*="building-karaorman-"] .building-hover-tag {
+        font-size: 0.95rem !important;
+        padding: 6px 16px !important;
+        top: -42px !important;
+    }
+}
+
+/* ========================================
+   YIKIKKÖY BİNA İÇ MEKAN — TEK GÖRSEL, TEKRARSIZ SIĞDIRMA
+   ======================================== */
+body.karaorman-theme #interior-screen.full-screen-interior,
+body.karaorman-theme #interior-screen {
+    background-color: #050308 !important;
+    background-image: none !important;
+    background-repeat: no-repeat !important;
+}
+
+body.karaorman-theme #interior-stage-canvas.interior-stage-canvas {
+    background-color: #050308 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain !important;
+}
+
+/* Laptop ve Bilgisayar Ekranları için Tam Uyum */
+@media screen and (min-width: 1366px) and (max-width: 1920px) {
+    body.karaorman-theme #interior-stage-canvas.interior-stage-canvas {
+        background-size: contain !important;
+        background-position: center center !important;
+
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+}
+
+body.karaorman-theme #npc-talk-modal .npc-talk-buttons-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+body.karaorman-theme #npc-talk-modal .npc-talk-btn {
+    min-width: 0;
+    min-height: 48px;
+}
+
+.karaorman-primary-npc-marker {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 320;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 2px solid #a92ff0;
+    border-radius: 12px;
+    background: rgba(5, 3, 8, 0.9);
+    color: #eacafb;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.karaorman-primary-npc-marker img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    display: block;
+}
+
+.karaorman-primary-npc-marker span {
+    max-width: 150px;
+    padding: 3px 7px 5px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+
+}
+
+@media screen and (max-height: 800px) {
+    body.karaorman-theme #interior-stage-canvas.interior-stage-canvas {
+
+        background-size: contain !important;
+        max-height: 100vh !important;
+
+        background-size: cover !important;
+
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    body.karaorman-theme #interior-stage-canvas.interior-stage-canvas {
+
+        background-size: contain !important;
+        max-width: 100vw !important;
+    }
+}
+
+/* Ultra Geniş Ekranlar için */
+@media screen and (min-width: 1920px) {
+    body.karaorman-theme #interior-stage-canvas.interior-stage-canvas {
+        background-size: contain !important;
+        background-position: center center !important;
+
+        background-size: 100% 100% !important;
+
+    }
+}
+
+/* ========================================
+   BİNA İÇİ NPC KONUŞMA BALONU — KARAKTERİN ÜZERİNDE
+   ======================================== */
+.karaorman-interior-npc-marker {
+    min-width: 86px;
+    min-height: 92px;
+    position: absolute;
+    transform: translate(-50%, -110%);
+    z-index: 300;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.karaorman-interior-npc-marker:hover {
+    transform: translate(-50%, -110%) scale(1.08);
+    z-index: 350;
+}
+
+.karaorman-npc-bubble {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(37, 8, 76, 0.88);
+    border: 2px solid #7838cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f4edfc;
+    font-size: 1.1rem;
+    box-shadow: 0 0 14px rgba(88, 21, 180, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+}
+
+.karaorman-interior-npc-marker:hover .karaorman-npc-bubble {
+    background: rgba(88, 21, 180, 0.95);
+    box-shadow: 0 0 22px rgba(120, 56, 207, 0.85), 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+.karaorman-npc-tag {
+    background: rgba(15, 4, 30, 0.94);
+    border: 1px solid rgba(120, 56, 207, 0.65);
+    color: #a971e4;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+
+.karaorman-interior-npc-marker:hover .karaorman-npc-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   SUÇLAMA EKRANI - GRID & KART STİLLERİ
+   ======================================== */
+
+/* Karaorman Grid: 4 sütunlu, Gölge Şehir ile aynı yapı */
+body.karaorman-theme #found-npc-cards,
+.karaorman-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 18px !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    width: 100% !important;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Kart şekilleri: Gölge Şehir polaroid tarzı, Karaorman temasıyla */
+body.karaorman-theme .found-npc-card,
+.found-npc-card.karaorman-card {
+    background: #fdfdfd !important;
+    padding: 10px 10px 20px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    border-radius: 2px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+    filter: grayscale(40%) sepia(20%) !important;
+}
+
+/* Bant efekti (üstteki şeffaf bant) */
+body.karaorman-theme .found-npc-card::after,
+.found-npc-card.karaorman-card::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -15px !important;
+    left: 50% !important;
+    transform: translateX(-50%) rotate(-3deg) !important;
+    width: 60px !important;
+    height: 25px !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    z-index: 5 !important;
+}
+
+/* Hover efekti */
+body.karaorman-theme .found-npc-card:hover,
+.found-npc-card.karaorman-card:hover {
+    transform: scale(1.08) rotate(0deg) translateY(-8px) !important;
+    filter: grayscale(0%) sepia(0%) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(88, 21, 180, 0.4) !important;
+    z-index: 20 !important;
+}
+
+/* NPC isim yazısı - koyu renk (polaroid üzerine) */
+body.karaorman-theme .found-npc-card .found-npc-name {
+    font-family: var(--font-typewriter) !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    color: #111111 !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase !important;
+}
+
+/* NPC rol yazısı */
+body.karaorman-theme .found-npc-card .found-npc-role {
+    font-size: 0.8rem !important;
+    color: #444444 !important;
+    margin-bottom: 10px !important;
+    font-style: italic !important;
+}
+
+/* Fotoğraf stili */
+body.karaorman-theme .found-npc-card .found-npc-img {
+    width: 100% !important;
+    aspect-ratio: 1 !important;
+    object-fit: cover !important;
+    border: 1px solid #dddddd !important;
+    margin-bottom: 12px !important;
+    cursor: pointer !important;
+    background: #222222 !important;
+}
+
+/* Buton stilleri */
+body.karaorman-theme .found-npc-card .found-npc-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+}
+
+body.karaorman-theme .found-npc-card .found-npc-actions button {
+    flex: 1 !important;
+    padding: 8px !important;
+    font-size: 0.8rem !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Masum işaretli kart */
+body.karaorman-theme .found-npc-card.innocent-marked {
+    opacity: 0.65 !important;
+    filter: grayscale(80%) sepia(10%) contrast(0.9) !important;
+    border: 2px solid #5319a0 !important;
+    background: #f6f1fc !important;
+}
+
+body.karaorman-theme .found-npc-card.innocent-marked .innocent-stamp {
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Found başlık kızıl glow */
+body.karaorman-theme .found-header.cinematic-header h2 {
+    text-shadow: 0 4px 20px rgba(88, 21, 180, 0.6) !important;
+}
+
+/* Notlar butonu Karaorman teması */
+body.karaorman-theme .found-npc-card .found-npc-actions .btn.btn-outline {
+    background-color: rgba(15, 4, 30, 0.85) !important;
+    border: 2px solid rgba(120, 56, 207, 0.6) !important;
+    color: #cca9f1 !important;
+}
+
+body.karaorman-theme .found-npc-card .found-npc-actions .btn.btn-outline:hover {
+    background: rgba(88, 21, 180, 0.25) !important;
+    border-color: #7838cf !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(120, 56, 207, 0.4) !important;
+}
+
+/* ========================================
+   EKSTRA NPC KART STİLLERİ (Suçlama Ekranı)
+   ======================================== */
+
+/* ==========================================================================
+   YIKIKKÖY BİNA İÇİ GİZLİ DELİL (HIDDEN CLUE) VE ZÜMRÜT NEON PARLAMA SİSTEMİ
+   ========================================================================== */
+.karaorman-clue-hotspot {
+    position: absolute !important;
+    cursor: pointer !important;
+    border-radius: 12px !important;
+    z-index: 50 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 2px solid transparent !important;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* 1. Bina içinde deliller varsayılan olarak gizlidir (Gizemli Kasaba ve Gölge Şehir uyumu) */
+.karaorman-clue-hotspot img,
+.karaorman-clue-hotspot .karaorman-clue-img {
+    max-width: 90% !important;
+    max-height: 90% !important;
+    object-fit: contain !important;
+    opacity: 0 !important;
+    transform: scale(0.9) !important;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.35s ease !important;
+    pointer-events: none !important;
+}
+
+/* 2. Mouse üzerine geldiğinde (Hover) Karaorman'in zümrüt kızıli neon aurası ve parlama patlaması */
+.karaorman-clue-hotspot:hover {
+    z-index: 9999 !important;
+    transform: scale(1.18) translateY(-4px) !important;
+    background: radial-gradient(circle, rgba(88, 21, 180, 0.4) 0%, rgba(67, 9, 146, 0.1) 60%, transparent 80%) !important;
+    border: 2px solid #7838cf !important;
+    box-shadow: 0 0 32px #5815b4, 0 0 16px rgba(120, 56, 207, 0.8), inset 0 0 16px rgba(88, 21, 180, 0.6) !important;
+    animation: karaormanClueNeonPulse 1.8s infinite ease-in-out !important;
+}
+
+.karaorman-clue-hotspot:hover img,
+.karaorman-clue-hotspot:hover .karaorman-clue-img {
+    opacity: 1 !important;
+    transform: scale(1.05) !important;
+    filter: drop-shadow(0 0 16px #5815b4) drop-shadow(0 0 30px rgba(120, 56, 207, 0.9)) brightness(1.25) contrast(1.15) !important;
+}
+
+@keyframes karaormanClueNeonPulse {
+    0% {
+        box-shadow: 0 0 25px #5815b4, 0 0 12px rgba(120, 56, 207, 0.6), inset 0 0 12px rgba(88, 21, 180, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 42px #5815b4, 0 0 24px rgba(120, 56, 207, 0.95), inset 0 0 22px rgba(88, 21, 180, 0.7);
+    }
+    100% {
+        box-shadow: 0 0 25px #5815b4, 0 0 12px rgba(120, 56, 207, 0.6), inset 0 0 12px rgba(88, 21, 180, 0.4);
+    }
+}
+
+/* 3. Delil İsim Etiketi — Normalde gizli, Hover yapıldığında neon zümrüt tabelası belirir */
+.karaorman-clue-label {
+    position: absolute !important;
+    bottom: -34px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(8px) !important;
+    background: rgba(8, 4, 13, 0.96) !important;
+    color: #7838cf !important;
+    border: 1px solid #5815b4 !important;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    font-family: 'Cinzel', serif !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.6px !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.95), 0 0 14px rgba(88, 21, 180, 0.6) !important;
+    opacity: 0 !important;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    z-index: 10000 !important;
+}
+
+.karaorman-clue-hotspot:hover .karaorman-clue-label {
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background: #2c095c !important;
+    border-color: #7838cf !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 20px #5815b4, 0 0 35px rgba(120, 56, 207, 0.85) !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+
+/* ==========================================================================
+   YIKIKKÖY'E ÖZEL — KOR KIZILI ARAYÜZ (çanta, butonlar, inceleme, sorgu, hikâye)
+   Palet: kor #6415b9 / kızıl #5924b1 / ay ışığı #a246f1 / kül #0f0819
+   ========================================================================== */
+
+body.karaorman-theme {
+    --primary-glow: #8c21ee;
+    --accent: #7b17df;
+    --accent-rgb: 234, 88, 12;
+    --accent-glow: rgba(123, 23, 223, 0.45);
+    --gold: #a246f1;
+    --primary: #43227a;
+    --border-color: rgba(123, 23, 223, 0.18);
+    --border-glow: rgba(123, 23, 223, 0.45);
+}
+
+/* Kızıl ay ışığı haritaya hafifçe vursun */
+#town-map-stage.karaorman-active::before {
+    background: radial-gradient(circle at 82% 10%, rgba(135, 77, 230, 0.16) 0%, rgba(67, 34, 122, 0.08) 30%, rgba(0, 0, 0, 0) 55%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(13, 5, 25, 0.45) 100%) !important;
+    mix-blend-mode: normal !important;
+    animation: karaormanMoonPulse 7s ease-in-out infinite alternate !important;
+}
+
+@keyframes karaormanMoonPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* ---------- Bölge haritasındaki Karaorman rozeti (hover kuralları yukarıda, tek renk) ---------- */
+.status-open.status-open-karaorman,
+.region-town[data-town-id="karaorman"] .status-open {
+    background: rgba(125, 51, 220, 0.18) !important;
+    color: #ad6df7 !important;
+    border: 1px solid rgba(125, 51, 220, 0.6) !important;
+    box-shadow: 0 0 10px rgba(125, 51, 220, 0.35) !important;
+    text-shadow: 0 0 8px rgba(125, 51, 220, 0.5) !important;
+}
+
+/* ---------- Görev zarfı ---------- */
+.karaorman-wax-seal {
+    background: radial-gradient(circle at 35% 30%, #874de6 0%, #4c2193 55%, #210d42 100%) !important;
+    box-shadow: 0 0 25px rgba(135, 77, 230, 0.7), inset 0 -4px 8px rgba(0, 0, 0, 0.5) !important;
+    border-color: #43227a !important;
+}
+
+.karaorman-letter-strong {
+    color: #6415b9;
+    font-size: 1.1rem;
+}
+
+.letter-accept-btn.karaorman-accept-btn {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border: 2px solid #7b17df !important;
+    color: #f7eefe !important;
+    box-shadow: 0 0 20px rgba(123, 23, 223, 0.5) !important;
+}
+
+.letter-accept-btn.karaorman-accept-btn:hover {
+    background: linear-gradient(135deg, #6d2fd3, #521993) !important;
+    box-shadow: 0 0 32px rgba(140, 33, 238, 0.85) !important;
+}
+
+/* ---------- Hikâye (daktilo) ekranı ---------- */
+body.karaorman-theme .story-badge {
+    color: #a246f1 !important;
+    border-color: rgba(123, 23, 223, 0.6) !important;
+    background: rgba(33, 13, 66, 0.6) !important;
+    text-shadow: 0 0 10px rgba(123, 23, 223, 0.7) !important;
+}
+
+body.karaorman-theme .story-text-box {
+    border-color: rgba(89, 36, 177, 0.55) !important;
+    box-shadow: 0 0 45px rgba(67, 34, 122, 0.55), inset 0 0 30px rgba(33, 13, 66, 0.5) !important;
+    background: linear-gradient(160deg, rgba(11, 5, 19, 0.94), rgba(19, 8, 36, 0.9)) !important;
+}
+
+body.karaorman-theme .story-text-box .typewriter-text,
+body.karaorman-theme #typewriter-text {
+    color: #e8d5fb !important;
+}
+
+body.karaorman-theme .story-cursor {
+    color: #8c21ee !important;
+}
+
+body.karaorman-theme #story-continue-btn {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border: 2px solid #7b17df !important;
+    color: #f7eefe !important;
+    box-shadow: 0 0 25px rgba(123, 23, 223, 0.65) !important;
+}
+
+body.karaorman-theme #story-continue-btn:hover {
+    background: linear-gradient(135deg, #6d2fd3, #521993) !important;
+    box-shadow: 0 0 38px rgba(140, 33, 238, 0.9) !important;
+}
+
+/* ---------- Çanta butonları ---------- */
+body.karaorman-theme #open-bag-floating-btn,
+body.karaorman-theme #open-bag-btn,
+body.karaorman-theme #interior-bag-btn,
+body.karaorman-theme .global-bag-btn {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border: 2px solid #7b17df !important;
+    box-shadow: 0 0 25px rgba(123, 23, 223, 0.65), inset 0 0 10px rgba(162, 70, 241, 0.35) !important;
+    color: #f7eefe !important;
+}
+
+body.karaorman-theme #open-bag-floating-btn:hover,
+body.karaorman-theme #open-bag-btn:hover,
+body.karaorman-theme #interior-bag-btn:hover,
+body.karaorman-theme .global-bag-btn:hover {
+    box-shadow: 0 0 35px rgba(140, 33, 238, 0.9), inset 0 0 15px rgba(162, 70, 241, 0.55) !important;
+    transform: scale(1.08);
+}
+
+/* ---------- Çanta, inceleme, otopsi, sorgu modalleri ---------- */
+body.karaorman-theme #bag-modal .modal-content,
+body.karaorman-theme #clue-inspect-modal .clue-inspect-container,
+body.karaorman-theme #building-clue-modal .building-clue-card,
+body.karaorman-theme #detailed-clue-modal .modal-content,
+body.karaorman-theme #autopsy-modal .modal-content,
+body.karaorman-theme #npc-history-modal .modal-content,
+body.karaorman-theme #result-modal .modal-content,
+body.karaorman-theme #global-notification-modal .modal-content {
+    border: 2px solid #5924b1 !important;
+    box-shadow: 0 0 45px rgba(89, 36, 177, 0.5), inset 0 0 25px rgba(33, 13, 66, 0.4) !important;
+}
+
+body.karaorman-theme #bag-modal .modal-content {
+    background: linear-gradient(160deg, rgba(13, 7, 21, 0.97), rgba(6, 3, 10, 0.98)) !important;
+}
+
+body.karaorman-theme #bag-modal .modal-title,
+body.karaorman-theme .building-clue-badge,
+body.karaorman-theme .clue-inspect-badge,
+body.karaorman-theme .clue-inspect-name,
+body.karaorman-theme #building-clue-title {
+    color: #a246f1 !important;
+    text-shadow: 0 0 12px rgba(123, 23, 223, 0.55) !important;
+}
+
+body.karaorman-theme .clue-inspect-divider {
+    background: linear-gradient(90deg, transparent, #5924b1, transparent) !important;
+}
+
+body.karaorman-theme .bag-item {
+    border-color: rgba(89, 36, 177, 0.55) !important;
+    background: rgba(21, 10, 38, 0.75) !important;
+}
+
+body.karaorman-theme .bag-item:hover {
+    border-color: #8c21ee !important;
+    box-shadow: 0 0 18px rgba(123, 23, 223, 0.6) !important;
+}
+
+/* İnceleme butonları: Çantaya Al / İncele / Laboratuvar / Gönder */
+body.karaorman-theme .btn-primary,
+body.karaorman-theme .btn-inspect,
+body.karaorman-theme .lab-send-btn,
+body.karaorman-theme .btn-send-forensics,
+body.karaorman-theme .npc-ai-send-btn {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border-color: #7b17df !important;
+    color: #f7eefe !important;
+    box-shadow: 0 0 18px rgba(123, 23, 223, 0.5) !important;
+}
+
+body.karaorman-theme .btn-primary:hover,
+body.karaorman-theme .btn-inspect:hover,
+body.karaorman-theme .lab-send-btn:hover,
+body.karaorman-theme .btn-send-forensics:hover,
+body.karaorman-theme .npc-ai-send-btn:hover {
+    background: linear-gradient(135deg, #6d2fd3, #521993) !important;
+    box-shadow: 0 0 28px rgba(140, 33, 238, 0.85) !important;
+}
+
+body.karaorman-theme .btn-outline {
+    border-color: rgba(123, 23, 223, 0.7) !important;
+    color: #c07bf6 !important;
+}
+
+body.karaorman-theme .btn-outline:hover {
+    background: rgba(89, 36, 177, 0.25) !important;
+    color: #f7eefe !important;
+}
+
+/* Adli tıp araçları (büyüteç, UV, toz) */
+body.karaorman-theme .forensic-tool-btn {
+    border-color: rgba(123, 23, 223, 0.55) !important;
+    color: #c07bf6 !important;
+}
+
+body.karaorman-theme .forensic-tool-btn.active,
+body.karaorman-theme .tool-btn.active {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border-color: #8c21ee !important;
+    color: #f7eefe !important;
+    box-shadow: 0 0 20px rgba(123, 23, 223, 0.7) !important;
+}
+
+body.karaorman-theme .forensic-finding-box {
+    border-color: rgba(89, 36, 177, 0.6) !important;
+}
+
+/* ---------- Sorgu (NPC konuşma) ekranı ---------- */
+body.karaorman-theme #npc-talk-modal .npc-talk-btn {
+    border-color: rgba(89, 36, 177, 0.6) !important;
+    background: linear-gradient(135deg, rgba(21, 10, 38, 0.92), rgba(11, 5, 19, 0.95)) !important;
+    color: #e8d5fb !important;
+}
+
+body.karaorman-theme #npc-talk-modal .npc-talk-btn:hover {
+    border-color: #8c21ee !important;
+    box-shadow: 0 0 18px rgba(123, 23, 223, 0.6) !important;
+    color: #ffffff !important;
+}
+
+body.karaorman-theme #npc-talk-modal .npc-talk-message .speaker {
+    color: #a246f1 !important;
+}
+
+body.karaorman-theme .npc-stress-fill {
+    background: linear-gradient(90deg, #8c21ee, #5924b1) !important;
+}
+
+body.karaorman-theme .npc-talk-back-btn {
+    border-color: rgba(123, 23, 223, 0.6) !important;
+    color: #c07bf6 !important;
+}
+
+body.karaorman-theme .npc-ai-input {
+    border-color: rgba(89, 36, 177, 0.6) !important;
+}
+
+body.karaorman-theme .npc-ai-input:focus {
+    border-color: #8c21ee !important;
+    box-shadow: 0 0 14px rgba(123, 23, 223, 0.5) !important;
+}
+
+/* ---------- Kayıkçı Hızır Reis konuşma balonu ---------- */
+.cinematic-helper-box.hizir-speaking {
+    border-color: #5924b1 !important;
+    background: linear-gradient(145deg, rgba(12, 7, 19, 0.98), rgba(24, 8, 46, 0.95)) !important;
+    box-shadow: 0 0 40px rgba(89, 36, 177, 0.5), inset 0 0 20px rgba(123, 23, 223, 0.18) !important;
+}
+
+.cinematic-helper-box.hizir-speaking .cinematic-helper-name {
+    color: #a246f1 !important;
+    font-family: 'Cinzel', serif !important;
+    text-shadow: 0 0 12px rgba(123, 23, 223, 0.9) !important;
+    letter-spacing: 1px !important;
+}
+
+.cinematic-helper-box.hizir-speaking .cinematic-helper-msg,
+.cinematic-helper-box.hizir-speaking #cinematic-helper-text {
+    color: #e8d5fb !important;
+}
+
+.hizir-speaking .cinematic-helper-filmstrip {
+    border-color: rgba(123, 23, 223, 0.35) !important;
+}
+
+.hizir-speaking .cinematic-helper-avatar img {
+    filter: drop-shadow(0 0 15px rgba(123, 23, 223, 0.5)) !important;
+}
+
+body.karaorman-theme .cinematic-helper-box.cetin-speaking {
+    border-color: rgba(89, 36, 177, 0.55) !important;
+}
+
+body.helper-box-active #hizir-quick-tip-btn {
+    display: none !important;
+}
+
+/* ---------- Sokak karakterleri (haritada konuşma balonu) ---------- */
+.karaorman-street-npc {
+    position: absolute;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.karaorman-street-npc .karaorman-npc-bubble {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #f7eefe;
+    background: radial-gradient(circle at 35% 30%, #874de6, #43227a);
+    border: 2px solid #a246f1;
+    box-shadow: 0 0 18px rgba(123, 23, 223, 0.85);
+    animation: karaormanBubblePulse 2.4s ease-in-out infinite;
+}
+
+.karaorman-street-npc .karaorman-npc-tag {
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: #e8d5fb;
+    background: rgba(11, 5, 19, 0.85);
+    border: 1px solid rgba(123, 23, 223, 0.6);
+}
+
+.karaorman-street-npc:hover .karaorman-npc-bubble {
+    transform: scale(1.15);
+    box-shadow: 0 0 28px rgba(140, 33, 238, 1);
+}
+
+@keyframes karaormanBubblePulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(123, 23, 223, 0.6); }
+    50% { box-shadow: 0 0 26px rgba(140, 33, 238, 1); }
+}
+
+/* ---------- Buldum ekranı başlığı (kartlar diğer kasabalarla aynı polaroid yapıda; yukarıdaki SUÇLAMA EKRANI bölümü) ---------- */
+body.karaorman-theme .found-header h2 {
+    color: #a246f1 !important;
+    text-shadow: 0 0 20px rgba(123, 23, 223, 0.6) !important;
+}
+
+/* ---------- Kayıkçı Hızır Reis yer tutucu portre (gerçek çizim gelene kadar) ---------- */
+#hizir-quick-tip-btn.karaorman-hizir-widget .helper-detective-img {
+    border-radius: 12px;
+}
+
+/* ---------- Görsel henüz yokken yedek ikonlar ---------- */
+.karaorman-helper-fallback {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    color: #c07bf6;
+    background: radial-gradient(circle at 35% 30%, #43227a, #0e0619);
+    border: 2px solid #7b17df;
+    box-shadow: 0 0 25px rgba(123, 23, 223, 0.7);
+}
+
+.karaorman-clue-icon {
+    font-size: 30px;
+    color: #c07bf6;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 12px rgba(123, 23, 223, 0.9);
+}
+
+.karaorman-clue-hotspot { width: 70px; height: 70px; transform: translate(-50%, -50%); }
+
+/* ---------- Suçlama panosu: portre çizilene kadar polaroid içindeki yer tutucu fotoğraf ---------- */
+.karaorman-photo-fallback {
+    width: 140px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    background: radial-gradient(circle at 70% 15%, rgba(89, 36, 177, 0.55), #0b0613 65%);
+    border: 1px solid #dddddd;
+    color: #c07bf6;
+}
+
+.karaorman-photo-fallback i {
+    font-size: 46px;
+    text-shadow: 0 0 14px rgba(123, 23, 223, 0.8);
+}
+
+.karaorman-photo-fallback span {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: #cdb8e4;
+}
+
+/* ---------- Yardımcı konuşma kutusu butonları ---------- */
+body.karaorman-theme #cinematic-helper-box .btn.btn-accent {
+    background: linear-gradient(135deg, #5924b1, #43227a) !important;
+    border-color: #7b17df !important;
+    color: #f7eefe !important;
+    box-shadow: 0 0 14px rgba(123, 23, 223, 0.45) !important;
+}
+
+body.karaorman-theme #cinematic-helper-box .btn.btn-accent:hover {
+    background: linear-gradient(135deg, #6d2fd3, #521993) !important;
+    box-shadow: 0 0 22px rgba(140, 33, 238, 0.85) !important;
+}
+
+body.karaorman-theme #cinematic-helper-box {
+    border-top-color: #5924b1 !important;
+}
+
+/* ===== KIZIL AY GECESİ: ay göstergesi, su altındaki binalar, gölün getirdiği delil ===== */
+.krt-night-hud {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+    display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px;
+    background: rgba(6, 3, 10, 0.78); border: 1px solid rgba(125, 51, 220, 0.55); border-radius: 999px;
+    color: #d4b9f0; font-family: Georgia, serif; pointer-events: auto; cursor: help;
+    box-shadow: 0 0 18px rgba(125, 51, 220, 0.25);
+}
+.krt-night-hud .krt-moon { position: relative; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #110b08; border: 1px solid #321657; }
+.krt-night-hud .krt-moon span {
+    position: absolute; left: 4px; width: 26px; height: 26px; border-radius: 50%;
+    top: calc(4px + var(--yk-moon-drop, 0%) * 0.34);
+    background: radial-gradient(circle at 38% 36%, #a156f6, #5a23ab 60%, #2d0f5a);
+    box-shadow: 0 0 12px #7d33dc; transition: top 1.2s ease;
+}
+.krt-night-hud .krt-night-text { display: flex; flex-direction: column; line-height: 1.1; }
+.krt-night-hud strong { letter-spacing: 3px; font-size: 0.82rem; color: #ac6bf7; }
+.krt-night-hud small { font-size: 0.72rem; opacity: 0.85; }
+.krt-night-hud.krt-moon-down { border-color: #3d1575; animation: yk-pulse 1.6s ease-in-out infinite; }
+.krt-night-hud.krt-moon-down .krt-moon span { opacity: 0.15; }
+@keyframes yk-pulse { 50% { box-shadow: 0 0 26px rgba(125, 51, 220, 0.7); } }
+
+.map-building.krt-flooded {
+    background: linear-gradient(180deg, rgba(68, 23, 45, 0) 0%, rgba(56, 16, 36, 0.55) 45%, rgba(38, 10, 23, 0.85) 100%);
+    cursor: not-allowed; filter: saturate(0.4);
+}
+.map-building.krt-flooded::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
+    background: repeating-linear-gradient(170deg, rgba(217, 163, 191, 0.12) 0 3px, transparent 3px 9px);
+    animation: yk-water 3s linear infinite;
+}
+@keyframes yk-water { to { background-position: 0 18px; } }
+
+.krt-ledger-spot {
+    position: absolute; z-index: 35; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    color: #ddc0fc; font-size: 0.7rem; text-shadow: 0 1px 3px #000000;
+}
+.krt-ledger-spot i {
+    font-size: 1.3rem; padding: 8px; border-radius: 50%;
+    background: rgba(46, 19, 32, 0.85); border: 1px solid #7d33dc; box-shadow: 0 0 14px rgba(125, 51, 220, 0.6);
+    animation: yk-pulse 2s ease-in-out infinite;
+}
+.krt-ledger-spot.krt-taken { opacity: 0.45; }
+.krt-ledger-spot.krt-taken i { animation: none; }
+
+/* ---- Karaorman ekleri (üreteçte elle yazılı) ---- */
+body.karaorman-theme { --accent: #7c4dcc; --accent-glow: rgba(124, 77, 204, 0.45); --gold: #b79af0; --primary: #3b1a72; }
+#town-map-stage.karaorman-active .kr-trails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+.kr-trail { stroke: rgba(225, 210, 255, 0.55); stroke-width: 0.35; stroke-dasharray: 1.2 1; fill: none; filter: drop-shadow(0 0 1px #000); }
+.kr-trail.walked { stroke: rgba(205, 180, 255, 0.95); stroke-dasharray: none; }
+#town-map-stage.karaorman-active .kr-stage-fog { position: absolute; inset: 0; pointer-events: none; z-index: 45; transition: opacity 1.2s;
+    background: radial-gradient(ellipse at 50% 55%, rgba(120, 90, 170, 0.15), rgba(60, 40, 90, 0.75)); }
+.map-building[class*="building-karaorman-"] .kr-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(18, 10, 30, 0.85); border: 2px solid rgba(190, 160, 250, 0.8); color: #e9defc; font-size: 16px;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.85); pointer-events: none; }
+.map-building[class*="building-karaorman-"]:not(.visited) .kr-pin { border-style: dashed; color: #b79af0; animation: krPinPulse 2.2s ease-in-out infinite; }
+.map-building[class*="building-karaorman-"].visited .kr-pin { opacity: 0.8; }
+.map-building[class*="building-karaorman-"].kr-current .kr-pin { border-color: #f1e7ff; box-shadow: 0 0 18px rgba(190, 150, 255, 0.95); opacity: 1; }
+@keyframes krPinPulse { 0%, 100% { box-shadow: 0 0 8px rgba(160, 120, 240, 0.4); } 50% { box-shadow: 0 0 20px rgba(160, 120, 240, 0.95); } }
+/* Ormanda etiketler hep görünür (bina silueti yok, iğne + ad) */
+#town-map-stage.karaorman-active .map-building[class*="building-karaorman-"] .building-hover-tag { opacity: 1 !important; visibility: visible !important; top: -6px !important; font-size: 0.72rem !important; padding: 3px 10px !important; }
+body.karaorman-theme #found-btn, body.karaorman-theme #town-map-screen #town-map-stage #found-btn { display: none !important; }
+#kr-timeline-map-btn.kr-locked { filter: grayscale(0.7); opacity: 0.7; }
+#kr-timeline-map-btn { background: linear-gradient(135deg, #3b1a72, #1c0b38) !important; border-color: #b79af0 !important; }
+.karaorman-letter-card .kr-keepsakes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.karaorman-letter-card .kr-keep { display: flex; flex-direction: column; font-size: 0.68rem; line-height: 1.25; padding: 6px; border: 1px dashed rgba(90, 60, 140, 0.5); border-radius: 6px; }
+.karaorman-letter-card .kr-keep b { font-size: 0.74rem; } .karaorman-letter-card .kr-keep em { opacity: 0.7; }
