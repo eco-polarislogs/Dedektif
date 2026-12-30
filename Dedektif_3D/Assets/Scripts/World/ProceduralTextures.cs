@@ -194,6 +194,83 @@ namespace Dedektif3D.World
             }
         }
 
+        static Texture2D _fur;
+        /// <summary>Kıl / tüy dokusu (128²): u boyunca uzanan ince, sık, düşük kontrastlı kıl telleri ve hafif lekelenme.</summary>
+        public static Texture2D Fur
+        {
+            get
+            {
+                if (_fur != null) return _fur;
+                const int S = 128;
+                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "Kil", wrapMode = TextureWrapMode.Repeat, anisoLevel = 2 };
+                var px = new Color[S * S];
+                for (int y = 0; y < S; y++)
+                    for (int x = 0; x < S; x++)
+                    {
+                        float strand = Mathf.PerlinNoise(x * 0.06f, y * 0.9f) * 0.55f + Mathf.PerlinNoise(x * 0.15f + 7f, y * 2.1f) * 0.45f;
+                        float patch = Mathf.PerlinNoise(x * 0.03f + 20f, y * 0.03f + 5f);
+                        float v = 0.8f + 0.14f * strand + 0.08f * patch;
+                        px[y * S + x] = new Color(v, v, v);
+                    }
+                tex.SetPixels(px);
+                tex.Apply(true, true);
+                _fur = tex;
+                return tex;
+            }
+        }
+
+        static Texture2D _logWall;
+        /// <summary>
+        /// Kütük duvar (256²): 7 sıra yatay kütük; her kütük yuvarlak gölgeli (ortası açık, alt-üst kenarı koyu),
+        /// boyuna damarlı ve budaklı, aralarında açık renk sıva derzi. Karaorman kulübelerinin iç duvarı.
+        /// </summary>
+        public static Texture2D LogWall
+        {
+            get
+            {
+                if (_logWall != null) return _logWall;
+                const int S = 256, Rows = 7;
+                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "KutukDuvar", wrapMode = TextureWrapMode.Repeat, anisoLevel = 4 };
+                var px = new Color[S * S];
+                float rowH = S / (float)Rows;
+                for (int y = 0; y < S; y++)
+                {
+                    int row = (int)(y / rowH);
+                    float t = (y - row * rowH) / rowH;                 // kütük içi 0..1 (alt kenar..üst kenar)
+                    float shift = Hash(row, 3) * S;                    // her kütüğün damarı farklı
+                    for (int x = 0; x < S; x++)
+                    {
+                        float xs = (x + shift) % S;
+                        Color c;
+                        if (t < 0.07f || t > 0.95f)
+                        {
+                            // sıva derzi: açık gri-kahve, pürüzlü
+                            float n = Mathf.PerlinNoise(x * 0.3f, y * 0.3f);
+                            float v = 0.5f + 0.15f * n;
+                            c = new Color(v * 1.02f, v * 0.95f, v * 0.84f);
+                        }
+                        else
+                        {
+                            float k = (t - 0.07f) / 0.88f;
+                            float round = Mathf.Sin(k * Mathf.PI);                         // yuvarlak gövde ışığı
+                            float grain = Mathf.PerlinNoise(xs * 0.012f, y * 0.35f) * 0.6f + Mathf.PerlinNoise(xs * 0.05f, y * 0.9f) * 0.4f;
+                            // budak: koyu halkalı leke
+                            float kx = (Hash(row, 7) * S + 90f * Hash(row, 9)) % S, ky = row * rowH + rowH * 0.5f;
+                            float dk = new Vector2(Mathf.Repeat(x - kx + S / 2f, S) - S / 2f, (y - ky) * 1.6f).magnitude;
+                            float knot = dk < 9f ? Mathf.Lerp(0.55f, 1f, dk / 9f) : 1f;
+                            float v = (0.32f + 0.5f * Mathf.Pow(round, 0.7f)) * (0.8f + 0.35f * grain) * knot;
+                            c = new Color(v * 1.0f, v * 0.78f, v * 0.56f);
+                        }
+                        px[y * S + x] = c;
+                    }
+                }
+                tex.SetPixels(px);
+                tex.Apply(true, true);
+                _logWall = tex;
+                return tex;
+            }
+        }
+
         static float Hash(int a, int b)
         {
             float s = Mathf.Sin(a * 12.9898f + b * 78.233f) * 43758.547f;

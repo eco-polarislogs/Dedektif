@@ -21,7 +21,7 @@ namespace Dedektif3D.World
         static Material Raw => M.Wood(new Color(0.42f, 0.32f, 0.2f));
         static Material Iron => M.Get("castiron", new Color(0.06f, 0.07f, 0.06f), 0.45f, 0.75f);
         static Material Brass => M.Get("brass", new Color(0.75f, 0.6f, 0.25f), 0.8f, 0.9f);
-        static Material Cloth(string k, Color c) => M.Get("u_cloth_" + k, c, 0.08f, 0f, M.NoiseTexture);
+        static Material Cloth(string k, Color c) => M.Get("u_cloth_" + k, c, 0.08f, 0f, k.StartsWith("pelt") || k == "rugpelt" ? ProceduralTextures.Fur : M.NoiseTexture);
         static Material Stone => M.Get("u_stone", new Color(0.45f, 0.44f, 0.41f), 0.25f, 0f, M.NoiseTexture);
         static Material Marble => M.Get("u_marble", new Color(0.78f, 0.76f, 0.72f), 0.7f);
         static Material Coal => M.Get("u_coal", new Color(0.035f, 0.035f, 0.04f), 0.35f, 0f, M.NoiseTexture);
@@ -116,9 +116,13 @@ namespace Dedektif3D.World
                 case "aga_konagi": return M.Plaster(new Color(0.5f, 0.4f, 0.3f));
                 case "mektep": case "jandarma_karakolu": return M.Plaster(new Color(0.42f, 0.4f, 0.34f));
                 case "komur": return M.Brick(new Color(0.22f, 0.2f, 0.19f));
+                case "giris": case "kesim": case "hizar": case "avci": case "sifaci": case "kayin": return LogWallMat;
                 default: return null;
             }
         }
+
+        /// <summary>Karaorman kulübe duvarı: yuvarlak gölgeli kütük sıraları ve sıva derzi.</summary>
+        static Material LogWallMat => M.Get("cabin_logwall", new Color(0.5f, 0.4f, 0.31f), 0.12f, 0f, ProceduralTextures.LogWall);
 
         public static Material FloorFor(string key) => key == "hamam" ? RoomDetail.TileFloor(new Color(0.66f, 0.64f, 0.6f)) : null;
 
@@ -146,6 +150,101 @@ namespace Dedektif3D.World
                 case "sifaci": case "kayin": Sifaci(g); break;
                 case "ahir": Ahir(g); break;
             }
+            if (k == "giris" || k == "kesim" || k == "hizar" || k == "avci" || k == "sifaci" || k == "kayin" || k == "komur") Cabin(g, k);
+        }
+
+        /// <summary>
+        /// Karaorman kulübesi ortak ayrıntıları (duvar diplerinde, çarpışmasız; ortası ve kapı önü boş kalır):
+        /// tavan kirişleri, ay ışığı sızan pencere, odun yığını, kütüğe saplı balta, askıda palto, teneke rafı,
+        /// yerde post, su kovası ve fıçı, kirişe asılı fener; ateşi olmayan kulübede demir soba.
+        /// </summary>
+        static void Cabin(Transform t, string k)
+        {
+            var bark = M.Bark(new Color(0.24f, 0.17f, 0.11f));
+            // tavan kirişleri (yuvarlak kütük) ve mertekler
+            for (int i = 0; i < 5; i++)
+                Cyl("Kiriş", t, new Vector3(0, H - 0.18f, -3.2f + i * 1.6f), new Vector3(0.26f, W / 2f, 0.26f), bark, new Vector3(0, 0, 90f), false);
+            for (int i = 0; i < 2; i++)
+                Cyl("Mertek", t, new Vector3(-2.5f + i * 5f, H - 0.42f, 0), new Vector3(0.2f, D / 2f, 0.2f), bark, new Vector3(90f, 0, 0), false);
+
+            // sol duvarda pencere: ay ışığı, dört göz, kepenk
+            var win = Group("Pencere", t, new Vector3(-W / 2f + 0.06f, 1.9f, 1.4f), 90f).transform;
+            Box("Kasa", win, Vector3.zero, new Vector3(1.1f, 0.95f, 0.08f), Dark, collider: false);
+            Box("Cam", win, new Vector3(0, 0, 0.03f), new Vector3(0.95f, 0.8f, 0.01f), M.Emissive("cabin_moonglass", new Color(0.32f, 0.36f, 0.5f), 0.45f), collider: false);
+            Box("Kayıt", win, new Vector3(0, 0, 0.045f), new Vector3(0.05f, 0.82f, 0.02f), Dark, collider: false);
+            Box("Kayıt", win, new Vector3(0, 0, 0.045f), new Vector3(0.97f, 0.05f, 0.02f), Dark, collider: false);
+            Box("Kepenk", win, new Vector3(-0.78f, 0, 0.06f), new Vector3(0.5f, 0.95f, 0.04f), Mid, new Vector3(0, -35f, 0), false);
+            Box("Pervaz", win, new Vector3(0, -0.52f, 0.08f), new Vector3(1.2f, 0.06f, 0.16f), Dark, collider: false);
+            var moon = PointLight("AyIşığı", win, new Vector3(0, 0, 0.8f), new Color(0.55f, 0.6f, 0.8f), 0.7f, 4.5f);
+
+            // odun yığını: sol ön köşe
+            var logs = Group("OdunYığını", t, new Vector3(-W / 2f + 0.45f, 0, -2.7f)).transform;
+            for (int row = 0; row < 4; row++)
+                for (int i = 0; i < 4 - row % 2; i++)
+                    Cyl("Odun", logs, new Vector3(0, 0.1f + row * 0.17f, -0.5f + i * 0.2f + (row % 2) * 0.1f), new Vector3(0.17f, 0.32f, 0.17f), bark, new Vector3(0, 0, 90f), false);
+            // kütüğe saplı balta
+            var block = Group("BaltaKütüğü", t, new Vector3(-3.7f, 0, -3.1f)).transform;
+            Cyl("Kütük", block, new Vector3(0, 0.25f, 0), new Vector3(0.5f, 0.25f, 0.5f), bark, null, false);
+            Cyl("KesikYüz", block, new Vector3(0, 0.502f, 0), new Vector3(0.48f, 0.002f, 0.48f), M.Wood(new Color(0.55f, 0.42f, 0.28f)), null, false);
+            var axe = Group("Balta", block, new Vector3(0.05f, 0.52f, 0), 20f).transform;
+            axe.localRotation = Quaternion.Euler(0, 20f, 28f);
+            Box("BaltaAğzı", axe, new Vector3(0, 0.02f, 0), new Vector3(0.16f, 0.12f, 0.025f), Iron, collider: false);
+            Cyl("BaltaSapı", axe, new Vector3(0.05f, 0.38f, 0), new Vector3(0.035f, 0.36f, 0.035f), Raw, new Vector3(0, 0, -8f), false);
+
+            // sağ duvarda askı tahtası ve paltolar
+            var pegs = Group("Askı", t, new Vector3(W / 2f - 0.05f, 2.05f, -1.6f), -90f).transform;
+            Box("Tahta", pegs, Vector3.zero, new Vector3(1.6f, 0.12f, 0.04f), Dark, collider: false);
+            for (int i = 0; i < 3; i++)
+            {
+                Cyl("Çivi", pegs, new Vector3(-0.55f + i * 0.55f, 0, 0.08f), new Vector3(0.03f, 0.07f, 0.03f), Dark, new Vector3(90f, 0, 0), false);
+                if (i != 1)
+                    ProcMesh.Place("Palto", pegs, new Vector3(-0.55f + i * 0.55f, -0.04f, 0.14f), Vector3.zero, Vector3.one * 0.95f, ProcMesh.Coat(i == 0 ? 1.05f : 0.75f, i),
+                        Cloth("coat" + i, i == 0 ? new Color(0.17f, 0.15f, 0.13f) : new Color(0.3f, 0.22f, 0.14f)));
+            }
+            // sağ duvarda teneke ve kavanoz rafı
+            var shelf = Group("Raf", t, new Vector3(W / 2f - 0.2f, 1.55f, 1.2f), -90f).transform;
+            Box("Tahta", shelf, Vector3.zero, new Vector3(1.6f, 0.04f, 0.3f), Raw, collider: false);
+            foreach (var x in new[] { -0.7f, 0.7f }) Box("Kulak", shelf, new Vector3(x, -0.12f, 0.08f), new Vector3(0.04f, 0.22f, 0.04f), Dark, collider: false);
+            for (int i = 0; i < 6; i++)
+            {
+                float x = -0.65f + i * 0.26f;
+                if (i % 3 == 2) Cyl("Kavanoz", shelf, new Vector3(x, 0.1f, 0), new Vector3(0.11f, 0.08f, 0.11f), M.Get("jar_glass_dim", new Color(0.35f, 0.38f, 0.3f), 0.85f), collider: false);
+                else Cyl("Teneke", shelf, new Vector3(x, 0.1f, 0), new Vector3(0.12f, 0.08f + (i % 2) * 0.03f, 0.12f), M.Get("detail_tin_" + (i % 3), Color.Lerp(new Color(0.35f, 0.33f, 0.28f), new Color(0.2f, 0.16f, 0.12f), (i % 3) / 2f), 0.5f, 0.6f), collider: false);
+            }
+
+            // yerde post (ortada, düz; çarpışmasız)
+            var rug = Group("YerPostu", t, new Vector3(0.6f, 0.012f, 0.5f), 15f).transform;
+            rug.localRotation = Quaternion.Euler(90f, 15f, 0);
+            Box("Deri", rug, Vector3.zero, new Vector3(1.5f, 2.0f, 0.02f), Cloth("rugpelt", new Color(0.17f, 0.12f, 0.08f)), collider: false);
+            foreach (var sx in new[] { -1f, 1f }) foreach (var sy in new[] { -0.7f, 0.7f })
+                    Box("Bacak", rug, new Vector3(sx * 0.9f, sy, 0), new Vector3(0.45f, 0.2f, 0.02f), Cloth("rugpelt", new Color(0.17f, 0.12f, 0.08f)), new Vector3(0, 0, sx * sy * 25f), false);
+
+            // su kovası ve fıçı: sağ ön köşe
+            var bucket = M.Get("detail_bucket", new Color(0.24f, 0.23f, 0.21f), 0.4f, 0.5f);
+            Cyl("Kova", t, new Vector3(4.4f, 0.17f, -3.3f), new Vector3(0.32f, 0.17f, 0.32f), Mid, null, false);
+            Cyl("KovaÇemberi", t, new Vector3(4.4f, 0.28f, -3.3f), new Vector3(0.34f, 0.02f, 0.34f), bucket, null, false);
+            Cyl("Su", t, new Vector3(4.4f, 0.3f, -3.3f), new Vector3(0.29f, 0.005f, 0.29f), M.Get("bucket_water", new Color(0.05f, 0.06f, 0.07f), 0.95f), null, false);
+            Cyl("Fıçı", t, new Vector3(4.45f, 0.45f, -2.55f), new Vector3(0.6f, 0.45f, 0.6f), Mid, null, false);
+            foreach (var y in new[] { 0.15f, 0.75f }) Cyl("FıçıÇemberi", t, new Vector3(4.45f, y, -2.55f), new Vector3(0.62f, 0.025f, 0.62f), Iron, null, false);
+
+            // ateşi olmayan kulübe: demir soba ve tavana çıkan boru (sağ arka köşe yerine sol orta duvar dibi)
+            if (k == "giris" || k == "kesim" || k == "hizar")
+            {
+                var st = Group("DemirSoba", t, new Vector3(-W / 2f + 0.65f, 0, -0.6f)).transform;
+                Box("Gövde", st, new Vector3(0, 0.45f, 0), new Vector3(0.6f, 0.6f, 0.8f), Iron, collider: false);
+                foreach (var x in new[] { -0.25f, 0.25f }) foreach (var z in new[] { -0.32f, 0.32f }) Box("Ayak", st, new Vector3(x, 0.07f, z), new Vector3(0.06f, 0.14f, 0.06f), Iron, collider: false);
+                Box("AteşKapağı", st, new Vector3(0.305f, 0.45f, 0), new Vector3(0.01f, 0.22f, 0.3f), M.Emissive("stove_glow_dim", new Color(1f, 0.3f, 0.06f), 0.5f), collider: false);
+                Cyl("Boru", st, new Vector3(0, 0.75f + (H - 0.95f) / 2f, 0.2f), new Vector3(0.14f, (H - 0.95f) / 2f, 0.14f), Iron, null, false);
+                var sl = PointLight("SobaIşığı", st, new Vector3(0.6f, 0.4f, 0), new Color(1f, 0.45f, 0.18f), 0.6f, 2.6f);
+                sl.gameObject.AddComponent<LightFlicker>().Init(sl, 0.2f);
+            }
+            // kirişe asılı fener (arka orta), sönük sıcak ışık
+            var hang = Group("AsılıFener", t, new Vector3(1.8f, H - 0.3f, 2.4f)).transform;
+            Box("Zincir", hang, new Vector3(0, -0.25f, 0), new Vector3(0.012f, 0.5f, 0.012f), Iron, collider: false);
+            Cyl("FenerCamı", hang, new Vector3(0, -0.62f, 0), new Vector3(0.14f, 0.11f, 0.14f), M.Emissive("lantern_glass_dim", new Color(1f, 0.55f, 0.22f), 0.7f), null, false);
+            Cyl("FenerKapağı", hang, new Vector3(0, -0.48f, 0), new Vector3(0.17f, 0.025f, 0.17f), Iron, null, false);
+            Cyl("FenerTabanı", hang, new Vector3(0, -0.75f, 0), new Vector3(0.17f, 0.025f, 0.17f), Iron, null, false);
+            PointLight("FenerIşığı", hang, new Vector3(0, -0.9f, 0), new Color(1f, 0.62f, 0.32f), 0.9f, 5f);
         }
 
         // ---------------------------------------------------------------- ortak parçalar

@@ -211,8 +211,17 @@ namespace Dedektif3D.World
             if (tex == _roof) return "roof";
             if (tex == _cobble) return "cobble";
             if (tex == _floor) return "floor";
-            if (tex == _noise) return "stone";
+            // Gürültü dokusu yalnızca taş adlı malzemelerde fotoğraf taş dokusuna döner. Eskiden hepsi dönüyordu:
+            // hayvan postu, tüy, kumaş, çuval, ot, kâğıt ve harita taş duvar gibi görünüyordu.
+            if (tex == _noise) return StoneLike(key) ? "stone" : null;
             return null;
+        }
+
+        static readonly string[] StoneWords = { "stone", "rock", "rubble", "plinth", "quoin", "drystone", "grave", "mountain", "cliff", "ruin", "ground_", "ashwall", "charred", "cini" };
+        static bool StoneLike(string key)
+        {
+            foreach (var w in StoneWords) if (key.Contains(w)) return true;
+            return false;
         }
 
         static uint StableHash(string s)

@@ -39,7 +39,7 @@ namespace Dedektif3D.World
 
         public static AnimalLife Horse(Transform parent, Vector3 pos, float yaw, Color color, bool tethered = true)
         {
-            var coat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.32f, 0f, M.NoiseTexture);
+            var coat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.12f, 0f, ProceduralTextures.Fur);
             var a = Quadruped(parent, pos, yaw, ProcMesh.Beast.Horse, coat, AnimalLife.Kind.Horse, "At");
             var hair = M.Get("mane", new Color(0.05f, 0.04f, 0.03f), 0.25f);
             var leather = M.Get("harness", new Color(0.08f, 0.05f, 0.03f), 0.55f);
@@ -63,7 +63,9 @@ namespace Dedektif3D.World
 
         public static AnimalLife Cow(Transform parent, Vector3 pos, float yaw, Color color)
         {
-            var coat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.3f, 0f, M.NoiseTexture);
+            // Açık renk istenen inek porselen gibi bembeyaz görünmesin: 1887 köy ineği yerli kır / kızıl kahve
+            if (color.grayscale > 0.55f) color = new Color(0.62f, 0.52f, 0.4f);
+            var coat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.12f, 0f, ProceduralTextures.Fur);
             var a = Quadruped(parent, pos, yaw, ProcMesh.Beast.Cow, coat, AnimalLife.Kind.Cow, "İnek");
             var col = a.gameObject.AddComponent<BoxCollider>(); col.center = new Vector3(0, 1.05f, 0); col.size = new Vector3(0.75f, 0.9f, 1.9f);
             a.tethered = true; a.speed = 0.6f;
@@ -72,7 +74,7 @@ namespace Dedektif3D.World
 
         public static AnimalLife Dog(Transform parent, Vector3 pos, Color color)
         {
-            var coat = M.Get("dog_" + ColorUtility.ToHtmlStringRGB(color), color, 0.22f, 0f, M.NoiseTexture);
+            var coat = M.Get("dog_" + ColorUtility.ToHtmlStringRGB(color), color, 0.12f, 0f, ProceduralTextures.Fur);
             var a = Quadruped(parent, Ground(pos), Random.Range(0f, 360f), ProcMesh.Beast.Dog, coat, AnimalLife.Kind.Dog, "Köpek");
             Box("BurunUcu", a.head, new Vector3(0, -0.045f, 0.27f), new Vector3(0.035f, 0.03f, 0.02f), M.Get("dog_dark", new Color(0.04f, 0.035f, 0.03f), 0.5f), null, false);
             a.speed = 3.2f; a.roam = 9f;
@@ -81,7 +83,7 @@ namespace Dedektif3D.World
 
         public static AnimalLife Cat(Transform parent, Vector3 pos, Color color)
         {
-            var coat = M.Get("cat_" + ColorUtility.ToHtmlStringRGB(color), color, 0.3f, 0f, M.NoiseTexture);
+            var coat = M.Get("cat_" + ColorUtility.ToHtmlStringRGB(color), color, 0.12f, 0f, ProceduralTextures.Fur);
             var a = Quadruped(parent, Ground(pos), Random.Range(0f, 360f), ProcMesh.Beast.Cat, coat, AnimalLife.Kind.Cat, "Kedi");
             var eye = M.Emissive("cat_eye", new Color(0.7f, 0.85f, 0.25f), 0.9f);
             foreach (var x in new[] { -0.018f, 0.018f }) Box("Göz", a.head, new Vector3(x, 0.012f, 0.05f), new Vector3(0.012f, 0.008f, 0.004f), eye, null, false);
@@ -93,7 +95,7 @@ namespace Dedektif3D.World
         {
             var g = Group(k == ProcMesh.BirdKind.Pigeon ? "Güvercin" : k == ProcMesh.BirdKind.Rooster ? "Horoz" : "Tavuk", parent, Ground(pos), Random.Range(0f, 360f)).transform;
             Color c = k == ProcMesh.BirdKind.Pigeon ? new Color(0.42f, 0.44f, 0.5f) : k == ProcMesh.BirdKind.Rooster ? new Color(0.45f, 0.2f, 0.08f) : (Random.value > 0.5f ? new Color(0.62f, 0.45f, 0.26f) : new Color(0.82f, 0.78f, 0.7f));
-            var feather = M.Get("feather_" + ColorUtility.ToHtmlStringRGB(c), c, 0.25f, 0f, M.NoiseTexture);
+            var feather = M.Get("feather_" + ColorUtility.ToHtmlStringRGB(c), c, 0.12f, 0f, ProceduralTextures.Fur);
             var body = Group("Gövde", g, Vector3.zero).transform;
             float legH = k == ProcMesh.BirdKind.Pigeon ? 0.06f : 0.12f;
             ProcMesh.Place("KuşMesh", body, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.Bird(k), feather);

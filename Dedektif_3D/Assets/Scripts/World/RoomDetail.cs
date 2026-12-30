@@ -160,6 +160,42 @@ namespace Dedektif3D.World
                         advance = w + 0.03f;
                         break;
                     }
+                    case "cafe":
+                    {
+                        int kind = n % 4;
+                        var copper = M.Get("detail_copper", new Color(0.6f, 0.32f, 0.17f), 0.7f, 0.85f);
+                        var porcelain = M.Get("porcelain", new Color(0.85f, 0.82f, 0.75f), 0.6f);
+                        if (!skip)
+                        {
+                            if (kind == 0)        // tabaklı ince belli çay bardakları
+                                for (int k = 0; k < 3; k++)
+                                {
+                                    float bx = x + 0.06f + k * 0.1f;
+                                    C(g, new Vector3(bx, y + 0.024f, 0.2f), new Vector3(0.085f, 0.004f, 0.085f), porcelain);
+                                    C(g, new Vector3(bx, y + 0.07f, 0.2f), new Vector3(0.045f, 0.045f, 0.045f), M.Get("tea", new Color(0.55f, 0.14f, 0.05f), 0.9f));
+                                }
+                            else if (kind == 1)   // bakır cezve, sapı dışa
+                            {
+                                ProcMesh.Place("Cezve", g, new Vector3(x + 0.08f, y + 0.02f, 0.2f), Vector3.zero, Vector3.one,
+                                    ProcMesh.Lathe("cezve", new[] { new Vector2(0f, 0f), new Vector2(0.05f, 0f), new Vector2(0.055f, 0.04f), new Vector2(0.04f, 0.09f), new Vector2(0.046f, 0.11f), new Vector2(0.04f, 0.105f), new Vector2(0f, 0.1f) }, 14), copper);
+                                B(g, new Vector3(x + 0.08f, y + 0.1f, 0.3f), new Vector3(0.015f, 0.015f, 0.16f), copper, new Vector3(-15f, 0, 0));
+                            }
+                            else if (kind == 2)   // kahve tenekesi, kâğıt etiketli
+                            {
+                                float h = Mathf.Min(room, 0.18f);
+                                C(g, new Vector3(x + 0.07f, y + 0.02f + h / 2f, 0.2f), new Vector3(0.12f, h / 2f, 0.12f), M.Get("detail_coffee_tin", new Color(0.16f, 0.22f, 0.14f), 0.5f, 0.6f));
+                                B(g, new Vector3(x + 0.07f, y + 0.02f + h / 2f, 0.262f), new Vector3(0.08f, h * 0.45f, 0.004f), Paper);
+                            }
+                            else                  // üst üste fincan ve tabaklar
+                                for (int k = 0; k < 3 && 0.05f + k * 0.055f < room; k++)
+                                {
+                                    C(g, new Vector3(x + 0.07f, y + 0.024f + k * 0.055f, 0.2f), new Vector3(0.1f, 0.004f, 0.1f), porcelain);
+                                    C(g, new Vector3(x + 0.07f, y + 0.05f + k * 0.055f, 0.2f), new Vector3(0.065f, 0.022f, 0.065f), porcelain);
+                                }
+                        }
+                        advance = kind == 0 ? 0.34f : 0.22f;
+                        break;
+                    }
                     case "tins":
                     {
                         float h = Mathf.Min(room, 0.16f + 0.08f * b);
@@ -529,7 +565,8 @@ namespace Dedektif3D.World
         {
             switch (key)
             {
-                case "bakkal": case "manav": case "tutuncu": case "kahvehane": case "hekim": return "jars";
+                case "kahvehane": return "cafe";   // ince belli bardak, bakır cezve, kahve tenekesi, fincan (eczane şişesi değil)
+                case "bakkal": case "manav": case "tutuncu": case "hekim": return "jars";
                 case "sahaf": case "muhtar": case "muhtarlik": case "telgrafhane": case "sinema": return "books";
                 case "ayakkabici": return "boots";
                 case "oduncu": case "demirci": case "hurdaci": case "tupcu": case "ahir": return "tins";

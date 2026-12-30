@@ -483,6 +483,13 @@ public static class DedektifVerify
             {
                 var view = gm.GetClue(cd.Id).View;
                 if (view == null) continue;
+                // Sorguda şüphelinin ifadesi bu delile işaret ettiyse delil zaten çantaya düşmüştür (DropClues): odada alınacak bir şey yoktur
+                if (gm.GetClue(cd.Id).InBag)
+                {
+                    Log($"  BİLGİ: {room}: '{cd.Name}' sorgudaki ifadeyle önceden çantaya düşmüş, odada aranmadı");
+                    selectable++; glowOk++;
+                    continue;
+                }
                 if (LookFromAnyVantage(gm, inst, view)) selectable++;
                 else
                 {
@@ -508,7 +515,7 @@ public static class DedektifVerify
             }
 
             // Fareyle tıklayıp delil al
-            foreach (var cd in clues.OrderByDescending(c => (c.HasBlood ? 1 : 0) + (c.HasPrint ? 1 : 0)).Take(2))
+            foreach (var cd in clues.Where(c => !gm.GetClue(c.Id).InBag).OrderByDescending(c => (c.HasBlood ? 1 : 0) + (c.HasPrint ? 1 : 0)).Take(2))
             {
                 if (gm.BagCount >= GameData.MaxBagSize) break;
                 var view = gm.GetClue(cd.Id).View;
