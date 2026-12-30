@@ -63,8 +63,16 @@ namespace Dedektif3D.World
             block.AddComponent<BoxCollider>().size = new Vector3(5.2f, 1.2f, 5.6f);
             foreach (var p in new[] { new Vector3(-2.9f, 0, -3f), new Vector3(2.9f, 0, 3f) })
             {
-                Box("YerFeneri", cs, p + Vector3.up * 0.18f, new Vector3(0.22f, 0.36f, 0.22f), M.Emissive("lantern_rural", new Color(1f, 0.7f, 0.35f), 3f), collider: false);
-                var l = PointLight("FenerIşığı", cs, p + Vector3.up * 0.5f, new Color(1f, 0.7f, 0.4f), 6f, 11f);
+                // Yere bırakılmış gaz feneri: demir taban ve kapak, isli cam, tel sap (parlayan kutu değil)
+                var lan = Group("YerFeneri", cs, p).transform;
+                var lanIron = M.Get("lantern_iron", new Color(0.07f, 0.065f, 0.06f), 0.45f, 0.6f);
+                Cyl("Taban", lan, new Vector3(0, 0.03f, 0), new Vector3(0.2f, 0.03f, 0.2f), lanIron, null, false);
+                Cyl("Cam", lan, new Vector3(0, 0.17f, 0), new Vector3(0.13f, 0.11f, 0.13f), M.Emissive("lantern_glass_dim", new Color(1f, 0.55f, 0.22f), 0.7f), null, false);
+                for (int k = 0; k < 4; k++) Box("Tel", lan, Quaternion.Euler(0, k * 90f + 45f, 0) * new Vector3(0, 0.17f, 0.075f), new Vector3(0.012f, 0.24f, 0.012f), lanIron, null, false);
+                Cyl("Kapak", lan, new Vector3(0, 0.31f, 0), new Vector3(0.17f, 0.03f, 0.17f), lanIron, null, false);
+                Cyl("Baca", lan, new Vector3(0, 0.36f, 0), new Vector3(0.06f, 0.04f, 0.06f), lanIron, null, false);
+                Box("Sap", lan, new Vector3(0, 0.43f, 0), new Vector3(0.14f, 0.012f, 0.012f), lanIron, null, false);
+                var l = PointLight("FenerIşığı", cs, p + Vector3.up * 0.75f, new Color(1f, 0.66f, 0.36f), 3.2f, 10f);
                 l.gameObject.AddComponent<LightFlicker>().Init(l, 0.08f);
             }
             // Yerel rehber (Bekçi Rıfat / Tüccar İlyas) olay yerinde beklemez: GameManager onu yol arkadaşı olarak kurar

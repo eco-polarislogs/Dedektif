@@ -103,7 +103,7 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Baca dumanı (yavaş yükselen gri bulutçuklar).</summary>
-        public static void ChimneySmoke(Transform parent, Vector3 localPos)
+        public static void ChimneySmoke(Transform parent, Vector3 localPos, float size = 1f, float alpha = 0.24f)
         {
             if (ParticleShader == null) return;
             var go = new GameObject("BacaDumanı");
@@ -112,8 +112,8 @@ namespace Dedektif3D.World
             go.transform.localRotation = Quaternion.Euler(-90, 0, 0);
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
-            main.startLifetime = 6f; main.startSpeed = 0.7f; main.startSize = new ParticleSystem.MinMaxCurve(0.6f, 1.4f);
-            main.startColor = new Color(1f, 1f, 1f, 0.24f); main.maxParticles = 60; main.prewarm = true;
+            main.startLifetime = 6f; main.startSpeed = 0.7f; main.startSize = new ParticleSystem.MinMaxCurve(0.6f * size, 1.4f * size);
+            main.startColor = new Color(1f, 1f, 1f, alpha); main.maxParticles = 60; main.prewarm = true;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = ps.emission; em.rateOverTime = 4;
             var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 8; sh.radius = 0.15f;

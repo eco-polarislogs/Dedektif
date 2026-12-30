@@ -489,7 +489,7 @@ namespace Dedektif3D.World
         {
             var g = new GameObject("PoliceTape");
             g.transform.SetParent(parent, false);
-            var tapeMat = M.Emissive("tape_yellow", new Color(1f, 0.85f, 0.1f), 0.5f);
+            var tapeMat = M.Emissive("tape_yellow_dim", new Color(0.95f, 0.8f, 0.12f), 0.1f);   // gece seçilir ama parlamaz
             var postMat = M.Get("iron", new Color(0.08f, 0.08f, 0.09f), 0.5f, 0.7f);
             Cyl("PostA", g.transform, a + Vector3.up * 0.5f, new Vector3(0.08f, 0.5f, 0.08f), postMat, collider: false);
             Cyl("PostB", g.transform, b + Vector3.up * 0.5f, new Vector3(0.08f, 0.5f, 0.08f), postMat, collider: false);

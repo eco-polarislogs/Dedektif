@@ -444,12 +444,12 @@ namespace Dedektif3D.World
 
             Track(Terrain.Build(town, new GroundPalette
             {
-                Grass = new Color(0.1f, 0.12f, 0.1f),
-                Mud = new Color(0.16f, 0.13f, 0.12f),
+                Grass = new Color(0.115f, 0.1f, 0.075f),   // çam iğnesi ve çürümüş yaprak örtüsü
+                Mud = new Color(0.22f, 0.17f, 0.13f),       // yürünmüş patika: örtüden açık, çiğnenmiş toprak
                 Cobble = new Color(0.2f, 0.19f, 0.2f),
                 Rock = new Color(0.14f, 0.13f, 0.15f),
                 Wetness = 0.3f,
-                MudSpread = 0.5f,
+                MudSpread = 0.15f,
             }));
 
             var parent = Group("Kulübeler", town, Vector3.zero).transform;
@@ -502,8 +502,6 @@ namespace Dedektif3D.World
                 var p = crime + Quaternion.Euler(0, i * 30f + Random.Range(-10f, 10f), 0) * Vector3.forward * Random.Range(7f, 15f);
                 if (Free(p, 2.5f)) DeadTree(deadParent, OnGround(p, -0.2f), Random.Range(0.8f, 1.3f), i);
             }
-            for (int i = 0; i < 10; i++)
-                TownProps.Puddle(town, OnGround(crime + new Vector3(Random.Range(-12f, 12f), 0, Random.Range(-12f, 12f)), 0.02f), Random.Range(1.5f, 3.5f));
 
             var spawnNode = nodes.TryGetValue("giris", out var g0) ? g0 : Vector3.zero;
             PlayerSpawn = OnGround(spawnNode + new Vector3(2f, 0, 3f), 0.15f);
@@ -536,6 +534,7 @@ namespace Dedektif3D.World
             var walk = new List<Vector3>();
             foreach (var t in trails) if (t.Count > 4) walk.Add(t[t.Count / 2] + Vector3.up * 0.1f);
             WalkPoints.AddRange(walk);
+            ForestDressing(forest, nodes, trails, crime);
 
             // Mor sis: yerde sürünen, bataklıkta en yoğun
             Effects.GroundFog(town, new Vector3(0, 1f, 0), new Vector3(170, 2.5f, 125), 120, 0.2f);
@@ -550,10 +549,18 @@ namespace Dedektif3D.World
             var log = M.Wood(new Color(0.14f, 0.1f, 0.08f));
             for (int i = 0; i < 4; i++) Cyl("Odun", g, new Vector3(0, 0.12f, 0), new Vector3(0.12f, 0.45f, 0.12f), log, new Vector3(90f, i * 45f, 0), false);
             for (int i = 0; i < 8; i++) TownTerrain.Rock("Taş", g, Quaternion.Euler(0, i * 45f, 0) * Vector3.forward * 0.75f, Vector3.one * 0.3f, M.Get("rock_kara", new Color(0.14f, 0.13f, 0.15f), 0.1f, 0f, M.NoiseTexture), i, false);
-            Sphere("Kor", g, new Vector3(0, 0.15f, 0), new Vector3(0.6f, 0.2f, 0.6f), M.Emissive("embers", new Color(1f, 0.35f, 0.1f), 3f));
-            var l = PointLight("AteşIşığı", g, new Vector3(0, 0.8f, 0), new Color(1f, 0.55f, 0.25f), 5f, 12f);
+            ProcMesh.Place("KorYatağı", g, new Vector3(0, 0.05f, 0), Vector3.zero, new Vector3(0.42f, 1f, 0.42f), ForestFloor.Pool(1), ForestFloor.CoalsMat);
+            ProcMesh.Place("Kül", g, new Vector3(0, 0.035f, 0), new Vector3(0, 40f, 0), new Vector3(0.62f, 1f, 0.62f), ForestFloor.Pool(2), M.Get("ash", new Color(0.12f, 0.11f, 0.1f), 0.05f));
+            for (int i = 0; i < 4; i++)
+            {
+                var f = ProcMesh.Place("Alev", g, new Vector3(Mathf.Cos(i * 1.7f) * 0.1f, 0.08f, Mathf.Sin(i * 1.7f) * 0.1f), new Vector3(0, i * 70f, 0),
+                                       Vector3.one * (i == 0 ? 1.1f : 0.65f + i * 0.08f), ForestFloor.Flame(i), ForestFloor.FlameMat);
+                f.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                f.AddComponent<FlameFlicker>();
+            }
+            var l = PointLight("AteşIşığı", g, new Vector3(0, 0.8f, 0), new Color(1f, 0.52f, 0.22f), 4f, 11f);
             l.gameObject.AddComponent<LightFlicker>().Init(l, 0.25f);
-            Effects.ChimneySmoke(g, new Vector3(0, 0.3f, 0));
+            Effects.ChimneySmoke(g, new Vector3(0, 0.7f, 0), 0.4f, 0.1f);
             _occupied.Add(pos);
         }
 
@@ -588,14 +595,218 @@ namespace Dedektif3D.World
         void GreatPine(Transform parent, Vector3 pos)
         {
             var g = Group("UluÇam", parent, pos).transform;
-            var bark = M.Wood(new Color(0.16f, 0.11f, 0.08f));
-            Cyl("Gövde", g, new Vector3(0, 9f, 0), new Vector3(2.6f, 9f, 2.6f), bark);
-            for (int i = 0; i < 5; i++)
-                Cyl("Kök", g, new Vector3(0, 0.3f, 0), new Vector3(0.5f, 1.6f, 0.5f), bark, new Vector3(70f, i * 72f, 0), false);
-            PropFactory.PineTree(g, new Vector3(0, 6f, 0), 4.2f);
-            Box("KanlıKabuk", g, new Vector3(0, 1.65f, -1.28f), new Vector3(0.5f, 0.35f, 0.04f), M.Get("blood_dry", new Color(0.3f, 0.03f, 0.03f), 0.4f), null, false);
-            Box("DevrikFener", g, new Vector3(1.4f, 0.15f, -2f), new Vector3(0.25f, 0.35f, 0.25f), M.Get("lantern_off", new Color(0.15f, 0.13f, 0.1f), 0.5f, 0.6f), new Vector3(0, 0, 85f), false);
+            var bark = M.Get("ulu_bark", new Color(0.2f, 0.14f, 0.1f), 0.06f, 0f, M.WoodTexture);
+            ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ForestFloor.GreatTrunk(), bark);
+            var col = g.gameObject.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0.1f, 10f, -0.1f); col.radius = 1.45f; col.height = 20f;
+            var needles = M.PineNeedles(new Color(0.13f, 0.24f, 0.16f));
+            int ti = 0;
+            foreach (var tip in ForestFloor.GreatBranchTips())
+                NatureMeshes.Place("DalTacı", g, tip + Vector3.down * 0.9f, new Vector3(3.6f, 2.4f, 3.6f), NatureMeshes.PineCanopy(ti++), needles, ti * 47f);
+            NatureMeshes.Place("Tepe", g, new Vector3(0.3f, 14.5f, -0.1f), new Vector3(6.5f, 9f, 6.5f), NatureMeshes.PineCanopy(3), needles);
+            Box("KanlıKabuk", g, new Vector3(0.1f, 1.65f, -1.4f), new Vector3(0.5f, 0.35f, 0.1f), M.Get("blood_dry", new Color(0.3f, 0.03f, 0.03f), 0.4f), null, false);
+            Box("DevrikFener", g, new Vector3(2.3f, 0.15f, -2.4f), new Vector3(0.25f, 0.35f, 0.25f), M.Get("lantern_off", new Color(0.15f, 0.13f, 0.1f), 0.5f, 0.6f), new Vector3(0, 0, 85f), false);
             _occupied.Add(pos);
+        }
+
+        /// <summary>
+        /// Orman zemini: eğrelti ve ot (patika kenarı sık), kesik kütükler (kesim alanında yoğun), devrik ağaçlar, tomruk yığını,
+        /// mantar öbekleri, bataklıkta koyu göletler ile saz-kamış, patika ortalarında direğe asılı sönük fenerler.
+        /// Küçük parçalar malzeme ve hücre başına birleştirilir (tek tek obje değil).
+        /// </summary>
+        void ForestDressing(Transform forest, Dictionary<string, Vector3> nodes, List<List<Vector3>> trails, Vector3 crime)
+        {
+            var rnd = new System.Random(5150);
+            float R() => (float)rnd.NextDouble();
+            float Rr(float a, float b) => a + (b - a) * R();
+            var trailPts = new List<Vector3>();
+            foreach (var t in trails) for (int i = 0; i < t.Count; i += 2) trailPts.Add(t[i]);
+            float TrailDist(Vector3 p)
+            {
+                float best = 1e9f;
+                foreach (var q in trailPts) { float dx = q.x - p.x, dz = q.z - p.z, d = dx * dx + dz * dz; if (d < best) best = d; }
+                return Mathf.Sqrt(best);
+            }
+            float NodeDist(Vector3 p)
+            {
+                float best = 1e9f;
+                foreach (var q in nodes.Values) { float d = (new Vector2(q.x - p.x, q.z - p.z)).magnitude; if (d < best) best = d; }
+                return best;
+            }
+            Vector3 Rand() => new Vector3(Rr(-84f, 84f), 0, Rr(-60f, 64f));
+            var small = new ForestFloor.Batch();   // gölgesiz: eğrelti, ot, saz, mantar
+            var solid = new ForestFloor.Batch();   // gölgeli: kütük, devrik ağaç
+            float bogR(Vector3 p) => new Vector2(p.x - crime.x, p.z - crime.z).magnitude;
+
+            // eğrelti: patikadan ve açıklıktan uzakta, öbek öbek
+            for (int i = 0, placed = 0; i < 4000 && placed < 650; i++)
+            {
+                var c = Rand();
+                if (TrailDist(c) < 2.6f || NodeDist(c) < 6f || bogR(c) < 9f || !Free(c, 1.4f)) continue;
+                int n = 1 + rnd.Next(4);
+                for (int k = 0; k < n && placed < 650; k++)
+                {
+                    var p = c + new Vector3(Rr(-1.6f, 1.6f), 0, Rr(-1.6f, 1.6f));
+                    if (TrailDist(p) < 2.2f) continue;
+                    small.Add(ForestFloor.Fern(rnd.Next(4)), R() < 0.22f ? ForestFloor.FernDryMat : ForestFloor.FernMat, OnGround(p, -0.04f), Rr(0, 360), Vector3.one * Rr(0.7f, 1.45f));
+                    placed++;
+                }
+            }
+            // ot öbekleri: yarısı patika kenarı boyunca (yürünen şeridi çerçeveler), yarısı ormanın içinde
+            for (int i = 0, placed = 0; i < 6000 && placed < 1400; i++)
+            {
+                Vector3 p;
+                if (placed % 2 == 0 && trailPts.Count > 0)
+                {
+                    var q = trailPts[rnd.Next(trailPts.Count)];
+                    float a = R() * Mathf.PI * 2f, d = Rr(1.5f, 3.4f);
+                    p = q + new Vector3(Mathf.Cos(a) * d, 0, Mathf.Sin(a) * d);
+                    if (TrailDist(p) < 1.45f) continue;
+                }
+                else { p = Rand(); if (TrailDist(p) < 1.6f) continue; }
+                if (NodeDist(p) < 3.5f) continue;
+                small.Add(ForestFloor.GrassTuft(rnd.Next(4)), ForestFloor.GrassMat, OnGround(p, -0.02f), Rr(0, 360), Vector3.one * Rr(0.7f, 1.4f));
+                placed++;
+            }
+
+            // kesik kütükler: ormanda seyrek, kesim alanında sık
+            var stumpPos = new List<Vector3>();
+            void Stump(Vector3 p, float s)
+            {
+                int v = rnd.Next(4);
+                var g = OnGround(p, -0.04f); float yaw = Rr(0, 360);
+                solid.Add(ForestFloor.Stump(v), R() < 0.5f ? ForestFloor.MossyBarkMat : ForestFloor.BarkMat, g, yaw, Vector3.one * s);
+                solid.Add(ForestFloor.StumpTop(v), ForestFloor.CutWoodMat, g, yaw, Vector3.one * s);
+                stumpPos.Add(g); _occupied.Add(g);
+            }
+            for (int i = 0, placed = 0; i < 600 && placed < 40; i++)
+            {
+                var p = Rand();
+                if (TrailDist(p) < 3f || NodeDist(p) < 6f || !Free(p, 2f)) continue;
+                Stump(p, Rr(0.8f, 1.5f)); placed++;
+            }
+            if (nodes.TryGetValue("kesim", out var cut))
+                for (int i = 0, placed = 0; i < 300 && placed < 22; i++)
+                {
+                    float a = R() * Mathf.PI * 2f, d = Rr(5f, 15f);
+                    var p = cut + new Vector3(Mathf.Cos(a) * d, 0, Mathf.Sin(a) * d);
+                    if (TrailDist(p) < 2.4f || !Free(p, 1.8f)) continue;
+                    Stump(p, Rr(1f, 1.7f)); placed++;
+                }
+
+            // devrik ağaçlar (çarpışmalı)
+            void Log(Vector3 p, float yaw, float len, float s, Material mat)
+            {
+                int v = rnd.Next(4);
+                var g = OnGround(p, -0.05f);
+                solid.Add(ForestFloor.FallenLog(v, len), mat, g, yaw, Vector3.one * s);
+                var cgo = new GameObject("DevrikAğaçÇarpışma");
+                cgo.transform.SetParent(forest, false);
+                cgo.transform.localPosition = g + Vector3.up * 0.3f * s;
+                cgo.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+                cgo.AddComponent<BoxCollider>().size = new Vector3(len * s, 0.6f * s, 0.7f * s);
+                _occupied.Add(g); _occupied.Add(g + Quaternion.Euler(0, yaw, 0) * Vector3.right * len * 0.35f); _occupied.Add(g - Quaternion.Euler(0, yaw, 0) * Vector3.right * len * 0.35f);
+                // mantar öbeği kütüğün dibinde
+                int m = rnd.Next(3, 7);
+                for (int k = 0; k < m; k++)
+                {
+                    var mp = g + Quaternion.Euler(0, yaw, 0) * new Vector3(Rr(-len * 0.4f, len * 0.4f) * s, 0, (R() < 0.5f ? -1f : 1f) * Rr(0.35f, 0.55f) * s);
+                    small.Add(ProcMesh.Mushroom(), ForestFloor.MushroomMat, OnGround(mp, -0.01f), Rr(0, 360), Vector3.one * Rr(0.06f, 0.13f));
+                }
+            }
+            for (int i = 0, placed = 0; i < 800 && placed < 30; i++)
+            {
+                var p = Rand();
+                if (TrailDist(p) < 4.5f || NodeDist(p) < 8f || !Free(p, 3.5f)) continue;
+                float yaw = Rr(0, 180);
+                // gövdenin iki ucu da patikadan uzak olmalı
+                var axis = Quaternion.Euler(0, yaw, 0) * Vector3.right;
+                if (TrailDist(p + axis * 4f) < 3f || TrailDist(p - axis * 4f) < 3f) continue;
+                Log(p, yaw, Rr(5f, 9f), Rr(0.9f, 1.3f), R() < 0.6f ? ForestFloor.MossyBarkMat : ForestFloor.BarkMat);
+                placed++;
+            }
+            // kesim alanında tomruk yığını (3-2-1)
+            if (nodes.TryGetValue("kesim", out var cut2))
+            {
+                Vector3 pile = cut2;
+                for (int i = 0; i < 40; i++)
+                {
+                    float a = R() * Mathf.PI * 2f;
+                    var p = cut2 + new Vector3(Mathf.Cos(a) * 9f, 0, Mathf.Sin(a) * 9f);
+                    if (TrailDist(p) > 4f && Free(p, 3f)) { pile = p; break; }
+                }
+                if (pile != cut2)
+                {
+                    var g = OnGround(pile);
+                    float yaw = Rr(0, 180);
+                    var rot = Quaternion.Euler(0, yaw, 0);
+                    var w = M.Bark(new Color(0.26f, 0.19f, 0.13f));
+                    var ends = M.Wood(new Color(0.58f, 0.45f, 0.3f));
+                    int row = 0;
+                    foreach (int count in new[] { 3, 2, 1 })
+                    {
+                        for (int k = 0; k < count; k++)
+                        {
+                            var lp = g + rot * new Vector3(0, 0.3f + row * 0.52f, (k - (count - 1) / 2f) * 0.6f);
+                            var log = Cyl("Tomruk", forest, lp, new Vector3(0.58f, 2.6f, 0.58f), w, new Vector3(0, yaw, 90f), false);
+                            Cyl("TomrukUcu", log.transform, new Vector3(0, 1.001f, 0), new Vector3(0.96f, 0.002f, 0.96f), ends, null, false);
+                            Cyl("TomrukUcu", log.transform, new Vector3(0, -1.001f, 0), new Vector3(0.96f, 0.002f, 0.96f), ends, null, false);
+                        }
+                        row++;
+                    }
+                    var pc = new GameObject("TomrukYığınıÇarpışma");
+                    pc.transform.SetParent(forest, false); pc.transform.localPosition = g + Vector3.up * 0.8f; pc.transform.localRotation = rot;
+                    pc.AddComponent<BoxCollider>().size = new Vector3(5.2f, 1.6f, 1.9f);
+                    _occupied.Add(g);
+                }
+            }
+
+            // bataklık: koyu göletler, kenarlarında saz ve kamış; cesedin yanı açık kalır
+            var water = ForestFloor.BogWaterMat;
+            for (int i = 0, placed = 0; i < 200 && placed < 13; i++)
+            {
+                float a = R() * Mathf.PI * 2f, d = Rr(4f, 17f);
+                var p = crime + new Vector3(Mathf.Cos(a) * d, 0, Mathf.Sin(a) * d);
+                if (TrailDist(p) < 2.4f) continue;
+                float s = Rr(1.2f, 3.2f);
+                var pg = ProcMesh.Place("BataklıkGöleti", forest, OnGround(p, 0.03f), new Vector3(0, Rr(0, 360), 0), new Vector3(s, 1f, s * Rr(0.6f, 1f)), ForestFloor.Pool(rnd.Next(4)), water);
+                pg.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                int reeds = rnd.Next(3, 7);
+                for (int k = 0; k < reeds; k++)
+                {
+                    float ra = R() * Mathf.PI * 2f;
+                    var rp = p + new Vector3(Mathf.Cos(ra) * s * 0.85f, 0, Mathf.Sin(ra) * s * 0.7f);
+                    if (TrailDist(rp) < 1.8f) continue;
+                    int v = rnd.Next(4);
+                    var gp = OnGround(rp, -0.05f); float yaw = Rr(0, 360); var sc = Vector3.one * Rr(0.8f, 1.3f);
+                    small.Add(ForestFloor.Reeds(v), ForestFloor.ReedMat, gp, yaw, sc);
+                    if (R() < 0.5f) small.Add(ForestFloor.CattailHeads(v), ForestFloor.CattailMat, gp, yaw, sc);
+                }
+                placed++;
+            }
+
+            // patika ortalarında direğe asılı sönük kafile fenerleri (yol gösterir, ortalığı aydınlatmaz)
+            var post = M.Wood(new Color(0.22f, 0.16f, 0.11f));
+            var glass = M.Emissive("trail_lantern", new Color(1f, 0.62f, 0.3f), 1.2f);
+            var iron = M.Get("iron", new Color(0.08f, 0.08f, 0.09f), 0.5f, 0.7f);
+            foreach (var t in trails)
+            {
+                if (t.Count < 8) continue;
+                int mi = t.Count / 2;
+                var a = t[mi]; var b2 = t[Mathf.Min(t.Count - 1, mi + 2)];
+                var dir = b2 - a; dir.y = 0; if (dir.sqrMagnitude < 0.001f) continue; dir.Normalize();
+                var side = Vector3.Cross(Vector3.up, dir) * 1.9f;
+                var pp = OnGround(a + side);
+                var g = Group("PatikaFeneri", forest, pp, Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg).transform;
+                Box("Direk", g, new Vector3(0, 1f, 0), new Vector3(0.12f, 2f, 0.12f), post);
+                Box("Kol", g, new Vector3(-0.3f, 1.9f, 0), new Vector3(0.6f, 0.06f, 0.06f), post, null, false);
+                Box("Fener", g, new Vector3(-0.55f, 1.62f, 0), new Vector3(0.16f, 0.24f, 0.16f), glass, null, false);
+                Box("FenerKapak", g, new Vector3(-0.55f, 1.77f, 0), new Vector3(0.2f, 0.04f, 0.2f), iron, null, false);
+                Box("FenerTaban", g, new Vector3(-0.55f, 1.49f, 0), new Vector3(0.2f, 0.03f, 0.2f), iron, null, false);
+            }
+
+            int cells = small.Build(forest, "OrmanZemini", false) + solid.Build(forest, "OrmanKütükleri", true);
+            Debug.Log($"[KARAORMAN] orman zemini: {cells} birleşik parça, {stumpPos.Count} kütük");
         }
     }
 }

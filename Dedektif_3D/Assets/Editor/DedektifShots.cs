@@ -103,6 +103,25 @@ public static class DedektifShots
                     }
                     if (Mode.Contains("webexport") && (reg.Id == "yikikkoy" || reg.Id == "karaorman"))
                         yield return WebExport(cam, gm, town, reg.Id);
+                    if (Mode.Contains("orman") && town.NodePositions.Count > 0)
+                    {
+                        // Karaorman: her noktada göz hizasından patikaya doğru (gece ve alacakaranlık) + alçak kuşbakışı
+                        var keys = town.NodePositions.Keys.ToList();
+                        foreach (var hour in new[] { 22f, 18f })
+                        {
+                            DayNightCycle.Instance.ResetDay(hour); yield return new WaitForSeconds(0.6f);
+                            foreach (var k in keys)
+                            {
+                                var p0 = town.NodePositions[k];
+                                var other = keys.Where(o => o != k).OrderBy(o => (town.NodePositions[o] - p0).sqrMagnitude).First();
+                                var dir = town.NodePositions[other] - p0; dir.y = 0; dir.Normalize();
+                                var eye = p0 - dir * 3f; eye.y = town.Terrain != null ? town.Terrain.Height(eye.x, eye.z) + 1.7f : 1.7f;
+                                var at = p0 + dir * 14f; at.y = eye.y - 0.3f;
+                                Render(cam, eye, at, $"orman_{hour:00}_{k}");
+                            }
+                        }
+                        Render(cam, new Vector3(-40f, 34f, -70f), new Vector3(10f, 0f, 5f), "orman_18_genel", 1600, 900);
+                    }
                     if (Mode.Contains("cevre"))
                     {
                         // Gökyüzü, göl suyu ve mezarlık: gece ve gündüz
