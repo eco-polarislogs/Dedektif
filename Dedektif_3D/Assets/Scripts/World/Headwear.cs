@@ -90,16 +90,17 @@ namespace Dedektif3D.World
         public static void FlatCap(Transform head, int hash, Color? color = null)
         {
             var mat = color.HasValue ? M.Get("cap_" + ColorUtility.ToHtmlStringRGB(color.Value), color.Value, 0.2f) : M.Get("cap_" + (hash % CapColors.Length), CapColors[hash % CapColors.Length], 0.2f);
-            Cyl("Kasket", head, new Vector3(0, 0.15f, 0.01f), new Vector3(0.34f, 0.05f, 0.36f), mat, null, false);
-            Box("KasketSiperi", head, new Vector3(0, 0.12f, 0.17f), new Vector3(0.24f, 0.02f, 0.11f), mat, null, false);
+            // Yumuşak, öne yatık kasket ve kısa siper (yerel +Z yüz yönü: mesh -Z önlü, 180° döndürülür)
+            ProcMesh.Place("Kasket", head, new Vector3(0, 0.118f, 0.005f), new Vector3(0, 180, 0), Vector3.one * 1.38f, ProcMesh.FlatCap(), mat);
         }
 
         public static void Bowler(Transform head)
         {
             var felt = M.Get("bowler", new Color(0.07f, 0.065f, 0.06f), 0.3f);
-            Sphere("MelonTepe", head, new Vector3(0, 0.17f, 0), new Vector3(0.36f, 0.28f, 0.37f), felt);
-            Cyl("MelonKenar", head, new Vector3(0, 0.12f, 0), new Vector3(0.42f, 0.012f, 0.44f), felt, null, false);
-            Cyl("MelonBant", head, new Vector3(0, 0.145f, 0), new Vector3(0.315f, 0.02f, 0.325f), M.Get("hatband_dark", new Color(0.03f, 0.03f, 0.03f)), null, false);
+            // Melon: sert yuvarlak kubbe, yanlarda kıvrık kalkan dar kenar, ince grogren bant
+            ProcMesh.Place("MelonTepe", head, new Vector3(0, 0.12f, 0), new Vector3(0, 180, 0), Vector3.one * 1.42f, ProcMesh.BowlerCrown(), felt);
+            ProcMesh.Place("MelonKenar", head, new Vector3(0, 0.12f, 0), new Vector3(0, 90, 0), Vector3.one * 1.42f, ProcMesh.Brim(0.105f, 0.15f, 0.03f), felt);
+            ProcMesh.Place("MelonBant", head, new Vector3(0, 0.124f, 0), new Vector3(0, 180, 0), new Vector3(1.44f, 0.22f, 1.44f), ProcMesh.BowlerCrown(), M.Get("hatband_dark", new Color(0.03f, 0.03f, 0.03f)));
         }
 
         /// <summary>Kara film fötrü: önden kırık kenar, yanları hafif kalkık, tepesi ortadan ezik ve iki yandan tutamlı (dedektif.png).</summary>

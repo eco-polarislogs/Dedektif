@@ -161,26 +161,35 @@ namespace Dedektif3D.World
             var iron = M.Get("iron", new Color(0.08f, 0.08f, 0.09f), 0.5f, 0.7f);
             Box("Kol", g, new Vector3(0, 0, -0.18f), new Vector3(0.05f, 0.05f, 0.36f), iron, collider: false);
             Box("Kafes", g, new Vector3(0, -0.12f, -0.38f), new Vector3(0.2f, 0.28f, 0.2f), iron, collider: false);
-            Box("Alev", g, new Vector3(0, -0.12f, -0.38f), new Vector3(0.15f, 0.22f, 0.15f), M.Emissive("lampglow_warm", new Color(1f, 0.72f, 0.4f), 3.5f), collider: false);
+            Box("Alev", g, new Vector3(0, -0.12f, -0.38f), new Vector3(0.15f, 0.22f, 0.15f), M.Emissive("lampglow_warm", new Color(1f, 0.72f, 0.4f), 1.6f), collider: false);
             Prism("Şapka", g, new Vector3(0, 0.02f, -0.38f), new Vector3(0.28f, 0.14f, 0.28f), iron);
             var l = PointLight("FenerIşığı", g, new Vector3(0, -0.2f, -0.6f), new Color(1f, 0.72f, 0.42f), 1.3f, 4.5f);
             g.gameObject.AddComponent<LightFlicker>().Init(l, 0.08f);
         }
 
-        /// <summary>Işıklı renkli tabela (town_map_generated.png): koyu pano, parlayan çerçeve ve harfler, zemine vuran renkli ışık.</summary>
+        /// <summary>Boyalı ahşap tabela (1887): dükkânın renginde koyu pano, profilli çerçeve, panoya sığan soluk boya harfler,
+        /// yukarıdan kısık bir kuğu boynu fener. Parlama ve neon yok.</summary>
         static void NeonSign(Transform t, string text, Color neon, Vector3 pos, float width, float height = 0.8f, float textSize = 0.07f, float yRot = 0f)
         {
             var g = Group("Tabela", t, pos, yRot).transform;
-            string hex = ColorUtility.ToHtmlStringRGB(neon);
-            Box("Pano", g, Vector3.zero, new Vector3(width, height, 0.14f), M.Emissive("signback_" + hex, neon * 0.13f, 1f), collider: false);
-            var tube = M.Emissive("neon_" + hex, neon, 3.4f);
-            Box("IşıkÜst", g, new Vector3(0, height / 2f - 0.03f, -0.09f), new Vector3(width - 0.02f, 0.055f, 0.04f), tube, collider: false);
-            Box("IşıkAlt", g, new Vector3(0, -height / 2f + 0.03f, -0.09f), new Vector3(width - 0.02f, 0.055f, 0.04f), tube, collider: false);
-            Box("IşıkSol", g, new Vector3(-width / 2f + 0.03f, 0, -0.09f), new Vector3(0.055f, height - 0.04f, 0.04f), tube, collider: false);
-            Box("IşıkSağ", g, new Vector3(width / 2f - 0.03f, 0, -0.09f), new Vector3(0.055f, height - 0.04f, 0.04f), tube, collider: false);
-            Text3D("Yazı", g, new Vector3(0, 0, -0.1f), text, Color.Lerp(neon, Color.white, 0.62f), textSize);
-            var l = PointLight("TabelaIşığı", g, new Vector3(0, -height / 2f - 0.4f, -1.3f), neon, 6.5f, 11f);
-            g.gameObject.AddComponent<LightFlicker>().Init(l, 0.05f);
+            Color.RGBToHSV(neon, out var hue, out _, out _);
+            var boardCol = Color.HSVToRGB(hue, 0.45f, 0.16f);
+            var paint = Color.Lerp(Color.HSVToRGB(hue, 0.25f, 0.62f), new Color(0.6f, 0.55f, 0.43f), 0.55f);
+            float h = Mathf.Min(height, 0.72f);
+            Box("Pano", g, Vector3.zero, new Vector3(width, h, 0.07f), M.Get("signboard_" + ColorUtility.ToHtmlStringRGB(boardCol), boardCol, 0.3f, 0f, M.WoodTexture), collider: false);
+            var frame = M.Wood(new Color(0.15f, 0.1f, 0.06f));
+            Box("ÇerçeveÜst", g, new Vector3(0, h / 2f + 0.03f, -0.01f), new Vector3(width + 0.14f, 0.07f, 0.1f), frame, collider: false);
+            Box("ÇerçeveAlt", g, new Vector3(0, -h / 2f - 0.03f, -0.01f), new Vector3(width + 0.14f, 0.07f, 0.1f), frame, collider: false);
+            Box("İçÇizgi", g, new Vector3(0, 0, -0.037f), new Vector3(width - 0.14f, h - 0.14f, 0.003f), M.Get("signline_" + ColorUtility.ToHtmlStringRGB(paint), paint * 0.55f, 0.2f), collider: false);
+            Box("İçZemin", g, new Vector3(0, 0, -0.039f), new Vector3(width - 0.2f, h - 0.2f, 0.003f), M.Get("signboard_" + ColorUtility.ToHtmlStringRGB(boardCol), boardCol, 0.3f, 0f, M.WoodTexture), collider: false);
+            SignText("Yazı", g, new Vector3(0, 0, -0.045f), text, paint, width - 0.45f, h * 0.48f);
+            var iron = M.Get("iron", new Color(0.08f, 0.08f, 0.09f), 0.5f, 0.7f);
+            var lamp = Group("KuğuFener", g, new Vector3(0, h / 2f + 0.12f, 0)).transform;
+            Box("Boyun", lamp, new Vector3(0, 0.04f, -0.16f), new Vector3(0.03f, 0.03f, 0.32f), iron, new Vector3(-20, 0, 0), false);
+            Prism("Siper", lamp, new Vector3(0, 0.1f, -0.34f), new Vector3(0.22f, 0.07f, 0.16f), iron);
+            Box("Alev", lamp, new Vector3(0, 0.05f, -0.34f), new Vector3(0.07f, 0.06f, 0.07f), M.Emissive("goose_flame", new Color(1f, 0.66f, 0.32f), 1.1f), collider: false);
+            var l = PointLight("TabelaIşığı", g, new Vector3(0, h / 2f - 0.1f, -0.6f), new Color(1f, 0.72f, 0.45f), 0.9f, 3.2f);
+            g.gameObject.AddComponent<LightFlicker>().Init(l, 0.06f);
         }
 
         /// <summary>Duvardan dik çıkan bayrak tabela (kasaptaki biftek, terzideki makas, karakoldaki yıldız).</summary>
@@ -190,8 +199,10 @@ namespace Dedektif3D.World
             Box("TabelaKolu", t, wallPos + new Vector3(0.45f, 0.45f, 0), new Vector3(0.9f, 0.05f, 0.05f), iron, collider: false);
             var g = Group("BayrakTabela", t, wallPos + new Vector3(0.75f, 0, 0), 90f).transform;
             g.localScale = Vector3.one * 1.55f;
-            Box("Pano", g, Vector3.zero, new Vector3(0.75f, 0.75f, 0.06f), M.Emissive("signback_" + ColorUtility.ToHtmlStringRGB(neon), neon * 0.13f, 1f), collider: false);
-            PointLight("İkonIşığı", g, new Vector3(0, 0, -0.5f), neon, 3.2f, 6f);
+            Color.RGBToHSV(neon, out var hue, out _, out _);
+            var boardCol = Color.HSVToRGB(hue, 0.45f, 0.16f);
+            Box("Pano", g, Vector3.zero, new Vector3(0.75f, 0.75f, 0.06f), M.Get("signboard_" + ColorUtility.ToHtmlStringRGB(boardCol), boardCol, 0.3f, 0f, M.WoodTexture), collider: false);
+            Box("Kenar", g, Vector3.zero, new Vector3(0.8f, 0.8f, 0.04f), M.Wood(new Color(0.15f, 0.1f, 0.06f)), collider: false);
             return g;
         }
 
@@ -281,15 +292,15 @@ namespace Dedektif3D.World
             // Köşeden çıkan büyük yeşil ışıklı haç
             Box("HaçKolu", t, new Vector3(s.x / 2 + 0.3f, Plinth + 3.8f, fz + 0.15f), new Vector3(0.7f, 0.08f, 0.08f), M.Metal, collider: false);
             var cross = Group("YeşilHaç", t, new Vector3(s.x / 2 + 0.55f, Plinth + 3.8f, fz - 0.25f), 0f).transform;
-            var crossMat = M.Emissive("apothecary_cross", new Color(0.14f, 1f, 0.5f), 4.2f);
+            var crossMat = M.Get("apothecary_cross_paint", new Color(0.06f, 0.24f, 0.13f), 0.45f);
             Box("HaçDikey", cross, Vector3.zero, new Vector3(0.6f, 1.75f, 0.22f), crossMat, collider: false);
             Box("HaçYatay", cross, Vector3.zero, new Vector3(1.75f, 0.6f, 0.22f), crossMat, collider: false);
-            PointLight("HaçIşığı", cross, new Vector3(0, -0.6f, -1.2f), new Color(0.15f, 1f, 0.5f), 9f, 13f);
+            PointLight("HaçIşığı", cross, new Vector3(0, -0.6f, -1.2f), new Color(1f, 0.72f, 0.45f), 0.8f, 3f);
 
             foreach (var x in new[] { 0.6f, 3.6f })
             {
                 Cyl("Saksı", t, new Vector3(x, 0.3f, fz - 0.7f), new Vector3(0.5f, 0.3f, 0.5f), M.Get("terracotta", new Color(0.26f, 0.14f, 0.09f)), collider: false);
-                Sphere("Çalı", t, new Vector3(x, 0.8f, fz - 0.7f), new Vector3(0.7f, 0.6f, 0.7f), M.Get("leaves", new Color(0.05f, 0.1f, 0.06f)));
+                NatureMeshes.Place("Çalı", t, new Vector3(x, 0.5f, fz - 0.7f), new Vector3(0.9f, 0.75f, 0.9f), NatureMeshes.LeafCanopy(NatureMeshes.VariantOf(new Vector3(x, 0, fz))), M.Foliage(new Color(0.07f, 0.13f, 0.07f)), x * 40f);
             }
             Gutter(t, s, Plinth + h, fz + 0.45f);
             return 2.2f;
@@ -329,9 +340,9 @@ namespace Dedektif3D.World
 
             NeonSign(t, "KASAP", new Color(1f, 0.16f, 0.2f), new Vector3(-0.5f, Plinth + g + 0.32f, fz - jut - 0.12f), 4.4f, 1.05f, 0.105f);
             var blade = BladeSign(t, new Vector3(s.x / 2, Plinth + g + 0.3f, fz - 0.3f), new Color(1f, 0.16f, 0.2f));
-            var red = M.Emissive("sign_steak", new Color(1f, 0.12f, 0.14f), 3.2f);
-            Sphere("Biftek", blade, new Vector3(-0.05f, 0, -0.05f), new Vector3(0.42f, 0.32f, 0.05f), red);
-            Cyl("Kemik", blade, new Vector3(0.22f, -0.08f, -0.06f), new Vector3(0.08f, 0.14f, 0.04f), M.Emissive("sign_bone", new Color(1f, 0.82f, 0.78f), 2.2f), new Vector3(0, 0, 60), false);
+            var red = M.Get("sign_steak_paint", (new Color(1f, 0.12f, 0.14f)) * 0.55f, 0.4f);
+            ProcMesh.Place("But", blade, new Vector3(-0.05f, 0.22f, -0.06f), new Vector3(0, 0, 180), Vector3.one * 0.75f, ProcMesh.Ham(), red);
+            Cyl("Kemik", blade, new Vector3(0.22f, -0.08f, -0.06f), new Vector3(0.08f, 0.14f, 0.04f), M.Get("sign_bone_paint", (new Color(1f, 0.82f, 0.78f)) * 0.55f, 0.4f), new Vector3(0, 0, 60), false);
 
             Box("Sundurma", t, new Vector3(1.7f, Plinth + 2.8f, fz - 0.6f), new Vector3(2.2f, 0.1f, 1.3f), M.Wood(new Color(0.12f, 0.08f, 0.06f)), new Vector3(-16, 0, 0), false);
             PropFactory.Bench(t, new Vector3(-2.6f, 0, fz - 0.9f), 180f);
@@ -375,7 +386,7 @@ namespace Dedektif3D.World
             NeonSign(t, "TERZİ", orange, new Vector3(-0.7f, Plinth + g + 0.32f, fz - jut - 0.12f), 3.6f, 1f, 0.1f);
             // Pano yanında ışıklı makas
             var sc = Group("IşıklıMakas", t, new Vector3(2.6f, Plinth + g + 0.32f, fz - jut - 0.2f)).transform;
-            var ym = M.Emissive("sign_scissors", new Color(1f, 0.92f, 0.74f), 3f);
+            var ym = M.Get("sign_scissors_paint", (new Color(1f, 0.92f, 0.74f)) * 0.55f, 0.4f);
             Box("MakasA", sc, Vector3.zero, new Vector3(0.09f, 1.15f, 0.04f), ym, new Vector3(0, 0, 24), false);
             Box("MakasB", sc, Vector3.zero, new Vector3(0.09f, 1.15f, 0.04f), ym, new Vector3(0, 0, -24), false);
             Cyl("HalkaA", sc, new Vector3(-0.3f, -0.6f, 0), new Vector3(0.26f, 0.02f, 0.26f), ym, new Vector3(90, 0, 0), false);
@@ -419,15 +430,15 @@ namespace Dedektif3D.World
 
             // Beyaz resmi levha (haritada "MUHTARLIK")
             var plate = Group("Levha", t, new Vector3(0, Plinth + 3.95f, fz - 0.1f)).transform;
-            Box("LevhaZemin", plate, Vector3.zero, new Vector3(4.6f, 0.78f, 0.08f), M.Emissive("plate_dark", new Color(0.05f, 0.05f, 0.055f), 1f), collider: false);
-            var white = M.Emissive("plate_tube", new Color(0.95f, 0.95f, 0.9f), 2.2f);
+            Box("LevhaZemin", plate, Vector3.zero, new Vector3(4.6f, 0.78f, 0.08f), M.Get("plate_dark_paint", new Color(0.05f, 0.05f, 0.055f), 0.4f), collider: false);
+            var white = M.Get("plate_tube_paint", (new Color(0.95f, 0.95f, 0.9f)) * 0.55f, 0.4f);
             Box("LevhaÜst", plate, new Vector3(0, 0.37f, -0.05f), new Vector3(4.6f, 0.04f, 0.03f), white, collider: false);
             Box("LevhaAlt", plate, new Vector3(0, -0.37f, -0.05f), new Vector3(4.6f, 0.04f, 0.03f), white, collider: false);
-            Text3D("LevhaYazı", plate, new Vector3(0, 0, -0.06f), "MUHTARLIK", new Color(0.98f, 0.97f, 0.92f), 0.076f);
+            SignText("LevhaYazı", plate, new Vector3(0, 0, -0.06f), "MUHTARLIK", new Color(0.6f, 0.58f, 0.52f), 3.9f, 0.4f);
             PointLight("LevhaIşığı", plate, new Vector3(0, -0.2f, -1f), new Color(1f, 0.92f, 0.82f), 2.4f, 6f);
             // Yuvarlak arma levhası (haritada köşede)
             var arm = Group("Arma", t, new Vector3(-s.x / 2f - 0.55f, Plinth + 3.2f, fz - 0.25f)).transform;
-            Cyl("ArmaZemin", arm, Vector3.zero, new Vector3(1.15f, 0.04f, 1.15f), M.Emissive("arma_back", new Color(0.86f, 0.84f, 0.72f), 1f), new Vector3(90, 0, 0), false);
+            Cyl("ArmaZemin", arm, Vector3.zero, new Vector3(1.15f, 0.04f, 1.15f), M.Get("arma_back_paint", new Color(0.86f, 0.84f, 0.72f), 0.4f), new Vector3(90, 0, 0), false);
             Cyl("ArmaGöbek", arm, new Vector3(0, 0, -0.05f), new Vector3(0.68f, 0.02f, 0.68f), M.Get("arma_core", new Color(0.3f, 0.2f, 0.08f), 0.5f), new Vector3(90, 0, 0), false);
             return 0f;
         }
@@ -470,9 +481,9 @@ namespace Dedektif3D.World
             var policeBlue = new Color(0.2f, 0.5f, 1f);
             NeonSign(t, "KARAKOL", policeBlue, new Vector3(0.6f, Plinth + 4.15f, fz - 0.12f), 6.2f, 1.2f, 0.115f);
             var blade = BladeSign(t, new Vector3(-s.x / 2 - 1.2f, Plinth + 3.4f, fz - 0.3f), policeBlue);
-            Cyl("Rozet", blade, new Vector3(0, 0, -0.05f), new Vector3(0.55f, 0.02f, 0.55f), M.Emissive("badge_blue", new Color(0.18f, 0.45f, 1f), 2.6f), new Vector3(90, 0, 0), false);
-            Box("YıldızA", blade, new Vector3(0, 0, -0.08f), new Vector3(0.3f, 0.3f, 0.02f), M.Emissive("badge_star", new Color(1f, 0.92f, 0.62f), 3f), new Vector3(0, 0, 45), false);
-            Box("YıldızB", blade, new Vector3(0, 0, -0.08f), new Vector3(0.3f, 0.3f, 0.02f), M.Emissive("badge_star", new Color(1f, 0.92f, 0.62f), 3f), Vector3.zero, false);
+            Cyl("Rozet", blade, new Vector3(0, 0, -0.05f), new Vector3(0.55f, 0.02f, 0.55f), M.Get("badge_blue_paint", (new Color(0.18f, 0.45f, 1f)) * 0.55f, 0.4f), new Vector3(90, 0, 0), false);
+            Box("YıldızA", blade, new Vector3(0, 0, -0.08f), new Vector3(0.3f, 0.3f, 0.02f), M.Get("badge_star_paint", (new Color(1f, 0.92f, 0.62f)) * 0.55f, 0.4f), new Vector3(0, 0, 45), false);
+            Box("YıldızB", blade, new Vector3(0, 0, -0.08f), new Vector3(0.3f, 0.3f, 0.02f), M.Get("badge_star_paint", (new Color(1f, 0.92f, 0.62f)) * 0.55f, 0.4f), Vector3.zero, false);
 
             // Çatıda iki gaz feneri (1800'ler karakolu — çakar yok)
                                     // Ahşap sehpa barikat (1800'ler)
@@ -518,7 +529,7 @@ namespace Dedektif3D.World
 
             var sign = Group("KüçükTabela", t, new Vector3(s.x / 2f - 0.8f, Plinth + g + 0.25f, fz - jut - 0.12f)).transform;
             Box("Pano", sign, Vector3.zero, new Vector3(3.6f, 0.62f, 0.1f), M.Wood(new Color(0.12f, 0.08f, 0.06f)), collider: false);
-            Text3D("Yazı", sign, new Vector3(0, 0, -0.07f), "KAHVEHANE", new Color(0.72f, 0.62f, 0.44f), 0.058f);
+            SignText("Yazı", sign, new Vector3(0, 0, -0.07f), "KAHVEHANE", new Color(0.58f, 0.5f, 0.36f), 2.2f, 0.32f);
             // Dış masa
             TownProps.CafeTable(t, new Vector3(2.8f, 0, fz - 2.1f));
             return 0.2f;
@@ -551,7 +562,7 @@ namespace Dedektif3D.World
             }
             var sign = Group("KüçükTabela", t, new Vector3(-1.5f, Plinth + 3.0f, fz - 0.1f)).transform;
             Box("Pano", sign, Vector3.zero, new Vector3(3.2f, 0.62f, 0.1f), M.Wood(new Color(0.12f, 0.08f, 0.06f)), collider: false);
-            Text3D("Yazı", sign, new Vector3(0, 0, -0.07f), "BAKKAL", new Color(0.72f, 0.62f, 0.44f), 0.06f);
+            SignText("Yazı", sign, new Vector3(0, 0, -0.07f), "BAKKAL", new Color(0.58f, 0.5f, 0.36f), 2.0f, 0.32f);
             // Kasalar
             Color[] fruit = { new Color(0.4f, 0.14f, 0.07f), new Color(0.45f, 0.3f, 0.07f), new Color(0.18f, 0.28f, 0.09f) };
             for (int i = 0; i < 3; i++)

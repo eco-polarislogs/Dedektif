@@ -116,8 +116,12 @@ namespace Dedektif3D.World
                     Box("SundurmaDirek", t, new Vector3(x, 1.5f, fz - 1.65f), new Vector3(0.12f, 3f, 0.12f), M.Wood(new Color(0.2f, 0.13f, 0.08f)));
             }
 
-            if (key == "sinema") Marquee(t, s, def);
-            else if (!string.IsNullOrEmpty(def.DisplayName)) Sign(t, new Vector3(0, key == "ahir" ? 5.6f : 3.75f, fz - (key == "ahir" ? 0.1f : 0.2f)), def.DisplayName, s.x);
+            // Tabela kuralı (SignMaker): dükkâna kendine özgü tabela, resmî yapıya levha, eve köşede kapı numarası, diğerlerine yazı yok
+            var signKind = variant != 0 ? (def.Key ?? "").Contains("evi") ? SignMaker.Kind.HouseNumber : SignMaker.Kind.None : SignMaker.KindFor(def);
+            if (key == "sinema" && signKind == SignMaker.Kind.Shop) Marquee(t, s, def);
+            else if (signKind == SignMaker.Kind.Shop) SignMaker.Shop(t, new Vector3(0, 3.6f, fz - 0.12f), def.DisplayName, s.x, Base(def.Key));
+            else if (signKind == SignMaker.Kind.Plaque) SignMaker.Plaque(t, new Vector3(0, 2.86f, fz - 0.08f), def.DisplayName);
+            else if (signKind == SignMaker.Kind.HouseNumber) SignMaker.HouseNumber(t, new Vector3(s.x / 2f - 0.35f, 2.45f, fz - 0.03f), def.Key + pos.x.ToString("0") + pos.z.ToString("0"));
 
             Extras(t, key, s, def);
             // Kasabanın havası ve hikâyesi cephede: oluk/ıslaklık, saksı/odun, çakılı pencere/taşkın izi, yosun/boynuz
@@ -206,8 +210,8 @@ namespace Dedektif3D.World
             var g = Group("HayalFeneriTabelası", t, new Vector3(0, 4.1f, fz - 0.35f)).transform;
             Box("Pano", g, Vector3.zero, new Vector3(5f, 1.3f, 0.3f), M.Wood(new Color(0.34f, 0.2f, 0.11f)), collider: false);
             Box("PanoÇerçeve", g, new Vector3(0, 0, 0.02f), new Vector3(5.2f, 1.5f, 0.24f), M.Get("gilt", new Color(0.72f, 0.55f, 0.22f), 0.75f, 0.85f), collider: false);
-            Text3D("Yazı", g, new Vector3(0, 0, -0.17f), def.DisplayName, new Color(0.96f, 0.84f, 0.5f), 0.075f);
-            var glass = M.Emissive("gaslamp_glass", new Color(1f, 0.62f, 0.26f), 2.6f);
+            SignText("Yazı", g, new Vector3(0, 0, -0.17f), def.DisplayName, new Color(0.6f, 0.5f, 0.3f), 4.4f, 0.6f);
+            var glass = M.Emissive("gaslamp_glass", new Color(1f, 0.62f, 0.26f), 1.2f);
             foreach (var x in new[] { -2.8f, 2.8f })
             {
                 Box("FenerKolu", g, new Vector3(x, 0.55f, -0.22f), new Vector3(0.05f, 0.05f, 0.5f), M.Get("iron", new Color(0.08f, 0.08f, 0.09f), 0.5f, 0.7f), collider: false);
@@ -330,9 +334,13 @@ namespace Dedektif3D.World
                     break;
                 case "tutuncu":
                     // Saçak altında kuruyan tütün yaprakları
+                    // Sundurma direkleri arasına gerilmiş iki sıra ip, ipe dizilmiş kuruyan tütün yaprakları (havada duran kart yok)
                     for (int r = 0; r < 2; r++)
-                        for (int i = 0; i < 10; i++)
-                            Box("TütünYaprağı", t, new Vector3(-2.2f + i * 0.5f, 2.4f - r * 0.5f, fz - 1.4f - r * 0.2f), new Vector3(0.18f, 0.45f, 0.02f), M.Get("tobacco", new Color(0.55f, 0.38f, 0.12f), 0.2f), new Vector3(0, 0, Random.Range(-10f, 10f)), false);
+                    {
+                        float y = 2.75f - r * 0.55f, z = fz - 1.62f;
+                        Box("Tütünİpi", t, new Vector3(0, y, z), new Vector3(2.5f, 0.012f, 0.012f), Iron, collider: false);
+                        ProcMesh.Place("TütünDizisi", t, new Vector3(-1.2f, y, z), Vector3.zero, Vector3.one, ProcMesh.TobaccoString(2.4f, r), M.Get("tobacco", new Color(0.5f, 0.34f, 0.12f), 0.2f));
+                    }
                     break;
                 case "ahir":
                     Animal(t, new Vector3(-3.5f, 0, fz - 2.5f), 20f, new Color(0.35f, 0.22f, 0.12f), true);
@@ -358,9 +366,38 @@ namespace Dedektif3D.World
                     break;
                 case "kasabali_evi":
                     PropFactory.FencePost(t, new Vector3(0, 0, fz - 3.2f), 0, s.x + 2f);
-                    Box("Çamaşırİpi", t, new Vector3(s.x / 2 + 1.5f, 1.8f, fz), new Vector3(0.02f, 0.02f, 3f), Iron, collider: false);
-                    for (int i = 0; i < 3; i++) Box("Çamaşır", t, new Vector3(s.x / 2 + 1.5f, 1.5f, fz - 1f + i), new Vector3(0.02f, 0.6f, 0.5f), M.Get("laundry" + i, Color.HSVToRGB(i * 0.3f, 0.3f, 0.7f)), collider: false);
+                    Laundry(t, new Vector3(s.x / 2 + 1.5f, 0, fz - 1.6f), new Vector3(s.x / 2 + 1.5f, 0, fz + 1.6f));
                     break;
+            }
+        }
+
+        /// <summary>İki T direği arasında sarkan çamaşır ipi; mandallı gömlek, çarşaf ve havlu ipe asılı (havada duran yok).</summary>
+        public static void Laundry(Transform t, Vector3 a, Vector3 b)
+        {
+            var wood = M.Wood(new Color(0.32f, 0.22f, 0.13f));
+            const float h = 1.95f;
+            foreach (var p in new[] { a, b })
+            {
+                Box("ÇamaşırDireği", t, p + Vector3.up * h / 2f, new Vector3(0.09f, h, 0.09f), wood);
+                Box("DirekKolu", t, p + Vector3.up * (h - 0.05f), new Vector3(0.5f, 0.06f, 0.06f), wood, new Vector3(0, Mathf.Atan2(b.x - a.x, b.z - a.z) * Mathf.Rad2Deg + 90f, 0), false);
+            }
+            var la = a + Vector3.up * (h - 0.02f); var lb = b + Vector3.up * (h - 0.02f);
+            const float sag = 0.12f;
+            var go = new GameObject("Çamaşırİpi"); go.transform.SetParent(t, false);
+            go.AddComponent<MeshFilter>().sharedMesh = ProcMesh.Rope(la, lb, sag);
+            go.AddComponent<MeshRenderer>().sharedMaterial = M.Get("rope_hemp", new Color(0.45f, 0.4f, 0.3f), 0.1f);
+            float yaw = Mathf.Atan2(lb.x - la.x, lb.z - la.z) * Mathf.Rad2Deg + 90f;
+            Color[] cloth = { new Color(0.78f, 0.76f, 0.7f), new Color(0.42f, 0.5f, 0.62f), new Color(0.7f, 0.66f, 0.58f), new Color(0.58f, 0.32f, 0.28f) };
+            var peg = M.Wood(new Color(0.5f, 0.4f, 0.26f));
+            float[] at = { 0.2f, 0.45f, 0.72f };
+            for (int i = 0; i < at.Length; i++)
+            {
+                var p = ProcMesh.RopePoint(la, lb, sag, at[i]);
+                var mat = M.Get("laundry_" + i, cloth[(i + Mathf.Abs((int)(a.x * 3))) % cloth.Length], 0.05f, 0f, ProceduralTextures.Weave);
+                var mesh = i == 1 ? ProcMesh.Sheet(0.85f, 0.75f, i) : ProcMesh.Shirt(i);
+                ProcMesh.Place("Çamaşır", t, p, new Vector3(0, yaw, 0), Vector3.one, mesh, mat);
+                for (int k = -1; k <= 1; k += 2)
+                    Box("Mandal", t, p + Quaternion.Euler(0, yaw, 0) * new Vector3(k * 0.2f, 0.01f, 0), new Vector3(0.015f, 0.06f, 0.025f), peg, null, false);
             }
         }
 
@@ -401,54 +438,41 @@ namespace Dedektif3D.World
         public static void Animal(Transform parent, Vector3 pos, float yaw, Color color, bool horse)
         {
             var g = Group(horse ? "At" : "İnek", parent, pos, yaw).transform;
-            var mat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.3f);
+            var mat = M.Get("animal_" + ColorUtility.ToHtmlStringRGB(color), color, 0.3f, 0f, M.NoiseTexture);
             if (horse) { BuildHorse(g, mat); return; }
-            Capsule("Gövde", g, new Vector3(0, 1.15f, 0), new Vector3(0.7f, horse ? 0.85f : 0.8f, 0.7f), mat).transform.localRotation = Quaternion.Euler(90, 0, 0);
-            foreach (var x in new[] { -0.22f, 0.22f })
-                foreach (var z in new[] { -0.55f, 0.55f })
-                    Cyl("Bacak", g, new Vector3(x, 0.4f, z), new Vector3(0.14f, 0.4f, 0.14f), mat, collider: false);
-            var head = Group("Baş", g, new Vector3(0, horse ? 1.7f : 1.35f, horse ? 0.95f : 1.0f), 0).transform;
-            Box("Boyun", head, new Vector3(0, -0.15f, -0.15f), new Vector3(0.25f, 0.5f, 0.3f), mat, horse ? new Vector3(-35, 0, 0) : Vector3.zero, false);
-            Box("Kafa", head, new Vector3(0, 0.05f, 0.15f), new Vector3(0.26f, 0.28f, horse ? 0.6f : 0.42f), mat, new Vector3(horse ? 25 : 10, 0, 0), false);
-            if (!horse) { Box("Boynuz", head, new Vector3(0, 0.22f, 0.05f), new Vector3(0.5f, 0.05f, 0.05f), M.Get("horn", new Color(0.85f, 0.8f, 0.7f)), collider: false); }
-            else Box("Yele", head, new Vector3(0, 0.1f, -0.25f), new Vector3(0.08f, 0.5f, 0.35f), M.Get("mane", new Color(0.08f, 0.06f, 0.05f)), new Vector3(-35, 0, 0), false);
+            // İnek: geniş fıçı gövde, meme, gerdan, eklemli bacaklar ve toynak; boynuzlu kafa ayrı (başını sallar)
+            var body = ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastBody(ProcMesh.Beast.Cow), mat);
+            var col = body.AddComponent<BoxCollider>(); col.center = new Vector3(0, 1.05f, 0); col.size = new Vector3(0.75f, 0.9f, 1.9f);
+            var head = Group("Baş", g, ProcMesh.NeckTop(ProcMesh.Beast.Cow), 0).transform;
+            ProcMesh.Place("Kafa", head, Vector3.zero, new Vector3(30, 0, 0), Vector3.one, ProcMesh.BeastHead(ProcMesh.Beast.Cow), mat);
             g.gameObject.AddComponent<AnimalIdle>().head = head;
         }
 
-        /// <summary>At: gövde, göğüs ve sağrı ayrı kütleler; eklemli bacaklar, toynak, yele, kuyruk ve koşum takımı (siluet at gibi okunsun).</summary>
+        /// <summary>At: anatomik gövde (göğüs, karın, sağrı tek parça), eklemli bacaklar ve toynak, uzun eğik kafa, yele, kuyruk, koşum ve gem.</summary>
         static void BuildHorse(Transform g, Material coat)
         {
             var hair = M.Get("mane", new Color(0.05f, 0.04f, 0.03f), 0.25f);
-            var hoof = M.Get("hoof", new Color(0.04f, 0.04f, 0.04f), 0.5f);
             var leather = M.Get("harness", new Color(0.08f, 0.05f, 0.03f), 0.55f);
-
-            Sphere("Gövde", g, new Vector3(0, 1.14f, 0), new Vector3(0.5f, 0.58f, 1.25f), coat);
-            Sphere("Göğüs", g, new Vector3(0, 1.17f, 0.5f), new Vector3(0.5f, 0.62f, 0.62f), coat);
-            Sphere("Sağrı", g, new Vector3(0, 1.2f, -0.52f), new Vector3(0.54f, 0.64f, 0.66f), coat);
-
-            foreach (var x in new[] { -0.17f, 0.17f })
-                foreach (var z in new[] { 0.52f, -0.55f })
-                {
-                    bool hind = z < 0f;
-                    Cyl("Uyluk", g, new Vector3(x, 0.72f, z - (hind ? 0.03f : 0f)), new Vector3(hind ? 0.17f : 0.14f, 0.22f, hind ? 0.2f : 0.15f), coat, collider: false);
-                    Cyl("Baldır", g, new Vector3(x, 0.3f, z + (hind ? -0.04f : 0.01f)), new Vector3(0.075f, 0.24f, 0.075f), coat, collider: false);
-                    Cyl("Toynak", g, new Vector3(x, 0.035f, z + (hind ? -0.03f : 0.02f)), new Vector3(0.11f, 0.035f, 0.12f), hoof, collider: false);
-                }
-
-            Capsule("Boyun", g, new Vector3(0, 1.56f, 0.76f), new Vector3(0.24f, 0.42f, 0.36f), coat).transform.localRotation = Quaternion.Euler(36, 0, 0);
-            Box("Yele", g, new Vector3(0, 1.66f, 0.62f), new Vector3(0.05f, 0.62f, 0.13f), hair, new Vector3(36, 0, 0), false);
-
-            var head = Group("Baş", g, new Vector3(0, 1.9f, 1.02f), 0).transform;
-            Sphere("Kafa", head, new Vector3(0, 0, 0), new Vector3(0.2f, 0.25f, 0.36f), coat);
-            Sphere("Burun", head, new Vector3(0, -0.11f, 0.24f), new Vector3(0.15f, 0.16f, 0.3f), coat);
-            foreach (var x in new[] { -0.07f, 0.07f })
-                Cyl("Kulak", head, new Vector3(x, 0.16f, -0.09f), new Vector3(0.03f, 0.065f, 0.03f), coat, collider: false);
-            Box("Yular", head, new Vector3(0, -0.08f, 0.17f), new Vector3(0.17f, 0.03f, 0.04f), leather, new Vector3(0, 0, 0), false);
-            Box("Perçem", head, new Vector3(0, 0.11f, 0.03f), new Vector3(0.05f, 0.08f, 0.12f), hair, collider: false);
-
-            Capsule("Kuyruk", g, new Vector3(0, 0.92f, -1.08f), new Vector3(0.1f, 0.42f, 0.1f), hair).transform.localRotation = Quaternion.Euler(-14, 0, 0);
-            Cyl("Koşum", g, new Vector3(0, 1.26f, 0.26f), new Vector3(0.55f, 0.04f, 0.68f), leather, new Vector3(90, 0, 0), false);
-
+            var body = ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastBody(ProcMesh.Beast.Horse), coat);
+            var col = body.AddComponent<BoxCollider>(); col.center = new Vector3(0, 1.15f, 0); col.size = new Vector3(0.6f, 0.75f, 1.9f);
+            // yele: boyun sırtında ince, dalgalı şerit
+            for (int i = 0; i < 7; i++)
+            {
+                float t = i / 6f;
+                var p = Vector3.Lerp(new Vector3(0, 1.5f, 0.74f), ProcMesh.NeckTop(ProcMesh.Beast.Horse) + new Vector3(0, 0.05f, -0.06f), t);
+                Box("Yele", g, p + new Vector3((i % 2 == 0 ? 0.015f : -0.015f), 0.06f, -0.02f), new Vector3(0.04f, 0.16f, 0.13f), hair, new Vector3(36 - t * 20f, 0, i % 2 == 0 ? 6 : -6), false);
+            }
+            var head = Group("Baş", g, ProcMesh.NeckTop(ProcMesh.Beast.Horse), 0).transform;
+            ProcMesh.Place("Kafa", head, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastHead(ProcMesh.Beast.Horse), coat);
+            Box("Perçem", head, new Vector3(0, 0.08f, 0.06f), new Vector3(0.05f, 0.1f, 0.12f), hair, new Vector3(30, 0, 0), false);
+            // yular / gem: burun kayışı ve yanak kayışı
+            Box("BurunKayışı", head, new Vector3(0, -0.33f, 0.47f), new Vector3(0.16f, 0.025f, 0.15f), leather, new Vector3(40, 0, 0), false);
+            foreach (var x in new[] { -0.085f, 0.085f })
+                Box("YanakKayışı", head, new Vector3(x, -0.16f, 0.24f), new Vector3(0.012f, 0.03f, 0.38f), leather, new Vector3(40, 0, 0), false);
+            // kuyruk kılı
+            ProcMesh.Place("Kuyruk", g, new Vector3(0, 1.28f, -0.92f), new Vector3(0, 0, 180), new Vector3(1.4f, 1.9f, 1.4f), ProcMesh.HerbBundle(2), hair);
+            // koşum: göğüs kayışı ve sırt kolanı
+            ProcMesh.Place("Kolan", g, new Vector3(0, 1.15f, 0.25f), new Vector3(90, 0, 0), new Vector3(1f, 1f, 1f), ProcMesh.Torus(0.33f, 0.02f, 1.02f), leather);
             g.gameObject.AddComponent<AnimalIdle>().head = head;
         }
 

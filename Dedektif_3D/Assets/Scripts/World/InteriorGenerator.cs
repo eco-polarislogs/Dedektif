@@ -277,7 +277,8 @@ namespace Dedektif3D.World
             Box("Register", t, new Vector3(1.4f, 1.15f, 1.7f), new Vector3(0.45f, 0.3f, 0.4f), M.Get("register", new Color(0.2f, 0.2f, 0.22f), 0.6f, 0.5f), collider: false);
             Box("Mortar", t, new Vector3(0.4f, 1.08f, 1.8f), new Vector3(0.18f, 0.12f, 0.18f), M.Stone, collider: false);
             Cyl("PlantPot", t, new Vector3(-4.2f, 0.3f, -3f), new Vector3(0.6f, 0.3f, 0.6f), M.Get("terracotta", new Color(0.6f, 0.3f, 0.18f)));
-            Sphere("Plant", t, new Vector3(-4.2f, 1f, -3f), new Vector3(0.9f, 1f, 0.9f), M.Get("leaves", new Color(0.08f, 0.17f, 0.09f)));
+            ProcMesh.Place("Saksı", t, new Vector3(-4.2f, 0f, -3f), Vector3.zero, Vector3.one, ProcMesh.Lathe("saksi", new[] { new Vector2(0f, 0f), new Vector2(0.17f, 0f), new Vector2(0.22f, 0.36f), new Vector2(0.25f, 0.38f), new Vector2(0.25f, 0.42f), new Vector2(0f, 0.4f) }), M.Get("terracotta", new Color(0.5f, 0.25f, 0.15f), 0.2f));
+            NatureMeshes.Place("Plant", t, new Vector3(-4.2f, 0.4f, -3f), new Vector3(0.8f, 0.9f, 0.8f), NatureMeshes.LeafCanopy(1), M.Foliage(new Color(0.08f, 0.17f, 0.09f)), 20f);
             Box("ScaleBench", t, new Vector3(-4.4f, 0.25f, 1.0f), new Vector3(0.9f, 0.5f, 1.5f), M.Wood(wood));
             RoomDetail.Eczane(t);
         }

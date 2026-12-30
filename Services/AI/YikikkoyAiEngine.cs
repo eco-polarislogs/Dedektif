@@ -113,8 +113,10 @@ public static class YikikkoyAiEngine
                 : new Reply("*Omuz silker* Ben bu köyden değilim amirim.", "Sakin", 0);
         }
 
-        // Aynı cevabı üst üste vermesin
-        if (history.FirstOrDefault()?.NPCResponse == reply.Text)
+        // Aynı cevabı üst üste vermesin; aynı soru tekrar sorulduysa masum sabırsızlanır, katil ezber cümlesini tekrarlar
+        var rep = ConversationIntents.RepeatPrefix(ConversationIntents.RepeatCount(question ?? "", history), npcId == guiltyId, me?.Name ?? story.NameOf(npcId));
+        if (rep != null) reply = reply with { Text = rep + reply.Text, Stress = reply.Stress + (npcId == guiltyId ? 3 : 1) };
+        else if (history.FirstOrDefault()?.NPCResponse == reply.Text)
             reply = reply with { Text = "*Bir an susar* Bunu az önce söyledim amirim. " + reply.Text };
 
         session.AddYikikkoyStress(npcId, reply.Stress);

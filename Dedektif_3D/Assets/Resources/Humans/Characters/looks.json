@@ -1390,26 +1390,18 @@
 },
 "dedektif": {
 "tint": [
-0.16,
 0.15,
-0.15
+0.14,
+0.14
 ],
 "clothes": [
-"toigo_male_double-breasted_suit",
-"fedora_cocked",
+"elvs_male_shirt_tie_tucked1",
+"toigo_wool_pants",
+"punkduck_winter_coat",
+"fedora01",
 "toigo_ankle_boots_male"
 ],
-"tex": [
-"DB-suit",
-"fedora_diffuse",
-"BootsAnkleM"
-],
-"nrm": [
-"DB-suit-norm",
-"fedora_normal",
-"BootsAnkle-norm"
-],
-"hair": "short02",
+"hair": "short01",
 "female": false,
 "years": 32
 },
@@ -1646,5 +1638,20 @@
 "hair": "elvs_50s_updo",
 "female": true,
 "years": 36
+},
+"dedektif_helper": {
+"tint": [
+0.24,
+0.19,
+0.14
+],
+"clothes": [
+"toigo_male_suit_tie_and_jacket",
+"culturalibre_cl_bowler_hat",
+"shoes01"
+],
+"hair": "short01",
+"female": false,
+"years": 45
 }
 }

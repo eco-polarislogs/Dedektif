@@ -1595,16 +1595,47 @@
   },
   "skin": "young_caucasian_male",
   "eyebrows": "eyebrow010",
-  "hair": "short02",
+  "hair": "short01",
   "clothes": [
-   "toigo_male_double-breasted_suit",
-   "fedora_cocked",
+   "elvs_male_shirt_tie_tucked1",
+   "toigo_wool_pants",
+   "punkduck_winter_coat",
+   "fedora01",
    "toigo_ankle_boots_male"
   ],
   "tint": [
-   0.16,
    0.15,
-   0.15
+   0.14,
+   0.14
+  ]
+ },
+ {
+  "key": "dedektif_helper",
+  "label": "Yardımcı Dedektif Çetin",
+  "role": "komiser yardımcısı",
+  "female": false,
+  "age": 0.5538461538461539,
+  "years": 45,
+  "muscle": 0.55,
+  "weight": 0.65,
+  "height": 0.55,
+  "race": {
+   "caucasian": 0.75,
+   "asian": 0.15,
+   "african": 0.1
+  },
+  "skin": "middleage_caucasian_male",
+  "eyebrows": "eyebrow004",
+  "hair": "short01",
+  "clothes": [
+   "toigo_male_suit_tie_and_jacket",
+   "culturalibre_cl_bowler_hat",
+   "shoes01"
+  ],
+  "tint": [
+   0.24,
+   0.19,
+   0.14
   ]
  },
  {

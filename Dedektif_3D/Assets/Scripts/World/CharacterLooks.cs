@@ -72,8 +72,9 @@ namespace Dedektif3D.World
             Add("dedektif", new CharLook { Age = 35, Body = "ranger", Legs = "ranger", Feet = "peasant", Coat = true, Trench = true, CoatColor = H("#2f2c24"), Top = H("#1c1d22"), Shirt = H("#dcd8cf"),
                 Pants = H("#1b1c20"), Shoes = Black, Hair = "parted", HairColor = H("#1e1611"), Beard = "stubble", Hat = Headwear.Kind.Fedora, HatColor = H("#1b1a18"), Tie = true, TieColor = H("#101012"), Height = 1.8f });
             // dedektif_helper.png (Yardımcı Çetin): siyah trençkot, beyaz gömlek, çizgili kravat, fötr, kirli sakal, elde harita
-            Add("dedektif_helper", new CharLook { Age = 42, Body = "ranger", Legs = "ranger", Feet = "peasant", Coat = true, Trench = true, CoatColor = H("#17171a"), Top = H("#26262a"), Shirt = H("#e2e0dc"),
-                Pants = H("#202022"), Shoes = Black, Hair = "short", HairColor = H("#2a2420"), Beard = "stubble", Hat = Headwear.Kind.Fedora, HatColor = H("#2a2a2c"), Tie = true, TieColor = H("#2c2c30"), Prop = "paper", Height = 1.78f });
+            // Çetin dedektifin yardımcısıdır: paltosuz kahverengi tüvit takım, kravat, melon şapka (rütbe farkı silüetten okunur)
+            Add("dedektif_helper", new CharLook { Age = 32, Body = "ranger", Legs = "ranger", Feet = "peasant", Coat = false, Top = H("#4a3d30"), Shirt = H("#d8d2c4"),
+                Pants = H("#3a3026"), Shoes = Black, Hair = "short", HairColor = H("#2a2420"), Beard = "mustache", Hat = Headwear.Kind.Bowler, HatColor = H("#2a221c"), Tie = true, TieColor = H("#3a2418"), Prop = "paper", Height = 1.76f });
             // bekci_hasan_helper.png (Bekçi Rıfat): yaşlı, bembeyaz sakal, bere, uzun kahve palto, fener, baston
             Add("bekci_hasan_helper", new CharLook { Age = 72, Body = "ranger", Feet = "ranger", Coat = true, CoatColor = H("#3b2c20"), Top = H("#3b2c20"), Shirt = H("#8a7a62"), Pants = H("#2a2420"),
                 Hair = "short", HairColor = White, Beard = "full", Hat = Headwear.Kind.Beanie, HatColor = H("#2a2622"), Prop = "lantern", Height = 1.72f });

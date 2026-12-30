@@ -68,6 +68,7 @@ namespace Dedektif3D.World
         {
             Clear();
             Data = data;
+            SignMaker.Off = data.Id == "karaorman";   // ormanda tabela yok: kulübe, kamp ve hızar
             Random.InitState(data.Seed);
             var world = transform;
             var town = Group("Kasaba", world, Vector3.zero).transform;

@@ -228,6 +228,31 @@ namespace Dedektif3D.World
             return tm;
         }
 
+        /// <summary>
+        /// Yazıyı verilen kutuya sığdırır (metre): harf genişlikleri fonttan ölçülür, yazı hiçbir zaman panodan taşmaz.
+        /// TextMesh'te bir font pikseli characterSize * 0.1 birimdir.
+        /// </summary>
+        public static TextMesh FitText(TextMesh tm, float maxWidth, float maxHeight)
+        {
+            if (tm == null || tm.font == null || string.IsNullOrEmpty(tm.text)) return tm;
+            int fs = tm.fontSize > 0 ? tm.fontSize : 96;
+            tm.font.RequestCharactersInTexture(tm.text, fs, tm.fontStyle);
+            float px = 0f;
+            foreach (char ch in tm.text)
+                if (tm.font.GetCharacterInfo(ch, out var ci, fs, tm.fontStyle)) px += ci.advance; else px += fs * 0.55f;
+            float byW = px > 0f ? maxWidth / (px * 0.1f) : tm.characterSize;
+            float byH = maxHeight / (fs * 0.1f * 0.78f);   // büyük harf yüksekliği ~ font boyunun %78'i
+            tm.characterSize = Mathf.Min(tm.characterSize, byW, byH);
+            return tm;
+        }
+
+        /// <summary>Panoya sığan, parlamayan boyalı tabela yazısı (koyu zeminde açık, açık zeminde koyu boya).</summary>
+        public static TextMesh SignText(string name, Transform parent, Vector3 pos, string text, Color paint, float maxWidth, float maxHeight, float yRot = 0f, FontStyle style = FontStyle.Bold)
+        {
+            var tm = Text3D(name, parent, pos, text, paint, 1f, yRot, TextAnchor.MiddleCenter, style);
+            return FitText(tm, maxWidth, maxHeight);
+        }
+
         static Material _culledText;
         static Font _culledFont;
         /// <summary>Yalnızca önden görünen yazı malzemesi (arkadan ters harf görünmesin). Font dokusu yenilenince güncellenir.</summary>

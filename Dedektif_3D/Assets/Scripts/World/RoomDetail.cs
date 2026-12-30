@@ -224,7 +224,7 @@ namespace Dedektif3D.World
                 float drop = 0.24f + R(seed, i) * 0.14f;
                 var c = Color.Lerp(new Color(0.2f, 0.25f, 0.1f), new Color(0.36f, 0.27f, 0.12f), R(seed + 3, i));
                 C(det, new Vector3(x, H - 0.25f - drop / 2f, z), new Vector3(0.008f, drop / 2f, 0.008f), Iron);
-                K(det, new Vector3(x, H - 0.46f - drop, z), new Vector3(0.16f, 0.24f, 0.12f), M.Get("detail_herb_" + (i % 3) + "_" + seed, c, 0.05f));
+                ProcMesh.Place("OtDemeti", det, new Vector3(x, H - 0.25f - drop, z), new Vector3(0, i * 61f, 0), Vector3.one * 1.2f, ProcMesh.HerbBundle((i + seed) % 4), M.Get("detail_herb_" + (i % 3) + "_" + seed, c, 0.05f));
             }
         }
 
@@ -236,12 +236,9 @@ namespace Dedektif3D.World
             var g = Group("Karkas", p, hook, yaw).transform;
             C(g, new Vector3(0, -0.14f, 0), new Vector3(0.022f, 0.14f, 0.022f), Steel);
             // Geniş yarım gövde, üstte incelen but, iki yanda yağ tabakası, ortada kaburgalar (yerel -Z odaya bakar)
-            K(g, new Vector3(0, -1.08f * scale, 0), new Vector3(0.66f, 0.62f, 0.2f) * scale, meat);
-            K(g, new Vector3(0, -0.46f * scale, 0), new Vector3(0.3f, 0.3f, 0.16f) * scale, meat);
-            foreach (var s in new[] { -1f, 1f })
-                K(g, new Vector3(s * 0.25f * scale, -1.05f * scale, -0.05f * scale), new Vector3(0.16f, 0.52f, 0.12f) * scale, fat);
-            for (int i = 0; i < 7; i++)
-                B(g, new Vector3(0, (-0.8f - i * 0.095f) * scale, -0.098f * scale), new Vector3(0.4f, 0.026f, 0.012f) * scale, fat, new Vector3(0, 0, i % 2 == 0 ? -5 : 5));
+            // Gerçek biçimli yarım karkas: üstte but, ortada kaburga kafesi (iç yüz odaya), altta boyun; dış yağ tabakası ayrı mesh
+            ProcMesh.Place("Et", g, new Vector3(0, -0.24f * scale, 0), Vector3.zero, Vector3.one * scale, ProcMesh.Carcass(0), meat);
+            ProcMesh.Place("Yağ", g, new Vector3(0, -0.26f * scale, 0.03f * scale), Vector3.zero, new Vector3(1.03f, 0.95f, 0.9f) * scale, ProcMesh.Carcass(1), fat);
         }
 
         static void DrawerChest(Transform det, Vector3 pos, float yaw, float width, float height, int cols, int rows)
@@ -390,7 +387,7 @@ namespace Dedektif3D.World
             // Sucuk dizileri (ray altı, kasabın arkasında)
             for (int s = 0; s < 7; s++)
                 for (int k = 0; k < 4; k++)
-                    K(det, new Vector3(-1.2f + s * 0.4f, H - 0.72f - k * 0.26f, 3.6f), new Vector3(0.07f, 0.13f, 0.07f), M.Get("detail_sausage", new Color(0.3f, 0.09f, 0.06f), 0.5f));
+                    if (k == 0) ProcMesh.Place("Sucuk", det, new Vector3(-1.2f + s * 0.4f, H - 0.58f, 3.6f), new Vector3(0, s * 23f, 0), Vector3.one * 1.3f, ProcMesh.Sausage(), M.Get("detail_sausage", new Color(0.3f, 0.09f, 0.06f), 0.5f));
             // Bıçak askısı (arka duvar sol)
             B(det, new Vector3(-3.3f, 1.75f, D / 2 - 0.05f), new Vector3(1.3f, 0.09f, 0.03f), DarkOak);
             for (int i = 0; i < 6; i++)

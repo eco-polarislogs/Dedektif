@@ -528,6 +528,37 @@ public static class ConversationIntents
         return (text, emo, st);
     }
 
+    /// <summary>Son konuşmalarda aynı (ya da neredeyse aynı) sorunun kaç kez sorulduğu.</summary>
+    public static int RepeatCount(string question, IList<DialogLog>? history)
+    {
+        if (history == null || string.IsNullOrWhiteSpace(question)) return 0;
+        string q = TurkishTextEngine.NormalizeToAscii(question).Trim();
+        if (q.Length < 6) return 0;
+        int n = 0;
+        foreach (var d in history.Take(5))
+        {
+            string o = TurkishTextEngine.NormalizeToAscii(d.PlayerQuestion ?? "").Trim();
+            if (o.Length < 6) continue;
+            int dist = TurkishTextEngine.LevenshteinDistance(q, o);
+            if (dist <= Math.Max(2, Math.Max(q.Length, o.Length) / 6)) n++;
+        }
+        return n;
+    }
+
+    /// <summary>Tekrar sorulan soruya cevabın başına eklenecek tepki: masum sabırsızlanır, katil aynı cümleyi ezberlemiş gibi tekrarlar.</summary>
+    public static string? RepeatPrefix(int repeats, bool guilty, string name)
+    {
+        if (repeats <= 0) return null;
+        string[] inno = repeats == 1
+            ? new[] { "*İç çeker* Bunu az önce sordunuz amirim, yine söyleyeyim: ", "Aynı soru... Peki, bir daha anlatayım: " }
+            : new[] { "*Sabrı taşar* Kaç kez soracaksınız amirim? Cevabım değişmeyecek: ", "Üçüncü kez aynı şeyi soruyorsunuz. Yazın bir kenara: " };
+        string[] gui = repeats == 1
+            ? new[] { "*Hiç duraksamadan, kelimesi kelimesine* ", "*Aynı cümleyi ezberlemiş gibi tekrarlar* " }
+            : new[] { "*Sesi yükselir* Söyledim ya! ", "*Gözünü kaçırarak, yine aynı kelimelerle* " };
+        var arr = guilty ? gui : inno;
+        return arr[Hash(name + repeats) % arr.Length];
+    }
+
     /// <summary>Etkileşim güveni: niyete göre güven değişimi (teşekkür, teselli artırır; hakaret, tehdit, laf sokma azaltır).</summary>
     public static int TrustDelta(Kind k) => k switch
     {

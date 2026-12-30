@@ -210,17 +210,11 @@ namespace Dedektif3D.World
             var g = Group("Köpek", parent, On(pos), yaw).transform;
             var mat = M.Get("dog_" + ColorUtility.ToHtmlStringRGB(coat), coat, 0.2f);
             var dark = M.Get("dog_dark", new Color(0.04f, 0.035f, 0.03f), 0.2f);
-            Sphere("Gövde", g, new Vector3(0, 0.45f, 0), new Vector3(0.27f, 0.3f, 0.72f), mat);
-            Sphere("Göğüs", g, new Vector3(0, 0.5f, 0.24f), new Vector3(0.28f, 0.34f, 0.34f), mat);
-            foreach (var x in new[] { -0.09f, 0.09f })
-                foreach (var z in new[] { -0.27f, 0.27f })
-                    Cyl("Bacak", g, new Vector3(x, 0.17f, z), new Vector3(0.06f, 0.18f, 0.06f), mat, null, false);
-            var head = Group("Baş", g, new Vector3(0, 0.72f, 0.42f)).transform;
-            Sphere("Kafa", head, Vector3.zero, new Vector3(0.21f, 0.2f, 0.25f), mat);
-            Sphere("Burun", head, new Vector3(0, -0.04f, 0.15f), new Vector3(0.11f, 0.1f, 0.18f), mat);
-            Sphere("BurunUcu", head, new Vector3(0, -0.03f, 0.24f), Vector3.one * 0.045f, dark);
-            foreach (var x in new[] { -0.07f, 0.07f }) Box("Kulak", head, new Vector3(x, 0.11f, -0.03f), new Vector3(0.05f, 0.12f, 0.03f), dark, null, false);
-            Beam("Kuyruk", g, new Vector3(0, 0.55f, -0.34f), new Vector3(0, 0.78f, -0.56f), 0.05f, 0.05f, mat);
+            // Sokak köpeği: ince gövde, derin göğüs, eklemli bacaklar, kalkık kuyruk; kafa ayrı (koklar, başını çevirir)
+            ProcMesh.Place("Gövde", g, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastBody(ProcMesh.Beast.Dog), mat);
+            var head = Group("Baş", g, ProcMesh.NeckTop(ProcMesh.Beast.Dog)).transform;
+            ProcMesh.Place("Kafa", head, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.BeastHead(ProcMesh.Beast.Dog), mat);
+            Box("BurunUcu", head, new Vector3(0, -0.045f, 0.27f), new Vector3(0.035f, 0.03f, 0.02f), dark, null, false);
             g.gameObject.AddComponent<AnimalIdle>().head = head;
         }
 
@@ -235,7 +229,9 @@ namespace Dedektif3D.World
         {
             var mat = M.Get("hay", new Color(0.36f, 0.3f, 0.16f), 0.1f, 0f, M.NoiseTexture);
             var g = Group("Tınaz", parent, On(pos), Random.Range(0f, 360f)).transform;
-            Sphere("Tınaz", g, new Vector3(0, 0.9f * scale, 0), new Vector3(3.2f, 2.5f, 3.2f) * scale, mat, true);
+            var st = ProcMesh.Place("Tınaz", g, Vector3.zero, Vector3.zero, Vector3.one * scale, ProcMesh.Lathe("tinaz", new[] { new Vector2(0f, 0f), new Vector2(1.5f, 0f), new Vector2(1.6f, 0.6f), new Vector2(1.45f, 1.3f), new Vector2(1.0f, 2.0f), new Vector2(0.4f, 2.5f), new Vector2(0.08f, 2.75f), new Vector2(0f, 2.8f) }, 18), mat);
+            Cyl("TınazSırığı", g, new Vector3(0, 2.9f * scale, 0), new Vector3(0.06f, 0.4f, 0.06f) * scale, M.Wood(new Color(0.3f, 0.22f, 0.13f)), null, false);
+            var stc = st.AddComponent<CapsuleCollider>(); stc.radius = 1.5f; stc.height = 2.8f; stc.center = new Vector3(0, 1.4f, 0);
         }
 
         public static void LogPile(Transform parent, Vector3 pos, float yaw, int rows = 3, int width = 5, float len = 2.8f)

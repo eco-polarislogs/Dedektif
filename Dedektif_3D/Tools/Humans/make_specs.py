@@ -117,8 +117,13 @@ for f in sorted(glob.glob(os.path.join(web, "*_data.json"))):
         specs.append(spec(portrait_key(n.get("portrait") or str(n["id"])), bool(n.get("female")), n.get("role") or "", n.get("name") or ""))
 # Dedektif: koyu kruvaze takım ve fötr
 det = spec("dedektif", False, "komiser", "Dedektif")
-det.update(clothes=["toigo_male_double-breasted_suit", "fedora_cocked", "toigo_ankle_boots_male"], tint=(0.16, 0.15, 0.15), age=age_val(38), muscle=0.6, height=0.62)
+# Baş dedektif (oyuncu): kruvaze takımın üstüne uzun yün palto, gerçek fötr, bot; koyu kömür tonu. Rütbesi paltodan ve fötrden okunur.
+det.update(clothes=["elvs_male_shirt_tie_tucked1", "toigo_wool_pants", "punkduck_winter_coat", "fedora01", "toigo_ankle_boots_male"], tint=(0.15, 0.14, 0.14), age=age_val(38), muscle=0.6, height=0.62, hair="short01")
 specs.append(det)
+# Yardımcı dedektif Çetin: paltosuz, kahverengi tüvit takım ve kravat, melon şapka (1880'lerin sivil polis yardımcısı); daha açık, toprak tonu
+cetin = spec("dedektif_helper", False, "komiser yardımcısı", "Yardımcı Dedektif Çetin")
+cetin.update(clothes=["toigo_male_suit_tie_and_jacket", "culturalibre_cl_bowler_hat", "shoes01"], tint=(0.24, 0.19, 0.14), age=age_val(32), muscle=0.55, height=0.55, hair="short01")
+specs.append(cetin)
 # Kasabalılar için genel havuz (adlandırılmamış kişiler; dosya adı cinsiyet/çocuk bilgisini taşır)
 for i, (fem, role) in enumerate([(False, "çiftçi"), (False, "hamal"), (False, "bakkal"), (False, "yaşlı oduncu"), (False, "tütüncü"),
                                  (True, "dokumacı"), (True, "ev hanımı ağa"), (True, "yaşlı nine"), (True, "manav")]):

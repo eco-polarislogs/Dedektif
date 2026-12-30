@@ -446,7 +446,7 @@ namespace Dedektif3D.World
             Rope(t, new Vector3(-4.0f, 0, 0.5f));
             PropFactory.Crate(t, new Vector3(3.8f, 0, 1.6f), 0.7f);
             PropFactory.Barrel(t, new Vector3(4.4f, 0, 2.6f));
-            if (k == "balikci_barakasi") for (int i = 0; i < 5; i++) Capsule("Balık", t, new Vector3(-0.5f + i * 0.3f, 2.6f, D / 2 - 0.1f), new Vector3(0.07f, 0.18f, 0.03f), M.Get("u_fish", new Color(0.5f, 0.52f, 0.5f), 0.7f, 0.3f));
+            if (k == "balikci_barakasi") for (int i = 0; i < 5; i++) ProcMesh.Place("Balık", t, new Vector3(-0.5f + i * 0.3f, 2.75f, D / 2 - 0.1f), new Vector3(0, 90 + i * 9f, 0), Vector3.one * (0.34f + (i % 3) * 0.05f), ProcMesh.Fish(i % 2), M.Get("u_fish", new Color(0.5f, 0.52f, 0.5f), 0.7f, 0.3f));
             Lantern(t, new Vector3(3.8f, 0.72f, 1.6f));
         }
 
@@ -484,7 +484,7 @@ namespace Dedektif3D.World
             {
                 var e = Group("Eyer", t, new Vector3(1.6f + i * 0.9f, 0, 3.4f)).transform;
                 Box("Sehpa", e, new Vector3(0, 0.4f, 0), new Vector3(0.1f, 0.8f, 0.7f), Dark, collider: false);
-                Capsule("Eyer", e, new Vector3(0, 0.88f, 0), new Vector3(0.45f, 0.18f, 0.6f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
+                ProcMesh.Place("Eyer", e, new Vector3(0, 0.92f, 0), new Vector3(0, 90, 0), Vector3.one, ProcMesh.Saddle(), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
             }
             PropFactory.Crate(t, new Vector3(-3.0f, 0, 3.4f), 0.7f);
             PropFactory.Crate(t, new Vector3(-3.0f, 0.7f, 3.4f), 0.55f);
@@ -510,14 +510,14 @@ namespace Dedektif3D.World
             for (int i = 0; i < 3; i++)
             {
                 var p = new Vector3(-3.3f + i * 1.6f, 0, 2.6f);
-                Sphere("KömürYığını", t, p + Vector3.up * 0.15f, new Vector3(1.4f, 0.7f, 1.2f), Coal);
-                for (int j = 0; j < 8; j++) Sphere("Parça", t, p + new Vector3(((j * 37) % 10 - 5) * 0.1f, 0.42f + (j % 3) * 0.05f, ((j * 53) % 10 - 5) * 0.08f), Vector3.one * 0.14f, Coal);
+                ProcMesh.Place("KömürYığını", t, p, new Vector3(0, i * 37f, 0), new Vector3(1.4f, 1.1f, 1.2f), ProcMesh.Lathe("yigin", new[] { new Vector2(0f, -0.05f), new Vector2(0.5f, -0.05f), new Vector2(0.46f, 0.12f), new Vector2(0.34f, 0.32f), new Vector2(0.18f, 0.45f), new Vector2(0f, 0.5f) }, 14), Coal);
+                for (int j = 0; j < 8; j++) Box("Parça", t, p + new Vector3(((j * 37) % 10 - 5) * 0.1f, 0.42f + (j % 3) * 0.05f, ((j * 53) % 10 - 5) * 0.08f), new Vector3(0.14f, 0.09f, 0.11f), Coal, new Vector3(j * 41f, j * 67f, j * 23f), false);
             }
             for (int i = 0; i < 5; i++) D_.Sack(t, new Vector3(3.4f + (i % 2) * 0.55f, 0, 2.0f + (i / 2) * 0.6f), 0.9f);
             var cart = Group("ElArabası", t, new Vector3(1.4f, 0, 1.0f), 25f).transform;
             Box("Kasa", cart, new Vector3(0, 0.45f, 0), new Vector3(0.6f, 0.3f, 0.9f), Iron);
             Cyl("Teker", cart, new Vector3(0, 0.18f, 0.5f), new Vector3(0.36f, 0.04f, 0.36f), Iron, new Vector3(0, 0, 90), false);
-            Sphere("Yük", cart, new Vector3(0, 0.62f, 0), new Vector3(0.5f, 0.2f, 0.7f), Coal);
+            ProcMesh.Place("Yük", cart, new Vector3(0, 0.55f, 0), Vector3.zero, new Vector3(0.9f, 0.45f, 1.3f), ProcMesh.Lathe("yigin", new[] { new Vector2(0f, -0.05f), new Vector2(0.5f, -0.05f), new Vector2(0.46f, 0.12f), new Vector2(0.34f, 0.32f), new Vector2(0.18f, 0.45f), new Vector2(0f, 0.5f) }, 14), Coal);
             Leaning(t, new Vector3(-0.4f, 0, D / 2 - 0.2f), "Kürek", -12f);
             Box("İs", t, new Vector3(0, H - 0.5f, D / 2 - 0.03f), new Vector3(W, 1.0f, 0.01f), M.Get("soot", new Color(0.03f, 0.025f, 0.02f)), collider: false);
         }
@@ -568,7 +568,7 @@ namespace Dedektif3D.World
             }
             for (int i = 0; i < 8; i++) Box("Saman", t, new Vector3(-3.5f + i * 1.0f, 0.005f, 0.6f + (i % 3) * 0.6f), new Vector3(1.1f, 0.01f, 0.8f), M.Get("hay", new Color(0.36f, 0.3f, 0.16f), 0.05f, 0f, M.NoiseTexture), new Vector3(0, i * 29, 0), false);
             var y = Group("Koşum", t, new Vector3(W / 2 - 0.05f, 2.0f, 1.0f), -90f).transform;
-            Capsule("Hamut", y, Vector3.zero, new Vector3(0.5f, 0.7f, 0.12f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
+            ProcMesh.Place("Hamut", y, Vector3.zero, Vector3.zero, Vector3.one, ProcMesh.Torus(0.24f, 0.06f, 1.35f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
             Lantern(t, new Vector3(0, 1.4f, D / 2 - 0.3f), 0.9f);
         }
     }

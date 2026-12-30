@@ -84,6 +84,15 @@ def build(spec):
     return bm
 
 
+def inflate_outer(root, spec):
+    # Katmanlı giysi: palto / kaban alttaki gömlek ve ceketin üstünde kalsın (içten taşma olmasın)
+    for o in [root] + ObjectService.get_list_of_children(root):
+        if o.type == "MESH" and any(k in o.name.lower() for k in ("coat", "kaban")):
+            for v in o.data.vertices:
+                v.co += v.normal * 0.016
+            o.data.update()
+
+
 def tint(root, spec):
     # Kıyafet renk tonu: gece sahnesinde okunsun, kişiler birbirinden ayrılsın (dokunun üstüne çarpan)
     col = spec.get("tint")
@@ -159,6 +168,7 @@ for i, spec in enumerate(specs):
     bm = build(spec)
     rig = bm.parent if bm.parent else bm
     if preview:
+        inflate_outer(rig, spec)
         tint(rig, spec)   # FBX ton düğümünü taşıyamaz, dokuyu koparır: oyunda Unity tonlar (looks.json)
     if not no_export:
         export(bm, spec["key"])

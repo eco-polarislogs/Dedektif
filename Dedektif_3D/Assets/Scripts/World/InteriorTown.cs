@@ -151,7 +151,7 @@ namespace Dedektif3D.World
             {
                 float x = -3.6f + i * 1.4f;
                 Cyl("İp", g, new Vector3(x, H - 0.4f, -1.2f), new Vector3(0.008f, 0.18f, 0.008f), Iron, collider: false);
-                Capsule("OtDemeti", g, new Vector3(x, H - 0.75f, -1.2f), new Vector3(0.16f, 0.22f, 0.12f), M.Get("herb_sis", new Color(0.32f, 0.36f, 0.2f), 0.05f));
+                ProcMesh.Place("OtDemeti", g, new Vector3(x, H - 0.58f, -1.2f), new Vector3(0, i * 53f, 0), Vector3.one * 1.2f, ProcMesh.HerbBundle(i % 4), M.Get("herb_sis", new Color(0.32f, 0.36f, 0.2f), 0.05f));
             }
             Box("Yolluk", g, new Vector3(0, 0.006f, -2.6f), new Vector3(1.0f, 0.01f, 1.8f), M.Get("kilimw_sis", new Color(0.2f, 0.26f, 0.2f), 0.04f, 0f, ProceduralTextures.Weave), collider: false);
             PointLight("DağIşığı", g, new Vector3(-W / 2 + 0.6f, 2.2f, -0.1f), new Color(0.75f, 0.9f, 0.78f), 1.1f, 5.5f);
@@ -188,9 +188,9 @@ namespace Dedektif3D.World
             Decal(g, new Vector3(0, 0.006f, -3.5f), 0.9f, mud, 2);
             var pine = M.Get("needles_dark", new Color(0.08f, 0.14f, 0.09f), 0.12f, 0f, ProceduralTextures.Needles);
             foreach (var p in new[] { new Vector3(-4.5f, 0.3f, 3.6f), new Vector3(4.5f, 0.3f, 3.6f) })
-                for (int i = 0; i < 3; i++) Capsule("ÇamDalı", g, p + new Vector3(0, i * 0.1f, -i * 0.12f), new Vector3(0.4f, 0.12f, 0.7f), pine);
+                for (int i = 0; i < 3; i++) NatureMeshes.Place("ÇamDalı", g, p + new Vector3(0, i * 0.08f, -i * 0.12f), new Vector3(0.7f, 0.35f, 0.7f), NatureMeshes.PineCanopy(i % 4), pine, i * 70f).transform.localRotation = Quaternion.Euler(80, i * 40f, 0);
             Box("Post", g, new Vector3(W / 2 - 0.05f, 2.4f, 3.2f), new Vector3(0.02f, 1.0f, 0.8f), M.Get("u_cloth_pelt", new Color(0.33f, 0.24f, 0.16f), 0.08f, 0f, M.NoiseTexture), collider: false);
-            for (int i = 0; i < 7; i++) Sphere("KuruMantar", g, new Vector3(-2.4f + i * 0.35f, H - 0.6f - Mathf.Sin(i * 0.45f) * 0.15f, 3.2f), new Vector3(0.1f, 0.06f, 0.1f), M.Get("u_mushroom", new Color(0.42f, 0.32f, 0.22f), 0.1f));
+            for (int i = 0; i < 7; i++) ProcMesh.Place("KuruMantar", g, new Vector3(-2.4f + i * 0.35f, H - 0.56f - Mathf.Sin(i * 0.45f) * 0.15f, 3.2f), new Vector3(180, i * 40f, 8), Vector3.one * 0.11f, ProcMesh.Mushroom(), M.Get("u_mushroom", new Color(0.42f, 0.32f, 0.22f), 0.1f));
             Box("Kordon", g, new Vector3(0, H - 0.55f, 3.2f), new Vector3(2.6f, 0.01f, 0.01f), Iron, collider: false);
             PointLight("OrmanIşığı", g, new Vector3(-W / 2 + 0.6f, 2.2f, -0.1f), new Color(0.6f, 0.62f, 0.85f), 0.8f, 5f);
         }

@@ -168,10 +168,12 @@ namespace Dedektif3D.World
             Cyl("Ayak", g, new Vector3(0, 0.03f, 0), new Vector3(0.45f, 0.03f, 0.45f), DarkWood, collider: false);
             for (int i = 0; i < 4; i++)
                 Box("Kanca", g, Quaternion.Euler(0, i * 90f, 0) * new Vector3(0, 1.8f, 0.12f), new Vector3(0.03f, 0.03f, 0.18f), DarkWood, new Vector3(0, i * 90f, 0), false);
-            Capsule("Palto", g, new Vector3(0.12f, 1.35f, 0.08f), new Vector3(0.32f, 0.45f, 0.2f), M.Get("coat_hung", new Color(0.16f, 0.15f, 0.14f), 0.2f));
+            // Kancada asılı yün palto (omuz, yaka, kollar), yan kancada tüvit ceket, tepede fötr şapka
+            ProcMesh.Place("Palto", g, new Vector3(0, 1.8f, 0.2f), Vector3.zero, Vector3.one, ProcMesh.Coat(1.0f, 1), M.Get("coat_wool_hung", new Color(0.15f, 0.14f, 0.13f), 0.12f, 0f, ProceduralTextures.Weave));
+            ProcMesh.Place("Ceket", g, new Vector3(0.2f, 1.8f, -0.02f), new Vector3(0, 90, 4), Vector3.one * 0.95f, ProcMesh.Coat(0.72f, 2), M.Get("coat_tweed_hung", new Color(0.3f, 0.24f, 0.17f), 0.1f, 0f, ProceduralTextures.Weave));
             var hat = M.Get("fedora", new Color(0.12f, 0.11f, 0.1f), 0.25f);
-            Cyl("ŞapkaKenar", g, new Vector3(0, 1.93f, 0), new Vector3(0.42f, 0.012f, 0.42f), hat, collider: false);
-            Cyl("ŞapkaTepe", g, new Vector3(0, 2.0f, 0), new Vector3(0.25f, 0.07f, 0.25f), hat, collider: false);
+            ProcMesh.Place("ŞapkaKenar", g, new Vector3(0, 1.93f, 0), new Vector3(0, 30, 0), Vector3.one * 1.05f, ProcMesh.Brim(0.1f, 0.17f, 0.02f), hat);
+            ProcMesh.Place("ŞapkaTepe", g, new Vector3(0, 1.93f, 0), new Vector3(0, 30, 0), Vector3.one * 1.05f, ProcMesh.FedoraCrown(), hat);
             Cyl("Şemsiye", g, new Vector3(-0.15f, 0.45f, 0.1f), new Vector3(0.06f, 0.42f, 0.06f), M.Get("umbrella_0", new Color(0.05f, 0.05f, 0.06f), 0.85f), new Vector3(8, 0, 6), false);
         }
 
@@ -269,7 +271,9 @@ namespace Dedektif3D.World
 
         internal static void Sack(Transform t, Vector3 pos, float s = 1f)
         {
-            Capsule("Çuval", t, pos + Vector3.up * 0.32f * s, new Vector3(0.45f, 0.34f, 0.4f) * s, M.Get("burlap", new Color(0.55f, 0.45f, 0.3f), 0.05f, 0f, M.NoiseTexture));
+            int v = Mathf.Abs(Mathf.RoundToInt(pos.x * 7f + pos.z * 13f)) % 4;
+            var sack = ProcMesh.Place("Çuval", t, pos, new Vector3(0, v * 67f, 0), Vector3.one * s * 0.95f, ProcMesh.Sack(v), M.Get("burlap", new Color(0.55f, 0.45f, 0.3f), 0.05f, 0f, M.NoiseTexture));
+            var bc = sack.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.36f, 0); bc.size = new Vector3(0.6f, 0.72f, 0.5f);
         }
 
         internal static void HayBale(Transform t, Vector3 pos, float yaw)
@@ -292,7 +296,7 @@ namespace Dedektif3D.World
             for (float x = xFrom; x <= xTo; x += 0.45f)
             {
                 Cyl("İp", t, new Vector3(x, H - 0.45f, z), new Vector3(0.01f, 0.2f, 0.01f), Iron, collider: false);
-                Capsule("Demet", t, new Vector3(x, H - 0.85f, z), new Vector3(0.18f, 0.24f, 0.14f), mat);
+                ProcMesh.Place("Demet", t, new Vector3(x, H - 0.62f, z), new Vector3(0, x * 97f, 0), Vector3.one * 1.25f, ProcMesh.HerbBundle(Mathf.Abs((int)(x * 10f)) % 4), mat);
             }
         }
 

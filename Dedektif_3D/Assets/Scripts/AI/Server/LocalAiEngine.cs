@@ -53,6 +53,24 @@ public class LocalAiEngine : IAIService
         IEnumerable<Clue>? cluesInBag = null,
         IEnumerable<DialogLog>? recentDialogs = null)
     {
+        var recent = recentDialogs?.ToList() ?? new List<DialogLog>();
+        var r = await GenerateCoreAsync(npc, guiltyNpcId, userQuestion, cluesInBag, recent);
+        // Aynı soru tekrar sorulduysa (yerel motor): masum sabırsızlanır, katil ezber cümlesini tekrarlar
+        if (r.Source != "gemini" && !string.IsNullOrEmpty(r.Dialogue))
+        {
+            var pre = ConversationIntents.RepeatPrefix(ConversationIntents.RepeatCount(userQuestion, recent), npc.NPCId == guiltyNpcId, npc.Name);
+            if (pre != null && !r.Dialogue.StartsWith("*Bir an susar*")) { r.Dialogue = pre + r.Dialogue; r.StressIncrease += npc.NPCId == guiltyNpcId ? 3 : 1; }
+        }
+        return r;
+    }
+
+    private async Task<AIInteractionResponse> GenerateCoreAsync(
+        NPC npc,
+        int guiltyNpcId,
+        string userQuestion,
+        IEnumerable<Clue>? cluesInBag,
+        IEnumerable<DialogLog>? recentDialogs)
+    {
         if (string.IsNullOrWhiteSpace(userQuestion))
         {
             return new AIInteractionResponse

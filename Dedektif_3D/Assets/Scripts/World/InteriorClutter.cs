@@ -158,7 +158,11 @@ namespace Dedektif3D.World
                     break;
                 case "varil": PropFactory.Barrel(t, Vector3.zero); break;
                 case "çuval":
-                    for (int i = 0; i < 3; i++) Capsule("Çuval", t, new Vector3((i - 1) * 0.3f, 0.3f + (i == 1 ? 0.25f : 0f), (i % 2) * 0.1f), new Vector3(0.42f, 0.32f, 0.38f), Burlap, true);
+                    for (int i = 0; i < 3; i++)
+                    {
+                        var sk = ProcMesh.Place("Çuval", t, new Vector3((i - 1) * 0.34f, i == 1 ? 0.42f : 0f, (i % 2) * 0.1f), new Vector3(i == 1 ? 70 : 0, i * 50f, i == 1 ? 8 : 0), Vector3.one * 0.85f, ProcMesh.Sack(i), Burlap);
+                        if (i != 1) { var c = sk.AddComponent<BoxCollider>(); c.center = new Vector3(0, 0.33f, 0); c.size = new Vector3(0.5f, 0.66f, 0.42f); }
+                    }
                     break;
                 case "süpürge":
                     var b = Group("Süpürge", t, new Vector3(-0.15f, 0, 0.15f)).transform; b.localRotation = Quaternion.Euler(-10, 0, 8);
@@ -342,9 +346,15 @@ namespace Dedektif3D.World
                 case "askı":
                     Box("Tahta", t, new Vector3(0, 0, 0.02f), new Vector3(0.8f, 0.1f, 0.03f), Dark, null, false);
                     for (int i = 0; i < 4; i++) Cyl("Çivi", t, new Vector3(-0.3f + i * 0.2f, 0, 0.07f), new Vector3(0.02f, 0.05f, 0.02f), Brass, new Vector3(80, 0, 0), false);
-                    Capsule("Palto", t, new Vector3(-0.3f, -0.42f, 0.1f), new Vector3(0.32f, 0.45f, 0.12f), M.Get("u_coat", new Color(0.16f, 0.15f, 0.15f), 0.1f, 0f, ProceduralTextures.Weave));
-                    Capsule("Heybe", t, new Vector3(0.1f, -0.25f, 0.09f), new Vector3(0.26f, 0.2f, 0.1f), M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f));
-                    Cyl("Şapka", t, new Vector3(0.3f, 0.02f, 0.12f), new Vector3(0.26f, 0.06f, 0.26f), M.Get("u_hat", new Color(0.1f, 0.09f, 0.08f), 0.2f), new Vector3(80, 0, 0), false);
+                    // Çivide palto, yanında iki gözlü heybe, en uçta çiviye asılı şapka
+                    ProcMesh.Place("Palto", t, new Vector3(-0.3f, 0f, 0.11f), new Vector3(0, 180, 0), Vector3.one * 0.95f, ProcMesh.Coat(0.95f, 3), M.Get("u_coat", new Color(0.16f, 0.15f, 0.15f), 0.1f, 0f, ProceduralTextures.Weave));
+                    var leather = M.Get("u_leather", new Color(0.3f, 0.16f, 0.08f), 0.35f);
+                    Box("HeybeKayışı", t, new Vector3(0.1f, -0.06f, 0.08f), new Vector3(0.05f, 0.14f, 0.012f), leather, null, false);
+                    foreach (var sx in new[] { -0.09f, 0.09f })
+                        ProcMesh.Place("HeybeGözü", t, new Vector3(0.1f + sx, -0.46f, 0.1f), new Vector3(0, 0, 180), new Vector3(0.6f, 0.42f, 0.32f), ProcMesh.Sack(3), leather);
+                    var hatM = M.Get("u_hat", new Color(0.1f, 0.09f, 0.08f), 0.2f);
+                    ProcMesh.Place("ŞapkaKenar", t, new Vector3(0.3f, -0.08f, 0.15f), new Vector3(-80, 0, 0), Vector3.one, ProcMesh.Brim(0.1f, 0.16f, 0.015f), hatM);
+                    ProcMesh.Place("ŞapkaTepe", t, new Vector3(0.3f, -0.08f, 0.15f), new Vector3(-80, 0, 0), Vector3.one, ProcMesh.BowlerCrown(), hatM);
                     break;
                 case "rafçık":
                     Box("Raf", t, new Vector3(0, -0.2f, 0.12f), new Vector3(0.7f, 0.03f, 0.22f), Mid, null, false);

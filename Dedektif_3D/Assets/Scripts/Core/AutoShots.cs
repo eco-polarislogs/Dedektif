@@ -12,6 +12,16 @@ namespace Dedektif3D.Core
     /// </summary>
     public class AutoShots : MonoBehaviour
     {
+        /// <summary>Günlüğe yazar; dosya o an başka bir süreçte (virüs tarayıcı, eşitleme) kilitliyse birkaç kez dener, turu durdurmaz.</summary>
+        static void SafeAppend(string path, string text)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                try { File.AppendAllText(path, text); return; }
+                catch (IOException) { System.Threading.Thread.Sleep(40); }
+            }
+        }
+
         string _dir;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -34,7 +44,7 @@ namespace Dedektif3D.Core
             while (GameManager.Instance == null && Time.realtimeSinceStartup - t0 < 90f) yield return null;
             var gm = GameManager.Instance;
             if (gm == null) { Application.Quit(); yield break; }
-            File.AppendAllText(Path.Combine(_dir, "log.txt"), $"shaders: lit={Shader.Find("Universal Render Pipeline/Lit") != null} particles={Shader.Find("Universal Render Pipeline/Particles/Unlit") != null} sky={Shader.Find("Skybox/Procedural") != null}\n");
+            SafeAppend(Path.Combine(_dir, "log.txt"), $"shaders: lit={Shader.Find("Universal Render Pipeline/Lit") != null} particles={Shader.Find("Universal Render Pipeline/Particles/Unlit") != null} sky={Shader.Find("Skybox/Procedural") != null}\n");
             yield return CheckPackage();
             yield return new WaitForSeconds(5f); yield return Shot("01_acilis");
             gm.StartFromSplash(); yield return new WaitForSeconds(7.5f); yield return Shot("02_harita");
@@ -73,7 +83,7 @@ namespace Dedektif3D.Core
                 yield return RoomTour(gm, "21_" + id, inst);
                 yield return AllRooms(gm, "22_" + id);
             }
-            File.AppendAllText(Path.Combine(_dir, "log.txt"), "DONE\n");
+            SafeAppend(Path.Combine(_dir, "log.txt"), "DONE\n");
             Application.Quit();
         }
 
@@ -132,7 +142,7 @@ namespace Dedektif3D.Core
                 gm.AskQuestion(npc.Id, q);
                 yield return new WaitForSeconds(4f);
                 yield return Shot(tag + "_sorgu");
-                File.AppendAllText(Path.Combine(_dir, "log.txt"), $"{inst.Def.DisplayName} sorgu: {q.Q} => {npc.Log.LastOrDefault(l => !l.FromPlayer)?.Text}\n");
+                SafeAppend(Path.Combine(_dir, "log.txt"), $"{inst.Def.DisplayName} sorgu: {q.Q} => {npc.Log.LastOrDefault(l => !l.FromPlayer)?.Text}\n");
             }
             gm.UI.DebugCloseModal();
             yield return new WaitForSeconds(0.6f);
@@ -144,14 +154,14 @@ namespace Dedektif3D.Core
         {
             string log = Path.Combine(_dir, "log.txt");
             var api = API.GameAPIManager.Instance;
-            File.AppendAllText(log, $"sunucu ayarli: {(api != null && api.HasServer)}\n");
-            File.AppendAllText(log, $"belge: {GameData.Documents.Count}\n");
+            SafeAppend(log, $"sunucu ayarli: {(api != null && api.HasServer)}\n");
+            SafeAppend(log, $"belge: {GameData.Documents.Count}\n");
 
             var paths = new System.Collections.Generic.HashSet<string>();
             foreach (var name in new[] { "golge_sehir_data", "sisoren_data" })
             {
                 var asset = Resources.Load<TextAsset>("Web/" + name);
-                if (asset == null) { File.AppendAllText(log, $"veri yok: {name}\n"); continue; }
+                if (asset == null) { SafeAppend(log, $"veri yok: {name}\n"); continue; }
                 foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(asset.text.Replace("\\/", "/"), @"images/[^""\\]+?\.(?:jpe?g|png|webp)"))
                     paths.Add(m.Value);
             }
@@ -160,7 +170,7 @@ namespace Dedektif3D.Core
                 WebTextures.Load(p, t => { if (t != null) ok++; pending--; });
             float t0 = Time.realtimeSinceStartup;
             while (pending > 0 && Time.realtimeSinceStartup - t0 < 120f) yield return null;
-            File.AppendAllText(log, $"gorsel: {ok}/{paths.Count}\n");
+            SafeAppend(log, $"gorsel: {ok}/{paths.Count}\n");
         }
 
         IEnumerator Shot(string name)

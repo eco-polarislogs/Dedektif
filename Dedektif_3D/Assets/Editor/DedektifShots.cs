@@ -200,6 +200,25 @@ public static class DedektifShots
                                 Log($"{reg.Id} yer {inst.Def.Key} {kv.Key} {cd.Name}: tür={Dedektif3D.World.ClueModels.KindFor(cd.Name)} yerel=({local.x:0.0},{local.y:0.00},{local.z:0.0}) gizli={cd.Hidden}");
                             }
                     }
+                    if (Mode.Contains("kadro"))
+                    {
+                        // Dedektif ve Çetin: önden boy, yandan siluet (rütbe farkı okunuyor mu?)
+                        gm.Player.SetVisible(true);
+                        DayNightCycle.Instance.ResetDay(16.5f); yield return new WaitForSeconds(1.2f);
+                        var pt = gm.Player.transform;
+                        var f2 = pt.forward; f2.y = 0; f2.Normalize();
+                        Render(cam, pt.position + f2 * 4.2f + Vector3.up * 1.4f + Vector3.Cross(Vector3.up, f2) * 1.2f, pt.position + Vector3.up * 1.0f, reg.Id + "_kadro_on", 1280, 900);
+                        Render(cam, pt.position + Vector3.Cross(Vector3.up, f2) * 4.5f + Vector3.up * 1.3f, pt.position + Vector3.up * 1.0f, reg.Id + "_kadro_yan", 1280, 900);
+                        var comp = Dedektif3D.Gameplay.HelperCompanion.All.FirstOrDefault(h => h != null);
+                        if (comp != null)
+                        {
+                            var ct = comp.transform; var cf = ct.forward; cf.y = 0; cf.Normalize();
+                            Render(cam, ct.position + cf * 2.6f + Vector3.up * 1.55f, ct.position + Vector3.up * 1.45f, reg.Id + "_kadro_cetin_yakin", 900, 900);
+                        }
+                        var pf = pt.position + f2 * 2.2f + Vector3.up * 1.6f;
+                        Render(cam, pf, pt.position + Vector3.up * 1.55f, reg.Id + "_kadro_dedektif_yakin", 900, 900);
+                        gm.Player.SetVisible(false);
+                    }
                     // İç mekân ve simülasyonun kendi delil fotoğrafı
                     foreach (var inst in town.Interiors.Values)
                         Render(cam, inst.Spawn.position + new Vector3(0, 1.7f, -1.0f), inst.Spawn.position + new Vector3(0, 1.2f, 5.0f), reg.Id + "_ic_" + inst.Def.Key);

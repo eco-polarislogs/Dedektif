@@ -47,6 +47,9 @@ Shader "Dedektif/TextCulled"
             {
                 half4 c = i.color;
                 c.a *= SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a;
+                // Boya gibi aydınlansın: ortam ışığı + ana ışığın (güneş / ay) bir kısmı; gece karanlıkta parlamasın
+                half3 lit = unity_AmbientSky.rgb * 1.35 + _MainLightColor.rgb * 0.3;
+                c.rgb *= clamp(lit, 0.22, 1.0);
                 c.rgb = MixFog(c.rgb, i.fog);
                 return c;
             }
