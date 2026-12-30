@@ -429,7 +429,7 @@ namespace Dedektif3D.World
             for (int i = 0; i < n; i++)
             {
                 float a = i / (float)n * Mathf.PI * 2f;
-                float ca = Mathf.Cos(a), sa = Mathf.Sin(a);
+                float ca = Mathf.Cos(a), sa = -Mathf.Sin(a);   // ters yön: +Z boyunca lofta dışa bakan yüzler
                 float x = Mathf.Sign(ca) * Mathf.Pow(Mathf.Abs(ca), 2f / p) * w * 0.5f;
                 float y = Mathf.Sign(sa) * Mathf.Pow(Mathf.Abs(sa), 2f / p) * h * 0.5f;
                 if (y < 0) x *= 1f - (-y / (h * 0.5f)) * 0.18f;   // karın alta doğru daralır
@@ -439,8 +439,32 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Bir eksen boyunca halka dizisi (bacak, boyun, kuyruk, kafa): pts merkezler, rad yarıçaplar, sx yanal ölçek.</summary>
+        /// <summary>Catmull-Rom ile ara nokta: kaba profil (4-8 halka) yumuşak eğriye döner, gövdede boğum / köşe kalmaz.</summary>
+        static T[] Resample<T>(T[] p, int sub, System.Func<T, T, T, T, float, T> cr)
+        {
+            if (p.Length < 3 || sub < 2) return p;
+            var o = new List<T>();
+            for (int i = 0; i < p.Length - 1; i++)
+            {
+                T a = p[Mathf.Max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Mathf.Min(p.Length - 1, i + 2)];
+                for (int s = 0; s < sub; s++) o.Add(cr(a, b, c, d, s / (float)sub));
+            }
+            o.Add(p[p.Length - 1]);
+            return o.ToArray();
+        }
+        static float CR(float a, float b, float c, float d, float t) => 0.5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * t * t + (3f * b - a - 3f * c + d) * t * t * t);
+        static Vector3 CR3(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float t) => new Vector3(CR(a.x, b.x, c.x, d.x, t), CR(a.y, b.y, c.y, d.y, t), CR(a.z, b.z, c.z, d.z, t));
+        static Vector4 CR4(Vector4 a, Vector4 b, Vector4 c, Vector4 d, float t) => new Vector4(CR(a.x, b.x, c.x, d.x, t), CR(a.y, b.y, c.y, d.y, t), Mathf.Max(0.001f, CR(a.z, b.z, c.z, d.z, t)), Mathf.Max(0.001f, CR(a.w, b.w, c.w, d.w, t)));
+
         static void Tube(Builder b, Vector3[] pts, float[] rad, float sx = 1f, int n = 10, bool capEnd = true)
         {
+            // Yumuşak eğri: her aralığa 3 ara halka, çevrede daha çok nokta (köşeli "tahta oyuncak" görünümü gider)
+            if (pts.Length >= 3)
+            {
+                var rr = Resample(rad, 3, (a, b2, c, d, t) => Mathf.Max(0.0005f, CR(a, b2, c, d, t)));
+                pts = Resample(pts, 3, CR3); rad = rr;
+                n = Mathf.Max(n, Mathf.RoundToInt(n * 1.6f));
+            }
             var rings = new List<Vector3[]>();
             for (int k = 0; k < pts.Length; k++)
             {
@@ -451,7 +475,8 @@ namespace Dedektif3D.World
                 side.Normalize();
                 var up = Vector3.Cross(dir, side).normalized;
                 var ring = new Vector3[n];
-                for (int i = 0; i < n; i++) { float a = i / (float)n * Mathf.PI * 2f; ring[i] = pts[k] + side * Mathf.Cos(a) * rad[k] * sx + up * Mathf.Sin(a) * rad[k]; }
+                // -sin: halka Lathe ile aynı yönde döner, yüzler dışa bakar (eskiden ters yüzlüydü: hayvanın içi görünüyordu)
+                for (int i = 0; i < n; i++) { float a = i / (float)n * Mathf.PI * 2f; ring[i] = pts[k] + side * Mathf.Cos(a) * rad[k] * sx - up * Mathf.Sin(a) * rad[k]; }
                 rings.Add(ring);
             }
             b.Loft(rings, true, false, capEnd);
@@ -470,7 +495,8 @@ namespace Dedektif3D.World
                 ? new[] { new Vector4(-0.22f, 0.24f, 0.06f, 0.07f), new Vector4(-0.18f, 0.25f, 0.12f, 0.13f), new Vector4(-0.04f, 0.24f, 0.13f, 0.14f), new Vector4(0.1f, 0.25f, 0.12f, 0.14f), new Vector4(0.18f, 0.27f, 0.1f, 0.12f), new Vector4(0.22f, 0.29f, 0.06f, 0.07f) }
                 : new[] { new Vector4(-0.36f, 0.5f, 0.1f, 0.12f), new Vector4(-0.3f, 0.5f, 0.2f, 0.24f), new Vector4(-0.1f, 0.47f, 0.22f, 0.26f), new Vector4(0.12f, 0.49f, 0.24f, 0.32f), new Vector4(0.28f, 0.53f, 0.2f, 0.3f), new Vector4(0.35f, 0.57f, 0.12f, 0.18f) };
             var rings = new List<Vector3[]>();
-            foreach (var p in prof) { var r = Barrel(new Vector3(0, p.y, p.x), p.z, p.w, 18); rings.Add(r); }
+            prof = Resample(prof, 4, CR4);
+            foreach (var p in prof) { var r = Barrel(new Vector3(0, p.y, p.x), p.z, p.w, 30, 2.3f); rings.Add(r); }
             b.Loft(rings, true, true, true);
             var nt = NeckTop(k);
             if (k == Beast.Horse) Tube(b, new[] { new Vector3(0, 1.3f, 0.72f), new Vector3(0, 1.55f, 0.88f), nt }, new[] { 0.22f, 0.17f, 0.12f }, 0.7f, 12, false);

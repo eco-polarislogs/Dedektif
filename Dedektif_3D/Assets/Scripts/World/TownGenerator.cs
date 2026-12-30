@@ -81,6 +81,7 @@ namespace Dedektif3D.World
                 else BuildSisoren(town, data);
                 if (data.Id == "golge_sehir" || data.Id == "sisoren") BuildCemetery(town, data);
                 PopulateLife(town, data);
+                BuildVerge(town, data.Id);
                 Animals.Populate(town, WalkPoints, data.Id);
                 AmbientEvents.Attach(town, data.Id);
                 BuildInteriors(world, data);

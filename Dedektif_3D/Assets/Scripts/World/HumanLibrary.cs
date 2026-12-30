@@ -127,6 +127,37 @@ namespace Dedektif3D.World
         static Texture2D CharTex(string key, string name) =>
             Resources.Load<Texture2D>($"Humans/Characters/{key}.fbm/{name}") ?? Resources.Load<Texture2D>($"Humans/Characters/Textures/{name}");
 
+        static readonly Dictionary<string, Texture2D[]> _fbmTex = new Dictionary<string, Texture2D[]>();
+        static readonly string[] _clothNoise = { "toigo", "elvs", "male", "female", "punkduck", "mindfront", "culturalibre", "janexx", "export", "with", "and" };
+
+        /// <summary>Kıyafet kimliğinden (ör. toigo_male_suit_tie_and_jacket) modelin .fbm klasöründeki renk ve normal dokusunu tahmin eder.</summary>
+        static (Texture2D diff, Texture2D nrm) GuessClothTex(string key, string cloth)
+        {
+            if (!_fbmTex.TryGetValue(key, out var all)) _fbmTex[key] = all = Resources.LoadAll<Texture2D>($"Humans/Characters/{key}.fbm");
+            if (all == null || all.Length == 0 || string.IsNullOrEmpty(cloth)) return (null, null);
+            var tokens = cloth.ToLowerInvariant().Split('_', '-', ' ', '.')
+                .Select(t => t.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'))
+                .Where(t => t.Length >= 3 && !_clothNoise.Contains(t)).ToArray();
+            if (cloth.Contains("double-breasted")) tokens = tokens.Append("db").ToArray();
+            Texture2D bestD = null, bestN = null; int sd = 0, sn = 0;
+            foreach (var t in all)
+            {
+                string n = t.name.ToLowerInvariant();
+                if (n.Contains("eye") || n.Contains("brow") || n.Contains("lash") || n.Contains("teeth") || n.Contains("tongue") || n.Contains("skinned") || n.Contains("slavic") || n.Contains("eurasian") || n.Contains("african") || n.Contains("asian") || n.StartsWith("short") || n.Contains("bun") || n.Contains("hair")) continue;
+                int score = 0;
+                foreach (var tk in tokens)
+                {
+                    string stem = tk.EndsWith("s") && tk.Length > 4 ? tk.Substring(0, tk.Length - 1) : tk;
+                    if (n.Contains(stem)) score += stem.Length;
+                }
+                if (score == 0) continue;
+                bool isN = n.Contains("norm") || n.Contains("nrm") || n.EndsWith("_n");
+                if (isN) { if (score > sn) { sn = score; bestN = t; } }
+                else if (score > sd) { sd = score; bestD = t; }
+            }
+            return (bestD, bestN);
+        }
+
         static void ApplyGeneratedLook(GameObject go, string key)
         {
             LoadLooks();
@@ -174,6 +205,15 @@ namespace Dedektif3D.World
                                 }
                                 break;
                             }
+                        // looks.json'da "tex" yoksa ve FBX dokuyu kaybettiyse kıyafet beyaz manken gibi görünür:
+                        // .fbm klasöründe kıyafet adına uyan dokuyu bul (suit → Suit-tie-Jacket-diff, boots → boot, fedora01 → fedora_diffuse)
+                        if (m.HasProperty(BaseMapId) && m.GetTexture(BaseMapId) == null && row?.clothes != null)
+                        {
+                            var cloth = row.clothes.FirstOrDefault(c => mn.Contains(c.ToLowerInvariant()));
+                            var (dt, nt) = GuessClothTex(key, cloth ?? mn);
+                            if (dt != null) { m.SetTexture(BaseMapId, dt); m.mainTexture = dt; }
+                            if (nt != null) { m.SetTexture(BumpMapId, nt); m.EnableKeyword("_NORMALMAP"); }
+                        }
                         if (row?.tint != null && row.tint.Length >= 3)
                         {
                             var t = new Color(Mathf.Min(1f, row.tint[0] * 1.9f), Mathf.Min(1f, row.tint[1] * 1.9f), Mathf.Min(1f, row.tint[2] * 1.9f));

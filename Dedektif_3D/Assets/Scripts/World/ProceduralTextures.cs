@@ -201,15 +201,23 @@ namespace Dedektif3D.World
             get
             {
                 if (_fur != null) return _fur;
-                const int S = 128;
-                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "Kil", wrapMode = TextureWrapMode.Repeat, anisoLevel = 2 };
+                // İnce, kısa kıl: yönlü ama ağaç damarı gibi uzun çizgi yok; geniş lekeler hafif ton farkı verir
+                const int S = 256;
+                var tex = new Texture2D(S, S, TextureFormat.RGB24, true) { name = "Kil", wrapMode = TextureWrapMode.Repeat, anisoLevel = 4 };
                 var px = new Color[S * S];
+                var rnd = new System.Random(71);
+                var grain = new float[S * S];
+                for (int i = 0; i < grain.Length; i++) grain[i] = (float)rnd.NextDouble();
                 for (int y = 0; y < S; y++)
                     for (int x = 0; x < S; x++)
                     {
-                        float strand = Mathf.PerlinNoise(x * 0.06f, y * 0.9f) * 0.55f + Mathf.PerlinNoise(x * 0.15f + 7f, y * 2.1f) * 0.45f;
-                        float patch = Mathf.PerlinNoise(x * 0.03f + 20f, y * 0.03f + 5f);
-                        float v = 0.8f + 0.14f * strand + 0.08f * patch;
+                        // kısa kıl tutamı: dikeyde 4 piksel boyunca ortalanmış gürültü
+                        float tuft = 0f;
+                        for (int k = 0; k < 4; k++) tuft += grain[((y + k) % S) * S + x];
+                        tuft /= 4f;
+                        float fine = Mathf.PerlinNoise(x * 0.35f, y * 0.6f);
+                        float patch = Mathf.PerlinNoise(x * 0.025f + 20f, y * 0.025f + 5f);
+                        float v = 0.78f + 0.12f * tuft + 0.06f * fine + 0.1f * patch;
                         px[y * S + x] = new Color(v, v, v);
                     }
                 tex.SetPixels(px);

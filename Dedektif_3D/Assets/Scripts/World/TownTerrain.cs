@@ -139,6 +139,26 @@ namespace Dedektif3D.World
         /// <summary>Noktayı zemine oturtur.</summary>
         public Vector3 Snap(Vector3 p, float up = 0f) { p.y = Height(p.x, p.z) + up; return p; }
 
+        /// <summary>En yakın yol / patika merkez çizgisinden uzaklık eksi yarı genişlik (yolun içinde negatif).</summary>
+        public float RoadDistance(float x, float z)
+        {
+            float best = 1e9f;
+            foreach (var s in _strokes)
+            {
+                var pts = s.Points;
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    float ax = pts[i].x, az = pts[i].z, bx = pts[i + 1].x - ax, bz = pts[i + 1].z - az;
+                    float l2 = bx * bx + bz * bz;
+                    float u = l2 > 1e-6f ? Mathf.Clamp01(((x - ax) * bx + (z - az) * bz) / l2) : 0f;
+                    float dx = x - (ax + bx * u), dz = z - (az + bz * u);
+                    float d = Mathf.Sqrt(dx * dx + dz * dz) - s.HalfWidth;
+                    if (d < best) best = d;
+                }
+            }
+            return best;
+        }
+
         /// <summary>Zemin eğimi (derece).</summary>
         public float SlopeDegrees(float x, float z)
         {

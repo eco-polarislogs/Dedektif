@@ -35,6 +35,9 @@ namespace Dedektif3D.Gameplay
                 _pitch = SearchMode ? 4f : 12f;
             }
             _currentDistance = SearchMode ? 0f : distance;
+            // Işınlanma / odaya giriş: imleç kenarda duruyorsa kamera kendi kendine dönmesin — fare oynayınca kaydırma açılır
+            _panArmed = false;
+            if (UnityEngine.InputSystem.Mouse.current != null) _panMouse = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
             LateUpdate();
             var rot0 = Quaternion.Euler(_pitch, _yaw, 0);
             transform.rotation = rot0;
@@ -68,12 +71,21 @@ namespace Dedektif3D.Gameplay
             transform.SetPositionAndRotation(from, Quaternion.Euler(_pitch, _yaw, 0));
         }
 
+        bool _panArmed = true;
+        Vector2 _panMouse;
+
         void SearchPan(Mouse mouse)
         {
             if (!Application.isFocused) return;
             var search = SceneSearch.Instance;
             if (search != null && search.PanPaused) return;
             var p = mouse.position.ReadValue();
+            if (!_panArmed)
+            {
+                if ((p - _panMouse).sqrMagnitude < 144f) return;
+                _panArmed = true;
+            }
+            if (p.x < 0 || p.y < 0 || p.x > Screen.width || p.y > Screen.height) return;   // imleç pencere dışında
             float nx = Mathf.Clamp(p.x / Mathf.Max(1, Screen.width) * 2f - 1f, -1f, 1f);
             float ny = Mathf.Clamp(p.y / Mathf.Max(1, Screen.height) * 2f - 1f, -1f, 1f);
             float ax = Mathf.Sign(nx) * Mathf.Pow(Mathf.Clamp01((Mathf.Abs(nx) - PanDeadX) / (1f - PanDeadX)), 2f);

@@ -160,6 +160,31 @@ namespace Dedektif3D.World
                         advance = w + 0.03f;
                         break;
                     }
+                    case "bread":
+                    {
+                        // fırın: somun, yuvarlak köy ekmeği, sepette simit ve pide; kabuk tonu değişir
+                        int kind = n % 3;
+                        var crust = M.Get("detail_crust_" + (int)(a * 3f), Color.Lerp(new Color(0.62f, 0.38f, 0.16f), new Color(0.42f, 0.24f, 0.1f), (int)(a * 3f) / 2f), 0.22f);
+                        var loaf = ProcMesh.Lathe("bread_loaf", new[] { new Vector2(0f, 0f), new Vector2(0.1f, 0f), new Vector2(0.115f, 0.03f), new Vector2(0.1f, 0.07f), new Vector2(0.06f, 0.095f), new Vector2(0f, 0.1f) }, 14);
+                        if (!skip)
+                        {
+                            if (kind == 0)        // uzun somunlar, yan yana eğik
+                                for (int k = 0; k < 2; k++)
+                                    ProcMesh.Place("Somun", g, new Vector3(x + 0.09f + k * 0.2f, y + 0.02f, 0.2f), new Vector3(0, 80f + k * 14f, 0), new Vector3(0.85f, Mathf.Min(1f, room / 0.12f), 1.9f), loaf, crust);
+                            else if (kind == 1)   // üst üste yuvarlak köy ekmeği
+                                for (int k = 0; k < 2 && 0.02f + (k + 1) * 0.09f < room; k++)
+                                    ProcMesh.Place("KöyEkmeği", g, new Vector3(x + 0.14f, y + 0.02f + k * 0.085f, 0.2f), new Vector3(0, k * 40f, 0), new Vector3(1.3f, 0.9f, 1.3f), loaf, crust);
+                            else                  // hasır sepette simit
+                            {
+                                C(g, new Vector3(x + 0.15f, y + 0.05f, 0.2f), new Vector3(0.28f, 0.03f, 0.24f), M.Get("detail_wicker", new Color(0.5f, 0.38f, 0.2f), 0.08f));
+                                var sesame = M.Get("detail_simit", new Color(0.55f, 0.3f, 0.12f), 0.3f);
+                                for (int k = 0; k < 4; k++)
+                                    C(g, new Vector3(x + 0.1f + (k % 2) * 0.1f, y + 0.09f + (k / 2) * 0.02f, 0.16f + (k % 2) * 0.07f), new Vector3(0.11f, 0.012f, 0.11f), sesame, new Vector3(8f * (k - 1.5f), 0, 6f));
+                            }
+                        }
+                        advance = kind == 0 ? 0.42f : 0.32f;
+                        break;
+                    }
                     case "cafe":
                     {
                         int kind = n % 4;
@@ -579,7 +604,7 @@ namespace Dedektif3D.World
         {
             var det = Group("Ayrıntı", t, Vector3.zero).transform;
             string key = RuralBuildings.Base(d.Key) ?? "";
-            string goods = GoodsFor(key);
+            string goods = (d.Key ?? "").StartsWith("firin") ? "bread" : GoodsFor(key);
             Shelves(det, new Vector3(-2.85f, 0, D / 2 - 0.02f), 180f, 3.95f, 0.25f, 0.5f, 6, goods, DarkOak, d.NpcId * 5 + 1);
             Shelves(det, new Vector3(2.85f, 0, D / 2 - 0.02f), 180f, 3.95f, 0.25f, 0.5f, 6, goods, DarkOak, d.NpcId * 5 + 43);
 
