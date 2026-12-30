@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#kurulum"><b>▶ Hemen Kur ve Oyna</b></a> ·
+  <a href="#neden-oynamalısın">Neden?</a> ·
   <a href="#sürümler">Sürümler</a> ·
   <a href="#kasabalar">Kasabalar</a> ·
   <a href="#nasıl-oynanır">Nasıl Oynanır</a> ·
@@ -33,6 +34,26 @@
 Dükkânlara girer, çekmeceleri karıştırır, delilleri laboratuvarda tarar, şüphelileri sorguya çekersin. Sonunda tek bir kişiyi işaret etmen gerekir. **Yanılırsan masum biri hapse girer, gerçek katil de elinden kaçar.**
 
 **Çözümü ezberleyemezsin.** Katil her yeni davada yeniden seçilir. Aynı kasabayı ikinci kez açtığında eski cevabın işe yaramaz.
+
+<p align="center">
+  <img src="docs/gifs/oynanis.gif" alt="Oynanış: vaka haritası, kasabaya iniş, olay yeri, fareyle delil arama, delil kartı, sorgu ve vaka panosu" width="100%"><br>
+  <sub>🎮 Bir davanın 40 saniyesi: masadaki vaka haritası → yağmurda kasabaya iniş → olay yeri → delil arama → sorgu → vaka panosu.</sub>
+</p>
+
+## Neden oynamalısın?
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/sorgu-tutanagi.jpg" alt="Masum ve katilin aynı sorulara verdiği gerçek cevaplar"><br><b>Şüpheliyle gerçekten konuş.</b><br><sub>Kendi Türkçe yapay zekâmız: iğnele, blöf yap, tehdit et, teselli et, hal hatır sor. Katil ile masum aynı soruya farklı tepki verir.</sub></td>
+    <td width="33%" valign="top"><img src="docs/screenshots/hayvanlar.jpg" alt="Kasabada dolaşan köpek, at, horoz ve inek"><br><b>Yaşayan kasabalar.</b><br><sub>Köpek sana koşar, kedi bacağına sürtünür, tavuklar kaçar, güvercinler havalanır. Kahvehanede tavla oynayan amcalarla sohbet edersin.</sub></td>
+    <td width="33%" valign="top"><img src="docs/screenshots/dedektif-cetin.jpg" alt="Uzun paltolu dedektif ve melon şapkalı yardımcısı Çetin"><br><b>Bir film gibi.</b><br><sub>Örtüyü kaldırdığın olay yeri anı, karar verirken yüzüne yaklaşan kamera, karanlıkta seni izleyip kaçan bir siluet, birden çakan yıldırım.</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/mezarlik.jpg" alt="Selvili eski kabristan"><br><b>1887'nin Anadolu kasabaları.</b><br><sub>Kabristanlar, selviler, dükkânların el boyaması tabelaları, emaye kapı numaraları; neon yok, elektrik yok.</sub></td>
+    <td valign="top"><img src="docs/screenshots/kasabalilar.jpg" alt="Birbirinden farklı yaş ve bedende kasabalılar"><br><b>Herkes başka biri.</b><br><sub>80 ayrı karakter modeli: genç çırak, yaşlı nine, şişman fırıncı, uzun boylu arabacı. Her biri kendi sesiyle konuşur.</sub></td>
+    <td valign="top"><img src="docs/screenshots/yikikkoy-gol.jpg" alt="Kızıl ayın altında Yıkıkköy"><br><b>Beş dosya, beş başka korku.</b><br><sub>Yağmurlu kasaba, fırtınalı Gölgeşehir, sisli dağ köyü Sisören, kızıl aylı Yıkıkköy ve mor sisli Karaorman.</sub></td>
+  </tr>
+</table>
 
 <table>
   <tr>
@@ -335,6 +356,16 @@ Karar sonrasında gerçek katil ve cinayetin hikâyesi açıklanır.
 Her şüphelinin bir **sesi** vardır (sert, kibar, ürkek, alaycı, geveze, suskun, hüzünlü): hikâyedeki kişilik yazısından ya da meslekten çıkarılır. Katil ile masum aynı soruya farklı tepki verir, yani **nasıl** cevap verdiği de bir delildir.
 
 ## Kurulum
+
+**En hızlı yol: 3 adımda web sürümü** (Windows, macOS ya da Linux)
+
+| | Adım | Komut |
+|---|---|---|
+| 1 | [.NET 10 SDK](https://dotnet.microsoft.com/download) kur | `dotnet --version` → `10.x` |
+| 2 | Oyunu indir | `git clone --depth 1 https://github.com/eco-polarislogs/Dedektif.git` |
+| 3 | Başlat ve tarayıcıda aç | `cd Dedektif` → `dotnet run` → **http://localhost:5000** |
+
+İnternet ya da yapay zekâ anahtarı gerekmez: şüpheliler kendi yerel motorumuzla konuşur. 3D sürüm için aşağıdaki [3D sürümü derle](#3d-sürümü-derle) bölümüne bak.
 
 > [!IMPORTANT]
 > Hazır bir indirme paketi henüz yok. **En kolay yol web sürümüdür:** .NET 10 kurup tek komutla çalıştırırsın. 3D sürüm için oyunu Unity ile bir kez derlemen gerekir.

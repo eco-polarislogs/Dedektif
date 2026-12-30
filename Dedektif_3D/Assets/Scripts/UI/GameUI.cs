@@ -1002,7 +1002,12 @@ namespace Dedektif3D.UI
                 // Canlı 3D: delil ışıklı inceleme masasında kendi ekseninde yavaşça döner (düz fotoğraf değil); web fotoğrafı köşede küçük
                 var live = Dedektif3D.World.ClueInspector.Ensure();
                 if (!live.IsOpen || live.Def != _clue.Def) live.Open(_clue.Def);
-                live.Orbit(new Vector2(Time.unscaledDeltaTime * 22f, 0f));
+                if (Event.current.type == EventType.Repaint)
+                {
+                    live.SetMode(Dedektif3D.World.ClueInspector.LightMode.Normal, false, false);
+                    live.Orbit(new Vector2(Time.unscaledDeltaTime * 22f, 0f));
+                    live.RenderNow();
+                }
                 if (live.Texture != null) GUI.DrawTexture(pic, live.Texture, ScaleMode.ScaleToFit, false);
                 else GUI.DrawTexture(pic, photo, ScaleMode.ScaleToFit);
                 if (live.Texture != null && !string.IsNullOrEmpty(_clue.Def.Image) && !WebTextures.HasFailed(_clue.Def.Image))

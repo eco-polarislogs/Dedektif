@@ -235,6 +235,7 @@ namespace Dedektif3D.World
 
         void LateUpdate() { if (IsOpen) Place(); }
 
+
         /// <summary>Görüntüdeki (0-1, sol üst köşe başlangıç) noktanın modeldeki karşılığı.</summary>
         public bool Pick(Vector2 uvTopLeft, out Vector3 hit)
         {

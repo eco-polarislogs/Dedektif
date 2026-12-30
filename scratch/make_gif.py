@@ -37,8 +37,8 @@ base = [b.resize(size) for b in base]
 for i, b in enumerate(base):
     frames.append(b); durations.append(2300)
     nxt = base[(i + 1) % len(base)]
-    for k in range(1, 5):
-        frames.append(Image.blend(b, nxt, k / 5)); durations.append(70)
-pal = [f.quantize(colors=160, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
+    for k in range(1, 3):
+        frames.append(Image.blend(b, nxt, k / 3)); durations.append(90)
+pal = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
 pal[0].save(out, save_all=True, append_images=pal[1:], duration=durations, loop=0, optimize=True, disposal=1)
 print(out, len(frames), "kare")
