@@ -232,8 +232,31 @@ window.KaraormanEngine = {
         }
         if (!this.st.introDone) {
             this.st.introDone = true;
+            let seen = false; try { seen = localStorage.getItem('kr_guide_seen') === '1'; } catch (e) {}
+            if (!seen) setTimeout(() => this.showGuide(), 400);
             setTimeout(() => this.say('cetin', 'Amirim, Kara Çam yoluna vardık; kafile kampı şurada. Tevfik\'in yatağı boş. Orman bizi izlerle götürecek: bir iz bulmadan yeni patika görünmüyor. Sis de her adımda kalınlaşıyor, dikkatli yürüyelim.', 'kr_intro'), 600);
         }
+    },
+
+    showGuide: function () {
+        document.getElementById('cinematic-helper-box')?.classList.add('hidden');
+        const el = document.getElementById('kr-guide');
+        const steps = [
+            ['fa-person-hiking', 'Noktaya yürü', 'Haritada yalnızca bulunduğunuz yerin patikaları görünür. Bir noktaya tıklayın, içeri girin.'],
+            ['fa-magnifying-glass', 'İz bul, patika aç', '“Delilleri İncele” ile izleri bulun. Bazı izler ormanda yeni bir patika açar; Çetin haber verir.'],
+            ['fa-comments', 'Konuş', 'Noktalarda kafile üyeleri var. Gece yarısı nerede olduklarını ve kimi gördüklerini sorun.'],
+            ['fa-smog', 'Sise dikkat', `Yeni bir yere her yürüyüş sisi kalınlaştırır. ${this.CETIN_GONE_AT}. adımda Çetin kaybolur, ${this.FOG_LIMIT}. adımda sis kapanır.`],
+            ['fa-skull', 'Tevfik\'i bul', 'Ceset Sis Bataklığı\'nda. Bulununca dava cinayete döner ve Gece Çizelgesi açılır.'],
+            ['fa-clock', 'Gece Çizelgesi', 'Herkesi gece yarısı bulunduğu yere koyun. Ulu Çam\'a koyduğunuz kişi suçladığınız kişidir. İki kez doğrulayabilirsiniz.']
+        ];
+        el.innerHTML = `<div class="kr-guide-card">
+            <div class="kr-guide-badge"><i class="fa-solid fa-tree"></i> KARAORMAN — NASIL OYNANIR?</div>
+            <p class="kr-guide-lead">Burada bina yok, kurban da yok: bir kayıp var. Orman sizi izlerle götürür.</p>
+            <div class="kr-guide-steps">${steps.map(([i, t, d], k) => `<div class="kr-guide-step"><span class="kr-guide-no">${k + 1}</span><i class="fa-solid ${i}"></i><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
+            <p class="kr-guide-tip"><i class="fa-solid fa-lightbulb"></i> Çizelgede yalnızca gördüğünüz yerler çıkar. Ulu Çam'ı görmeden katili oraya koyamazsınız.</p>
+            <button class="btn kr-btn" id="kr-guide-ok"><i class="fa-solid fa-person-hiking"></i> Anladım, Sise Gir</button></div>`;
+        el.classList.remove('hidden');
+        document.getElementById('kr-guide-ok').onclick = () => { el.classList.add('hidden'); try { localStorage.setItem('kr_guide_seen', '1'); } catch (e) {} };
     },
 
     isOnMap: function () {
@@ -253,7 +276,8 @@ window.KaraormanEngine = {
     },
     pos: function (n) {
         const P = this.mapPos;
-        return P && P[n.id] ? { x: P[n.id][0], y: P[n.id][1] } : { x: n.x, y: 12 + n.y * 0.66 };
+        // üst şerit (sis göstergesi) ile etiket çakışmasın: en üst nokta %18'in altına inmez
+        return P && P[n.id] ? { x: P[n.id][0], y: Math.max(18, P[n.id][1]) } : { x: n.x, y: Math.max(18, 12 + n.y * 0.66) };
     },
 
     applyState: function () {
@@ -319,7 +343,8 @@ window.KaraormanEngine = {
             if (n.id === st.current) div.classList.add('kr-current');
             const tag = document.createElement('div');
             tag.className = 'building-hover-tag';
-            tag.innerHTML = seen ? `<i class="${n.icon}"></i> ${n.title.toLocaleUpperCase('tr-TR')}${n.id === st.current ? ' — BURADASINIZ' : ''}`
+            const all = this.cluesAt(n.id), got = all.filter(c => st.picked.has(c.id)).length;
+            tag.innerHTML = seen ? `<i class="${n.icon}"></i> ${n.title.toLocaleUpperCase('tr-TR')}${n.id === st.current ? ' — BURADASINIZ' : ''} <em class="kr-tag-count ${got === all.length ? 'done' : ''}">${got}/${all.length} iz</em>`
                                  : `<i class="fa-solid fa-person-hiking"></i> ??? — PATİKA AÇIK`;
             div.appendChild(tag);
             const pin = document.createElement('div');
@@ -344,9 +369,13 @@ window.KaraormanEngine = {
                 <small>${st.fogClosed ? 'Gece Çizelgesini doldurun' : `Kapanmasına ${left} adım`} · Çetin ${st.cetinGone ? 'kayıp' : 'yanınızda'} · Tevfik ${st.bodyFound ? 'ölü bulundu' : 'kayıp'}</small>
             </div>`;
         hud.title = 'Yeni bir noktaya her yürüyüş sisi kalınlaştırır. Sis kapanınca yeni yere gidilemez.';
+        const help = document.createElement('button');
+        help.className = 'kr-help-btn'; help.title = 'Nasıl oynanır?'; help.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
+        help.onclick = (e) => { e.stopPropagation(); this.showGuide(); };
+        hud.appendChild(help);
         let fog = stage.querySelector('.kr-stage-fog');
         if (!fog) { fog = document.createElement('div'); fog.className = 'kr-stage-fog'; stage.appendChild(fog); }
-        fog.style.opacity = (0.08 + Math.min(1, st.moves / this.FOG_LIMIT) * 0.6).toFixed(2);
+        fog.style.opacity = (0.35 + Math.min(1, st.moves / this.FOG_LIMIT) * 0.6).toFixed(2);
     },
 
     // ---------------------------------------------------------------- 4. noktaya yürü ve gir (ortak iç mekân ekranı)
@@ -530,30 +559,49 @@ window.KaraormanEngine = {
         document.getElementById('cinematic-helper-box')?.classList.add('hidden');
         const el = document.getElementById('kr-timeline');
         el.classList.remove('hidden');
-        el.innerHTML = `
-            <div class="kr-tl-box">
+        const talked = (id) => { try { return typeof dialogHistory !== 'undefined' && dialogHistory[id] && dialogHistory[id].length > 0; } catch (e) { return false; } };
+        const draw = () => {
+            const atTree = S.suspects.filter(s => st.placements[s.npcId] === S.murderNode).length;
+            el.innerHTML = `
+            <div class="kr-tl-box kr-board">
                 <button class="kr-tl-close" id="kr-tl-close"><i class="fa-solid fa-xmark"></i></button>
                 <h2><i class="fa-solid fa-clock"></i> GECE ÇİZELGESİ — GECE YARISI</h2>
-                <p class="kr-tl-sub">Herkesi gece yarısı bulunduğu yere yerleştirin. Tevfik ${st.visited.has(S.murderNode) ? 'Ulu Çam\'da' : 'bir yerde'} öldürüldü. Oraya kimi koyarsanız, onu suçlamış olursunuz.</p>
+                <p class="kr-tl-sub">Herkesi gece yarısı bulunduğu yere koyun. Tevfik ${st.visited.has(S.murderNode) ? '<b>Ulu Çam</b>\'da' : 'bir yerde'} öldürüldü: oraya koyduğunuz kişi, suçladığınız kişidir.</p>
                 ${st.bodyText ? `<div class="kr-tl-autopsy"><i class="fa-solid fa-file-medical"></i> ${st.bodyText}</div>` : ''}
-                <div class="kr-tl-rows">${S.suspects.map(s => `
-                    <label class="kr-tl-row"><span><b>${s.name}</b><small>${s.role}</small></span>
-                        <select data-npc="${s.npcId}"><option value="">— nerede? —</option>${places.map(p => `<option value="${p.id}" ${st.placements[s.npcId] === p.id ? 'selected' : ''}>${p.title}</option>`).join('')}</select>
-                    </label>`).join('')}</div>
-                <div class="kr-tl-result" id="kr-tl-result"></div>
+                ${atTree > 1 ? '<div class="kr-tl-warn"><i class="fa-solid fa-triangle-exclamation"></i> Ulu Çam\'da birden fazla kişi var. Gece yarısı orada yalnızca katil vardı.</div>' : ''}
+                <div class="kr-board-grid">${S.suspects.map(s => {
+                    const cur = st.placements[s.npcId];
+                    const said = talked(s.npcId) ? `<div class="kr-said"><i class="fa-solid fa-quote-left"></i> ${s.alibi}</div>` : '<div class="kr-said kr-said-none">Henüz konuşulmadı</div>';
+                    return `<div class="kr-suspect ${cur ? 'placed' : ''} ${cur === S.murderNode ? 'accused' : ''}">
+                        <div class="kr-suspect-head"><img src="${this.img(`npcler/npc_${s.npcId}.jpg`, 'portrait')}" alt=""><div><b>${s.name}</b><small>${s.role}</small></div></div>
+                        ${said}
+                        <div class="kr-chips">${places.map(p => `<button class="kr-chip ${cur === p.id ? 'on' : ''} ${p.id === S.murderNode ? 'tree' : ''}" data-npc="${s.npcId}" data-place="${p.id}"><i class="${p.icon}"></i> ${p.title}</button>`).join('')}</div>
+                    </div>`;
+                }).join('')}</div>
+                <div class="kr-tl-result" id="kr-tl-result">${this._tlMsg || ''}</div>
                 <div class="kr-tl-actions">
+                    <span class="kr-tl-count">${S.suspects.filter(s => st.placements[s.npcId]).length}/${S.suspects.length} kişi yerleştirildi</span>
                     <button class="btn btn-outline" id="kr-tl-check" ${st.checksLeft ? '' : 'disabled'}><i class="fa-solid fa-scale-balanced"></i> Çizelgeyi Doğrula (${st.checksLeft} hak)</button>
                     <button class="btn btn-danger" id="kr-tl-final"><i class="fa-solid fa-gavel"></i> Dosyayı Kapat</button>
                 </div>
             </div>`;
-        el.querySelectorAll('select').forEach(s => s.onchange = () => { st.placements[s.dataset.npc] = s.value; });
-        document.getElementById('kr-tl-close').onclick = () => el.classList.add('hidden');
-        document.getElementById('kr-tl-check').onclick = () => this.checkTimeline(false);
-        document.getElementById('kr-tl-final').onclick = () => {
-            const missing = S.suspects.filter(s => !st.placements[s.npcId]).length;
-            if (missing) { document.getElementById('kr-tl-result').textContent = `${missing} kişi henüz yerleştirilmedi.`; return; }
-            this.checkTimeline(true);
+            el.querySelectorAll('.kr-chip').forEach(b => b.onclick = () => {
+                const id = b.dataset.npc;
+                st.placements[id] = st.placements[id] === b.dataset.place ? '' : b.dataset.place;
+                this._tlMsg = ''; draw();
+            });
+            document.getElementById('kr-tl-close').onclick = () => el.classList.add('hidden');
+            document.getElementById('kr-tl-check').onclick = () => this.checkTimeline(false);
+            document.getElementById('kr-tl-final').onclick = () => {
+                const missing = S.suspects.filter(s => !st.placements[s.npcId]).length;
+                if (missing) { document.getElementById('kr-tl-result').textContent = `${missing} kişi henüz yerleştirilmedi.`; return; }
+                if (!window.__krNoConfirm && !confirm('Dosya kapanacak; çizelge son kez değerlendirilir. Emin misiniz?')) return;
+                this.checkTimeline(true);
+            };
         };
+        this._tlMsg = '';
+        this._tlDraw = draw;
+        draw();
     },
 
     checkTimeline: function (final) {
@@ -565,10 +613,8 @@ window.KaraormanEngine = {
         }).then(r => r.json()).then(d => {
             if (!final) {
                 st.checksLeft--;
-                document.getElementById('kr-tl-result').innerHTML = `<i class="fa-solid fa-feather"></i> ${d.total} kişiden <b>${d.correct}</b> tanesi doğru yerde. Hangileri olduğunu orman söylemez.`;
-                const btn = document.getElementById('kr-tl-check');
-                btn.innerHTML = `<i class="fa-solid fa-scale-balanced"></i> Çizelgeyi Doğrula (${st.checksLeft} hak)`;
-                btn.disabled = st.checksLeft <= 0;
+                this._tlMsg = `<i class="fa-solid fa-feather"></i> ${d.total} kişiden <b>${d.correct}</b> tanesi doğru yerde. Hangileri olduğunu orman söylemez.`;
+                if (this._tlDraw) this._tlDraw();
                 return;
             }
             document.getElementById('kr-timeline').classList.add('hidden');
@@ -642,8 +688,14 @@ window.KaraormanEngine = {
     buildDom: function () {
         if (document.getElementById('kr-timeline')) return;
         const wrap = document.createElement('div');
-        wrap.innerHTML = `<div id="kr-timeline" class="kr-overlay hidden"></div><div id="kr-finale" class="kr-overlay hidden"></div>`;
+        wrap.innerHTML = `<div id="kr-guide" class="kr-overlay hidden"></div><div id="kr-timeline" class="kr-overlay hidden"></div><div id="kr-finale" class="kr-overlay hidden"></div>`;
         while (wrap.firstElementChild) document.body.appendChild(wrap.firstElementChild);
+        // Ormanda kapı kilitlenmez: "Haritaya Dön" uyarısız haritaya döner (noktaya yeniden girilebilir)
+        document.getElementById('leave-building-btn')?.addEventListener('click', (e) => {
+            if (window.currentActiveTown !== 'karaorman') return;
+            e.stopImmediatePropagation();
+            document.getElementById('exit-confirm-btn')?.click();
+        }, true);
     }
 };
 

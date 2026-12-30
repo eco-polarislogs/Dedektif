@@ -143,3 +143,40 @@
 .kr-map.kr-has-map .kr-node span { background: rgba(10, 6, 18, 0.88); border: 1px solid rgba(167, 139, 250, 0.55); padding: 3px 9px; font-family: Georgia, serif; letter-spacing: .04em; color: #e9defc; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
 .kr-map.kr-has-map .kr-node.far { opacity: 0.7; }
 .kr-map.kr-has-map .kr-node.current span { border-color: var(--kr-accent); color: #fff; }
+
+/* ---- Rehber kartı ---- */
+#kr-guide { z-index: 12000; }
+.kr-guide-card { max-width: 760px; width: calc(100% - 32px); background: linear-gradient(160deg, #1a1030, #0c0716); border: 1px solid #6d4bb0; border-radius: 14px; padding: 26px 28px; color: #ece3fb; box-shadow: 0 0 60px rgba(110, 70, 190, 0.45); }
+.kr-guide-badge { color: #c9b2f7; letter-spacing: 3px; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+.kr-guide-lead { color: #bfb0dc; margin: 0 0 14px; font-style: italic; }
+.kr-guide-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.kr-guide-step { display: flex; gap: 10px; align-items: flex-start; background: rgba(60, 38, 100, 0.35); border: 1px solid rgba(140, 100, 220, 0.25); border-radius: 10px; padding: 10px 12px; }
+.kr-guide-step > i { color: #b79af0; font-size: 1.15rem; margin-top: 2px; width: 20px; text-align: center; }
+.kr-guide-step b { display: block; color: #f3ecff; } .kr-guide-step small { color: #bfb0dc; line-height: 1.35; }
+.kr-guide-no { min-width: 22px; height: 22px; border-radius: 50%; background: #4a2a86; color: #fff; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.kr-guide-tip { margin: 14px 0; color: #e8d9a8; font-size: 0.9rem; }
+.kr-guide-card .kr-btn { width: 100%; justify-content: center; }
+@media (max-width: 700px) { .kr-guide-steps { grid-template-columns: 1fr; } }
+.kr-help-btn { background: none; border: 0; color: #c9b2f7; font-size: 1.25rem; cursor: pointer; margin-left: 10px; pointer-events: auto; }
+.kr-help-btn:hover { color: #fff; }
+.krt-night-hud { pointer-events: auto; }
+.kr-tag-count { font-style: normal; margin-left: 6px; padding: 1px 6px; border-radius: 8px; background: rgba(160, 120, 240, 0.25); color: #e3d6fb; font-size: 0.66rem; letter-spacing: 0.5px; }
+.kr-tag-count.done { background: rgba(80, 170, 120, 0.3); color: #c8f5d8; }
+/* ---- Gece Çizelgesi panosu ---- */
+.kr-tl-box.kr-board { max-width: 1100px; width: calc(100% - 32px); max-height: 92vh; overflow-y: auto; }
+.kr-board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin: 12px 0; }
+.kr-suspect { background: rgba(40, 25, 65, 0.55); border: 1px solid rgba(120, 90, 180, 0.3); border-radius: 10px; padding: 10px; transition: border-color .2s, box-shadow .2s; }
+.kr-suspect.placed { border-color: rgba(170, 140, 240, 0.6); }
+.kr-suspect.accused { border-color: #d14b5a; box-shadow: 0 0 18px rgba(209, 75, 90, 0.35); }
+.kr-suspect-head { display: flex; gap: 10px; align-items: center; }
+.kr-suspect-head img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #5a3e94; }
+.kr-suspect-head b { display: block; color: #f3ecff; } .kr-suspect-head small { color: #a998c8; }
+.kr-said { margin: 8px 0; font-size: 0.8rem; color: #d8cbef; font-style: italic; line-height: 1.35; }
+.kr-said i { color: #8b6fd0; margin-right: 4px; } .kr-said-none { color: #7d6f98; }
+.kr-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.kr-chip { background: #160d25; color: #cdbde9; border: 1px solid #4b3474; border-radius: 14px; padding: 3px 9px; font-size: 0.74rem; cursor: pointer; }
+.kr-chip:hover { border-color: #a78bfa; color: #fff; }
+.kr-chip.on { background: #5b3aa0; border-color: #c4b0f5; color: #fff; }
+.kr-chip.tree { border-color: #7a3442; } .kr-chip.tree.on { background: #8c2a3a; border-color: #f08a98; }
+.kr-tl-warn { background: rgba(140, 40, 55, 0.3); border-left: 3px solid #d14b5a; padding: 6px 12px; font-size: 0.86rem; margin: 6px 0; }
+.kr-tl-count { margin-right: auto; color: #a998c8; align-self: center; font-size: 0.85rem; }

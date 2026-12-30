@@ -1369,7 +1369,8 @@ body.karaorman-theme { --accent: #7c4dcc; --accent-glow: rgba(124, 77, 204, 0.45
 .kr-trail { stroke: rgba(225, 210, 255, 0.55); stroke-width: 0.35; stroke-dasharray: 1.2 1; fill: none; filter: drop-shadow(0 0 1px #000); }
 .kr-trail.walked { stroke: rgba(205, 180, 255, 0.95); stroke-dasharray: none; }
 #town-map-stage.karaorman-active .kr-stage-fog { position: absolute; inset: 0; pointer-events: none; z-index: 45; transition: opacity 1.2s;
-    background: radial-gradient(ellipse at 50% 55%, rgba(120, 90, 170, 0.15), rgba(60, 40, 90, 0.75)); }
+    background: radial-gradient(ellipse at 50% 50%, rgba(10, 5, 20, 0.05) 30%, rgba(8, 4, 16, 0.9) 100%); }
+#town-map-stage.karaorman-active::before { mix-blend-mode: normal !important; }
 .map-building[class*="building-karaorman-"] .kr-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: rgba(18, 10, 30, 0.85); border: 2px solid rgba(190, 160, 250, 0.8); color: #e9defc; font-size: 16px;
