@@ -40,58 +40,88 @@ namespace Dedektif3D.World
             return s - Mathf.Floor(s);
         }
 
-        /// <summary>Çam tacı: birim boyut (y 0..1, yarıçap en çok 0.5). Sarkık, testere uçlu dal katları.</summary>
+        /// <summary>
+        /// Çam tacı: birim boyut (y 0..1, yarıçap en çok 0.5). Her katta gövdeden ışınsal çıkan, ucu aşağı sarkan dal demetleri
+        /// (sırtlı, iki yanı eğik); aralarından boşluk görünür. İçte koyu, dar bir çekirdek koni tacı dolu gösterir.
+        /// Normaller yukarı-dışa yumuşatılır: ışık dal sırtında toplanır, alt yüz gölgede kalır.
+        /// </summary>
         public static Mesh PineCanopy(int variant)
         {
             int v = Mathf.Abs(variant) % Variants;
             if (_pines[v] != null) return _pines[v];
 
-            const int Tiers = 9, Points = 14;
+            const int Tiers = 9;
             var verts = new List<Vector3>();
+            var normals = new List<Vector3>();
             var uvs = new List<Vector2>();
             var tris = new List<int>();
+
+            void Tri(Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Vector2 ua, Vector2 ub, Vector2 uc)
+            {
+                int i = verts.Count;
+                verts.Add(a); verts.Add(b); verts.Add(c);
+                normals.Add(na); normals.Add(nb); normals.Add(nc);
+                uvs.Add(ua); uvs.Add(ub); uvs.Add(uc);
+                tris.Add(i); tris.Add(i + 2); tris.Add(i + 1);   // Unity: ön yüz normal = (b-a)×(c-a); dal üçgenleri bu sırayla dışa bakar
+            }
 
             for (int t = 0; t < Tiers; t++)
             {
                 float f = t / (Tiers - 1f);
-                float radius = Mathf.Lerp(0.5f, 0.05f, Mathf.Pow(f, 0.9f));
-                float low = Mathf.Lerp(0f, 0.86f, f);
-                float high = low + Mathf.Lerp(0.24f, 0.14f, f);
+                float radius = Mathf.Lerp(0.5f, 0.07f, Mathf.Pow(f, 0.85f));
+                float rootY = Mathf.Lerp(0.16f, 0.97f, f);
+                float droop = Mathf.Lerp(0.15f, 0.05f, f);
+                int branches = t < Tiers - 2 ? 8 : 6;
                 float offset = Jitter(t, 3, v) * Mathf.PI * 2f;
 
-                int apex = verts.Count;
-                verts.Add(new Vector3(0f, high, 0f));
-                uvs.Add(new Vector2(0.5f, 0f));
-
-                int ring = verts.Count;
-                int count = Points * 2;
-                for (int i = 0; i < count; i++)
+                for (int b = 0; b < branches; b++)
                 {
-                    float angle = offset + i / (float)count * Mathf.PI * 2f;
-                    bool tip = i % 2 == 0;
-                    float r = radius * (tip ? 0.86f + 0.14f * Jitter(t, i, v) : 0.68f);
-                    float y = low + (tip ? -0.02f * Jitter(i, t, v + 5) : 0.025f);
-                    verts.Add(new Vector3(Mathf.Cos(angle) * r, y, Mathf.Sin(angle) * r));
-                    uvs.Add(new Vector2(i / (float)count * 3f, tip ? 1f : 0.82f));
+                    float a = offset + (b + (Jitter(t, b, v) - 0.5f) * 0.5f) / branches * Mathf.PI * 2f;
+                    var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    var side = new Vector3(-dir.z, 0f, dir.x);
+                    float len = radius * (0.82f + 0.3f * Jitter(b, t, v + 2));
+                    float w = len * (0.5f + 0.15f * Jitter(b, t, v + 4));
+                    var root = new Vector3(0f, rootY, 0f) + dir * 0.02f;
+                    var tip = dir * len + Vector3.up * (rootY - droop - 0.04f * Jitter(b, t, v + 6));
+                    var mid = Vector3.Lerp(root, tip, 0.5f) + Vector3.up * droop * 0.25f;   // sırt hafif kabarık
+                    var left = mid + side * w * 0.5f + Vector3.down * droop * 0.55f;
+                    var right = mid - side * w * 0.5f + Vector3.down * droop * 0.55f;
+
+                    var up = (Vector3.up * 0.85f + dir * 0.5f).normalized;
+                    var nl = (up + side * 0.35f).normalized; var nr = (up - side * 0.35f).normalized;
+                    var down = (Vector3.down * 0.6f + dir * 0.4f).normalized;
+                    var uR = new Vector2(0.5f, 0f); var uT = new Vector2(0.5f, 1f); var uM = new Vector2(0.5f, 0.55f);
+                    var uL = new Vector2(0f, 0.6f); var uRi = new Vector2(1f, 0.6f);
+                    // üst yüzler (sırtın iki yanı)
+                    Tri(root, mid, left, up, up, nl, uR, uM, uL);
+                    Tri(left, mid, tip, nl, up, up, uL, uM, uT);
+                    Tri(root, right, mid, up, nr, up, uR, uRi, uM);
+                    Tri(right, tip, mid, nr, up, up, uRi, uT, uM);
+                    // alt yüz (tek parça, gölgede)
+                    Tri(root, left, right, down, down, down, uR, uL, uRi);
+                    Tri(left, tip, right, down, down, down, uL, uT, uRi);
                 }
 
-                int under = verts.Count;
-                verts.Add(new Vector3(0f, low + 0.03f, 0f));
-                uvs.Add(new Vector2(0.5f, 0.3f));
-
-                for (int i = 0; i < count; i++)
+                // çekirdek: koyu, dar koni (dalların arasından gövde değil dolu iğne görünsün)
+                const int Core = 8;
+                float cr = radius * 0.5f, cLow = rootY - droop * 0.9f, cHigh = rootY + 0.06f;
+                var apex = new Vector3(0f, cHigh, 0f);
+                for (int i = 0; i < Core; i++)
                 {
-                    int a = ring + i, b = ring + (i + 1) % count;
-                    tris.Add(apex); tris.Add(b); tris.Add(a);
-                    tris.Add(under); tris.Add(a); tris.Add(b);
+                    float a0 = offset + i / (float)Core * Mathf.PI * 2f, a1 = offset + (i + 1) / (float)Core * Mathf.PI * 2f;
+                    var p0 = new Vector3(Mathf.Cos(a0) * cr, cLow, Mathf.Sin(a0) * cr);
+                    var p1 = new Vector3(Mathf.Cos(a1) * cr, cLow, Mathf.Sin(a1) * cr);
+                    var n0 = (new Vector3(Mathf.Cos(a0), 0.7f, Mathf.Sin(a0))).normalized;
+                    var n1 = (new Vector3(Mathf.Cos(a1), 0.7f, Mathf.Sin(a1))).normalized;
+                    Tri(apex, p0, p1, Vector3.up, n0, n1, new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(1f, 0f));   // Tri sırayı çevirir: (apex, p1, p0) dışa bakar
                 }
             }
 
             var mesh = new Mesh { name = "Cam_" + v };
             mesh.SetVertices(verts);
+            mesh.SetNormals(normals);
             mesh.SetUVs(0, uvs);
             mesh.SetTriangles(tris, 0);
-            mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             _pines[v] = mesh;
             return mesh;

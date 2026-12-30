@@ -370,6 +370,7 @@ public static class DedektifVerify
         IEnumerator PlayTown(GameManager gm, RegionDef region)
         {
             Log($"--- {region.Name} baştan sona");
+            SaveSystem.Delete(region.Id);   // önceki adımdan kalan (menüye dönüşte yazılan) kayıt yeni davaya karışmasın
             gm.StartFromSplash(); yield return Wait(2f);
             Check($"{region.Name}: harita açıldı", gm.Phase == GamePhase.WorldMap);
             gm.SelectRegion(region); yield return Wait(3f);
@@ -483,7 +484,11 @@ public static class DedektifVerify
                 var view = gm.GetClue(cd.Id).View;
                 if (view == null) continue;
                 if (LookFromAnyVantage(gm, inst, view)) selectable++;
-                else Log($"  UYARI: {room}: '{cd.Name}' imleçle seçilemedi");
+                else
+                {
+                    var rt = gm.GetClue(cd.Id);
+                    Log($"  UYARI: {room}: '{cd.Name}' imleçle seçilemedi (açığa çıktı={view.revealed} çantada={rt.InBag} etkin={view.isActiveAndEnabled} aranabilir={view.Searchable} kayıttan={gm.Resumed})");
+                }
                 gm.Search.DebugForceHover(view); yield return null; yield return null;
                 if (gm.Search.Hovered == view && GlowApplied(view)) glowOk++;
                 gm.Search.DebugForceHover(null); yield return null;

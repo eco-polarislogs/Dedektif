@@ -289,13 +289,17 @@ namespace Dedektif3D.World
 
             NeonSign(t, "ECZANE", new Color(0.82f, 0.95f, 0.9f), new Vector3(-0.6f, Plinth + 3.75f, fz - 0.12f), 5.6f, 1.05f, 0.105f);
 
-            // Köşeden çıkan büyük yeşil ışıklı haç
-            Box("HaçKolu", t, new Vector3(s.x / 2 + 0.3f, Plinth + 3.8f, fz + 0.15f), new Vector3(0.7f, 0.08f, 0.08f), M.Metal, collider: false);
-            var cross = Group("YeşilHaç", t, new Vector3(s.x / 2 + 0.55f, Plinth + 3.8f, fz - 0.25f), 0f).transform;
-            var crossMat = M.Get("apothecary_cross_paint", new Color(0.06f, 0.24f, 0.13f), 0.45f);
-            Box("HaçDikey", cross, Vector3.zero, new Vector3(0.6f, 1.75f, 0.22f), crossMat, collider: false);
-            Box("HaçYatay", cross, Vector3.zero, new Vector3(1.75f, 0.6f, 0.22f), crossMat, collider: false);
-            PointLight("HaçIşığı", cross, new Vector3(0, -0.6f, -1.2f), new Color(1f, 0.72f, 0.45f), 0.8f, 3f);
+            // Köşeden çıkan demir kolda asılı havan ve tokmak: 1887 eczacı/aktar amblemi (modern yeşil haç yerine)
+            var bracket = M.Get("apothecary_iron", new Color(0.07f, 0.065f, 0.06f), 0.4f, 0.6f);
+            Box("AmblemKolu", t, new Vector3(s.x / 2 + 0.45f, Plinth + 4.1f, fz - 0.25f), new Vector3(1f, 0.06f, 0.06f), bracket, collider: false);
+            Box("AmblemPayandası", t, new Vector3(s.x / 2 + 0.25f, Plinth + 3.85f, fz - 0.25f), new Vector3(0.6f, 0.04f, 0.04f), bracket, new Vector3(0, 0, 40f), false);
+            var emblem = Group("HavanAmblemi", t, new Vector3(s.x / 2 + 0.75f, Plinth + 3.5f, fz - 0.25f), 0f).transform;
+            var brass = M.Get("apothecary_brass", new Color(0.55f, 0.42f, 0.2f), 0.55f, 0.75f);
+            foreach (var cx in new[] { -0.12f, 0.12f }) Box("Zincir", emblem, new Vector3(cx, 0.4f, 0), new Vector3(0.015f, 0.4f, 0.015f), bracket, null, false);
+            ProcMesh.Place("Havan", emblem, new Vector3(0, -0.15f, 0), Vector3.zero, Vector3.one,
+                ProcMesh.Lathe("apothecary_mortar", new[] { new Vector2(0f, 0f), new Vector2(0.16f, 0f), new Vector2(0.18f, 0.05f), new Vector2(0.14f, 0.1f), new Vector2(0.2f, 0.3f), new Vector2(0.23f, 0.36f), new Vector2(0.2f, 0.37f), new Vector2(0.15f, 0.2f), new Vector2(0f, 0.18f) }, 20), brass);
+            Cyl("Tokmak", emblem, new Vector3(0.08f, 0.32f, 0), new Vector3(0.05f, 0.24f, 0.05f), brass, new Vector3(0, 0, -25f), false);
+            PointLight("AmblemIşığı", emblem, new Vector3(0, 0.1f, -0.9f), new Color(1f, 0.72f, 0.45f), 0.6f, 2.5f);
 
             foreach (var x in new[] { 0.6f, 3.6f })
             {

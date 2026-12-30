@@ -13,6 +13,7 @@ namespace Dedektif3D.Core
         bool _saveDirty;
         bool _caseClosed;   // suçlama yapıldı: bu dava artık kaydedilmez
         bool _resumed;      // kayıttan açıldı: katil sunucuda değil kayıtta bulunur
+        public bool Resumed => _resumed;
         float _nextSaveAllowed, _nextPeriodicSave;
 
         /// <summary>Önemli bir olay oldu: ilk uygun anda kaydet.</summary>

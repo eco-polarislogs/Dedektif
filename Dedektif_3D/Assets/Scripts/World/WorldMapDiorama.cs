@@ -1003,7 +1003,7 @@ namespace Dedektif3D.World
             var em = ps.emission; em.rateOverTime = rate;
             var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(area, area, 0.1f);
             var r = ps.GetComponent<ParticleSystemRenderer>();
-            r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = 4f; r.velocityScale = 0.02f;
+            r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = 4f; r.velocityScale = 0.02f; r.maxParticleSize = 0.012f;
         }
 
         void Clouds(Transform parent, Vector3 center, Vector3 area, Color col, int count, float size, float life = 14f, float drift = 0.25f)

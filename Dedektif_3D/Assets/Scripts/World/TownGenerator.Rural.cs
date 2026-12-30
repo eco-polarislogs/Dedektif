@@ -418,12 +418,13 @@ namespace Dedektif3D.World
             var crime = OnGround(crimeBase, 0.05f);
             RuralCrimeScene(town, crime, -10f, data.LocalHelperName ?? "Tüccar İlyas", null);
             _occupied.Add(crime);
-            PlayerSpawn = OnGround(new Vector3(0f, 0, -21f), 0.15f);
+            // Olay yerinin bulunduğu basamakta, orta sokakta doğar (eskiden alt yamaçta, yüzü 5 m'lik basamağa dönüktü)
+            PlayerSpawn = OnGround(new Vector3(-2f, 0, -3f), 0.15f);
             var look = crime - PlayerSpawn; look.y = 0f;
             PlayerSpawnRotation = Quaternion.LookRotation(look);
 
             // Kayalıklar: basamak yüzlerinde gerçek taş kütleleri
-            var rockMat = M.Get("cliff_rock", new Color(0.15f, 0.18f, 0.155f), 0.12f, 0f, M.NoiseTexture);
+            var rockMat = M.Get("cliff_rock_lit", new Color(0.29f, 0.3f, 0.27f), 0.14f, 0f, M.NoiseTexture);   // kapkara değil: yosunlu gri taş
             var rocks = Group("Kayalar", town, Vector3.zero).transform;
             int placed = 0;
             for (int i = 0; i < 1400 && placed < 240; i++)

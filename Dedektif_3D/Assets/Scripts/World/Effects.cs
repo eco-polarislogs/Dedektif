@@ -73,7 +73,7 @@ namespace Dedektif3D.World
             var main = ps.main;
             // İnce ve yarı saydam: kameranın önünde kalın çubuk gibi görünmesin
             main.startLifetime = 1.2f; main.startSpeed = new ParticleSystem.MinMaxCurve(15f, 19f); main.startSize = 0.014f;
-            main.startColor = new Color(0.75f, 0.82f, 0.95f, 0.28f); main.maxParticles = 5000;
+            main.startColor = new Color(0.72f, 0.78f, 0.9f, 0.2f); main.maxParticles = 5000;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = ps.emission; em.rateOverTime = 2600 * intensity;
             var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(36, 36, 0.1f);
@@ -82,7 +82,8 @@ namespace Dedektif3D.World
             var col = ps.collision; col.enabled = true; col.type = ParticleSystemCollisionType.World; col.mode = ParticleSystemCollisionMode.Collision3D;
             col.lifetimeLoss = 1f; col.quality = ParticleSystemCollisionQuality.Low; col.collidesWith = ~(1 << 2);
             var r = drops.GetComponent<ParticleSystemRenderer>();
-            r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = 4f; r.velocityScale = 0.05f;
+            r.renderMode = ParticleSystemRenderMode.Stretch; r.lengthScale = 3f; r.velocityScale = 0.04f;
+            r.maxParticleSize = 0.012f;   // kameranın dibinden geçen damla ekranı boydan boya kesen parlak çizgi olmasın
             r.sharedMaterial = TransparentMaterial(new Color(0.75f, 0.82f, 0.95f, 0.28f));
 
             // Sıçrama: zemine yakın küçük halkalar

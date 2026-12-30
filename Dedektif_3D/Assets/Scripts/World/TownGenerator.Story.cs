@@ -214,13 +214,13 @@ namespace Dedektif3D.World
             Lake = lake.transform;
 
             // Ay yansıması: kıyıdan uzağa doğru genişleyen kırmızı parıltı
-            var streak = M.Emissive("moon_streak", new Color(1f, 0.16f, 0.08f), 1.6f);
+            var streak = M.Emissive("moon_streak_soft", new Color(0.85f, 0.14f, 0.07f), 0.55f);   // sönük, kesintisiz şerit (eskiden parlak tireler)
             var dir = new Vector3(ShoreN.x, 0, ShoreN.y);
             var start = new Vector3(ShoreP.x, LakeLevel + 0.06f, ShoreP.y) + dir * 14f + new Vector3(-ShoreN.y, 0, ShoreN.x) * 10f;
             for (int i = 0; i < 26; i++)
             {
                 var p = start + dir * (i * 7f) + new Vector3(-ShoreN.y, 0, ShoreN.x) * Random.Range(-1.5f, 1.5f);
-                var seg = Box("AyYansıması", town, p, new Vector3(0.6f + i * 0.28f, 0.01f, Random.Range(1.2f, 3.5f)), streak, null, false);
+                var seg = Box("AyYansıması", town, p, new Vector3(0.5f + i * 0.22f, 0.01f, Random.Range(7.5f, 9.5f)), streak, null, false);
                 seg.transform.localRotation = Quaternion.LookRotation(new Vector3(-ShoreN.y, 0, ShoreN.x));
                 seg.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
@@ -279,9 +279,20 @@ namespace Dedektif3D.World
                 var p = fener.Position + Quaternion.Euler(0, fener.Yaw, 0) * new Vector3(fener.Size.x / 2f + 2.6f, 0, 1.5f);
                 p = OnGround(p);
                 Cyl("FenerKulesi", town, p + Vector3.up * 7f, new Vector3(2.6f, 7f, 2.6f), stone);
-                Cyl("FenerOdası", town, p + Vector3.up * 14.8f, new Vector3(2f, 0.8f, 2f), M.Emissive("lighthouse_lamp", new Color(1f, 0.55f, 0.3f), 2.5f), null, false);
-                Cyl("FenerŞapka", town, p + Vector3.up * 16f, new Vector3(2.4f, 0.4f, 2.4f), dark, null, false);
-                var l = PointLight("FenerIşığı", town, p + Vector3.up * 15f, new Color(1f, 0.5f, 0.28f), 8f, 40f);
+                // Fener odası: isli kızıl cam, demir dikmeler, balkon korkuluğu; içinde sönük alev (bembeyaz silindir değil)
+                var iron = M.Get("lighthouse_iron", new Color(0.06f, 0.055f, 0.05f), 0.4f, 0.6f);
+                Cyl("FenerBalkonu", town, p + Vector3.up * 14.05f, new Vector3(3.3f, 0.08f, 3.3f), stone, null, false);
+                Cyl("FenerCamı", town, p + Vector3.up * 14.8f, new Vector3(1.8f, 0.7f, 1.8f), M.Emissive("lighthouse_glass", new Color(0.95f, 0.36f, 0.16f), 0.75f), null, false);
+                for (int k = 0; k < 8; k++)
+                {
+                    var d = Quaternion.Euler(0, k * 45f, 0) * Vector3.forward;
+                    Box("CamDikmesi", town, p + Vector3.up * 14.8f + d * 0.92f, new Vector3(0.06f, 1.4f, 0.06f), iron, null, false);
+                    Box("Korkuluk", town, p + Vector3.up * 14.55f + d * 1.6f, new Vector3(0.04f, 0.9f, 0.04f), iron, null, false);
+                }
+                Cyl("KorkulukHalkası", town, p + Vector3.up * 15f, new Vector3(3.25f, 0.025f, 3.25f), iron, null, false);
+                Cyl("FenerŞapka", town, p + Vector3.up * 15.7f, new Vector3(2.2f, 0.35f, 2.2f), dark, null, false);
+                Cyl("FenerTepesi", town, p + Vector3.up * 16.15f, new Vector3(0.5f, 0.25f, 0.5f), dark, null, false);
+                var l = PointLight("FenerIşığı", town, p + Vector3.up * 15.4f, new Color(1f, 0.46f, 0.24f), 4f, 38f);
                 l.gameObject.AddComponent<LightFlicker>().Init(l, 0.15f);
                 _occupied.Add(p);
             }
