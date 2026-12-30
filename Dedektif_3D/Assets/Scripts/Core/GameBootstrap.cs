@@ -122,7 +122,8 @@ namespace Dedektif3D.Core
             Sun = sun;
 
             // Gökyüzü: prosedürel skybox (bulutlu akşam tonu); shader yoksa açık renk düz zemin
-            var skyShader = Shader.Find("Skybox/Procedural");
+            var noir = Shader.Find("Dedektif/NoirSky");
+            var skyShader = noir != null && noir.isSupported ? noir : Shader.Find("Skybox/Procedural");
             if (skyShader != null)
             {
                 var sky = new Material(skyShader) { name = "M_GizemliGökyüzü" };

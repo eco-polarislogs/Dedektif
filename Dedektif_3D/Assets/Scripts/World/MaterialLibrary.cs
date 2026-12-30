@@ -226,6 +226,21 @@ namespace Dedektif3D.World
         }
 
         /// <summary>Önbellekteki materyal (yoksa null) — gün/gece döngüsü lamba camlarını bununla kısar.</summary>
+        /// <summary>Dalgalı, yansımalı su (Dedektif/Water). Shader yoksa null döner; çağıran düz malzemeye düşer.</summary>
+        public static Material WaterSurface(string key, Color deep, Color shallow, Color reflection, float rain)
+        {
+            if (Cache.TryGetValue("water_" + key, out var c) && c != null) return c;
+            var sh = Shader.Find("Dedektif/Water");
+            if (sh == null || !sh.isSupported) return null;
+            var m = new Material(sh) { name = "M_Su_" + key };
+            m.SetColor("_DeepColor", deep);
+            m.SetColor("_ShallowColor", shallow);
+            m.SetColor("_ReflColor", reflection);
+            m.SetFloat("_Rain", rain);
+            Cache["water_" + key] = m;
+            return m;
+        }
+
         public static Material Cached(string key) => Cache.TryGetValue(key, out var m) ? m : null;
 
         public static Material Unlit(string key, Color color)

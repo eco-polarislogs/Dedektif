@@ -78,6 +78,7 @@ namespace Dedektif3D.World
                 else if (data.Id == "yikikkoy") BuildYikikkoy(town, data);
                 else if (data.Id == "karaorman") BuildKaraorman(town, data);
                 else BuildSisoren(town, data);
+                if (data.Id == "golge_sehir" || data.Id == "sisoren") BuildCemetery(town, data);
                 PopulateLife(town, data);
                 BuildInteriors(world, data);
                 return;
@@ -92,6 +93,7 @@ namespace Dedektif3D.World
             BuildNature(town);
             BuildBoundary(town);
             SpawnWalkers(town);
+            BuildCemetery(town, data);
             PopulateLife(town, data);
             Effects.GroundFog(town, new Vector3(0, 1.1f, -2f), new Vector3(52, 0.5f, 42), 80, 0.26f);
             Effects.GroundFog(town, new Vector3(0, 1.1f, 6f), new Vector3(120, 0.5f, 110), 60, 0.16f);

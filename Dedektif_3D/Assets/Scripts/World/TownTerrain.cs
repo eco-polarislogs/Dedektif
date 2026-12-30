@@ -38,6 +38,8 @@ namespace Dedektif3D.World
         struct Patch { public float X, Z, Radius, Strength; public GroundKind Kind; }
 
         readonly Rect _area, _paint;
+        /// <summary>Mesh'in kapladığı alan (x, z).</summary>
+        public Rect Area => _area;
         readonly float _cell;
         readonly int _nx, _nz;
         readonly Func<float, float, float> _base;

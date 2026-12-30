@@ -100,8 +100,11 @@ public static class YikikkoyAiEngine
         var me = story.Suspect(npcId);
         // Sohbet niyeti (ortak katman): hal hatır, teşekkür/övgü, özür, veda, hava, hakaret, "sence katil kim?"
         var talkKind = ConversationIntents.Detect(ascii);
+        var ex0 = me == null ? story.Extra(npcId) : null;
         var talk = me != null && talkKind != ConversationIntents.Kind.Greeting
-            ? ConversationIntents.Answer(talkKind, me.Name, me.Role, npcId == guiltyId, stress, "yikikkoy", history, me.Secret, me.Personality, me.Age) : null;
+            ? ConversationIntents.Answer(talkKind, me.Name, me.Role, npcId == guiltyId, stress, "yikikkoy", history, me.Secret, me.Personality, me.Age)
+            : ex0 != null && talkKind != ConversationIntents.Kind.Greeting && talkKind != ConversationIntents.Kind.AskSuspicion
+                ? ConversationIntents.Answer(talkKind, ex0.Name, ex0.Role, false, stress, "yikikkoy", history, null, ex0.IsChild ? "ürkek" : null, ex0.Age) : null;
         if (talk != null)
             reply = new Reply(talk.Value.Text, talk.Value.Emotion, talk.Value.Stress);
         else if (me != null && talkKind == ConversationIntents.Kind.AskSuspicion)

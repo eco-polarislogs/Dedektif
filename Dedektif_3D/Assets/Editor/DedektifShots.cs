@@ -101,6 +101,37 @@ public static class DedektifShots
                             bi++;
                         }
                     }
+                    if (Mode.Contains("webexport") && (reg.Id == "yikikkoy" || reg.Id == "karaorman"))
+                        yield return WebExport(cam, gm, town, reg.Id);
+                    if (Mode.Contains("cevre"))
+                    {
+                        // Gökyüzü, göl suyu ve mezarlık: gece ve gündüz
+                        var cem = GameObject.Find("Mezarlık");
+                        Log($"cevre {reg.Id}: mezarlık={(cem != null ? cem.transform.position.ToString() : "YOK")} göl={(town.Lake != null)} gök={RenderSettings.skybox?.shader?.name}");
+                        foreach (var hour in new[] { 22f, 17.8f, 11f })
+                        {
+                            DayNightCycle.Instance.ResetDay(hour); yield return new WaitForSeconds(0.6f);
+                            string tag = $"{reg.Id}_{hour:00}";
+                            var sp = town.PlayerSpawn; var f = town.PlayerSpawnRotation * Vector3.forward;
+                            Render(cam, sp + Vector3.up * 1.6f, sp + f * 30f + Vector3.up * 14f, tag + "_gokyuzu");
+                            if (cem != null)
+                            {
+                                var c = cem.transform;
+                                Render(cam, c.position - c.forward * 16f + Vector3.up * 3.2f + c.right * 3f, c.position + Vector3.up * 0.8f, tag + "_mezarlik");
+                                Render(cam, c.position - c.forward * 5.5f + Vector3.up * 1.6f, c.position + c.forward * 2f + Vector3.up * 0.7f, tag + "_mezarlik_ic");
+                            }
+                            if (town.Lake != null)
+                            {
+                                var lp = town.Lake.position;
+                                foreach (var sgn in new[] { -1f, 1f })
+                                {
+                                    var shore = new Vector3(lp.x, 0, lp.z) + town.Lake.right * 113f * sgn;
+                                    var dir = (new Vector3(lp.x, 0, lp.z) - shore).normalized;
+                                    Render(cam, shore + Vector3.up * 3f, shore + dir * 60f + Vector3.up * 1f, tag + "_gol" + (sgn < 0 ? "A" : "B"));
+                                }
+                            }
+                        }
+                    }
                     if (Mode.Contains("yz"))
                     {
                         // Yerel yapay zekâ: her kasabada iki kişiye selam, hal hatır, övgü, suçlama, takip ve konu dışı sorular
@@ -273,6 +304,120 @@ public static class DedektifShots
             if (Mode.Contains("materials")) Log("materials saved: " + DedektifBuild.SnapshotMaterials());
             Log("DONE");
             EditorApplication.Exit(0);
+        }
+
+        /// <summary>
+        /// Web'de çizimi olmayan Yıkıkköy / Karaorman görsellerini 3D oyundan üretir: delil fotoğrafı, şüpheli portresi,
+        /// iç mekân ve orman noktası. Var olan (Antigravity) görselin üstüne asla yazmaz; DEDEKTIF_WEBOUT verilirse oraya yazar.
+        /// </summary>
+        IEnumerator WebExport(Camera cam, GameManager gm, Dedektif3D.World.TownGenerator town, string id)
+        {
+            string webRoot = System.Environment.GetEnvironmentVariable("DEDEKTIF_WEBOUT") ?? Path.GetFullPath(Path.Combine("..", "wwwroot", "images", "towns"));
+            string root = Path.Combine(webRoot, id);
+            string real = Path.GetFullPath(Path.Combine("..", "wwwroot", "images", "towns", id));
+            foreach (var sub in new[] { "deliller", "npcler", "interiors", "noktalar" }) Directory.CreateDirectory(Path.Combine(root, sub));
+            bool Missing(string rel) => !File.Exists(Path.Combine(real, rel)) && !File.Exists(Path.Combine(real, Path.ChangeExtension(rel, ".png")));
+            int made = 0;
+
+            // ---- Deliller: stüdyo fotoğrafı (ClueSnapshot) ----
+            foreach (var c in GameData.Clues)
+            {
+                string rel = Path.Combine("deliller", c.Id + ".jpg");
+                if (!Missing(rel)) continue;
+                var snap = Dedektif3D.World.ClueSnapshot.Get(c);
+                if (snap == null) { Log($"web {id} delil {c.Id} YOK"); continue; }
+                File.WriteAllBytes(Path.Combine(root, rel), snap.EncodeToJPG(90));
+                made++;
+                if (made % 10 == 0) yield return null;
+            }
+            Log($"web {id}: delil {made}");
+
+            // ---- Orman noktaları (Karaorman): gece, sisli patika, bir sonraki noktaya bakış ----
+            if (town.NodePositions.Count > 0)
+            {
+                DayNightCycle.Instance.ResetDay(22.5f); yield return new WaitForSeconds(0.6f);
+                gm.Player.SetVisible(false);
+                var nodes = town.NodePositions.ToList();
+                foreach (var kv in nodes)
+                {
+                    string rel = Path.Combine("noktalar", kv.Key + ".jpg");
+                    if (!Missing(rel)) continue;
+                    var p = kv.Value;
+                    var next = nodes.Where(o => o.Key != kv.Key).OrderBy(o => (o.Value - p).sqrMagnitude).Select(o => o.Value).FirstOrDefault();
+                    var dir = next - p; dir.y = 0; if (dir.sqrMagnitude < 1f) dir = Vector3.forward; dir.Normalize();
+                    var eye = p - dir * 6f + Vector3.up * 1.75f;
+                    if (Physics.Raycast(eye + Vector3.up * 40f, Vector3.down, out var hit, 80f)) eye.y = Mathf.Max(eye.y, hit.point.y + 1.7f);
+                    RenderTo(cam, eye, p + dir * 6f + Vector3.up * 1.4f, Path.Combine(root, rel), 1600, 900);
+                    made++;
+                    yield return null;
+                }
+            }
+
+            // ---- İç mekânlar: odaya girilir, oyuncu gizlenir, kapıdan odanın içine bakılır ----
+            foreach (var inst in town.Interiors.Values.ToList())
+            {
+                string rel = Path.Combine("interiors", inst.Def.Key + "_interior.jpg");
+                if (!Missing(rel)) continue;
+                gm.EnterBuilding(inst.Def); yield return new WaitForSeconds(2.2f);
+                gm.UI.DebugCloseModal();
+                gm.Player.SetVisible(false);
+                var r = inst.Root;
+                var fit = Dedektif3D.World.InteriorFit.ScaleFor(inst.Def);
+                var hidden = Dedektif3D.Gameplay.HelperCompanion.All.Where(h => h != null && h.gameObject.activeSelf).Select(h => h.gameObject).ToList();
+                foreach (var h in hidden) h.SetActive(false);
+                RenderTo(cam, r.TransformPoint(new Vector3(0.4f * fit.x, 1.7f, -3.3f * fit.y)), r.TransformPoint(new Vector3(-0.2f, 1.2f, 2.6f * fit.y)), Path.Combine(root, rel), 1600, 900, 64f);
+                foreach (var h in hidden) h.SetActive(true);
+                made++;
+                gm.ConfirmExitBuilding(); yield return new WaitForSeconds(1.4f);
+            }
+
+            // ---- Portreler: her şüpheli, önden yüz ve omuz; geçici ön, dolgu ve arka ışık ----
+            foreach (var npc in Object.FindObjectsByType<NpcInteractable>(FindObjectsSortMode.None))
+            {
+                string rel = Path.Combine("npcler", "npc_" + npc.npcId + ".jpg");
+                if (npc.npcId <= 0 || !Missing(rel)) continue;
+                var t = npc.transform;
+                var an = npc.GetComponentInChildren<Animator>();
+                var hb = an != null && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
+                // Baş: önce kemik, yoksa (ya da kemik tuhaf yerdeyse) görünen gövdenin tepesinden 12 cm aşağısı
+                float top = float.MinValue;
+                foreach (var rr in npc.GetComponentsInChildren<Renderer>()) if (rr.enabled && !(rr is ParticleSystemRenderer)) top = Mathf.Max(top, rr.bounds.max.y);
+                var face = hb != null ? hb.position + Vector3.up * 0.04f : t.position + Vector3.up * 1.6f;
+                if (top > t.position.y + 0.8f && (hb == null || Mathf.Abs(hb.position.y - (top - 0.14f)) > 0.25f)) face = new Vector3(t.position.x, top - 0.14f, t.position.z);
+                var fw = t.forward; fw.y = 0; fw.Normalize();
+                var side = Vector3.Cross(Vector3.up, fw);
+                var lights = new System.Collections.Generic.List<GameObject>();
+                Light L(Vector3 at, Color c, float i, float range)
+                {
+                    var go = new GameObject("PortreIşığı"); go.transform.position = at; lights.Add(go);
+                    var l = go.AddComponent<Light>(); l.type = LightType.Point; l.color = c; l.intensity = i; l.range = range; l.shadows = LightShadows.None;
+                    return l;
+                }
+                L(face + fw * 1.1f + side * 0.8f + Vector3.up * 0.35f, new Color(1f, 0.8f, 0.6f), 1.3f, 4f);   // gaz lambası tonu ana ışık
+                L(face + fw * 1.2f - side * 1.1f, new Color(0.45f, 0.55f, 0.75f), 0.7f, 4f);                       // soğuk dolgu
+                L(face - fw * 0.9f + side * 0.3f + Vector3.up * 0.5f, new Color(0.9f, 0.85f, 0.8f), 1.1f, 3f);     // saç ışığı
+                yield return null;
+                RenderTo(cam, face + fw * 1.25f - Vector3.up * 0.02f + side * 0.08f, face - Vector3.up * 0.2f, Path.Combine(root, rel), 768, 1024, 30f);
+                foreach (var go in lights) Object.Destroy(go);
+                made++;
+            }
+            Log($"web {id}: toplam {made} görsel -> {root}");
+        }
+
+        static void RenderTo(Camera cam, Vector3 pos, Vector3 look, string path, int w, int h, float fov = 0f)
+        {
+            var tpc = cam.GetComponent<ThirdPersonCamera>(); var dir = cam.GetComponent<CinematicDirector>(); var fx = cam.GetComponent<CameraFx>();
+            if (tpc) tpc.enabled = false; if (dir) dir.enabled = false; if (fx) fx.enabled = false;
+            float oldFov = cam.fieldOfView; if (fov > 0f) cam.fieldOfView = fov;
+            cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(look - pos));
+            var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt; cam.Render(); RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToJPG(90));
+            RenderTexture.active = null; cam.targetTexture = null; rt.Release();
+            cam.fieldOfView = oldFov;
+            if (tpc) tpc.enabled = true; if (dir) dir.enabled = true; if (fx) fx.enabled = true;
         }
 
         static void Log(string s)

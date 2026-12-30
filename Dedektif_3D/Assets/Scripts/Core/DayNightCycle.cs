@@ -240,6 +240,12 @@ namespace Dedektif3D.Core
                 RenderSettings.skybox.SetColor("_SkyTint", tint);
                 RenderSettings.skybox.SetColor("_GroundColor", fog);
                 RenderSettings.skybox.SetFloat("_Exposure", Mathf.Lerp(0.32f, 1.35f, dayK));
+                // Kara film gökyüzü (NoirSky): gece yıldız ve ay, kasabanın ay rengi, yağmurlu kasabada kapalı bulut
+                RenderSettings.skybox.SetFloat("_Night", 1f - dayK);
+                RenderSettings.skybox.SetColor("_MoonColor", town.MoonColor);
+                RenderSettings.skybox.SetFloat("_CloudCover", Mathf.Clamp01(0.45f + town.RainMax * 0.5f + (StoryFogBoost - 1f) * 0.2f));
+                RenderSettings.skybox.SetFloat("_CloudDark", Mathf.Clamp01(0.3f + town.RainMax * 0.6f));
+                RenderSettings.skybox.SetFloat("_StarAmount", Mathf.Clamp01(1.1f - town.RainMax));
             }
             if (Camera.main != null) Camera.main.backgroundColor = fog;
 

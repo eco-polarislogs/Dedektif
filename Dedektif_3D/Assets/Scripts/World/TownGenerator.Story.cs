@@ -207,7 +207,8 @@ namespace Dedektif3D.World
         {
             float yaw = Mathf.Atan2(ShoreN.y * -1f, ShoreN.x) * Mathf.Rad2Deg; // yerel X kıyıya dik
             var center = new Vector3(ShoreP.x + ShoreN.x * 120f, LakeLevel, ShoreP.y + ShoreN.y * 120f);
-            var water = M.Get("lake_yikik", new Color(0.05f, 0.035f, 0.04f), 0.96f, 0.35f);
+            var water = MaterialLibrary.WaterSurface("lake_yikik", new Color(0.018f, 0.02f, 0.026f), new Color(0.05f, 0.055f, 0.06f), new Color(0.2f, 0.12f, 0.12f), 0.55f)
+                        ?? M.Get("lake_yikik", new Color(0.05f, 0.035f, 0.04f), 0.96f, 0.35f);
             var lake = Box("Göl", town, center, new Vector3(240f, 0.1f, 520f), water, null, false);
             lake.transform.localRotation = Quaternion.Euler(0, yaw, 0);
             Lake = lake.transform;
