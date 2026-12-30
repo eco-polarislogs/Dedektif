@@ -1,5 +1,5 @@
-﻿<p align="center">
-  <img src="docs/banners/hero.jpg" alt="DEDEKTİF — Karanlık Kasabanın Sırrı. Gizemli Kasaba, Gölgeşehir ve Sisören" width="100%">
+<p align="center">
+  <img src="docs/banners/hero.jpg" alt="DEDEKTİF — Karanlık Kasabanın Sırrı. Gizemli Kasaba, Gölgeşehir, Sisören, Yıkıkköy ve Karaorman" width="100%">
 </p>
 
 <p align="center">
@@ -19,6 +19,7 @@
   <a href="#sürümler">Sürümler</a> ·
   <a href="#kasabalar">Kasabalar</a> ·
   <a href="#nasıl-oynanır">Nasıl Oynanır</a> ·
+  <a href="#kendi-yapay-zekâmız">Yapay Zekâ</a> ·
   <a href="#kontroller">Kontroller</a> ·
   <a href="#geliştirme-durumu">Geliştirme Durumu</a>
 </p>
@@ -35,9 +36,9 @@ Dükkânlara girer, çekmeceleri karıştırır, delilleri laboratuvarda tarar, 
 
 <table>
   <tr>
-    <td align="center"><h3>3</h3>açık kasaba</td>
-    <td align="center"><h3>26</h3>şüpheli</td>
-    <td align="center"><h3>112</h3>delil</td>
+    <td align="center"><h3>5</h3>kasaba</td>
+    <td align="center"><h3>55</h3>şüpheli</td>
+    <td align="center"><h3>275+</h3>delil</td>
     <td align="center"><h3>35</h3>okunabilir belge</td>
     <td align="center"><h3>5</h3>şüpheli başına soru hakkı</td>
   </tr>
@@ -45,7 +46,7 @@ Dükkânlara girer, çekmeceleri karıştırır, delilleri laboratuvarda tarar, 
 
 ## Sürümler
 
-Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm aynı üç cinayeti ve aynı kuralı paylaşır: **Gizemli Kasaba çözülmeden Gölgeşehir, Gölgeşehir çözülmeden Sisören açılmaz.** Oynanış hissi ve bazı özellikler ise farklıdır. Bu sayfada 🎮 **3D**, 🌐 **Web** anlamına gelir.
+Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm aynı beş cinayeti ve aynı kuralı paylaşır: **her kasaba bir öncekini çözünce açılır** (Gizemli Kasaba → Gölgeşehir → Sisören → Yıkıkköy → Karaorman). Oynanış hissi ve bazı özellikler ise farklıdır. Bu sayfada 🎮 **3D**, 🌐 **Web** anlamına gelir.
 
 <table>
   <tr>
@@ -71,26 +72,26 @@ Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm ayn�
 | **Şüpheli panosu** | Şüpheliyi masum ilan ederek daraltırsın | Aynısı, Sisören'de konuştuğun kasabalılar da eklenir |
 | **Delil incelemesi** | Odadaki 3D nesneler, saklama yerleri | Dört açıdan döndürülen delil görselleri |
 | **Yalnızca bu sürümde** | Dedektif Gözü, gün döngüsü, 3D vaka haritası, otomatik kayıt | Fehmi Bey'in kapı sahnesi, mühürlü görev zarfı |
-| **Serbest soru** | Yerel eşleştirme, [sunucu bağlıysa](#3d-oyunu-yapay-zekâ-sunucusuna-bağla) yapay zekâ motoru | Yerel Türkçe motor, isteğe bağlı Gemini |
+| **Serbest soru** | [Kendi yerel Türkçe motorumuz](#kendi-yapay-zekâmız), sunucusuz da çalışır | Aynı yerel motor, isteğe bağlı Gemini |
 
 ## Kasabalar
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/web/bolge-haritasi.jpg" alt="Web bölge haritası: açık üç kasaba ve kilitli Yıkıkköy"><br><sub>🌐 <b>Bölge haritası:</b> yollar, göl ve sisli dağlar.</sub></td>
+    <td width="50%"><img src="docs/screenshots/web/bolge-haritasi.jpg" alt="Web bölge haritası: beş kasaba, yollar, göl ve sisli dağlar"><br><sub>🌐 <b>Bölge haritası:</b> yollar, göl ve sisli dağlar.</sub></td>
     <td width="50%"><img src="docs/screenshots/vaka-haritasi.jpg" alt="3D vaka haritası: dedektifin masasındaki bölge maketi"><br><sub>🎮 <b>Vaka haritası:</b> dedektifin masasındaki 3D maket.</sub></td>
   </tr>
 </table>
 
-| | Gizemli Kasaba | Gölgeşehir | Sisören |
-|---|---|---|---|
-| **Maktul** | Tüccar Osman Bey | Tüccar Ekrem Bey | Madenci Halil Efendi |
-| **Tema** | 🔵 Mavi, hafif yağmur | 🟡 Sarı, fırtına | 🟢 Yeşil, yoğun sis |
-| **Şüpheli ve bina** | 5 | 8 | 13 |
-| **Delil** | 15 | 32 | 65 |
-| **Otopsi şartı** | 3 bina + 3 bulgu | 4 bina + 4 bulgu | 5 bina + 5 bulgu |
-| **Çanta** | 5 delil | 5 delil | 8 delil |
-| **Rehber** | Çetin | Çetin ve Bekçi Rıfat | Çetin ve Tüccar İlyas |
+| | Gizemli Kasaba | Gölgeşehir | Sisören | Yıkıkköy | Karaorman |
+|---|---|---|---|---|---|
+| **Maktul** | Tüccar Osman Bey | Tüccar Ekrem Bey | Madenci Halil Efendi | Tahsildar Nazif Bey | Kâtip Tevfik |
+| **Tema** | 🔵 Mavi, hafif yağmur | 🟡 Sarı, fırtına | 🟢 Yeşil, yoğun sis | 🔴 Kızıl ay, göl rüzgârı | 🟣 Mor sis, çam ormanı |
+| **Şüpheli ve bina** | 5 | 8 | 13 | 22 şüpheli, 21 bina | 7 şüpheli, 10 orman noktası |
+| **Delil** | 15 | 32 | 65 | 132 | 33 |
+| **Otopsi şartı** | 3 bina + 3 bulgu | 4 bina + 4 bulgu | 5 bina + 5 bulgu | Gece 12 saat sürer | 16 adımda cesedi bul |
+| **Çanta** | 5 delil | 5 delil | 8 delil | 10 delil | 12 delil |
+| **Rehber** | Çetin | Çetin ve Bekçi Rıfat | Çetin ve Tüccar İlyas | Çetin ve Kayıkçı Hızır Reis | Çetin (9. adımda kaybolur) |
 
 ### Gizemli Kasaba
 
@@ -244,6 +245,54 @@ Katil her zaman 13 ana şüpheliden biridir. Bir yan karakteri suçlarsan *"BU K
 
 </details>
 
+### Yıkıkköy
+
+<img src="docs/banners/yikikkoy.jpg" alt="Yıkıkköy, Vaka Dosyası 401" width="100%">
+
+Göl kıyısında, yarısı suya gömülmüş terk edilmiş bir köy. Yıllar önce tamir edilmeyen bent yıkıldı: sel 23 kişiyi aldı, altı çocuk hiç bulunamadı. Şimdi tahsildar Nazif Bey iskelede ölü bulundu ve gökte kan kırmızısı bir ay var. Kayıkçı Hızır Reis sana yol gösterecek, ama bu köyde kimsenin eli temiz değil.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/yikikkoy-gol.jpg" alt="3D Yıkıkköy: kan kırmızısı ayın altında mektep, fener ve kayıkhane"><br><sub>🎮 Kızıl ayın altında dalgalanan göl: suya uzanan ışık yolu, çürük iskeleler.</sub></td>
+    <td width="50%"><img src="docs/screenshots/web/yikikkoy-harita.jpg" alt="Web Yıkıkköy haritası: göl kıyısında 21 yıkık yapı ve kızıl ay"><br><sub>🌐 21 yapılık köy haritası: göl, bent, iskele ve mezarlık.</sub></td>
+  </tr>
+</table>
+
+**Bu kasabaya özel**
+
+- **Gece saatle ilerler.** Girdiğin her bina bir saat alır. Dördüncüden sonra göl, katili ve iki masumu yazan ıslak bir borç defterini kıyıya vurur. 5, 8 ve 10. saatlerde kıyıdaki binaları su basar; içine girmediysen o deliller kaybolur. On ikinci saatte ay batar ve suçlama panosu kendiliğinden açılır.
+- **22 şüpheli, 132 delil.** Her binada altı delil, çantada on yer. 🌐 Rehberin Hızır Reis bile şüpheli olabilir: katil oysa ipuçları seni bir günah keçisine götürür.
+- **Acı bir hikâye.** Bent parasını kim böldü, sahte makbuzları kim yazdı, mezarlık bekçisi neden gece gece boş mezar kazıyor?
+
+### Karaorman
+
+<img src="docs/banners/karaorman.jpg" alt="Karaorman, Vaka Dosyası 501" width="100%">
+
+Bina yok, sokak yok: mor bir sisin içinde çam ormanı ve yolunu kaybetmiş bir kereste kafilesi. Kafilenin kâtibi Tevfik gece kaybolmuş, defteri de onunla birlikte. On orman noktası patikalarla bağlıdır, yeni patikayı ancak bulduğun delil açar.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/karaorman-patika.jpg" alt="3D Karaorman: sisli çam ormanında kereste arabası"><br><sub>🎮 Sis her adımda koyulaşır. Çetin dokuzuncu adımda kaybolur.</sub></td>
+    <td width="50%"><img src="docs/screenshots/karaorman-nokta.jpg" alt="Karaorman orman noktası: avcı kulübesi ve sönmek üzere bir ateş"><br><sub>🎮 Orman noktaları: kömür ocağı, harfli kayın, terk edilmiş hızar, sis bataklığı.</sub></td>
+  </tr>
+</table>
+
+**Bu kasabaya özel**
+
+- **On altı adımın var.** Sis on altıncı adımda kapanır. Patikaları delillerle aç, cesedi sis bataklığında bul.
+- **Gece Çizelgesi.** Ceset bulununca kimin gece nerede olduğunu kendin dizersin: iki kontrol hakkın var, Ulu Çam'a koyduğun kişi suçladığın kişidir.
+- **Beş final kartı.** Doğru kişiyi bulduğunda Kara Defter açılır: Tevfik'in yazdığı zarflar kafilenin bütün sırlarını döker.
+
+
+### Mezarlık, gökyüzü ve su
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/mezarlik.jpg" alt="3D: selvilerin arasında taş duvarlı eski kabristan, eğik mezar taşları ve yer sisi"><br><sub>🎮 Her kasabanın kenarında bir kabristan: selviler, eğik şahideler, taze kazılmış bir mezar ve bir kuzgun.</sub></td>
+    <td width="50%"><img src="docs/screenshots/gokyuzu.jpg" alt="3D: kasabanın üstünde bulutlu gece göğü, yıldızlar ve ay"><br><sub>🎮 Kayan bulutlar, yıldızlar ve kasabanın renginde bir ay. Yıkıkköy'de ay kan kırmızısıdır.</sub></td>
+  </tr>
+</table>
+
 ## Nasıl Oynanır
 
 1. **Dosyayı aç.** Haritadan açık kasabayı seç. Herkes Gizemli Kasaba'dan başlar, doğru suçlama bir sonraki dosyayı açar.
@@ -265,6 +314,25 @@ Karar sonrasında gerçek katil ve cinayetin hikâyesi açıklanır.
     <td><img src="docs/screenshots/web/gizemli-sorgu.jpg" alt="Web: Eczacı Selma ile sorgu, EKG göstergesi ve kalan soru hakkı"><br><sub>🌐 <b>Baskı:</b> nabzı ve stresi izle. Stres 100'e ulaşırsa şüpheli sorguyu terk eder.</sub></td>
   </tr>
 </table>
+
+## Kendi Yapay Zekâmız
+
+Şüphelilerle serbestçe yazışırsın. Cevapları bir bulut servisi değil, oyunun içindeki **yerel Türkçe motor** üretir: internet yokken de, 3D oyunda da, web'de de aynı motor çalışır.
+
+| Ne yazarsan | Ne olur |
+|---|---|
+| *"O gece neredeydin?"*, *"kanıtla"*, *"neden peki?"* | Mazeret, delil ve takip soruları. Son üç konuşmayı hatırlar. |
+| *"nrdeydin"*, *"napıyon"*, *"biliyomusun"*, *"naberrr"*, *"tşk"* | Yazım hataları ve sohbet ağzı önce düzeltilir. |
+| *"Sence katil kim?"* | Masum yarı yarıya gerçek katili sezer, katil hep başkasını gösterir. |
+| *"Seni gördüler, tanığımız var"* | Blöf. Katil baskı arttıkça çatlar; sıkışan masum cinayetle ilgisi olmayan kendi sırrını açar. |
+| *"Çok masumsun tabii tabii"*, *"yüzün kızardı"* | İğneleme. Katil gerilir, masum kırılır. |
+| *"Senin gibiler hep böyle"*, *"haddini bil"* | Laf sokma. Sert biri masaya vurur, ürkek biri başını öne eğer. |
+| *"Seni asarım"*, *"rüşvet vereyim mi"* | Tehdit ve rüşvet: güven düşer, katil bir an teklife göz kırpar. |
+| *"Başın sağolsun"*, *"korkma"* | Teselli: güven artar, baskı azalır. |
+| *"Evli misin?"*, *"Nerelisin?"*, *"Kaç yaşındasın?"* | Kişisel sohbet. Herkesin mesleğine, yaşına ve kasabasına göre cevabı vardır. |
+| Üst üste hakaret | Kişi kapanır: *"Bu konuşma burada biter amirim."* |
+
+Her şüphelinin bir **sesi** vardır (sert, kibar, ürkek, alaycı, geveze, suskun, hüzünlü): hikâyedeki kişilik yazısından ya da meslekten çıkarılır. Katil ile masum aynı soruya farklı tepki verir, yani **nasıl** cevap verdiği de bir delildir.
 
 ## Kurulum
 
@@ -446,13 +514,11 @@ Oynanış sırasında gamepad de desteklenir. Ayarlardan parlaklık, ses kanalla
 
 ## Geliştirme Durumu
 
-Gizemli Kasaba ve Gölgeşehir iki sürümde, Sisören 3D sürümde baştan sona oynanabilir. Sırada olanlar:
+Beş kasaba da iki sürümde oynanabilir. Son eklenenler: kendi yerel yapay zekâmızın sohbet katmanı (iğneleme, blöf, tehdit, kişisel sohbet, yazım hatası düzeltme, karakter sesi), 3D'de bulutlu gökyüzü, dalgalı göl suyu ve kasaba mezarlıkları. Sırada olanlar:
 
-- **Sisören'in web sürümü.** Oynanabilir ama tamamlanmadı: iki delilin (Kanlı Tartım Fişi, Kurbana Ait Yüzük) görseli hazır değil, üç yan karakterin portresi ve kasabaya yerleştirilmesi bekliyor.
-- **Yıkıkköy ve Karaorman.** Haritada görünüyorlar ama yolları henüz kapalı.
+- **Web görselleri.** Yıkıkköy ve Karaorman'ın çizimi olmayan portre, delil ve iç mekânları şimdilik 3D oyundan alınmış karelerle gösteriliyor; Sisören'de iki delil ve üç portre bekliyor.
 - **Hazır Windows paketi.** Henüz [Releases](https://github.com/eco-polarislogs/Dedektif/releases) sayfasında yok.
 - **3D'ye taşınacaklar.** Yan karakterler, dört açılı delil incelemesi ve Fehmi Bey sahnesi.
-- **Görsel iyileştirmeler.** 3D karakter modelleri hâlâ düşük poligonlu.
 
 <details>
 <summary><b>Teknik yapı</b></summary>
@@ -461,7 +527,7 @@ Gizemli Kasaba ve Gölgeşehir iki sürümde, Sisören 3D sürümde baştan sona
 |---|---|---|
 | **3D oyun** | Unity 6, URP, C# | Kasabaları, odaları ve kıyafetleri kodla kurar, sesleri sentezler |
 | **Sunucu** | .NET 10 Minimal API | Oyuncu oturumları, katil seçimi, sorgu, adli tıp ve otopsi |
-| **Yapay zekâ** | Yerel Türkçe NLP, isteğe bağlı Gemini | Niyet analizi, stres simülasyonu, çelişki yakalama |
+| **Yapay zekâ** | Kendi yerel Türkçe motorumuz (Services/AI), isteğe bağlı Gemini | Niyet ve sohbet analizi, yazım düzeltme, karakter sesi, stres, çelişki yakalama; 3D'ye `Tools/sync_ai.py` ile kopyalanır |
 | **Veritabanı** | PostgreSQL veya SQLite, Dapper | Diyaloglar, adli kayıtlar ve oturum verileri |
 | **Web arayüzü** | HTML, CSS, JavaScript | Tıkla ve bul arayüzü, adli araçlar, daktilo anlatımı |
 

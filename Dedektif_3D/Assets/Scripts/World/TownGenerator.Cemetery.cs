@@ -20,6 +20,9 @@ namespace Dedektif3D.World
             var area = Terrain.Area;
             const float halfW = 9f, halfD = 7f;
             Vector3 best = Vector3.zero; float bestScore = float.MaxValue; bool found = false;
+            foreach (float clear in new[] { 17f, 14f })
+            {
+            if (found) break;
             for (float r = 34f; r <= 78f; r += 6f)
                 for (int ai = 0; ai < 24; ai++)
                 {
@@ -27,7 +30,7 @@ namespace Dedektif3D.World
                     var p = new Vector3(Mathf.Sin(a) * r, 0, Mathf.Cos(a) * r);
                     if (p.x - 16f < area.xMin || p.x + 16f > area.xMax || p.z - 16f < area.yMin || p.z + 16f > area.yMax) continue;
                     if (data.Id == "gizemli" && (Mathf.Abs(p.x) > 66f || p.z < -56f || p.z > 86f)) continue;
-                    if (!Free(p, 17f)) continue;
+                    if (!Free(p, clear)) continue;
                     bool nearWalk = false;
                     foreach (var w in WalkPoints) if (new Vector2(w.x - p.x, w.z - p.z).sqrMagnitude < 13f * 13f) { nearWalk = true; break; }
                     if (nearWalk) continue;
@@ -42,6 +45,7 @@ namespace Dedektif3D.World
                     float score = r + (hMax - hMin) * 12f;
                     if (score < bestScore) { bestScore = score; best = p; found = true; }
                 }
+            }
             if (!found) return;
             // Kapı kasabaya (merkeze) baksın
             float yaw = FacingYaw(-best.x, -best.z);
