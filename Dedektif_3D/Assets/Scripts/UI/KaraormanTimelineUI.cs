@@ -24,11 +24,12 @@ namespace Dedektif3D.UI
 
         public bool IsOpen => _open || _cards != null;
         System.Action _onCardsDone;
+        string _lastLabel;
 
-        /// <summary>Yalnızca kart dizisi (diğer kasabaların epilogu); son kartta <paramref name="done"/> çağrılır.</summary>
-        public void ShowCards(List<GameManager.FinaleCard> cards, System.Action done)
+        /// <summary>Yalnızca kart dizisi (diğer kasabaların epilogu, Karaorman rehberi); son kartta <paramref name="done"/> çağrılır.</summary>
+        public void ShowCards(List<GameManager.FinaleCard> cards, System.Action done, string lastLabel = null)
         {
-            _gm = GameManager.Instance; _cards = cards; _card = 0; _open = false; _onCardsDone = done;
+            _gm = GameManager.Instance; _cards = cards; _card = 0; _open = false; _onCardsDone = done; _lastLabel = lastLabel;
             GameUI.ExternalModal = true;
             AudioManager.Instance?.Sting(0.6f);
         }
@@ -108,7 +109,9 @@ namespace Dedektif3D.UI
                 var row = new Rect(box.x + 40, y, box.width - 80, 64);
                 Fill(row, new Color(1, 1, 1, i % 2 == 0 ? 0.04f : 0.02f));
                 GUI.Label(new Rect(row.x + 16, row.y + 4, 520, 32), n.Name, _row);
-                GUI.Label(new Rect(row.x + 16, row.y + 34, 520, 26), n.Role, _small);
+                var rt = _gm.GetNpc(n.Id);
+                string said = rt != null && rt.Asked > 0 && !string.IsNullOrEmpty(n.AlibiNode) ? $"  •  İfadesi: \"{_gm.NodeTitle(n.AlibiNode)}\"" : "  •  henüz konuşulmadı";
+                GUI.Label(new Rect(row.x + 16, row.y + 34, 540, 26), n.Role + said, _small);
                 _gm.Placements.TryGetValue(n.Id, out var cur);
                 int idx = cur != null ? places.IndexOf(cur) : -1;
                 string label = idx >= 0 ? _gm.NodeTitle(places[idx]) : "— nerede? —";
@@ -119,7 +122,12 @@ namespace Dedektif3D.UI
                 y += 70;
             }
 
-            GUI.Label(new Rect(box.x + 40, box.yMax - 150, box.width - 80, 60), _result, _text);
+            int placed = 0, atMurder = 0;
+            foreach (var n in npcs) if (_gm.Placements.TryGetValue(n.Id, out var pl) && pl != null) { placed++; if (pl == GameData.Current.MurderNode) atMurder++; }
+            string info = _result;
+            if (string.IsNullOrEmpty(info) && atMurder > 1) info = "Ulu Çam'da birden fazla kişi var. Gece yarısı orada yalnızca katil vardı.";
+            GUI.Label(new Rect(box.x + 40, box.yMax - 150, box.width - 80, 60), info, _text);
+            GUI.Label(new Rect(box.x + 40, box.yMax - 108, 400, 26), $"{placed}/{npcs.Count} kişi yerleştirildi", _small);
             var b1 = new Rect(box.x + 40, box.yMax - 80, 500, 56);
             var b2 = new Rect(box.xMax - 540, box.yMax - 80, 500, 56);
             GUI.enabled = _gm.ChecksLeft > 0;
@@ -152,7 +160,7 @@ namespace Dedektif3D.UI
             GUI.Label(new Rect(0, 0, box.width - 150, 2000), c.Body, _text);
             GUI.EndScrollView();
             GUI.Label(new Rect(box.x + 40, box.yMax - 92, 200, 30), $"{_card + 1} / {_cards.Count}", _small);
-            if (GUI.Button(new Rect(box.xMax - 360, box.yMax - 90, 320, 58), last ? (_onCardsDone != null ? "Dosyayı Kapat" : "Dosyayı Mühürle") : "Devam  ▶", _btn))
+            if (GUI.Button(new Rect(box.xMax - 360, box.yMax - 90, 320, 58), last ? (_lastLabel ?? (_onCardsDone != null ? "Dosyayı Kapat" : "Dosyayı Mühürle")) : "Devam  ▶", _btn))
             {
                 AudioManager.Instance?.TypeClick();
                 _scroll = Vector2.zero;

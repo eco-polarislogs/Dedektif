@@ -57,6 +57,26 @@ namespace Dedektif3D.Core
             ApplyStoryClueTexts();
             if (IsYikik) _nightAnnounced = NightStageReached(VisitedCount);   // kayıttan dönüşte eski duyurular tekrarlanmaz
             ApplyNight(false);
+            if (IsKara && !Application.isBatchMode && PlayerPrefs.GetInt("kr_guide_seen", 0) == 0)
+                Delay(2.5f, () => { if (IsKara && !_caseClosed) ShowKaraormanGuide(); });
+        }
+
+        /// <summary>Karaorman ilk girişte "Nasıl oynanır?" kartı (web'deki rehber kartının aynısı). Bir kez gösterilir.</summary>
+        public void ShowKaraormanGuide()
+        {
+            var cards = new List<FinaleCard>
+            {
+                new FinaleCard { Title = "KARAORMAN — NASIL OYNANIR?", Body =
+                    "Burada bina yok, kurban da yok: bir kayıp var. Orman sizi izlerle götürür.\n\n" +
+                    "1. Noktaya yürü — Ormanda yalnızca bulunduğunuz yerin patikaları açıktır. Yürüyün, kulübelere girin.\n\n" +
+                    "2. İz bul, patika aç — Delilleri inceleyin. Bazı izler yeni bir patika açar; Çetin haber verir.\n\n" +
+                    "3. Konuş — Kafile üyelerine gece yarısı nerede olduklarını ve kimi gördüklerini sorun.\n\n" +
+                    $"4. Sise dikkat — Yeni bir yere her yürüyüş sisi kalınlaştırır. {CetinGoneAt}. adımda Çetin kaybolur, {FogLimit}. adımda sis kapanır.\n\n" +
+                    "5. Tevfik'i bul — Ceset Sis Bataklığı'nda. Bulununca dava cinayete döner.\n\n" +
+                    "6. Gece Çizelgesi [F] — Herkesi gece yarısı bulunduğu yere koyun. Ulu Çam'a koyduğunuz kişi suçladığınız kişidir. İki kez doğrulayabilirsiniz.\n\n" +
+                    "İpucu: Çizelgede yalnızca gördüğünüz yerler çıkar. Ulu Çam'ı görmeden katili oraya koyamazsınız." }
+            };
+            UI.KaraormanTimeline.ShowCards(cards, () => { PlayerPrefs.SetInt("kr_guide_seen", 1); PlayerPrefs.Save(); }, "Anladım, Sise Gir");
         }
 
         /// <summary>Katile göre değişen delil metinleri: Yıkıkköy borç defteri, Karaorman hızar kayışı / fincanlar / Ulu Çam'daki iz.</summary>
