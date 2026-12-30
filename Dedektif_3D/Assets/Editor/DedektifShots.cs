@@ -344,10 +344,23 @@ public static class DedektifShots
                     if (!Missing(rel)) continue;
                     var p = kv.Value;
                     var next = nodes.Where(o => o.Key != kv.Key).OrderBy(o => (o.Value - p).sqrMagnitude).Select(o => o.Value).FirstOrDefault();
-                    var dir = next - p; dir.y = 0; if (dir.sqrMagnitude < 1f) dir = Vector3.forward; dir.Normalize();
-                    var eye = p - dir * 6f + Vector3.up * 1.75f;
-                    if (Physics.Raycast(eye + Vector3.up * 40f, Vector3.down, out var hit, 80f)) eye.y = Mathf.Max(eye.y, hit.point.y + 1.7f);
-                    RenderTo(cam, eye, p + dir * 6f + Vector3.up * 1.4f, Path.Combine(root, rel), 1600, 900);
+                    var baseDir = next - p; baseDir.y = 0; if (baseDir.sqrMagnitude < 1f) baseDir = Vector3.forward; baseDir.Normalize();
+                    // 8 yön dene: kamera noktanın 5 m gerisinde, göz hizasında; önü en açık ve noktaya bakan yönü seç
+                    Vector3 bestEye = Vector3.zero, bestLook = Vector3.zero; float bestScore = -1f;
+                    for (int k = 0; k < 8; k++)
+                    {
+                        var dir = Quaternion.Euler(0, k * 45f, 0) * baseDir;
+                        var eye = p - dir * 5f;
+                        eye.y = (Physics.Raycast(eye + Vector3.up * 60f, Vector3.down, out var hit, 120f) ? hit.point.y : p.y) + 1.75f;
+                        var look = p + dir * 4f + Vector3.up * 1.2f;
+                        float score = 0f;
+                        if (!Physics.Linecast(eye, look)) score += 10f;
+                        if (!Physics.SphereCast(eye, 0.6f, (look - eye).normalized, out _, 9f)) score += 5f;
+                        if (!Physics.CheckSphere(eye, 0.5f)) score += 3f;
+                        score -= k == 0 ? 0f : 0.5f;   // eşitlikte bir sonraki noktaya bakan yön
+                        if (score > bestScore) { bestScore = score; bestEye = eye; bestLook = look; }
+                    }
+                    RenderTo(cam, bestEye, bestLook, Path.Combine(root, rel), 1600, 900, 55f);
                     made++;
                     yield return null;
                 }
@@ -371,36 +384,45 @@ public static class DedektifShots
                 gm.ConfirmExitBuilding(); yield return new WaitForSeconds(1.4f);
             }
 
-            // ---- Portreler: her şüpheli, önden yüz ve omuz; geçici ön, dolgu ve arka ışık ----
+            // ---- Portreler: kişi uzaktaki karanlık stüdyoya taşınır (tezgâh, direk, duvar kadraja girmez), çekilir, yerine konur ----
+            var studio = new GameObject("PortreStüdyosu").transform;
+            studio.position = new Vector3(6000f, 400f, 6000f);
+            var wallMat = Dedektif3D.World.MaterialLibrary.Get("studio_wall", new Color(0.09f, 0.085f, 0.08f), 0.05f, 0f, Dedektif3D.World.MaterialLibrary.NoiseTexture);
+            Dedektif3D.World.Shapes.Box("Fon", studio, new Vector3(0, 2f, 1.6f), new Vector3(8f, 6f, 0.2f), wallMat, null, false, 0.4f);
+            Dedektif3D.World.Shapes.Box("Zemin", studio, new Vector3(0, -0.05f, 0), new Vector3(8f, 0.1f, 8f), wallMat, null, false, 0.4f);
+            Light SL(Vector3 local, Color c, float i, float range)
+            {
+                var go = new GameObject("StüdyoIşığı"); go.transform.SetParent(studio, false); go.transform.localPosition = local;
+                var l = go.AddComponent<Light>(); l.type = LightType.Point; l.color = c; l.intensity = i; l.range = range; l.shadows = LightShadows.Soft;
+                return l;
+            }
+            SL(new Vector3(-0.9f, 2.1f, -1.2f), new Color(1f, 0.8f, 0.58f), 2.2f, 5f);   // gaz lambası tonu ana ışık
+            SL(new Vector3(1.3f, 1.5f, -1.4f), new Color(0.45f, 0.55f, 0.75f), 0.6f, 5f);  // soğuk dolgu
+            SL(new Vector3(0.4f, 2.4f, 0.9f), new Color(0.9f, 0.85f, 0.8f), 1.2f, 3f);     // saç ışığı
+            var fogWas = RenderSettings.fog; RenderSettings.fog = false;
             foreach (var npc in Object.FindObjectsByType<NpcInteractable>(FindObjectsSortMode.None))
             {
                 string rel = Path.Combine("npcler", "npc_" + npc.npcId + ".jpg");
                 if (npc.npcId <= 0 || !Missing(rel)) continue;
                 var t = npc.transform;
-                var an = npc.GetComponentInChildren<Animator>();
-                var hb = an != null && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
-                // Baş: önce kemik, yoksa (ya da kemik tuhaf yerdeyse) görünen gövdenin tepesinden 12 cm aşağısı
-                float top = float.MinValue;
-                foreach (var rr in npc.GetComponentsInChildren<Renderer>()) if (rr.enabled && !(rr is ParticleSystemRenderer)) top = Mathf.Max(top, rr.bounds.max.y);
-                var face = hb != null ? hb.position + Vector3.up * 0.04f : t.position + Vector3.up * 1.6f;
-                if (top > t.position.y + 0.8f && (hb == null || Mathf.Abs(hb.position.y - (top - 0.14f)) > 0.25f)) face = new Vector3(t.position.x, top - 0.14f, t.position.z);
-                var fw = t.forward; fw.y = 0; fw.Normalize();
-                var side = Vector3.Cross(Vector3.up, fw);
-                var lights = new System.Collections.Generic.List<GameObject>();
-                Light L(Vector3 at, Color c, float i, float range)
+                var oldParent = t.parent; var oldPos = t.position; var oldRot = t.rotation;
+                t.SetParent(null, true);
+                t.SetPositionAndRotation(studio.position, Quaternion.Euler(0, 180f, 0));   // yüzü -Z, kameraya
+                yield return null; yield return null;
+                Vector3 face;
+                if (npc.rig != null && npc.rig.Head != null && npc.rig.Head.position.y > studio.position.y + 0.8f) face = npc.rig.Head.position + Vector3.up * 0.02f;
+                else
                 {
-                    var go = new GameObject("PortreIşığı"); go.transform.position = at; lights.Add(go);
-                    var l = go.AddComponent<Light>(); l.type = LightType.Point; l.color = c; l.intensity = i; l.range = range; l.shadows = LightShadows.None;
-                    return l;
+                    float top = studio.position.y + 1.7f;
+                    foreach (var rr in npc.GetComponentsInChildren<Renderer>()) if (rr.enabled && !(rr is ParticleSystemRenderer)) top = Mathf.Max(top, rr.bounds.max.y);
+                    face = new Vector3(studio.position.x, Mathf.Min(top, studio.position.y + 2.1f) - 0.14f, studio.position.z);
                 }
-                L(face + fw * 1.1f + side * 0.8f + Vector3.up * 0.35f, new Color(1f, 0.8f, 0.6f), 1.3f, 4f);   // gaz lambası tonu ana ışık
-                L(face + fw * 1.2f - side * 1.1f, new Color(0.45f, 0.55f, 0.75f), 0.7f, 4f);                       // soğuk dolgu
-                L(face - fw * 0.9f + side * 0.3f + Vector3.up * 0.5f, new Color(0.9f, 0.85f, 0.8f), 1.1f, 3f);     // saç ışığı
-                yield return null;
-                RenderTo(cam, face + fw * 1.25f - Vector3.up * 0.02f + side * 0.08f, face - Vector3.up * 0.2f, Path.Combine(root, rel), 768, 1024, 30f);
-                foreach (var go in lights) Object.Destroy(go);
+                RenderTo(cam, face + new Vector3(0.1f, -0.03f, -1.3f), face - Vector3.up * 0.22f, Path.Combine(root, rel), 768, 1024, 30f);
+                t.SetParent(oldParent, true); t.SetPositionAndRotation(oldPos, oldRot);
                 made++;
             }
+            RenderSettings.fog = fogWas;
+            Object.Destroy(studio.gameObject);
             Log($"web {id}: toplam {made} görsel -> {root}");
         }
 
