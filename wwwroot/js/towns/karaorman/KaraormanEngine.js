@@ -71,10 +71,10 @@ window.KaraormanEngine = {
             const q4 = qs.find(q => q.round === 3);
             if (q4) q4.guiltyResponse = Object.assign(q4.guiltyResponse || {}, { [s.npcId]: `${q4.a} *Bir an duraksar* ${s.nervous}` });
             this.questions[s.npcId] = qs;
-            const portrait = `${this.IMG}/npcler/npc_${s.npcId}.jpg`;
+            const portrait = window.resolveImg ? window.resolveImg(`${this.IMG}/npcler/npc_${s.npcId}.jpg`, 'portrait') : `${this.IMG}/npcler/npc_${s.npcId}.jpg`;
             window.NPC_DATA[s.npcId] = {
                 id: s.npcId, name: s.name, gender: s.gender, age: s.age, role: s.role, building: s.title,
-                portrait, img: portrait, bg: `${this.IMG}/noktalar/${s.id}.jpg`, talkBg: portrait,
+                portrait, img: portrait, bg: window.resolveImg ? window.resolveImg(`${this.IMG}/noktalar/${s.id}.jpg`, 'scene') : `${this.IMG}/noktalar/${s.id}.jpg`, talkBg: portrait,
                 greeting: s.greeting, secret: s.secret, questions: qs.slice(0, 4), murderStory: s.murderStory
             };
         });
@@ -98,6 +98,8 @@ window.KaraormanEngine = {
         fetch('/api/karaorman/reset', { method: 'POST' }).then(r => r.json()).then(d => {
             if (d && d.guiltyNpcId) {
                 window.guiltyNpcId = d.guiltyNpcId;
+                const k = ((window.KARAORMAN_STORY && window.KARAORMAN_STORY.suspects) || []).find(n => n.npcId === d.guiltyNpcId);
+                console.log('🎲 Karaorman Rastgele Yeni Katil Belirlendi:', d.guiltyNpcId, k ? k.name : '');
                 if (typeof guiltyNpcId !== 'undefined') guiltyNpcId = d.guiltyNpcId; // app.js'in kendi değişkeni
                 if (window.townStates && window.townStates.karaorman) window.townStates.karaorman.guiltyNpcId = d.guiltyNpcId;
             }
@@ -245,7 +247,7 @@ window.KaraormanEngine = {
     },
 
     clueObj: function (id, name, desc, owner) {
-        return { id, name, desc, img: `${this.IMG}/deliller/${id}.jpg`, relatedNPCId: owner || 0, town: 'karaorman', fingerprintSpot: null, bloodSpot: null };
+        return { id, name, desc, img: window.resolveImg ? window.resolveImg(`${this.IMG}/deliller/${id}.jpg`, 'clue') : `${this.IMG}/deliller/${id}.jpg`, relatedNPCId: owner || 0, town: 'karaorman', fingerprintSpot: null, bloodSpot: null };
     },
 
     openScene: function (id) {
@@ -257,13 +259,13 @@ window.KaraormanEngine = {
         ];
         const el = document.getElementById('kr-scene');
         el.innerHTML = `
-            <div class="kr-scene-bg"><img class="kr-bg-img" src="${this.IMG}/noktalar/${id}.jpg" alt=""></div>
+            <div class="kr-scene-bg"><img class="kr-bg-img" src="${window.resolveImg ? window.resolveImg(`${this.IMG}/noktalar/${id}.jpg`, 'scene') : `${this.IMG}/noktalar/${id}.jpg`}" alt=""></div>
             <div class="kr-scene-body">
                 <div class="kr-scene-title"><i class="${n.icon}"></i> ${n.title}</div>
                 <p class="kr-scene-desc">${n.desc}</p>
                 ${people.map(s => `
                     <div class="kr-person">
-                        <img src="${this.IMG}/npcler/npc_${s.npcId}.jpg" alt="" onerror="this.outerHTML='<div class=&quot;kr-face&quot;><i class=&quot;fa-solid fa-user-secret&quot;></i></div>'">
+                        <img src="${window.resolveImg ? window.resolveImg(`${this.IMG}/npcler/npc_${s.npcId}.jpg`, 'portrait') : `${this.IMG}/npcler/npc_${s.npcId}.jpg`}" alt="" onerror="this.outerHTML='<div class=&quot;kr-face&quot;><i class=&quot;fa-solid fa-user-secret&quot;></i></div>'">
                         <div><b>${s.name}</b><small>${s.role}</small><em>"${s.greeting}"</em></div>
                         <button class="btn kr-btn" data-talk="${s.npcId}"><i class="fa-solid fa-comments"></i> Konuş</button>
                     </div>`).join('')}

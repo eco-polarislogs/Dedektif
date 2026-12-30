@@ -43,7 +43,9 @@
     const buildings = STORY.suspects.map(s => {
         const interior = `${IMG}/interiors/${s.id}_interior.jpg`;
         // Rehber Hızır Reis (422) için ayrı portre çizilmez; mevcut rehber görseli kullanılır
-        const portrait = s.npcId === 422 ? `${IMG}/npcler/kayikci_hizir_helper.png` : `${IMG}/npcler/npc_${s.npcId}.jpg`;
+        const portraitPath = s.npcId === 422 ? `${IMG}/npcler/kayikci_hizir_helper.png` : `${IMG}/npcler/npc_${s.npcId}.jpg`;
+        // Çizimi olmayan portre istenmesin (404): görsel listesine bakılır, yoksa kor renkli silüet kart
+        const portrait = window.resolveImg ? window.resolveImg(portraitPath, 'portrait') : portraitPath;
         const questions = toQuestions(s.rounds);
         // Hazır butonlarda da ince bir ele veriş: bu kişi katilse baskı turunun ilk cevabı ve son turun
         // son cevabı, karakterin gerginlik cümlesiyle biter (app.js question.guiltyResponse'u okur).
@@ -85,7 +87,7 @@
             hotspots: s.clues.map(([name, desc, fp, blood], i) => ({
                 id: s.npcId * 10 + i + 1,
                 name, desc,
-                img: `${IMG}/deliller/${s.npcId * 10 + i + 1}.jpg`,
+                img: window.resolveImg ? window.resolveImg(`${IMG}/deliller/${s.npcId * 10 + i + 1}.jpg`, 'clue') : `${IMG}/deliller/${s.npcId * 10 + i + 1}.jpg`,
                 top: clueSlots[i].top, left: clueSlots[i].left,
                 relatedNPCId: s.npcId,
                 fingerprintSpot: fp ? { xRatio: 0.45 + (i % 3) * 0.08, yRatio: 0.4 + (i % 2) * 0.15, angle: 0 } : null,
@@ -99,7 +101,7 @@
     buildings.forEach(b => { fallbackQuestions[b.npcId] = b._questions; delete b._questions; });
 
     const extraNpcs = STORY.extras.map(e => {
-        const portrait = `${IMG}/npcler/npc_${e.numericId}.jpg`;
+        const portrait = window.resolveImg ? window.resolveImg(`${IMG}/npcler/npc_${e.numericId}.jpg`, 'portrait') : `${IMG}/npcler/npc_${e.numericId}.jpg`;
         const bg = e.buildingId ? `${IMG}/interiors/${e.buildingId}_interior.jpg` : `${IMG}/yikikkoy_map_clean.jpg`;
         return {
             id: e.id, numericId: e.numericId, buildingId: e.buildingId, mapPos: e.mapPos,
