@@ -322,6 +322,19 @@ public static class DedektifShots
                             RenderSettings.fogDensity = fog;
                         }
                     }
+                    if (Mode.Contains("denetim"))
+                    {
+                        DayNightCycle.Instance.ResetDay(13f); yield return new WaitForSeconds(1.5f);
+                        gm.Player.SetVisible(true);
+                        var finds = DedektifAudit.Run(reg.Id, OutDir);
+                        int fi = 0;
+                        foreach (var f in finds.Take(14))
+                        {
+                            var look = f.Pos;
+                            var eye = look + new Vector3(1.7f, 0.9f, -1.7f);
+                            RenderTo(cam, eye, look, Path.Combine(OutDir, $"{reg.Id}_denetim_{fi++:00}_{f.Kind}.jpg"), 900, 640, 50f);
+                        }
+                    }
                     if (Mode.Contains("detay"))
                     {
                         // Her binanın önü (kulübe çevresi, cephe eşyası) ve Yıkıkköy kıyısı

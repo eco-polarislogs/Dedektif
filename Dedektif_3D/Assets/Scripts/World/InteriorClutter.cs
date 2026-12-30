@@ -160,7 +160,7 @@ namespace Dedektif3D.World
                 case "çuval":
                     for (int i = 0; i < 3; i++)
                     {
-                        var sk = ProcMesh.Place("Çuval", t, new Vector3((i - 1) * 0.34f, i == 1 ? 0.42f : 0f, (i % 2) * 0.1f), new Vector3(i == 1 ? 70 : 0, i * 50f, i == 1 ? 8 : 0), Vector3.one * 0.85f, ProcMesh.Sack(i), Burlap);
+                        var sk = ProcMesh.Place("Çuval", t, new Vector3((i - 1) * 0.27f, i == 1 ? 0.4f : 0f, (i % 2) * 0.1f), new Vector3(i == 1 ? 70 : 0, i * 50f, i == 1 ? 8 : 0), Vector3.one * 0.85f, ProcMesh.Sack(i), Burlap);
                         if (i != 1) { var c = sk.AddComponent<BoxCollider>(); c.center = new Vector3(0, 0.33f, 0); c.size = new Vector3(0.5f, 0.66f, 0.42f); }
                     }
                     break;

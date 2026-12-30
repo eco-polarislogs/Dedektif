@@ -325,7 +325,8 @@ namespace Dedektif3D.World
             Box("Çerçeve", mih, new Vector3(0, 1.6f, -0.02f), new Vector3(1.45f, 3.3f, 0.03f), Marble, collider: false);
             // Minber: sağda merdivenli kürsü
             var min = Group("Minber", t, new Vector3(1.6f, 0, D / 2 - 0.8f), 90f).transform;
-            for (int s = 0; s < 6; s++) Box("Basamak", min, new Vector3(0, 0.12f + s * 0.24f, -0.9f + s * 0.3f), new Vector3(0.8f, 0.24f, 0.3f), Mid);
+            for (int s = 0; s < 6; s++) Box("Basamak", min, new Vector3(0, (s + 1) * 0.12f, -0.9f + s * 0.3f), new Vector3(0.8f, (s + 1) * 0.24f, 0.3f), Mid);
+            Box("MinberGövde", min, new Vector3(0, 0.9f, 0.75f), new Vector3(0.8f, 1.8f, 0.5f), Mid);
             for (int s = 0; s < 6; s++) Cyl("Korkuluk", min, new Vector3(0.38f, 0.55f + s * 0.24f, -0.9f + s * 0.3f), new Vector3(0.03f, 0.3f, 0.03f), Dark, collider: false);
             Box("Köşk", min, new Vector3(0, 2.4f, 0.75f), new Vector3(0.8f, 1.2f, 0.5f), Dark, collider: false);
             Cyl("Külah", min, new Vector3(0, 3.25f, 0.75f), new Vector3(0.45f, 0.4f, 0.45f), Dark, collider: false);
@@ -513,7 +514,8 @@ namespace Dedektif3D.World
             Cyl("Mercek", f, new Vector3(0, 1.2f, 0), new Vector3(0.6f, 0.4f, 0.6f), M.Get("u_lens", new Color(0.7f, 0.75f, 0.6f), 0.95f), collider: false);
             PointLight("FenerAlevi", f, new Vector3(0, 1.2f, 0), new Color(1f, 0.8f, 0.5f), 2.2f, 6f);
             for (int i = 0; i < 3; i++) PropFactory.Barrel(t, new Vector3(3.6f + (i % 2) * 0.6f, 0, 2.6f + i * 0.4f));
-            for (int s = 0; s < 10; s++) Box("Basamak", t, new Vector3(0.9f + Mathf.Cos(s * 0.6f) * 0.7f, 0.2f + s * 0.25f, 3.0f + Mathf.Sin(s * 0.6f) * 0.7f), new Vector3(0.6f, 0.05f, 0.25f), Iron, new Vector3(0, -s * 34, 0), false);
+            for (int s = 0; s < 10; s++) Box("Basamak", t, new Vector3(0.9f + Mathf.Cos(s * 0.6f) * 0.38f, 0.2f + s * 0.25f, 3.0f + Mathf.Sin(s * 0.6f) * 0.38f), new Vector3(0.6f, 0.05f, 0.25f), Iron, new Vector3(0, -s * 34, 0), false);
+            Cyl("MerdivenDireği", t, new Vector3(0.9f, 1.35f, 3.0f), new Vector3(0.1f, 1.35f, 0.1f), Iron, null, false);
             D_.Table(t, new Vector3(-3.8f, 0, 0.4f), new Vector2(0.8f, 1.2f));
             Lantern(t, new Vector3(-3.8f, 0.81f, 0.6f));
         }

@@ -439,7 +439,8 @@ namespace Dedektif3D.World
                 Cyl("Tekerlek", g, new Vector3(x, 0.5f, -0.4f), new Vector3(1f, 0.05f, 1f), wood, new Vector3(0, 0, 90), false);
             Box("Ok1", g, new Vector3(-0.35f, 0.75f, 1.9f), new Vector3(0.06f, 0.06f, 1.6f), wood, collider: false);
             Box("Ok2", g, new Vector3(0.35f, 0.75f, 1.9f), new Vector3(0.06f, 0.06f, 1.6f), wood, collider: false);
-            Animal(g, new Vector3(0, 0, 3.2f), 0f, new Color(0.3f, 0.2f, 0.12f), true);
+            var horse = Animals.Horse(g, new Vector3(0, 0, 3.2f), 0f, new Color(0.3f, 0.2f, 0.12f), true);
+            if (horse != null && TownTerrain.Current != null) { var hp = horse.transform.position; hp.y = TownTerrain.Current.Height(hp.x, hp.z); horse.transform.position = hp; }
         }
 
         /// <summary>Basit dört ayaklı hayvan (at / inek).</summary>

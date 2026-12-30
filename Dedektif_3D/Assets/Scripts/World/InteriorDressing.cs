@@ -345,6 +345,7 @@ namespace Dedektif3D.World
                     Telegraph(t, new Vector3(-4.35f, 0.81f, 1.5f));
                     for (int i = 0; i < 4; i++) Box("TelgrafŞeridi", t, new Vector3(-4.2f + i * 0.04f, 0.82f, 2.0f + i * 0.08f), new Vector3(0.05f, 0.005f, 0.4f), Paper, new Vector3(0, 20 * i, 0), false);
                     Chair(t, new Vector3(-3.6f, 0, 1.2f), -90f);
+                    for (int i = 0; i < 5; i++) Box("İzolatörKolu", t, new Vector3(4.82f, 1.2f + (i % 2) * 0.3f - 0.05f, 0.2f + i * 0.5f), new Vector3(0.44f, 0.02f, 0.02f), Iron, collider: false);
                     for (int i = 0; i < 5; i++) Cyl("İzolatör", t, new Vector3(4.6f, 1.2f + (i % 2) * 0.3f, 0.2f + i * 0.5f), new Vector3(0.08f, 0.07f, 0.08f), M.Get("insulator", new Color(0.6f, 0.75f, 0.7f), 0.95f), collider: false);
                     Bookcase(t, new Vector3(4.92f, 0, 2.4f), -90f, 1.6f, 4, 2f);
                     for (int i = 0; i < 6; i++) Box("Kablo", t, new Vector3(-4.9f, 2.8f, -0.5f + i * 0.8f), new Vector3(0.02f, 0.02f, 0.6f), Iron, collider: false);
