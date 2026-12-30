@@ -467,7 +467,7 @@ namespace Dedektif3D.Core
             t.HelperFallback["story_end"] = $"{t.Name}'de {t.Npcs.Count} şüpheli var Amirim. Katili bulduğunuzda 'BULDUM!' [F] ile suçlamanızı yapın!";
             if (id == "karaorman")
             {
-                t.HelperFallback["map_enter"] = $"Karaorman Amirim. Patikalar yedi konak yerine çıkıyor; en az {t.ReqBuildings} kampı gezip {t.ReqLabs} delili laboratuvara yollarsak otopsi raporu gelir. Ceset Sis Bataklığı'nda.";
+                t.HelperFallback["map_enter"] = $"Karaorman Amirim. Patikalar yedi konak yerine çıkıyor; en az {t.ReqBuildings} kampı gezip {t.ReqLabs} delili laboratuvara yollarsak bir şeyler çıkar. Tevfik'in izi bu sisin içinde bir yerde kayboluyor.";
                 t.HelperFallback["story_end"] = "Kafilede yedi kişi var Amirim. Tevfik'i Ulu Çam'ın dibinde kim beklediyse katil odur. Bulduğunuzda 'BULDUM!' [F].";
             }
             if (id == "yikikkoy")

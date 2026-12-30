@@ -72,9 +72,9 @@ namespace Dedektif3D.Core
                     "2. İz bul, patika aç — Delilleri inceleyin. Bazı izler yeni bir patika açar; Çetin haber verir.\n\n" +
                     "3. Konuş — Kafile üyelerine gece yarısı nerede olduklarını ve kimi gördüklerini sorun.\n\n" +
                     $"4. Sise dikkat — Yeni bir yere her yürüyüş sisi kalınlaştırır. {CetinGoneAt}. adımda Çetin kaybolur, {FogLimit}. adımda sis kapanır.\n\n" +
-                    "5. Tevfik'i bul — Ceset Sis Bataklığı'nda. Bulununca dava cinayete döner.\n\n" +
-                    "6. Gece Çizelgesi [F] — Herkesi gece yarısı bulunduğu yere koyun. Ulu Çam'a koyduğunuz kişi suçladığınız kişidir. İki kez doğrulayabilirsiniz.\n\n" +
-                    "İpucu: Çizelgede yalnızca gördüğünüz yerler çıkar. Ulu Çam'ı görmeden katili oraya koyamazsınız." }
+                    "5. Tevfik'in izini sür — Zarfları yazan kâtip bu ormanda kayboldu. Onu ancak izleri takip ederek bulabilirsiniz.\n\n" +
+                    "6. Gece Çizelgesi [F] — Zamanı gelince açılır. Herkesi gece yarısı bulunduğu yere koyarsınız; iki kez doğrulayabilirsiniz.\n\n" +
+                    "İpucu: Çizelgede yalnızca kendi gözünüzle gördüğünüz yerler çıkar. Ormanı iyi dolaşın." }
             };
             UI.KaraormanTimeline.ShowCards(cards, () => { PlayerPrefs.SetInt("kr_guide_seen", 1); PlayerPrefs.Save(); }, "Anladım, Sise Gir");
         }
@@ -290,7 +290,7 @@ namespace Dedektif3D.Core
         bool StoryAccuseOverride()
         {
             if (!IsKara) return false;
-            if (!BodyFound) { ShowHelper("Önce Tevfik'i bulmalıyız amirim. Ceset olmadan cinayet olmaz. Bataklık tarafında kargalar dönüyor.", CetinGone ? null : "Çetin"); return true; }
+            if (!BodyFound) { ShowHelper("Henüz erken amirim. Önce Tevfik'in izini sürmeliyiz. Bataklık tarafında kargalar dönüyor...", CetinGone ? null : "Çetin"); return true; }
             UI.KaraormanTimeline.Open(this);
             return true;
         }

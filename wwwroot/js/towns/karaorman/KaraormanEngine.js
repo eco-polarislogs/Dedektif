@@ -246,14 +246,14 @@ window.KaraormanEngine = {
             ['fa-magnifying-glass', 'İz bul, patika aç', '“Delilleri İncele” ile izleri bulun. Bazı izler ormanda yeni bir patika açar; Çetin haber verir.'],
             ['fa-comments', 'Konuş', 'Noktalarda kafile üyeleri var. Gece yarısı nerede olduklarını ve kimi gördüklerini sorun.'],
             ['fa-smog', 'Sise dikkat', `Yeni bir yere her yürüyüş sisi kalınlaştırır. ${this.CETIN_GONE_AT}. adımda Çetin kaybolur, ${this.FOG_LIMIT}. adımda sis kapanır.`],
-            ['fa-skull', 'Tevfik\'i bul', 'Ceset Sis Bataklığı\'nda. Bulununca dava cinayete döner ve Gece Çizelgesi açılır.'],
-            ['fa-clock', 'Gece Çizelgesi', 'Herkesi gece yarısı bulunduğu yere koyun. Ulu Çam\'a koyduğunuz kişi suçladığınız kişidir. İki kez doğrulayabilirsiniz.']
+            ['fa-feather', 'Tevfik\'in izini sür', 'Zarfları yazan kâtip bu ormanda kayboldu. Onu ancak izleri takip ederek bulabilirsiniz.'],
+            ['fa-clock', 'Gece Çizelgesi', 'Zamanı gelince açılır. Herkesi gece yarısı bulunduğu yere koyarsınız; iki kez doğrulayabilirsiniz.']
         ];
         el.innerHTML = `<div class="kr-guide-card">
             <div class="kr-guide-badge"><i class="fa-solid fa-tree"></i> KARAORMAN — NASIL OYNANIR?</div>
             <p class="kr-guide-lead">Burada bina yok, kurban da yok: bir kayıp var. Orman sizi izlerle götürür.</p>
             <div class="kr-guide-steps">${steps.map(([i, t, d], k) => `<div class="kr-guide-step"><span class="kr-guide-no">${k + 1}</span><i class="fa-solid ${i}"></i><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
-            <p class="kr-guide-tip"><i class="fa-solid fa-lightbulb"></i> Çizelgede yalnızca gördüğünüz yerler çıkar. Ulu Çam'ı görmeden katili oraya koyamazsınız.</p>
+            <p class="kr-guide-tip"><i class="fa-solid fa-lightbulb"></i> Çizelgede yalnızca kendi gözünüzle gördüğünüz yerler çıkar. Ormanı iyi dolaşın.</p>
             <button class="btn kr-btn" id="kr-guide-ok"><i class="fa-solid fa-person-hiking"></i> Anladım, Sise Gir</button></div>`;
         el.classList.remove('hidden');
         document.getElementById('kr-guide-ok').onclick = () => { el.classList.add('hidden'); try { localStorage.setItem('kr_guide_seen', '1'); } catch (e) {} };
@@ -312,7 +312,7 @@ window.KaraormanEngine = {
             tl.classList.remove('hidden');
             tl.classList.toggle('kr-locked', !this.st.bodyFound);
             tl.innerHTML = `<i class="fa-solid fa-clock"></i> GECE ÇİZELGESİ`;
-            tl.title = this.st.bodyFound ? 'Gece yarısı kim neredeydi?' : 'Önce Tevfik bulunmalı';
+            tl.title = this.st.bodyFound ? 'Gece yarısı kim neredeydi?' : 'Henüz değil';
         }
 
         // Noktalar: bina etiketi gibi; görünmeyen noktalar haritada yok
@@ -554,7 +554,7 @@ window.KaraormanEngine = {
     // ---------------------------------------------------------------- 5. gece çizelgesi (BULDUM yerine)
     openTimeline: function () {
         const st = this.st, S = this.S();
-        if (!st.bodyFound) { this.say('cetin', 'Önce Tevfik\'i bulmalıyız amirim. Ceset olmadan cinayet olmaz. Bataklık tarafında kargalar dönüyor.', 'kr_tl_locked'); return; }
+        if (!st.bodyFound) { this.say('cetin', 'Henüz erken amirim. Önce Tevfik\'in izini sürmeliyiz. Bataklık tarafında kargalar dönüyor...', 'kr_tl_locked'); return; }
         const places = S.nodes.filter(n => st.visited.has(n.id));
         document.getElementById('cinematic-helper-box')?.classList.add('hidden');
         const el = document.getElementById('kr-timeline');
