@@ -97,6 +97,14 @@ namespace Dedektif3D.World
             def.Size = RuralBuildings.SizeFor(def.Key);
             var inst = RuralBuildings.Build(def, parent, pos, yaw, variant);
             DecorBuildings.Add(inst);
+            // Silüet çeşidi: Gölgeşehir'de evlerin yarısı, Yıkıkköy'de hepsi cumbalı, çıkmalı Osmanlı evi (kabuk çarpışması kalır)
+            string tid = Data != null ? Data.Id : "";
+            if ((tid == "golge_sehir" && variant % 2 == 0) || tid == "yikikkoy")
+            {
+                HideShell(inst.Root);
+                var sz = def.Size;
+                TownProps.OttomanHouse(inst.Root, Vector3.zero, 0f, new Vector3(sz.x, Mathf.Max(sz.y, 5.8f + (variant % 3) * 0.5f), sz.z), true);
+            }
             _occupied.Add(pos);
             if (woodpile) Woodpile(town, pos + Quaternion.Euler(0, yaw, 0) * new Vector3(def.Size.x / 2f + 1.1f, 0, 0.5f), yaw + 90f);
             return inst;

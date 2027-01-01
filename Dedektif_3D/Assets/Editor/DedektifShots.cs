@@ -298,6 +298,8 @@ public static class DedektifShots
                                     var d = (n1 - n0); d.y = 0; d.Normalize();
                                     var eye = n0 - d * 9f + Vector3.up * 2.4f;
                                     if (Physics.Raycast(eye + Vector3.up * 50f, Vector3.down, out var hh, 100f)) eye.y = hh.point.y + 2.2f;
+                                    var from0 = n0 + Vector3.up * 2f;
+                                    if (Physics.Linecast(from0, eye, out var blk)) eye = blk.point + (from0 - eye).normalized * 0.6f;   // kütük / kulübe içine girmesin
                                     RenderTo(cam, eye, n0 + d * 6f + Vector3.up * 1.2f, Path.Combine(OutDir, $"{tag}_{k}.jpg"), 1920, 1080, 50f);
                                 }
                             }
@@ -319,6 +321,30 @@ public static class DedektifShots
                             }
                             RenderSettings.fogDensity = fog;
                         }
+                    }
+                    if (Mode.Contains("detay"))
+                    {
+                        // Her binanın önü (kulübe çevresi, cephe eşyası) ve Yıkıkköy kıyısı
+                        gm.Player.SetVisible(false);
+                        DayNightCycle.Instance.ResetDay(16.5f); yield return new WaitForSeconds(1f);
+                        float fogD = RenderSettings.fogDensity; RenderSettings.fogDensity = fogD * 0.5f;
+                        int bi = 0;
+                        foreach (var b in town.Buildings.Values.Concat(town.DecorBuildings).Take(12))
+                        {
+                            var broot = b.Root; var bf = -broot.forward;
+                            var beye = broot.position + bf * 10f + broot.right * 4f + Vector3.up * 3.2f;
+                            RenderTo(cam, beye, broot.position + Vector3.up * 1.4f, Path.Combine(OutDir, $"{reg.Id}_detay_{bi++:00}_{b.Def.Key}.jpg"), 1280, 800, 55f);
+                        }
+                        if (reg.Id == "yikikkoy")
+                        {
+                            var sp0 = new Vector3(38f, 0, 8f); var sn = new Vector3(0.81f, 0, 0.59f); var st = new Vector3(-0.59f, 0, 0.81f);
+                            for (int k = 0; k < 4; k++)
+                            {
+                                var ke = sp0 + st * (-30f + k * 18f) - sn * 9f; ke.y = 3f;
+                                RenderTo(cam, ke, ke + sn * 12f + st * 6f - Vector3.up * 2.2f, Path.Combine(OutDir, $"{reg.Id}_kiyi_{k}.jpg"), 1280, 800, 55f);
+                            }
+                        }
+                        RenderSettings.fogDensity = fogD;
                     }
                     if (Mode.Contains("canli"))
                     {

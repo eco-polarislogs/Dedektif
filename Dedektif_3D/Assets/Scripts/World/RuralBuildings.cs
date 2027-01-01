@@ -259,7 +259,15 @@ namespace Dedektif3D.World
                     // Açık demirci ocağı: parlayan kor, örs, kıvılcımlar (golge_sehir_map.png)
                     var forge = Group("DemirciOcağı", t, new Vector3(0, 0, fz - 1.8f)).transform;
                     Box("Ocak", forge, new Vector3(-1.6f, 0.6f, 0), new Vector3(1.4f, 1.2f, 1.2f), M.Get("stonewall_rural", new Color(0.42f, 0.41f, 0.39f), 0.2f, 0f, M.BrickTexture));
-                    Box("Kor", forge, new Vector3(-1.6f, 1.22f, 0), new Vector3(1.0f, 0.08f, 0.8f), M.Emissive("embers", new Color(1f, 0.38f, 0.08f), 6f), collider: false);
+                    // Kor: bembeyaz yanan kutu değil — koyu kömür yığınının arasından turuncu parıltı
+                    Box("Kor", forge, new Vector3(-1.6f, 1.21f, 0), new Vector3(1.0f, 0.05f, 0.8f), M.Emissive("embers_dim", new Color(0.85f, 0.22f, 0.03f), 0.55f), collider: false);
+                    var coal = M.Get("forge_coal", new Color(0.05f, 0.045f, 0.04f), 0.25f);
+                    var hot = M.Emissive("forge_coal_hot2", new Color(0.9f, 0.25f, 0.04f), 0.9f);
+                    for (int k = 0; k < 16; k++)
+                    {
+                        float cx = -1.6f + ((k * 37) % 9 - 4) * 0.1f, cz = ((k * 53) % 7 - 3) * 0.1f;
+                        Sphere("Kömür", forge, new Vector3(cx, 1.26f + (k % 3) * 0.015f, cz), new Vector3(0.13f, 0.07f, 0.11f), k % 4 == 0 ? hot : coal);
+                    }
                     var fire = PointLight("OcakAteşi", forge, new Vector3(-1.6f, 1.6f, -0.3f), new Color(1f, 0.45f, 0.15f), 7f, 10f);
                     forge.gameObject.AddComponent<LightFlicker>().Init(fire, 0.35f);
                     Box("Örs", forge, new Vector3(0.6f, 0.75f, 0.2f), new Vector3(0.8f, 0.25f, 0.35f), Iron);

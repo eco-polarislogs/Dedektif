@@ -69,14 +69,20 @@ namespace Dedektif3D.Core
             yield return RoomTour(gm, "14_gizemli", gm.Town.Interiors.Values.First());
             yield return AllRooms(gm, "15_gizemli");
 
-            // Diğer iki kasaba: dış görünüş, oda, parıltı, sorgu
+            // Diğer dört kasaba (Yıkıkköy ve Karaorman dahil): dış görünüş, oda, parıltı, sorgu
             gm.UnlockAllForTesting = true;
-            foreach (var id in new[] { "golge_sehir", "sisoren" })
+            foreach (var id in new[] { "golge_sehir", "sisoren", "yikikkoy", "karaorman" })
             {
                 gm.BackToSplash(); yield return new WaitForSeconds(3f);
                 gm.SelectRegion(GameData.Regions.Find(r => r.Id == id)); yield return new WaitForSeconds(4f);
                 gm.FinishStory(); yield return new WaitForSeconds(2.5f);
                 gm.SkipDescent(); yield return new WaitForSeconds(4f);
+                if (id == "karaorman" && gm.UI.KaraormanTimeline != null && gm.UI.KaraormanTimeline.IsOpen)
+                {
+                    yield return Shot("20_karaorman_rehber");   // nasıl oynanır kartı bir kez çekilir, sonra kapatılır
+                    gm.UI.KaraormanTimeline.Close();   // "görüldü" işaretlenmez: oyuncu kendi oyununda kartı yine görür
+                    yield return new WaitForSeconds(1f);
+                }
                 yield return Shot("20_" + id + "_kasaba");
                 gm.UI.DebugOverlay("none");
                 var inst = id == "sisoren" ? gm.Town.Interiors.Values.FirstOrDefault(i => i.Def.Key == "tupcu") ?? gm.Town.Interiors.Values.First() : gm.Town.Interiors.Values.First();

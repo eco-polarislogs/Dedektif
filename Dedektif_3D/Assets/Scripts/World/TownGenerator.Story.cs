@@ -110,6 +110,8 @@ namespace Dedektif3D.World
                 var inst = RuralBuildings.Build(def, parent, pos, plan.yaw);
                 if (def.Enterable) Buildings[def.NpcId] = inst; else DecorBuildings.Add(inst);
                 _occupied.Add(pos);
+                if (def.Key == "cami") { HideShell(inst.Root); VillageMosque(inst.Root, def.Size); }
+                else if (def.Key == "aga_konagi") { HideShell(inst.Root); TownProps.OttomanHouse(inst.Root, Vector3.zero, 0f, new Vector3(def.Size.x, Mathf.Max(def.Size.y, 6.4f), def.Size.z), true, 0f); }
                 // Çökmüş duvar dibi: binanın yanlarında ve arkasında taş, kiremit ve kırık kalas
                 var rot = Quaternion.Euler(0, plan.yaw, 0);
                 for (int k = 0; k < 7; k++)
@@ -199,6 +201,7 @@ namespace Dedektif3D.World
             Effects.GroundFog(town, new Vector3(-20f, 1.2f, 0f), new Vector3(110, 3f, 90), 50, 0.12f);
             RuralBoundary(town, 74f, -60f, 54f);
             ShoreWall(town);
+            YikikDetail(town, data);
             SetIntro(crime, new Vector3(70f, 30f, -100f));
         }
 
@@ -247,13 +250,15 @@ namespace Dedektif3D.World
 
         void Rowboat(Transform parent, Vector3 pos, float yaw)
         {
+            // Karaya çekilmiş kayık: yan yatmış ya da ters çevrilmiş (kışlık), gerçek gövdeli
+            int v = Mathf.Abs(Mathf.RoundToInt(pos.x * 7f + pos.z * 3f)) % 3;
             var g = Group("Kayık", parent, pos, yaw).transform;
-            var hull = M.Wood(new Color(0.2f, 0.15f, 0.11f));
-            Box("Taban", g, new Vector3(0, 0.12f, 0), new Vector3(1.1f, 0.12f, 3.6f), hull);
-            foreach (var sx in new[] { -0.55f, 0.55f })
-                Box("Borda", g, new Vector3(sx, 0.35f, 0), new Vector3(0.08f, 0.4f, 3.5f), hull, new Vector3(0, 0, sx * 18f), false);
-            Prism("Pruva", g, new Vector3(0, 0.3f, 1.95f), new Vector3(1.1f, 0.5f, 0.6f), hull, 0);
-            Box("Kürek", g, new Vector3(0.2f, 0.45f, -0.3f), new Vector3(0.08f, 0.04f, 2.4f), hull, new Vector3(0, 14f, 0), false);
+            var inner = Group("Gövde", g, Vector3.zero).transform;
+            var hull = v == 1 ? M.Get("yk_boat_paint", new Color(0.18f, 0.24f, 0.26f), 0.2f, 0f, M.WoodTexture) : M.Get("yk_boat_hull", new Color(0.24f, 0.18f, 0.13f), 0.18f, 0f, M.WoodTexture);
+            BoatParts(inner, hull);
+            if (v == 2) { inner.localRotation = Quaternion.Euler(0, 0, 180f); inner.localPosition = new Vector3(0, 0.62f, 0); }   // ters çevrilmiş
+            else { inner.localRotation = Quaternion.Euler(0, 0, v == 0 ? 14f : -10f); inner.localPosition = new Vector3(0, -0.05f, 0); }
+            var box = g.gameObject.AddComponent<BoxCollider>(); box.center = new Vector3(0, 0.35f, 0); box.size = new Vector3(1.3f, 0.7f, 4.2f);
         }
 
         /// <summary>Göle yürünmesin: kıyı boyunca görünmez duvar.</summary>
@@ -302,7 +307,6 @@ namespace Dedektif3D.World
                 var p = OnGround(cami.Position + Quaternion.Euler(0, cami.Yaw, 0) * new Vector3(cami.Size.x / 2f + 2f, 0, 1f));
                 Cyl("Minare", town, p + Vector3.up * 5.5f, new Vector3(1.4f, 5.5f, 1.4f), stone);
                 Cyl("MinareKırığı", town, p + Vector3.up * 11.4f, new Vector3(1.2f, 0.4f, 1.2f), dark, new Vector3(14f, 0, 8f), false); // yıkılmış külah
-                Sphere("Kubbe", town, cami.Position + Vector3.up * (cami.Size.y + 0.6f), new Vector3(5f, 3f, 5f), dark);
                 _occupied.Add(p);
             }
             var hamam = D("hamam");
@@ -361,18 +365,11 @@ namespace Dedektif3D.World
         /// <summary>Yapraksız, eğri kuru ağaç (haritadaki kara siluetler).</summary>
         void DeadTree(Transform parent, Vector3 pos, float scale, int seed)
         {
+            // Dallanan, eğri kuru ağaç (ProcMesh.DeadTree); gövdeye çarpışma kapsülü
             var g = Group("KuruAğaç", parent, pos, Random.Range(0f, 360f)).transform;
-            var bark = M.Wood(new Color(0.11f, 0.09f, 0.08f));
-            float h = 4.5f * scale;
-            Cyl("Gövde", g, new Vector3(0, h / 2f, 0), new Vector3(0.32f * scale, h / 2f, 0.32f * scale), bark, new Vector3(Random.Range(-6f, 6f), 0, Random.Range(-6f, 6f)));
-            for (int i = 0; i < 4; i++)
-            {
-                float y = h * (0.55f + i * 0.12f);
-                float len = (1.6f - i * 0.25f) * scale;
-                var b = Cyl("Dal", g, new Vector3(0, y, 0), new Vector3(0.09f * scale, len / 2f, 0.09f * scale), bark, null, false);
-                b.transform.localRotation = Quaternion.Euler(0, i * 97f + seed * 13f, 48f + i * 6f);
-                b.transform.localPosition += b.transform.up * len / 2f;
-            }
+            var bark = M.Bark(new Color(0.13f, 0.11f, 0.1f));
+            ProcMesh.Place("Gövde", g, Vector3.zero, new Vector3(Random.Range(-4f, 4f), 0, Random.Range(-4f, 4f)), Vector3.one * scale, ProcMesh.DeadTree(seed), bark);
+            var col = g.gameObject.AddComponent<CapsuleCollider>(); col.center = new Vector3(0, 1.5f * scale, 0); col.radius = 0.25f * scale; col.height = 3f * scale;
         }
 
         // =================================================================
@@ -551,6 +548,7 @@ namespace Dedektif3D.World
             Effects.GroundFog(town, new Vector3(0, 1f, 0), new Vector3(170, 2.5f, 125), 120, 0.2f);
             Effects.GroundFog(town, crime + Vector3.up * 0.6f, new Vector3(36, 2f, 36), 60, 0.3f);
             RuralBoundary(town, 86f, -62f, 66f);
+            KaraDetail(town, data);
             SetIntro(crime, new Vector3(-90f, 38f, -100f));
         }
 

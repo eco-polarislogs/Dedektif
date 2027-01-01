@@ -409,6 +409,75 @@ namespace Dedektif3D.World
         });
 
         /// <summary>Mantar: kubbe şapka, alt yüzde katmanlar, eğri sap. Taban (0,0,0), boy ~1.</summary>
+        /// <summary>Ahşap kayık gövdesi: U kesitli, pruva ve kıç yükselen (sheer), iki yüzlü kabuk. Boy 4.2 m, z ekseni boyunca; taban y≈0.</summary>
+        public static Mesh BoatHull() => Cached("boat_hull", () =>
+        {
+            var b = new Builder();
+            const int n = 11, L = 15;
+            var outer = new List<Vector3[]>();
+            for (int i = 0; i < L; i++)
+            {
+                float u = i / (float)(L - 1), z = (u - 0.5f) * 4.2f;
+                float taper = Mathf.Sin(Mathf.PI * Mathf.Lerp(0.03f, 0.97f, u));
+                float w = 0.64f * Mathf.Pow(taper, 0.55f) + 0.015f;
+                float depth = 0.46f * Mathf.Pow(taper, 0.3f) + 0.04f;
+                float e = Mathf.Abs(u - 0.5f) * 2f;
+                float sheer = 0.5f + 0.2f * e * e;          // pruva ve kıç kalkık
+                var ring = new Vector3[n];
+                for (int k = 0; k < n; k++)
+                {
+                    float a = Mathf.PI * k / (n - 1);
+                    float s = Mathf.Sin(a);
+                    ring[k] = new Vector3(Mathf.Cos(a) * w, sheer - Mathf.Pow(s, 0.7f) * depth, z);
+                }
+                outer.Add(ring);
+            }
+            b.Loft(outer, false);
+            var back = new List<Vector3[]>();
+            foreach (var r in outer) { var rr = (Vector3[])r.Clone(); System.Array.Reverse(rr); back.Add(rr); }
+            b.Loft(back, false);   // iç yüz (açık teknenin içi de görünür)
+            return b.Build();
+        });
+
+        /// <summary>Yapraksız, eğri, dallanan kuru ağaç (4 çeşit). Gövde tabanı (0,0,0), ~4.5 m.</summary>
+        public static Mesh DeadTree(int v) => Cached("deadtree_" + (v & 3), () =>
+        {
+            var b = new Builder();
+            var rnd = new System.Random((v & 3) * 977 + 13);
+            float R() => (float)rnd.NextDouble();
+            void Branch(Vector3 p, Vector3 dir, float len, float rad, int depth)
+            {
+                var d = dir.normalized;
+                var pts = new Vector3[4]; var rr = new float[4];
+                var wob = new Vector3(R() - 0.5f, R() * 0.25f - 0.1f, R() - 0.5f);
+                for (int i = 0; i < 4; i++)
+                {
+                    float t = i / 3f;
+                    pts[i] = p + d * len * t + wob * (0.35f * len * t * t) + new Vector3(R() - 0.5f, 0, R() - 0.5f) * 0.08f * len * t;
+                    rr[i] = Mathf.Lerp(rad, rad * 0.42f, t);
+                }
+                Tube(b, pts, rr, 1f, depth == 0 ? 9 : depth == 1 ? 7 : 5, true);
+                if (depth >= 3) return;
+                int kids = depth == 0 ? 4 : depth == 1 ? 3 : 2;
+                for (int k = 0; k < kids; k++)
+                {
+                    int idx = depth == 0 ? 2 + (k % 2) : 1 + rnd.Next(3);
+                    var perp = Vector3.Cross(d, Mathf.Abs(d.y) > 0.9f ? Vector3.right : Vector3.up).normalized;
+                    var side = Quaternion.AngleAxis(k * (360f / kids) + R() * 60f, d) * perp;
+                    var nd = (d * (0.45f + R() * 0.3f) + side * (0.75f + R() * 0.3f)).normalized;
+                    if (nd.y < -0.05f) nd.y = -0.05f;
+                    Branch(pts[idx], nd, len * (0.48f + R() * 0.2f), rr[idx] * 0.72f, depth + 1);
+                }
+            }
+            Branch(Vector3.zero, new Vector3(R() * 0.24f - 0.12f, 1f, R() * 0.24f - 0.12f), 2.7f, 0.2f, 0);
+            for (int k = 0; k < 4; k++)   // yüzeyde kök
+            {
+                var d = Quaternion.Euler(0, k * 90f + R() * 40f, 0) * new Vector3(1f, 0f, 0f);
+                Tube(b, new[] { Vector3.up * 0.25f, d * 0.35f + Vector3.up * 0.06f, d * 0.8f - Vector3.up * 0.06f }, new[] { 0.13f, 0.07f, 0.02f }, 1f, 6, true);
+            }
+            return b.Build();
+        });
+
         public static Mesh Mushroom() => Cached("mushroom", () =>
         {
             var stem = LatheB(new[] { new Vector2(0f, 0f), new Vector2(0.16f, 0f), new Vector2(0.13f, 0.4f), new Vector2(0.12f, 0.62f), new Vector2(0f, 0.62f) }, 12);

@@ -273,7 +273,7 @@ namespace Dedektif3D.World
         /// 1800'ler Anadolu konağı: moloz taş zemin kat, boyalı sıvalı ve öne taşan üst kat, ortada konsollu cumba,
         /// dar uzun kepenkli pencereler, parmaklıklı alt pencere, taş pervazlı kapı, kiriş uçlu geniş saçak, kil kiremit.
         /// </summary>
-        public static void OttomanHouse(Transform parent, Vector3 pos, float yRot, Vector3 size, bool lit)
+        public static void OttomanHouse(Transform parent, Vector3 pos, float yRot, Vector3 size, bool lit, float? fixedDoorX = null)
         {
             var h = Group("CumbalıEv", parent, pos, yRot).transform;
             float g = 2.9f, up = Mathf.Max(2.6f, size.y - g), jut = 0.75f, fz = -size.z / 2f;
@@ -316,9 +316,11 @@ namespace Dedektif3D.World
                     HouseWindow(h, fz - jut, sx * (cw / 2f + side / 2f), g + up * 0.52f, 0.58f, Mathf.Min(1.3f, up * 0.5f), lit && Random.value > 0.45f, frame, shutter);
 
             // Zemin kat: kapı + parmaklıklı pencere
-            float doorX = (Random.value > 0.5f ? -1f : 1f) * size.x * 0.24f;
+            float doorX = fixedDoorX ?? (Random.value > 0.5f ? -1f : 1f) * size.x * 0.24f;
             HouseDoor(h, fz, doorX, frame, new Color(0.27f, 0.16f, 0.09f) * Random.Range(0.85f, 1.15f), false);
-            HouseWindow(h, fz, -doorX, 1.6f, 0.62f, 0.78f, lit && Random.value > 0.6f, frame, null, true);
+            if (fixedDoorX.HasValue)   // kapı ortada (etkileşim noktası): iki yanda parmaklıklı pencere
+                foreach (var sx in new[] { -1f, 1f }) HouseWindow(h, fz, sx * size.x * 0.3f, 1.6f, 0.62f, 0.78f, lit && Random.value > 0.5f, frame, null, true);
+            else HouseWindow(h, fz, -doorX, 1.6f, 0.62f, 0.78f, lit && Random.value > 0.6f, frame, null, true);
 
             // Geniş saçak + kiriş uçları + kil kiremitli kırma çatı
             float roofY = g + up;
