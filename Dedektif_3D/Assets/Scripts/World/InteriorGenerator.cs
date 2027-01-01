@@ -105,6 +105,7 @@ namespace Dedektif3D.World
             inst.Spawn = spawn;
             inst.ExitPoint = root.TransformPoint(new Vector3(0, 1f, frontZ + 0.5f));
 
+            DustMotes(root, fit);
             SetLayerRecursive(root.gameObject, InteriorLayer);
             InteriorPatrons.FixLayers(root);
             return inst;
@@ -170,6 +171,35 @@ namespace Dedektif3D.World
             if (Has("kumaş", "mendil", "eşarp", "astar", "önlük", "eldiven", "palto", "ceket", "atkı", "peştamal", "yün", "çuval", "battaniye", "çizme", "yatak", "örtü", "şal")) return ClueShape.Fabric;
             if (Has("yaprak", "bitki", "çiçek", "ot")) return ClueShape.Leaf;
             return ClueShape.FileFolder;
+        }
+
+        static Material _dustMat;
+        /// <summary>Oda havasında yavaşça süzülen toz zerrecikleri (lamba ve pencere ışığında ışıldayan sıcak noktalar).</summary>
+        static void DustMotes(Transform root, Vector2 fit)
+        {
+            if (_dustMat == null) _dustMat = Effects.TransparentMaterial(new Color(1f, 0.88f, 0.7f, 0.5f), true);
+            if (_dustMat == null) return;
+            var go = new GameObject("TozZerrecikleri");
+            go.transform.SetParent(root, false);
+            go.transform.localPosition = new Vector3(0, H * 0.5f, 0);
+            var ps = go.AddComponent<ParticleSystem>();
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(9f, 16f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.008f, 0.02f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.9f, 0.72f, 0.18f), new Color(1f, 0.82f, 0.6f, 0.4f));
+            main.maxParticles = 260; main.prewarm = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            var em = ps.emission; em.rateOverTime = 20f;
+            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(W * fit.x * 0.85f, H * 0.8f, D * fit.y * 0.8f);
+            var noise = ps.noise; noise.enabled = true; noise.strength = 0.07f; noise.frequency = 0.18f; noise.scrollSpeed = 0.05f;
+            var vel = ps.velocityOverLifetime; vel.enabled = true; vel.y = new ParticleSystem.MinMaxCurve(-0.012f, 0.008f);
+            vel.x = new ParticleSystem.MinMaxCurve(0f, 0f); vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+            var col = ps.colorOverLifetime; col.enabled = true;
+            var gr = new Gradient();
+            gr.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) }, new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(1f, 0.8f), new GradientAlphaKey(0f, 1f) });
+            col.color = gr;
+            var r = go.GetComponent<ParticleSystemRenderer>(); r.sharedMaterial = _dustMat; r.maxParticleSize = 0.01f;
         }
 
         public static void SetLayerRecursive(GameObject go, int layer)

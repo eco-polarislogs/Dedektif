@@ -72,6 +72,7 @@ namespace Dedektif3D.Core
 
             // 5b) Gün hesabı: 24 gerçek dakika = 24 saat (gündüz / gece)
             DayNightCycle.Create(root, Sun);
+            WorldTime.Create(root);
 
             // 6) Oyuncu (iniş sinematiğine kadar gizli)
             var player = PlayerController.Create(town.PlayerSpawn, town.PlayerSpawnRotation);

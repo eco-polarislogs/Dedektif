@@ -305,6 +305,11 @@ namespace Dedektif3D.UI
                 else if (kb.mKey.wasPressedThisFrame) AudioManager.Instance?.ToggleMute();
                 else if (kb.bKey.wasPressedThisFrame) { _boardOpen = true; AudioManager.Instance?.TypeClick(); }
                 else if (kb.cKey.wasPressedThisFrame) _cinemaMode = !_cinemaMode;
+                else if (kb.tKey.wasPressedThisFrame)
+                {
+                    DayNightCycle.CycleSpeed();
+                    Toast(DayNightCycle.Speed <= 1f ? "Zaman olağan akışında." : $"Zaman {DayNightCycle.Speed:0}x hızla akıyor — yağmuru, gecenin ilerleyişini ve pencerelerin sönüşünü izle. (T: değiştir)");
+                }
             }
             else if (_modal == Modal.Bag && kb.tabKey.wasPressedThisFrame) CloseModal();
         }
@@ -948,7 +953,7 @@ namespace Dedektif3D.UI
                     "Q|Dedektif Gözü — saklanmış izleri sez",
                     "Tab|Çanta ve adli laboratuvar   •   R otopsi",
                     "H|Yardımcı Dedektif   •   F suçluyu göster",
-                    "B|Vaka panosu   •   C sinema modu   •   Esc duraklat",
+                    "B|Vaka panosu   •   C sinema modu   •   T zaman akışı   •   Esc duraklat",
                     "F1|Bu listeyi gizle   •   M ses",
                 };
                 float yy = hr.y + 40;
@@ -1768,7 +1773,7 @@ namespace Dedektif3D.UI
             Fill(new Rect(pivot.x - 4, pivot.y - 4, 8, 8), new Color(0.72f, 0.55f, 0.24f));
             // Yanında: gün, saat, vakit, soruşturma dakikası
             var tr = new Rect(r.xMax + 14, r.y + 8, 300, 30);
-            GUI.Label(tr, $"{dn.Day}. GÜN  •  {dn.Clock}", _hudTitle);
+            GUI.Label(tr, DayNightCycle.Speed > 1f ? $"{dn.Day}. GÜN  •  {dn.Clock}  ▸▸ {DayNightCycle.Speed:0}x" : $"{dn.Day}. GÜN  •  {dn.Clock}", _hudTitle);
             GUI.Label(new Rect(tr.x, tr.y + 32, 300, 26), (dn.IsNight ? "☾  " : "☀  ") + dn.PartOfDay + (dn.LampsOn ? "  —  fenerler yanık" : ""), _muted);
             GUI.Label(new Rect(tr.x, tr.y + 58, 320, 26), $"Soruşturmanın {Mathf.FloorToInt(dn.ElapsedMinutes) + 1}. dakikası", _mutedItalic);
         }

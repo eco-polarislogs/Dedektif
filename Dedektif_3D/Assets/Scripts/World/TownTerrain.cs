@@ -187,6 +187,7 @@ namespace Dedektif3D.World
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = true;
             go.AddComponent<MeshCollider>().sharedMesh = _mesh;
+            go.AddComponent<Dedektif3D.Core.TerrainTag>();   // ayak izi bırakılabilir toprak
             return go;
         }
 

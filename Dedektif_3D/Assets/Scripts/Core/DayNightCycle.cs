@@ -15,6 +15,9 @@ namespace Dedektif3D.Core
     {
         /// <summary>Karaorman: her adımda kalınlaşan mor sis (GameManager.Story).</summary>
         public static float StoryFogBoost = 1f;
+        /// <summary>Zaman akışı çarpanı (T tuşu): dünya hızlı akar — yağmur diner, pencereler söner, şafak söker.</summary>
+        public static float Speed = 1f;
+        public static void CycleSpeed() { Speed = Speed < 2f ? 4f : Speed < 8f ? 16f : 1f; }
 
         /// <summary>Rengin tonunu koruyarak parlaklığını en az <paramref name="minLum"/> yapar.</summary>
         static Color Floor(Color c, float minLum)
@@ -94,7 +97,7 @@ namespace Dedektif3D.Core
         /// <summary>Yeni dava: saat 20:00'den başlar.</summary>
         public void ResetDay(float hour = CaseStartHour)
         {
-            Hour = hour; Day = 1; ElapsedMinutes = 0f; _lastHourInt = HourInt;
+            Hour = hour; Day = 1; ElapsedMinutes = 0f; _lastHourInt = HourInt; Speed = 1f;
             Apply();
         }
 
@@ -130,6 +133,7 @@ namespace Dedektif3D.Core
             }
             _interiorWindow = MaterialLibrary.Cached("interior_window");
             Apply();
+            WorldTime.Instance?.Rescan(townRoot);   // zaman katmanı: ıslaklık, rüzgâr, pencere saatleri, ayak izi
         }
 
         static bool InInterior(Transform t)
@@ -148,7 +152,7 @@ namespace Dedektif3D.Core
             var gm = GameManager.Instance;
             if (gm != null && gm.Phase == GamePhase.Playing)
             {
-                float dh = Time.deltaTime / RealSecondsPerGameHour;
+                float dh = Time.deltaTime * Speed / RealSecondsPerGameHour;   // T: zaman akışı (1x / 4x / 16x)
                 ElapsedMinutes += Time.deltaTime / 60f;
                 Hour += dh;
                 if (Hour >= 24f) { Hour -= 24f; Day++; }

@@ -18,13 +18,42 @@ namespace Dedektif3D.World
         static readonly Vector3 Studio = new Vector3(0f, -600f, 0f);
         static readonly Dictionary<int, Texture2D> Cache = new Dictionary<int, Texture2D>();
 
+        static readonly List<ClueDef> Pending = new List<ClueDef>();
+
         public static Texture2D Get(ClueDef c)
         {
             if (c == null) return null;
             if (Cache.TryGetValue(c.Id, out var t)) return t;
+            // Arayüz çizimi (OnGUI) render döngüsünün içinde: orada Camera.Render iç içe render hatası verir.
+            // Sıraya al, karenin sonunda (LateUpdate) çek; kart bir sonraki karede fotoğrafı gösterir.
+            if (Event.current != null)
+            {
+                if (!Pending.Exists(p => p.Id == c.Id)) Pending.Add(c);
+                SnapshotRunner.Ensure();
+                return null;
+            }
             t = Render(c);
             Cache[c.Id] = t;
             return t;
+        }
+
+        internal static void FlushPending()
+        {
+            if (Pending.Count == 0) return;
+            var list = new List<ClueDef>(Pending); Pending.Clear();
+            foreach (var c in list) if (!Cache.ContainsKey(c.Id)) Cache[c.Id] = Render(c);
+        }
+
+        sealed class SnapshotRunner : MonoBehaviour
+        {
+            static SnapshotRunner _inst;
+            public static void Ensure()
+            {
+                if (_inst != null) return;
+                var go = new GameObject("DelilFotoğrafçısı") { hideFlags = HideFlags.HideAndDontSave };
+                _inst = go.AddComponent<SnapshotRunner>();
+            }
+            void LateUpdate() => FlushPending();
         }
 
         static Texture2D Render(ClueDef c)

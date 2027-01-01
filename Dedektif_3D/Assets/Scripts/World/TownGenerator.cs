@@ -99,6 +99,7 @@ namespace Dedektif3D.World
             SpawnWalkers(town);
             BuildCemetery(town, data);
             PopulateLife(town, data);
+            BuildVerge(town, data.Id);
             Animals.Populate(town, WalkPoints, data.Id);
             AmbientEvents.Attach(town, data.Id);
             Effects.GroundFog(town, new Vector3(0, 1.1f, -2f), new Vector3(52, 0.5f, 42), 80, 0.26f);

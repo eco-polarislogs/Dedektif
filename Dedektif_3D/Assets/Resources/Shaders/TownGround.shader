@@ -26,6 +26,8 @@ Shader "Dedektif/TownGround"
 
     HLSLINCLUDE
     #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+    float _DedektifDry;    // global: 0 ıslak (eski), 1 kuru
+    float _DedektifSoak;   // global: fazladan su birikintisi
     CBUFFER_START(UnityPerMaterial)
         float4 _Tile;
         float4 _Smooth;
@@ -140,7 +142,8 @@ Shader "Dedektif/TownGround"
                           + UnpackNormal(SAMPLE_TEXTURE2D(_RockN, sampler_GrassD, rockUV)) * wRock;
 
                 // Yağmur: ıslak yerler koyulaşır ve parlar, su birikintisinde normal düzleşir
-                half wet = paint.a;
+                // Zaman katmanı (WorldTime): yağmur birikince ıslanır, dinince kurur. İkisi de 0 iken eski davranış.
+                half wet = saturate(paint.a * (1.0h - _DedektifDry) + _DedektifSoak * (0.3h + paint.r * 0.45h + paint.g * 0.55h));
                 albedo *= lerp(1.0, 0.58, wet);
                 smooth = saturate(smooth + wet * 0.62);
                 nTS = normalize(half3(nTS.xy * (1.0 - wet * 0.85), max(0.001, nTS.z)));

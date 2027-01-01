@@ -491,11 +491,11 @@ namespace Dedektif3D.Core
                 SkyTint = y ? new Color(0.16f, 0.1f, 0.1f) : new Color(0.12f, 0.1f, 0.16f),
                 Fog = y ? new Color(0.09f, 0.06f, 0.06f) : new Color(0.085f, 0.085f, 0.1f),
                 FogDensity = y ? 0.022f : 0.036f,
-                AmbientSky = y ? new Color(0.36f, 0.27f, 0.26f) : new Color(0.3f, 0.3f, 0.34f),
+                AmbientSky = y ? new Color(0.36f, 0.27f, 0.26f) : new Color(0.34f, 0.34f, 0.39f),
                 AmbientEquator = y ? new Color(0.15f, 0.12f, 0.12f) : new Color(0.13f, 0.12f, 0.16f),
                 SunColor = y ? new Color(0.86f, 0.58f, 0.5f) : new Color(0.72f, 0.72f, 0.8f),
                 // Kızıl Ay: kullanıcının seçtiği harita (aday_1) — kan kırmızısı, kraterli ay
-                MoonColor = y ? new Color(0.82f, 0.44f, 0.38f) : new Color(0.66f, 0.6f, 0.86f), MoonScale = y ? 1.6f : 0.8f,
+                MoonColor = y ? new Color(0.82f, 0.44f, 0.38f) : new Color(0.66f, 0.6f, 0.86f), MoonScale = y ? 1.6f : 1.15f,
                 SunIntensity = y ? 0.5f : 0.38f, SunPitch = y ? 22f : 30f, SunYaw = y ? 45f : -20f, RainIntensity = y ? 0.6f : 0.4f,
                 LocalHelperName = y ? "Kayıkçı Hızır Reis" : null,
                 LocalHelperFace = y ? "kayikci_hizir_helper" : null,
