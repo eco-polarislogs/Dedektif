@@ -24,7 +24,7 @@ GENTRY = ("muhtar", "hekim", "öğretmen", "telgraf", "sahaf", "büyüğü", "a�
 UNIFORM = ("jandarma", "zaptiye", "onbaşı")
 OLD = ("emekli", "yaşlı", "büyüğü", "dul", "dede", "nine", "imam", "bekçisi", "muhtar")
 
-MALE_WORK = [["elvs_male_shirt_untucked_bd1", "toigo_wool_pants", "elvs_male_flat_cap1"], ["mindfront_knitted_sweater_01", "toigo_wool_pants", "jujube_newsboy_cap"],
+MALE_WORK = [["elvs_male_shirt_untucked_bd1", "toigo_wool_pants", "elvs_male_flat_cap1"], ["mindfront_knitted_sweater_01", "toigo_wool_pants", "elvs_male_flat_cap1"],
              ["mindfront_knitted_sweater_02", "toigo_wool_pants"], ["elvs_male_shirt_untucked_bd1", "toigo_wool_pants"],
              ["mindfront_knitted_sweater_01", "toigo_wool_pants", "elvs_male_flat_cap1"]]
 MALE_GENT = [["elvs_male_shirt_tie_tucked1", "toigo_wool_pants", "culturalibre_cl_bowler_hat"], ["toigo_male_suit_tie_and_jacket", "culturalibre_cl_bowler_hat"],

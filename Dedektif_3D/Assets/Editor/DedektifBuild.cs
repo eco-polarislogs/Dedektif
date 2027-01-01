@@ -213,6 +213,9 @@ public static class DedektifBuild
         foreach (var name in new[] { "OKU_BENI.txt" })
             CopyWithRetry(Path.GetFullPath("Assets/Editor/Package/" + name), Path.Combine(dir, name));
         CopyWithRetry(Path.GetFullPath("Assets/Resources/Humans/Parts/LICENSE_Quaternius_CC0.txt"), Path.Combine(dir, "LICENSE_Quaternius_CC0.txt"));
+        // Oyunun lisansı ve MakeHuman varlıklarının künyesi (CC-BY atfı dağıtılan oyunla birlikte gitmeli)
+        if (File.Exists(Path.GetFullPath("Tools/Humans/CREDITS.txt"))) CopyWithRetry(Path.GetFullPath("Tools/Humans/CREDITS.txt"), Path.Combine(dir, "CREDITS_MakeHuman.txt"));
+        if (File.Exists(Path.GetFullPath("../LICENSE"))) CopyWithRetry(Path.GetFullPath("../LICENSE"), Path.Combine(dir, "LICENSE.txt"));
         string backup = Path.Combine(dir, Path.GetFileNameWithoutExtension(exePath) + "_BackUpThisFolder_ButDontShipItWithYourGame");
         try { if (Directory.Exists(backup)) Directory.Delete(backup, true); }
         catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException) { Debug.LogWarning($"[BUILD] Yedek klasör silinemedi, pakete koyma: {backup} ({e.Message})"); }

@@ -86,10 +86,10 @@ Oyun tarayıcıda başladı, sonra Unity ile 3D'ye taşındı. İki sürüm ayn�
 
 | | 🎮 3D (Unity) | 🌐 Web |
 |---|---|---|
-| **Kurulum** | Unity ile derlenir, sonra tek `.exe` | [.NET 10](#web-sürümünü-kur) ve tarayıcı, en hızlı yol |
+| **Kurulum** | [Hazır paketi indir](https://github.com/eco-polarislogs/Dedektif/releases/latest), çıkar, `Dedektif.exe` | [.NET 10](#web-sürümünü-kur) ve tarayıcı, ya da [Docker](#sunucuya-yükle-docker) |
 | **Kasabalar** | Web haritalarındaki yerleşimle kurulmuş, yürünebilir arazi | Çizim haritalar ve gerçekçi iç mekânlar |
 | **Dönem** | 1887'ye uyarlandı: hayal feneri, gazyağcı, zaptiye | Noir ama daha modern: sinema, tüpçü, neon tabelalar |
-| **Sokakta ve mekânlarda yan karakterlerle konuşma** | Yok, şüpheliler ve rehberlerle konuşulur | Sisören'de 16 yan karakter |
+| **Sokakta ve mekânlarda yan karakterlerle konuşma** | Odalardaki yan karakterler (kahvehane müdavimi, müşteri, yolcu) konuşur | Sisören'de 18 yan karakter |
 | **Şüpheli panosu** | Şüpheliyi masum ilan ederek daraltırsın | Aynısı, Sisören'de konuştuğun kasabalılar da eklenir |
 | **Delil incelemesi** | Odadaki 3D nesneler, saklama yerleri | Dört açıdan döndürülen delil görselleri |
 | **Yalnızca bu sürümde** | Dedektif Gözü, gün döngüsü, 3D vaka haritası, otomatik kayıt | Fehmi Bey'in kapı sahnesi, mühürlü görev zarfı |
@@ -378,7 +378,7 @@ Her şüphelinin bir **sesi** vardır (sert, kibar, ürkek, alaycı, geveze, sus
 İnternet ya da yapay zekâ anahtarı gerekmez: şüpheliler kendi yerel motorumuzla konuşur. 3D sürüm için aşağıdaki [3D sürümü derle](#3d-sürümü-derle) bölümüne bak.
 
 > [!IMPORTANT]
-> Hazır bir indirme paketi henüz yok. **En kolay yol web sürümüdür:** .NET 10 kurup tek komutla çalıştırırsın. 3D sürüm için oyunu Unity ile bir kez derlemen gerekir.
+> **3D sürüm için kurulum gerekmez:** [Sürümler (Releases)](https://github.com/eco-polarislogs/Dedektif/releases/latest) sayfasından `Dedektif-3D-Windows.zip` dosyasını indir, bir klasöre çıkar ve `Dedektif.exe`'ye çift tıkla. Windows 10/11, 64 bit, DirectX 11 ekran kartı yeterli.
 
 ### Önce oyunu indir
 
@@ -408,19 +408,9 @@ Git kullanmıyorsan: bu sayfada **Code > Download ZIP** ile indirip `C:\Oyunlar`
 dotnet --version
 ```
 
-**2. Ayar dosyasını oluştur** (depo klasöründeyken):
+**2. Ayar dosyası gerekmez.** `appsettings.json` yoksa oyun kurulum istemeyen SQLite veritabanıyla ve yerel Türkçe motorla açılır. (Gemini ya da PostgreSQL istersen aşağıdaki isteğe bağlı bölüme bak.)
 
-```powershell
-copy appsettings.Example.json appsettings.json
-```
-
-**3. `appsettings.json` dosyasını aç ve Gemini anahtarını boşalt.** Bu adımı atlarsan oyun, dosyadaki örnek değer yüzünden serbest sorularda önce başarısız bir istek dener:
-
-```json
-"GeminiApiKey": ""
-```
-
-**4. Oyunu başlat.** İlk çalıştırmada paketler indirilir ve diyaloglar veritabanına yüklenir:
+**3. Oyunu başlat.** İlk çalıştırmada paketler indirilir ve diyaloglar veritabanına yüklenir:
 
 ```powershell
 dotnet run
@@ -434,7 +424,7 @@ Hazır olduğunda şunları görürsün. PostgreSQL uyarısı normaldir, oyun ke
 Now listening on: http://localhost:5000
 ```
 
-**5. Tarayıcıda [http://localhost:5000](http://localhost:5000) adresini aç** ve **Dosyayı Aç ve Başla** düğmesine bas. Oyunu kapatmak için terminalde `Ctrl+C`.
+**4. Tarayıcıda [http://localhost:5000](http://localhost:5000) adresini aç** ve **Dosyayı Aç ve Başla** düğmesine bas. Oyunu kapatmak için terminalde `Ctrl+C`.
 
 <details>
 <summary><b>İsteğe bağlı: Gemini ve PostgreSQL</b></summary>
@@ -462,11 +452,30 @@ Now listening on: http://localhost:5000
 | Belirti | Çözüm |
 |---|---|
 | `dotnet` komutu bulunamıyor | .NET 10 SDK'yı kur ve terminali kapatıp yeniden aç. |
-| `address already in use` veya port hatası | 5000 portunu başka bir program kullanıyor. O programı kapat, adres kodda sabittir. |
+| `address already in use` veya port hatası | 5000 portunu başka bir program kullanıyor. O programı kapat ya da başka port ver: `$env:DEDEKTIF_URL="http://localhost:5055"; dotnet run` |
 | Derlemede sarı uyarılar görünüyor | Oyunun çalışmasını engellemez. |
 | Serbest sorular yavaş cevaplanıyor | `GeminiApiKey` alanının boş olduğundan emin ol. |
 
 </details>
+
+### Sunucuya yükle (Docker)
+
+Web sürümünü herkesin oynayabileceği bir adrese koymak için depoda hazır bir `Dockerfile` var. Veritabanı kurulumu gerekmez (SQLite), yapay zekâ anahtarı isteğe bağlıdır.
+
+```bash
+docker build -t dedektif .
+docker run -p 8080:8080 dedektif            # http://localhost:8080
+```
+
+Render, Railway, Fly.io veya Azure App Service gibi Docker destekleyen bir barındırıcıda depoyu bağlayıp **Dockerfile** ile dağıtman yeterli; barındırıcının verdiği `PORT` kendiliğinden kullanılır.
+
+| Ortam değişkeni | Ne işe yarar |
+|---|---|
+| `PORT` | Dinlenecek port (barındırıcı verir). Verildiğinde oyun herkese açık modda çalışır. |
+| `GEMINI_API_KEY` | İsteğe bağlı: serbest sorularda Gemini. Boşsa yerel motor cevaplar. |
+| `DEDEKTIF_DB_PROVIDER` / `DEDEKTIF_PG_CONNECTION` | İsteğe bağlı: `PostgreSQL` ve bağlantı dizesi. Varsayılan SQLite. |
+
+Herkese açık modda geliştirici medya stüdyosunun uç noktaları (`/api/studio/*`) hiç açılmaz. Şifre ve anahtarları dosyaya değil, barındırıcının "environment variables" bölümüne yaz.
 
 ### 3D sürümü derle
 
@@ -555,11 +564,9 @@ Oynanış sırasında gamepad de desteklenir. Ayarlardan parlaklık, ses kanalla
 
 ## Geliştirme Durumu
 
-Beş kasaba da iki sürümde oynanabilir. Son eklenenler: kendi yerel yapay zekâmızın sohbet katmanı (iğneleme, blöf, tehdit, kişisel sohbet, yazım hatası düzeltme, karakter sesi), 3D'de bulutlu gökyüzü, dalgalı göl suyu ve kasaba mezarlıkları. Sırada olanlar:
+Beş kasaba da iki sürümde baştan sona oynanabilir; 3D sürüm [hazır Windows paketi](https://github.com/eco-polarislogs/Dedektif/releases/latest) olarak indirilebilir, web sürümü Docker ile bir sunucuya yüklenebilir. Son eklenenler: 3D'de görsel mantık denetimi (havada duran eşya, yanlış boyutlu insan ve hayvan taraması), zaman katmanı (ıslanıp kuruyan zemin, rüzgâr, pencere ışıkları), odalarda konuşan yan karakterler ve canlı hayvanlar.
 
-- **Web görselleri.** Yıkıkköy ve Karaorman'ın çizimi olmayan portre, delil ve iç mekânları şimdilik 3D oyundan alınmış karelerle gösteriliyor; Sisören'de iki delil ve üç portre bekliyor.
-- **Hazır Windows paketi.** Henüz [Releases](https://github.com/eco-polarislogs/Dedektif/releases) sayfasında yok.
-- **3D'ye taşınacaklar.** Yan karakterler, dört açılı delil incelemesi ve Fehmi Bey sahnesi.
+Kalan tek iş **web görselleri**: 23 portre, delil ve iç mekân çizimi Antigravity ile üretilecek. Liste ve dosya adları: [docs/KALAN_GORSELLER.md](docs/KALAN_GORSELLER.md). Çizilene kadar oyun bu yerlerde kasabanın renginde yedek kart gösterir.
 
 <details>
 <summary><b>Teknik yapı</b></summary>
@@ -613,9 +620,13 @@ Sıfırlamak için: `localStorage.removeItem('dedektiflik_town_progress_v1')`
 
 </details>
 
+## Lisans
+
+**Tüm hakları saklıdır.** Oyunu kişisel olarak indirip oynayabilir, kodu okuyup kendin için derleyebilir, video ve yayın paylaşabilirsin. Yeniden dağıtmak, satmak ya da değiştirilmiş sürüm yayımlamak yazılı izin gerektirir. Ayrıntılar ve üçüncü taraf lisansları: [LICENSE](LICENSE).
+
 ## Emeği Geçenler
 
-- **İnsan modelleri ve animasyonları:** [Quaternius](https://quaternius.com) (CC0)
+- **İnsan modelleri ve animasyonları:** [Quaternius](https://quaternius.com) (CC0), [MakeHuman / MPFB](http://www.makehumancommunity.org) (CC0 ve CC-BY; yazarlar [CREDITS.txt](Dedektif_3D/Tools/Humans/CREDITS.txt) içinde)
 - **Yüzey dokuları:** [Poly Haven](https://polyhaven.com) (CC0)
 - **Portreler, haritalar, delil ve web sahne görselleri:** yapay zekâ ile üretildi
 - **Oyun motoru:** [Unity](https://unity.com)

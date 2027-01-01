@@ -1,5 +1,5 @@
 DEDEKTİF — Karanlık Kasabanın Sırrı
-Anadolu, Sonbahar 1887. Üç kasaba, üç cinayet, herkesin sakladığı bir sır.
+Anadolu, Sonbahar 1887. Beş kasaba, beş cinayet, herkesin sakladığı bir sır.
 
 KURULUM
   Klasörü istediğiniz yere çıkarın ve Dedektif.exe'yi çalıştırın. Kurulum ve internet gerekmez.
@@ -39,6 +39,11 @@ SORUN GİDERME
   oyunu şu ayarla başlatın:  Dedektif.exe -force-d3d11
 
 TELİF
-  İnsan modelleri ve animasyonları: Quaternius (CC0)
+  İnsan modelleri ve animasyonları: Quaternius (CC0), MakeHuman / MPFB (CC0, CC-BY; bkz. CREDITS_MakeHuman.txt)
   Yüzey dokuları: Poly Haven (CC0)
   Unity ile yapılmıştır.
+
+LİSANS
+  Dedektif (c) 2026 Ecren Solmazgül. Tüm hakları saklıdır. Kişisel olarak oynayabilir,
+  video ve yayın paylaşabilirsiniz; yeniden dağıtım ve satış izin gerektirir. Ayrıntılar: LICENSE.txt
+  Üçüncü taraf varlıklar: LICENSE_Quaternius_CC0.txt, CREDITS_MakeHuman.txt

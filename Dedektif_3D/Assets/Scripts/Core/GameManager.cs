@@ -717,6 +717,7 @@ namespace Dedektif3D.Core
             var def = CurrentBuilding;
             if (def == null || !Town.Buildings.TryGetValue(def.NpcId, out var b)) return;
             _visited.Add(def.NpcId);
+            UI.ClearMonologue();
             if (b.StatusLabel != null && !IsInnocent(def.NpcId)) b.StatusLabel.text = "İNCELEME TAMAMLANDI";
             AudioManager.Instance?.DoorOpen();
             UI.FadeTransition(GameData.TownName, new Color(0.27f, 0.95f, 1f), () =>

@@ -1,0 +1,17 @@
+# Konteynere yalnızca web sunucusu ve wwwroot girer
+Dedektif_3D/
+bin/
+obj/
+scratch/
+tools/
+docs/
+.git/
+.vs/
+.vscode/
+appsettings.json
+appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
+*.zip
+*.lnk

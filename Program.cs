@@ -143,7 +143,9 @@ class Program
         GameEndpoints.MapSisorenEndpoints(app);
         app.MapYikikkoyEndpoints();
         app.MapKaraormanEndpoints();
-        app.MapStudioEndpoints();
+        // Medya stüdyosu yalnız geliştirici makinesinde: sunucuda program başlatır ve ücretli API çağırır.
+        // Herkese açık yayında (PORT veya DEDEKTIF_PUBLIC=1) hiç bağlanmaz.
+        if (!IsPublicDeployment()) app.MapStudioEndpoints();
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n  🌍 Akıllı Dedektiflik RPG Web Sunucusu Başlatıldı! (Katmanlı Mimari v4.0)");
@@ -151,8 +153,16 @@ class Program
         Console.ResetColor();
 
         // DEDEKTIF_URL verilmezse her zamanki gibi 5000 portunda çalışır
-        await app.RunAsync(Environment.GetEnvironmentVariable("DEDEKTIF_URL") ?? "http://localhost:5000");
+        // Bulut barındırıcılar (Render, Railway, Fly, Azure) portu PORT ile verir: tüm arayüzlerde dinle.
+        var port = Environment.GetEnvironmentVariable("PORT");
+        var url = Environment.GetEnvironmentVariable("DEDEKTIF_URL")
+                  ?? (string.IsNullOrWhiteSpace(port) ? "http://localhost:5000" : $"http://0.0.0.0:{port}");
+        await app.RunAsync(url);
     }
+
+    static bool IsPublicDeployment() =>
+        !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("PORT")) ||
+        Environment.GetEnvironmentVariable("DEDEKTIF_PUBLIC") == "1";
 
     private static AppConfig LoadConfiguration()
     {
@@ -168,11 +178,26 @@ class Program
                 {
                     PropertyNameCaseInsensitive = true
                 });
-                return config ?? new AppConfig();
+                return ApplyEnvironment(config ?? new AppConfig());
             }
             catch { }
         }
-        return new AppConfig();
+        // Ayar dosyası yoksa (ör. Docker / bulut) kurulum gerektirmeyen SQLite ile başla
+        return ApplyEnvironment(new AppConfig { DatabaseProvider = "SQLite" });
+    }
+
+    /// <summary>Ortam değişkenleri ayar dosyasını ezer: şifre ve anahtarlar dosyaya yazılmadan verilebilir.</summary>
+    private static AppConfig ApplyEnvironment(AppConfig c)
+    {
+        string? Env(string k) { var v = Environment.GetEnvironmentVariable(k); return string.IsNullOrWhiteSpace(v) ? null : v; }
+        c.DatabaseProvider = Env("DEDEKTIF_DB_PROVIDER") ?? c.DatabaseProvider;
+        if (Env("DEDEKTIF_PG_CONNECTION") is { } pg) c.PostgresConnectionString = pg;
+        if (Env("DEDEKTIF_SQLITE_CONNECTION") is { } sq) c.ConnectionString = sq;
+        c.GeminiApiKey = Env("GEMINI_API_KEY") ?? c.GeminiApiKey;
+        c.GeminiModel = Env("GEMINI_MODEL") ?? c.GeminiModel;
+        // Örnek dosyadaki yer tutucu anahtar gerçek anahtar sayılmaz (boşuna istek ve 401 beklemesi olmasın)
+        if (c.GeminiApiKey.StartsWith("YOUR_", StringComparison.OrdinalIgnoreCase)) c.GeminiApiKey = "";
+        return c;
     }
 }
 

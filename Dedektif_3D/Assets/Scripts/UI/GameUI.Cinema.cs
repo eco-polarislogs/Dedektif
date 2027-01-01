@@ -233,6 +233,9 @@ namespace Dedektif3D.UI
             if (_monoQueue.Count > 3) _monoQueue.Dequeue();
         }
 
+        /// <summary>Mekân değişince önceki mekânın bekleyen iç sesleri atılır (başka odada yanlış isim görünmesin).</summary>
+        public void ClearMonologue() { _monoQueue.Clear(); _monoCur = null; }
+
         void DrawMonologue()
         {
             if (_monoCur != null && Time.time > _monoCur.Start + _monoCur.Dur) _monoCur = null;

@@ -10,7 +10,6 @@ clothes/elvs_male_shirt_untucked_bd1 — Elvaerwyn — CC_by
 clothes/elvs_tophat1 — Elvaerwyn — CC-by
 clothes/fedora_cocked — MakeHuman Team — CC0
 clothes/janexx_old_female_sweater — janexx — CC0
-clothes/jujube_newsboy_cap — Unknown — AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)
 clothes/mindfront_cardigan_long_open_front — Mindfront (Sweden) — CC BY 4.0
 clothes/mindfront_f_dress_05 — Mindfront (Sweden) — CC BY 4.0
 clothes/mindfront_f_dress_07 — Mindfront (Sweden) — CC BY 4.0

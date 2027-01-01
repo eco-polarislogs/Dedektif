@@ -2087,7 +2087,7 @@ function openBuilding(npcId) {
     if (npcId >= 200 && window.SisorenEngine && window.SISOREN_CONFIG) {
         const bld = window.SISOREN_CONFIG.buildings.find(b => b.npcId === npcId);
         if (bld) {
-            window.SisorenEngine.onBuildingClick(bld);
+            window.SisorenEngine.enterSisorenBuilding(bld, document.querySelector(`[data-npc-id="${bld.npcId}"]`));
             const buildingName = bld.npc.building || bld.title;
             setTimeout(() => triggerHelperMessage('building_enter', buildingName, false), 1500);
             logAction('enter_building', npcId, buildingName);

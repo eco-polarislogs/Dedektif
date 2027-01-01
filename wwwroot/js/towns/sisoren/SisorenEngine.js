@@ -106,7 +106,7 @@ window.SisorenEngine = {
                         gender: extra.gender,
                         building: extra.buildingId ? (window.SISOREN_CONFIG.buildings.find(b => b.id === extra.buildingId)?.title || 'Sokak') : 'Sokak',
                         role: extra.role,
-                        portrait: extra.portrait,
+                        portrait: (window.resolveImg && extra.portrait) ? window.resolveImg(extra.portrait, 'portrait') : extra.portrait,
                         bg: extra.bg,
                         talkBg: extra.talkBg,
                         greeting: extra.greeting,
@@ -855,8 +855,8 @@ window.SisorenEngine = {
         }
 
         // Hover tag'ı güncelle
-        buildingDiv.classList.add('visited');
-        const tag = buildingDiv.querySelector('.building-hover-tag');
+        if (buildingDiv) buildingDiv.classList.add('visited');
+        const tag = buildingDiv ? buildingDiv.querySelector('.building-hover-tag') : null;
         if (tag) {
             tag.innerHTML = `<i class="fa-solid fa-lock"></i> İNCELEME TAMAMLANDI`;
         }
@@ -1183,7 +1183,7 @@ window.SisorenEngine = {
                 gender: extra.gender,
                 building: extra.buildingId || 'Sokak',
                 role: extra.role,
-                portrait: extra.portrait,
+                portrait: (window.resolveImg && extra.portrait) ? window.resolveImg(extra.portrait, 'portrait') : extra.portrait,
                 bg: extra.bg,
                 talkBg: extra.talkBg,
                 greeting: extra.greeting,

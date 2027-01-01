@@ -551,20 +551,8 @@
 "clothes": [
 "mindfront_knitted_sweater_01",
 "toigo_wool_pants",
-"jujube_newsboy_cap",
+"elvs_male_flat_cap1",
 "culturalibre_male_boots"
-],
-"tex": [
-"Knitted_Sweater_01",
-"Pants_wool",
-"newsboy_cap",
-"boot"
-],
-"nrm": [
-"Knitted_Sweater_01_NRM",
-"",
-"newsboy_cap_normals",
-""
 ],
 "hair": "short04",
 "female": false,
@@ -863,18 +851,6 @@
 "elvs_male_flat_cap1",
 "culturalibre_male_boots"
 ],
-"tex": [
-"Knitted_Sweater_01",
-"Pants_wool",
-"blackwhitecloth",
-"boot"
-],
-"nrm": [
-"Knitted_Sweater_01_NRM",
-"",
-"",
-""
-],
 "hair": "short02",
 "female": false,
 "years": 75
@@ -988,20 +964,8 @@
 "clothes": [
 "mindfront_knitted_sweater_01",
 "toigo_wool_pants",
-"jujube_newsboy_cap",
+"elvs_male_flat_cap1",
 "culturalibre_male_boots"
-],
-"tex": [
-"Knitted_Sweater_01",
-"Pants_wool",
-"newsboy_cap",
-"boot"
-],
-"nrm": [
-"Knitted_Sweater_01_NRM",
-"",
-"newsboy_cap_normals",
-""
 ],
 "hair": "short01",
 "female": false,
@@ -1216,20 +1180,8 @@
 "clothes": [
 "mindfront_knitted_sweater_01",
 "toigo_wool_pants",
-"jujube_newsboy_cap",
+"elvs_male_flat_cap1",
 "culturalibre_male_boots"
-],
-"tex": [
-"Knitted_Sweater_01",
-"Pants_wool",
-"newsboy_cap",
-"boot"
-],
-"nrm": [
-"Knitted_Sweater_01_NRM",
-"",
-"newsboy_cap_normals",
-""
 ],
 "hair": "short01",
 "female": false,
@@ -1269,20 +1221,8 @@
 "clothes": [
 "mindfront_knitted_sweater_01",
 "toigo_wool_pants",
-"jujube_newsboy_cap",
+"elvs_male_flat_cap1",
 "culturalibre_male_boots"
-],
-"tex": [
-"Knitted_Sweater_01",
-"Pants_wool",
-"newsboy_cap",
-"boot"
-],
-"nrm": [
-"Knitted_Sweater_01_NRM",
-"",
-"newsboy_cap_normals",
-""
 ],
 "hair": "short01",
 "female": false,

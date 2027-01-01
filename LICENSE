@@ -1,0 +1,42 @@
+Dedektif — Copyright (c) 2026 Ecren Solmazgül. Tüm hakları saklıdır. / All rights reserved.
+
+TÜRKÇE
+
+Bu depodaki kaynak kod, oyun verisi, hikâyeler, diyaloglar, görseller, sesler ve
+derlenmiş oyun dosyaları (aşağıda üçüncü taraf olarak listelenenler hariç)
+Ecren Solmazgül'e aittir.
+
+İzin verilenler:
+  - Oyunu kişisel ve ticari olmayan amaçla indirmek, kurmak ve oynamak.
+  - Kaynak kodu okumak ve kendi bilgisayarında denemek için derlemek.
+  - Oyun hakkında video, yayın, ekran görüntüsü ve inceleme paylaşmak.
+
+Yazılı izin olmadan yasak olanlar:
+  - Oyunu, kodunu veya içeriğini (tamamını ya da bir kısmını) kopyalayıp
+    yeniden dağıtmak, yayımlamak veya barındırmak.
+  - Satmak, kiralamak ya da başka bir ticari üründe kullanmak.
+  - Değiştirilmiş sürümlerini kendi ürünü gibi yayımlamak.
+
+Yazılım "olduğu gibi" sunulur; hiçbir garanti verilmez.
+
+ÜÇÜNCÜ TARAF VARLIKLAR
+
+Aşağıdaki varlıklar kendi lisanslarıyla kullanılır ve bu lisansın kapsamında değildir:
+  - Quaternius insan modelleri ve animasyonları: CC0
+    (Dedektif_3D/Assets/Resources/Humans/Parts/LICENSE_Quaternius_CC0.txt)
+  - MakeHuman / MPFB taban modeli ve varlıkları: CC0 ve CC-BY; yazarlar ve lisanslar
+    Dedektif_3D/Tools/Humans/CREDITS.txt dosyasındadır
+    (oyun klasöründe CREDITS_MakeHuman.txt).
+  - Poly Haven dokuları: CC0
+  - Unity motoru: Unity lisans koşulları
+  - Font Awesome (web arayüzü simgeleri): kendi lisansı
+
+ENGLISH
+
+All source code, game data, stories, dialogue, images, audio and built game files in
+this repository (except the third-party assets listed above) are owned by
+Ecren Solmazgül. You may download, install and play the game for personal,
+non-commercial use, read and build the source for yourself, and share videos,
+streams, screenshots and reviews. Redistribution, rehosting, selling, commercial use
+or publishing modified versions requires prior written permission. The software is
+provided "as is", without warranty of any kind.
